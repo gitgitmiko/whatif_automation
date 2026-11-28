@@ -142,13 +142,19 @@ def gemini(text, out):
     """One Gemini TTS take of text, saved as a WAV at 24 kHz mono."""
     body = {"contents": [{"parts": [{"text": text}]}], "generationConfig": {"responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}}}}
-    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                                 data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json", "x-goog-api-key": ENV["GEMINI_API_KEY"]})
-    try:
-        r = json.load(urllib.request.urlopen(req, timeout=300))
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"Gemini TTS HTTP {e.code}: {e.read().decode()[:300]}") from e
+    # GEMINI_API_KEY_2 (akun kedua) dipakai saat kuota model ini di key pertama habis (429)
+    keys = [k for k in (ENV.get("GEMINI_API_KEY", ""), ENV.get("GEMINI_API_KEY_2", "")) if k]
+    for n, key in enumerate(keys):
+        req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                     data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        try:
+            r = json.load(urllib.request.urlopen(req, timeout=300))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and n < len(keys) - 1:
+                continue
+            raise RuntimeError(f"Gemini TTS HTTP {e.code}: {e.read().decode()[:300]}") from e
     data = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
     if data[:4] == b"RIFF":  # some models send a whole WAV file, others bare PCM
         out.write_bytes(data)
