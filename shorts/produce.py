@@ -175,6 +175,38 @@ except Exception as e:  # noqa: BLE001 - a broken catalog must not stop the Flow
     WORLDS = {}
 
 
+# What each hero pose / action shows (src/kit3d/person.tsx): the writer must pick the one doing the sentence's verb.
+POSE_ARTI = {
+    "berdiri": "berdiri tenang", "duduk": "duduk", "lari": "berlari", "menunjuk": "menunjuk ke depan", "panik": "panik, tangan di kepala",
+    "memegang": "memegang/mengoperasikan benda kerja di depan", "menoleh": "menoleh ke samping",
+    "menekan": "menekan dada pasien berulang (CPR) atau menekan sesuatu kuat-kuat", "memeriksa": "membungkuk memeriksa pasien/benda",
+    "menghitung": "mengangkat tangan menghitung dengan jari", "menyetir": "duduk menyetir", "menelepon": "menelepon, HP di telinga",
+    "mengetik": "mengetik/mengoperasikan layar", "mengangkat": "mengangkat beban ke atas", "melambai": "melambai memberi tanda",
+    "berjalan": "berjalan", "jongkok": "jongkok dekat lantai", "berbaring": "berbaring telentang (pasien)",
+    "sesak": "berbaring terengah-engah sesak napas (pasien)",
+}
+
+
+# The rule that makes a 3D scene show its sentence instead of sitting beside it (writer, checker and director read it).
+VISUAL_RULES = (
+    '7. GAMBAR HARUS MEMPERAGAKAN KALIMAT, bukan sekadar menemani: penonton yang menonton tanpa suara harus paham apa yang terjadi.\n'
+    '   - "hero_pose" = AKSI yang sedang dilakukan tokoh di kalimat itu (kata kerjanya): menekan dada pasien -> menekan, memeriksa '
+    'pasien -> memeriksa, menghitung -> menghitung, menyetir -> menyetir, menelepon -> menelepon. Pose diam (berdiri/menoleh) hanya '
+    'kalau kalimatnya memang diam.\n'
+    '   - Orang lain yang disebut kalimat (pasien, rekan, pembeli) WAJIB tampil sebagai props "orang" dengan "aksi" (pose dari daftar '
+    'yang sama), misalnya {"jenis":"orang","di":"tandu","aksi":"sesak"} untuk pasien sesak di tandu, atau rekan {"aksi":"menekan"} '
+    'yang melakukan CPR.\n'
+    '   - "potong" (WAJIB untuk kalimat lebih dari 8 kata, maks 2): potongan gambar keras di tengah adegan tepat saat kata tertentu '
+    'diucapkan, supaya gambar berganti tiap 1,5-2,5 detik seperti Shorts yang enak ditonton: [{"kata":"satu kata yang ada persis di '
+    'text, bukan kata pertama","shot":"shot lain dari daftar","hero_pose":"opsional","hero_expr":"opsional"}]. Contoh: shot "lebar", '
+    'pada kata "kuku" potong ke "detail", pada kata "merah" potong ke "wajah".\n'
+    '   - "info" (opsional, untuk kalimat yang menjelaskan angka atau fakta, biasanya bersama shot "penjelasan"): infografik bergerak '
+    '{"angka":"30","satuan":"napas/menit","ikon":"satu emoji","teks":"maks 6 kata"}; angkanya dihitung naik di layar. Adegan '
+    'ber-"info" tidak perlu "label".\n'
+    '   - Pilih "latar" yang benar-benar tempat kejadiannya (sopir ambulans/bus di dalam kendaraan -> latar kendaraan, bukan jalan); '
+    'kalimat tentang organ tubuh -> pindah ke dunia "tubuh" bila tersedia.\n')
+
+
 def world_menu(world):
     """The chosen world as the writer and checker read it: every shot with its meaning, anchors and hero flag."""
     w = WORLDS[world]
@@ -183,7 +215,8 @@ def world_menu(world):
     latar = "".join(f'\n   - {k}: {v["arti"]} (anchor: {", ".join(v["anchors"])})' for k, v in w.get("latar", {}).items())
     return (f'DUNIA 3D "{world}" (cocok untuk: {w["cocok"]}).' + (f' Latar yang tersedia (kolom "latar" tiap adegan):{latar}\n' if latar else "")
             + f' Shot yang tersedia:\n{shots}\n'
-            f'   {w.get("catatan", "")}\n   Benda: {", ".join(w["props"])}. Pose tokoh: {", ".join(w["poses"])}. '
+            f'   {w.get("catatan", "")}\n   Benda: {", ".join(w["props"])}. Pose/aksi tokoh: '
+            f'{", ".join(f"{x} ({POSE_ARTI[x]})" if x in POSE_ARTI else x for x in w["poses"])}. '
             f'Ekspresi: {", ".join(w["exprs"])}. Topi: {", ".join(w["topi"])}.'
             + (f' Efek: {", ".join(w["efek"])}.' if w.get("efek") else ""))
 
@@ -201,7 +234,7 @@ def prompts_remotion(world, ending, mode="fakta"):
              'adegan yang punya angka), "cue" (SATU kata yang ada persis di text adegan itu), "sfx" (satu dari: '
              + ", ".join(f"{k} ({v})" for k, v in SFX.items()) + '; boleh kosong), "emosi" (nada suara narator: ' + ", ".join(EMOSI)
              + '; buat BERGANTI mengikuti alur, misalnya kaget di hook, serius saat menjelaskan, panik di belokan, lega atau tegang di akhir).\n'
-             + world_menu(world))
+             + VISUAL_RULES + world_menu(world))
     if WORLDS[world].get("latar"):
         rules += ('\n   Dunia ini punya beberapa LATAR: tiap adegan WAJIB punya "latar" (nama dari daftar latar, pilih yang sesuai '
                   'tempat kejadian kalimatnya; boleh berganti antar adegan) dan boleh punya "efek" (salah satu efek di daftar, menyala '
@@ -213,13 +246,15 @@ def prompts_remotion(world, ending, mode="fakta"):
     writer = writer.replace(_RULES_3D_TEXT, rules).replace(_JSON_3D, """ "seri":"NIGHT SHIFT",
  "world":"%s",
  "hero":{"seragam":"#2b4c8c","topi":"none"},
- "scenes":[{"text":"...",%s"shot":"...","hero_pose":"","hero_expr":"","props":[],"label":"","cue":"...","sfx":"...","emosi":"tegang"}]}""" % (world, extra))
+ "scenes":[{"text":"...",%s"shot":"...","hero_pose":"","hero_expr":"","props":[],"potong":[{"kata":"...","shot":"..."}],"info":{},"label":"","cue":"...","sfx":"...","emosi":"tegang"}]}""" % (world, extra))
     a = checker.index('setiap adegan punya "image"')
     b = checker.index('"label" maks 12 huruf')
     checker = (checker[:a] + 'setiap adegan punya "shot" dari daftar dunia di bawah (tidak sama dengan adegan sebelumnya, minimal 5 shot berbeda), '
                '"hero_pose"/"hero_expr" hanya dari daftar dan hanya di shot TOKOH TAMPIL, "props" hanya benda dan anchor shot itu (maks 3), '
+               'gambarnya memperagakan kata kerja kalimat (aksi tokoh, orang lain sebagai props "orang" dengan "aksi"), kalimat lebih '
+               'dari 8 kata punya "potong" yang katanya ada di text, '
                + checker[b:]).replace('Jangan mengubah topik atau "hero_look"', 'Jangan mengubah topik, "world", atau "hero"')
-    checker = checker.replace("\nBalas HANYA JSON:", "\n\n" + world_menu(world) + "\nBalas HANYA JSON:", 1)
+    checker = checker.replace("\nBalas HANYA JSON:", "\n\n" + VISUAL_RULES + world_menu(world) + "\nBalas HANYA JSON:", 1)
     return writer, checker
 
 
@@ -246,6 +281,57 @@ def _tidy_common(x):
         x.pop(k, None)
 
 
+# A long sentence left as one shot reads as a still picture: the shot to cut to when the script gave no cut of its own.
+NEXT_SHOT = {"lebar": "wajah", "wajah": "pov", "pov": "wajah", "bahu": "wajah", "detail": "wajah", "bahaya": "wajah", "malam": "wajah"}
+CUT_MIN_WORDS = 9
+
+
+def _words(text):
+    return [t.lower().strip(".,?!;:\"'()") for t in text.split()]
+
+
+def _tidy_cuts(x, w):
+    """Up to 2 cuts on words really spoken in the scene, each to a shot different from the one before; a long scene
+    without a usable cut gets one near the middle (shots worlds without the profesi names keep their own)."""
+    spoken = _words(x["text"])
+    cuts, prev, used = [], x["shot"], set()
+    for c in x.get("potong") or []:
+        if not isinstance(c, dict) or len(cuts) >= 2:
+            continue
+        k = str(c.get("kata") or "").lower().strip(".,?!;:\"'()")
+        hit = next((i for i, t in enumerate(spoken) if i > 0 and k and t.startswith(k) and i not in used), None)
+        if hit is None or c.get("shot") not in w["shots"] or c["shot"] == prev:
+            continue
+        if cuts and hit <= cuts[-1]["_i"] + 1:
+            continue
+        cut = {"kata": spoken[hit], "shot": c["shot"], "_i": hit}
+        for key, allowed in (("hero_pose", w["poses"]), ("hero_expr", w["exprs"])):
+            if c.get(key) in allowed:
+                cut[key] = c[key]
+        cuts.append(cut)
+        used.add(hit)
+        prev = c["shot"]
+    if not cuts and len(spoken) >= CUT_MIN_WORDS and NEXT_SHOT.get(x["shot"]) in w["shots"]:
+        mid = len(spoken) // 2
+        hit = next((i for i in list(range(mid, len(spoken) - 2)) + list(range(mid - 1, 1, -1)) if len(spoken[i]) >= 3), None)
+        if hit is not None:
+            cuts.append({"kata": spoken[hit], "shot": NEXT_SHOT[x["shot"]], "_i": hit})
+    # the render finds a cut by the first spoken word starting with "kata": take the word as it first appears
+    out = []
+    for c in cuts:
+        first = next(i for i, t in enumerate(spoken) if t.startswith(c["kata"]))
+        if first == c["_i"]:
+            out.append({k: v for k, v in c.items() if k != "_i"})
+    return out
+
+
+def _tidy_info(info):
+    if not isinstance(info, dict):
+        return None
+    out = {k: str(info[k]).strip()[:lim] for k, lim in (("angka", 10), ("satuan", 18), ("ikon", 4), ("teks", 42)) if str(info.get(k) or "").strip()}
+    return out if out.get("angka") or out.get("teks") else None
+
+
 def tidy_remotion(s):
     """A script for a 3D world, repaired to what the world really has: unknown shots, poses, props and hats are
     replaced or dropped so the render never meets a name it does not know."""
@@ -262,8 +348,11 @@ def tidy_remotion(s):
         if inset in INSETS and inset != s["world"] and WORLDS[inset].get("aktif"):  # an unapproved world never renders  # a cut to a shared world (inside the body) for one scene
             x["shot"] = x.get("shot") if x.get("shot") in WORLDS[inset]["shots"] else next(iter(WORLDS[inset]["shots"]))
             x["props"] = []
-            for k in ("latar", "efek", "hero_pose", "hero_expr"):
+            for k in ("latar", "efek", "hero_pose", "hero_expr", "potong"):
                 x.pop(k, None)
+            x["info"] = _tidy_info(x.get("info"))
+            if x["info"]:
+                x.pop("label", None)
             prev = None
             _tidy_common(x)
             continue
@@ -281,11 +370,16 @@ def tidy_remotion(s):
                 x.pop(k, None)
         anchors = w["latar"][place]["anchors"] if place else w["shots"][x["shot"]]["anchors"]
         if x["shot"] == "penjelasan" and place:  # the explainer stage shows the first real prop, wherever the script put it
-            shown = [p for p in x.get("props") or [] if isinstance(p, dict) and p.get("jenis") in w["props"]][:1]
+            shown = [p for p in x.get("props") or [] if isinstance(p, dict) and p.get("jenis") in w["props"] and p["jenis"] != "orang"][:1]
             x["props"] = [{"jenis": p["jenis"], "di": "panggung"} for p in shown]
         else:
             props = [p for p in x.get("props") or [] if isinstance(p, dict) and p.get("jenis") in w["props"] and p.get("di") in anchors]
-            x["props"] = [{"jenis": p["jenis"], "di": p["di"]} for p in props][:3]
+            x["props"] = [{"jenis": p["jenis"], "di": p["di"], **({"aksi": p["aksi"]} if p["jenis"] == "orang" and p.get("aksi") in w["poses"] else {})}
+                          for p in props][:3]
+        x["potong"] = _tidy_cuts(x, w)
+        x["info"] = _tidy_info(x.get("info"))
+        if x["info"]:
+            x.pop("label", None)  # the infographic carries the number
         _tidy_common(x)
     hero = s.get("hero") if isinstance(s.get("hero"), dict) else {}
     s["hero"] = {"topi": hero.get("topi") if hero.get("topi") in w["topi"] else "none"}
@@ -298,7 +392,7 @@ def tidy_remotion(s):
     s["title"] = str(s.get("title") or "")[:60]
     s["yt_title"] = str(s.get("yt_title") or "Gimana Jadinya " + s["title"])[:90]
     log(f"script: {len(scenes)} scenes, {sum(len(x['text'].split()) for x in scenes)} words, world {s['world']}, "
-        f"shots {' '.join(x['shot'] for x in scenes)}")
+        f"shots {' '.join(x['shot'] + ''.join('>' + c['shot'] for c in x.get('potong') or []) for x in scenes)}")
     return s
 
 
@@ -766,6 +860,41 @@ def fixer(three, world):
     return tidy_remotion if world else tidy3d if three else tidy
 
 
+DIRECTOR = ('Kamu sutradara animasi 3D YouTube Shorts "Gimana Jadinya?" (POV profesi, penonton Indonesia). Naskah di bawah sudah benar '
+            'faktanya. Tugasmu HANYA memperbaiki VISUAL tiap adegan supaya penonton yang menonton TANPA SUARA tetap paham ceritanya: '
+            'shot, latar, efek, hero_pose (aksi tokoh), hero_expr, props (termasuk orang lain dengan "aksi"), potong (potongan gambar '
+            'pada kata tertentu), info (infografik angka), label, cue, atau pindah ke dunia sisipan. Periksa tiap adegan: apakah kata kerja '
+            'dan benda utama kalimatnya benar-benar terlihat? Kalau tidak, perbaiki. JANGAN mengubah "text", urutan, atau jumlah adegan, '
+            'dan jangan menambah field di luar yang disebut.\n')
+VISUAL_KEYS = ("shot", "latar", "efek", "hero_pose", "hero_expr", "props", "potong", "info", "label", "cue", "world")
+
+
+def direct_visuals(s, world, ask):
+    """The director pass: one more AI read of the checked script that may change only how each scene is shown.
+    A reply that touches the narration or the scene count is ignored, so this step can never cost a script."""
+    menus = world_menu(world) + "".join("\n" + world_menu(i) for i in sorted(INSETS) if i != world and WORLDS[i].get("aktif"))
+    system = DIRECTOR + VISUAL_RULES + menus + '\nBalas HANYA JSON: {"scenes":[semua adegan lengkap, text persis sama],"catatan":["perubahan singkat"]}'
+    try:
+        out = ask(system, json.dumps({"scenes": s["scenes"]}, ensure_ascii=False))
+    except Exception as e:  # noqa: BLE001 - the checked script stands as it is
+        log(f"sutradara visual gagal: {str(e)[:200]}")
+        return s
+    new = out.get("scenes") if isinstance(out, dict) else None
+    if not isinstance(new, list) or len(new) != len(s["scenes"]) or any(
+            not isinstance(n, dict) or str(n.get("text", "")).strip() != str(o["text"]).strip() for n, o in zip(new, s["scenes"])):
+        log("sutradara visual: balasan mengubah narasi atau jumlah adegan, diabaikan")
+        return s
+    for n, o in zip(new, s["scenes"]):
+        for k in VISUAL_KEYS:
+            if k in n:
+                o[k] = n[k]
+            elif k in ("world", "potong", "info"):
+                o.pop(k, None)
+    for c in out.get("catatan") or []:
+        log("sutradara:", str(c)[:160])
+    return s
+
+
 def check_draft(draft, three, ending, mode, ask=opus, world=None):
     """The checker (Opus, or the Peran AI checker) fact-checks and fixes a draft; a "tuntas" ending that still dangles
     gets one more pass."""
@@ -786,6 +915,8 @@ def check_draft(draft, three, ending, mode, ask=opus, world=None):
         s = fix(again.get("script") or s)
         if cliffhanger(s):
             raise RuntimeError(f"ending still a cliffhanger: {s['scenes'][-1]['text']!r}")
+    if world:  # a 3D world script: the director makes every scene show its sentence
+        s = fix(direct_visuals(s, world, ask))
     hit = policy_hit(script_text(s))
     if hit:
         raise RuntimeError(f"YouTube policy: the checked script still mentions {hit!r}")

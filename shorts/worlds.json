@@ -104,7 +104,19 @@
       "menunjuk",
       "panik",
       "memegang",
-      "menoleh"
+      "menoleh",
+      "menekan",
+      "memeriksa",
+      "menghitung",
+      "menyetir",
+      "menelepon",
+      "mengetik",
+      "mengangkat",
+      "melambai",
+      "berjalan",
+      "jongkok",
+      "berbaring",
+      "sesak"
     ],
     "exprs": [
       "biasa",
@@ -123,7 +135,7 @@
   },
   "profesi": {
     "aktif": true,
-    "cocok": "hampir semua profesi POV yang latarnya tersedia: pedagang makanan/chef (dapur), montir (bengkel), ojol/kurir/tukang parkir/petugas lalu lintas (jalan), dokter/perawat IGD (rumah_sakit), operator CCTV/ATC/bendungan/listrik (kantor), teknisi data center (server), teknisi tower/PLN (ketinggian), pekerja anjungan/ABK (laut), pilot (kokpit); kasir minimarket/resepsionis hotel/petugas gerbang tol/SPBU/loket (konter), lifeguard/penjaga mercusuar/nelayan/penyelam (pantai), pemandu gunung/tim SAR/polhut (gunung), penambang/kru terowongan MRT/petugas gorong-gorong (terowongan), penerjemah isyarat/presenter berita/MC (studio), petugas darat/marshaller bandara (bandara), pemadam kebakaran (kebakaran), astronaut (luar_angkasa)",
+    "cocok": "hampir semua profesi POV yang latarnya tersedia: pedagang makanan/chef (dapur), montir (bengkel), ojol/kurir/tukang parkir/petugas lalu lintas (jalan), dokter/perawat IGD (rumah_sakit), operator CCTV/ATC/bendungan/listrik (kantor), teknisi data center (server), teknisi tower/PLN (ketinggian), pekerja anjungan/ABK (laut), pilot (kokpit); kasir minimarket/resepsionis hotel/petugas gerbang tol/SPBU/loket (konter), lifeguard/penjaga mercusuar/nelayan/penyelam (pantai), pemandu gunung/tim SAR/polhut (gunung), penambang/kru terowongan MRT/petugas gorong-gorong (terowongan), penerjemah isyarat/presenter berita/MC (studio), petugas darat/marshaller bandara (bandara), pemadam kebakaran (kebakaran), astronaut (luar_angkasa), sopir ambulans/bus/truk/taksi dan paramedis di dalam ambulans (kendaraan)",
     "latar": {
       "dapur": {
         "arti": "warung gorengan kaki lima di pinggir jalan saat senja: meja gerobak, kompor gas dengan wajan minyak panas, etalase gorengan, tabung gas 3 kg di samping, tenda oranye dengan lampu kecil, bangku pembeli, jalan raya di depan",
@@ -250,6 +262,14 @@
           "modul_kiri",
           "modul_kanan"
         ]
+      },
+      "kendaraan": {
+        "arti": "di dalam kendaraan yang sedang melaju, dilihat dari sisi penumpang yang terbuka (ambulans, bus, truk, taksi): kamu duduk di kursi sopir memegang setir, dasbor dan jalan di depan, gedung dan lalu lintas melintas, tandu dan bangku di kompartemen belakang, lampu rotator di atap",
+        "anchors": [
+          "tandu",
+          "bangku",
+          "jalan_depan"
+        ]
       }
     },
     "shots": {
@@ -332,7 +352,19 @@
       "menunjuk",
       "panik",
       "memegang",
-      "menoleh"
+      "menoleh",
+      "menekan",
+      "memeriksa",
+      "menghitung",
+      "menyetir",
+      "menelepon",
+      "mengetik",
+      "mengangkat",
+      "melambai",
+      "berjalan",
+      "jongkok",
+      "berbaring",
+      "sesak"
     ],
     "exprs": [
       "biasa",
@@ -398,7 +430,19 @@
       "menunjuk",
       "panik",
       "memegang",
-      "menoleh"
+      "menoleh",
+      "menekan",
+      "memeriksa",
+      "menghitung",
+      "menyetir",
+      "menelepon",
+      "mengetik",
+      "mengangkat",
+      "melambai",
+      "berjalan",
+      "jongkok",
+      "berbaring",
+      "sesak"
     ],
     "exprs": [
       "biasa",

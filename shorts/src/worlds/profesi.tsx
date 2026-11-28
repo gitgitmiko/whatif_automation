@@ -15,6 +15,7 @@ import {laut} from './latar/laut';
 import {bandara} from './latar/bandara';
 import {gunung} from './latar/gunung';
 import {kebakaran} from './latar/kebakaran';
+import {kendaraan} from './latar/kendaraan';
 import {konter} from './latar/konter';
 import {luar_angkasa} from './latar/luar_angkasa';
 import {pantai} from './latar/pantai';
@@ -28,7 +29,7 @@ import type {Latar} from './latar/types';
 // out from the latar's data (where you stand, what you work on, the wide camera), so adding a latar is only scenery.
 
 export const LATAR: Record<string, Latar> = {dapur, bengkel, jalan, rumah_sakit, kantor, server, ketinggian, laut, kokpit,
-  konter, pantai, gunung, terowongan, studio, bandara, kebakaran, luar_angkasa};
+  konter, pantai, gunung, terowongan, studio, bandara, kebakaran, luar_angkasa, kendaraan};
 const STAGE: V3 = [1000, 0, 0];  // the explainer stage, far from every set
 
 type PLook = Look & {latar: string; danger?: boolean; explain?: boolean; detail?: boolean};
@@ -119,9 +120,14 @@ const Explain: React.FC<{jenis: string; frame: number}> = ({jenis, frame}) => {
   );
 };
 
-const View: React.FC<WorldViewProps> = ({look, frame, night, hero, heroPose, heroExpr, props = [], efek}) => {
+// Actions that bend over or look down hide the face; the face close-up shows the upright version of the same moment.
+const UPRIGHT: Record<string, string> = {memeriksa: 'memegang', menekan: 'memegang', jongkok: 'berdiri', mengetik: 'memegang', mengangkat: 'memegang'};
+
+const View: React.FC<WorldViewProps> = ({look, frame, night, shot, hero, heroPose: asked, heroExpr, props = [], efek}) => {
+  const heroPose = shot === 'wajah' && asked ? UPRIGHT[asked] ?? asked : asked;
   const k = look as PLook, L = LATAR[k.latar];
-  if (k.explain) return <Explain jenis={props[0]?.jenis ?? L.signature} frame={frame} />;
+  // the stage shows a thing, never a person: a patient or colleague of the scene stays in the set
+  if (k.explain) return <Explain jenis={props.find((x) => x.jenis !== 'orang')?.jenis ?? L.signature} frame={frame} />;
   const fx = EFFECTS[efek ?? ''] ?? (k.danger ? EFFECTS[L.efek] : undefined);
   const Scenery = L.Scenery;
   return (

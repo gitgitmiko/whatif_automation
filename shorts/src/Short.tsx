@@ -5,7 +5,7 @@ import {
 import {Captions} from './Captions';
 import {Stars, VISUALS, Visual, Word, cueFrame} from './visuals';
 import {Hero, HeroContext, Pov, PovOutro, THEMES} from './hero';
-import {HOOK_FRAMES, HookCard, ImageScene, Label, TopTag, XFADE} from './scene3d';
+import {HOOK_FRAMES, HookCard, ImageScene, Infographic, Label, TopTag, XFADE} from './scene3d';
 import {WorldShot, sceneProps} from './worlds';
 import type {Hero3D} from './kit3d/person';
 import type {PropSpec} from './kit3d/props';
@@ -16,7 +16,11 @@ export type Scene = {
   shot?: string;  // a real-time 3D shot of props.world instead of a picture
   hero_pose?: string; hero_expr?: string; props?: PropSpec[]; latar?: string; efek?: string;
   world?: string;  // this scene cuts to another world (inside the body) for one shot
+  potong?: Cut[];  // hard cuts inside the scene, each on a spoken word: a new shot, pose or expression
+  info?: Info;     // an animated infographic over the shot: counting number, unit, icon, one line
 };
+export type Cut = {kata: string; shot: string; hero_pose?: string; hero_expr?: string};
+export type Info = {angka?: string; satuan?: string; ikon?: string; teks?: string};
 // narration: one voice track for the whole video (Gemini); without it each scene plays its own audio (edge-tts).
 export type ShortProps = {title: string; hook?: string; fps: number; frames: number; scenes: Scene[]; hero?: Hero; theme?: string; style?: string; narration?: string; series?: string; mode?: string;
   world?: string; hero3d?: Hero3D};  // set: every scene is a shot of this real-time 3D world (src/worlds)
@@ -58,6 +62,31 @@ const Header: React.FC<{title: string; total: number}> = ({title, total}) => {
   );
 };
 
+// A scene of a 3D world split at its cut words into shots, each a hard cut; the first dissolves in over the scene before.
+const MIN_SHOT = 14;  // frames: a cut closer than this to the previous one (or to the end) is dropped
+const SceneShots: React.FC<{s: Scene; world: string; lead: number; total: number; night: boolean; hero?: Hero3D; props?: PropSpec[]}> =
+  ({s, world, lead, total, night, hero, props}) => {
+    const cuts = [{at: 0, shot: s.shot ?? '', pose: s.hero_pose, expr: s.hero_expr}];
+    for (const c of s.world ? [] : s.potong ?? []) {
+      const at = lead + cueFrame(s.words, c.kata, -1);
+      if (at - lead < 0 || at - cuts[cuts.length - 1].at < MIN_SHOT || total - at < MIN_SHOT) continue;
+      cuts.push({at, shot: c.shot, pose: c.hero_pose ?? s.hero_pose, expr: c.hero_expr ?? s.hero_expr});
+    }
+    return (
+      <>
+        {cuts.map((c, k) => {
+          const end = k < cuts.length - 1 ? cuts[k + 1].at : total;
+          return (
+            <Sequence key={k} from={c.at} durationInFrames={end - c.at}>
+              <WorldShot world={s.world ?? world} shot={c.shot} frames={end - c.at} lead={k ? 0 : lead} night={night}
+                hero={hero} heroPose={c.pose} heroExpr={c.expr} props={props} latar={s.latar} efek={s.efek} />
+            </Sequence>
+          );
+        })}
+      </>
+    );
+  };
+
 const Short3D: React.FC<ShortProps> = ({title, hook, scenes, narration, series, mode, world, hero3d}) => {
   const placed = world ? sceneProps(world, scenes.map((s) => s.props)) : [];
   return (
@@ -67,16 +96,15 @@ const Short3D: React.FC<ShortProps> = ({title, hook, scenes, narration, series, 
       const lead = i ? XFADE : 0;  // each picture dissolves in over the end of the one before
       return (
         <Sequence key={`img${i}`} from={s.from - lead} durationInFrames={s.frames + lead + (i < scenes.length - 1 ? 0 : 30)}>
-          {world ? <WorldShot world={s.world ?? world} shot={s.shot ?? ''} frames={s.frames + lead} lead={lead} night={mode === 'horor'}
-              hero={hero3d} heroPose={s.hero_pose} heroExpr={s.hero_expr} props={placed[i]}
-              latar={s.latar} efek={s.efek} />
+          {world ? <SceneShots s={s} world={world} lead={lead} total={s.frames + lead + (i < scenes.length - 1 ? 0 : 30)}
+              night={mode === 'horor'} hero={hero3d} props={placed[i]} />
             : <ImageScene scene={s} frames={s.frames + lead} lead={lead} />}
         </Sequence>
       );
     })}
     {scenes.map((s, i) => (
       <Sequence key={i} from={s.from} durationInFrames={s.frames} name={`${i} ${s.camera ?? ''}`}>
-        <Label scene={s} />
+        {s.info ? <Infographic info={s.info} frames={s.frames} /> : <Label scene={s} />}
         <Captions words={s.words} top={1150} />
         {s.audio && <Audio src={staticFile(s.audio)} startFrom={s.audioFrom} />}
         {i > 0 && <Audio src={staticFile('sfx/whoosh.wav')} volume={0.15} />}

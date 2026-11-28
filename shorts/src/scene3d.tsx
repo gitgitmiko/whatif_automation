@@ -38,6 +38,33 @@ export const ImageScene: React.FC<{scene: Scene; frames: number; lead: number}> 
   );
 };
 
+// An explainer card over the shot: the icon pops in, the number counts up from zero to the script's value (a range
+// like "100-120" counts to its first number, then shows the range), with the unit under it and one short line.
+export const Infographic: React.FC<{info: {angka?: string; satuan?: string; ikon?: string; teks?: string}; frames: number}> = ({info, frames}) => {
+  const frame = useCurrentFrame();
+  const pop = spring({frame: frame - 3, fps: 30, config: {damping: 10, stiffness: 170}});
+  const out = interpolate(frame, [frames - 6, frames], [1, 0], clamp);
+  const raw = String(info.angka ?? '');
+  const m = raw.match(/^(\d+(?:[.,]\d+)?)/);
+  const target = m ? parseFloat(m[1].replace(',', '.')) : NaN;
+  const u = interpolate(frame, [6, 30], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const shown = !m ? raw : u < 1 ? (Number.isInteger(target) ? Math.round(target * u) : (target * u).toFixed(1)).toString() : raw;
+  return (
+    <AbsoluteFill style={{opacity: out, pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', top: 470, left: 90, right: 90, textAlign: 'center', transform: `scale(${interpolate(pop, [0, 1], [0.6, 1])})`,
+        opacity: Math.min(pop * 1.4, 1), background: 'rgba(8,14,28,.72)', borderRadius: 40, padding: '34px 30px 38px',
+        border: '4px solid rgba(127,227,255,.55)', boxShadow: '0 20px 60px rgba(0,0,0,.55)'}}>
+        {info.ikon && <div style={{fontSize: 130, lineHeight: 1, transform: `rotate(${interpolate(pop, [0, 1], [-25, 0])}deg)`}}>{info.ikon}</div>}
+        {raw && <div style={{fontFamily: 'Anton', fontSize: 190, lineHeight: 1.05, color: '#7fe3ff', letterSpacing: 2,
+          textShadow: '0 0 40px rgba(80,200,255,.6), 0 8px 0 rgba(0,0,0,.45)'}}>{shown}</div>}
+        {info.satuan && <div style={{fontFamily: 'Anton', fontSize: 72, color: '#FFD400', letterSpacing: 2, marginTop: 4}}>{info.satuan.toUpperCase()}</div>}
+        {info.teks && <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 46, color: 'white', marginTop: 14, lineHeight: 1.2,
+          opacity: interpolate(frame, [18, 28], [0, 1], clamp)}}>{info.teks}</div>}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 // A short word or number floating up beside the subject at the cue ("300 KG", "3×").
 export const Label: React.FC<{scene: Scene}> = ({scene}) => {
   const frame = useCurrentFrame();

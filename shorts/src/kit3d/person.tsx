@@ -5,14 +5,16 @@ import {Box, Mat, V3} from './core';
 
 export type Hero3D = {seragam?: string; celana?: string; kulit?: string; rambut?: string;
   topi?: 'none' | 'masinis' | 'helm' | 'pet' | 'perawat'};
-export const POSES = ['berdiri', 'duduk', 'lari', 'menunjuk', 'panik', 'memegang', 'menoleh'] as const;
+export const POSES = ['berdiri', 'duduk', 'lari', 'menunjuk', 'panik', 'memegang', 'menoleh', 'menekan', 'memeriksa', 'menghitung',
+  'menyetir', 'menelepon', 'mengetik', 'mengangkat', 'melambai', 'berjalan', 'jongkok', 'berbaring', 'sesak'] as const;
 export const EXPRS = ['biasa', 'kaget', 'takut', 'lega', 'fokus'] as const;
 export const HATS = ['none', 'masinis', 'helm', 'pet', 'perawat'] as const;
 
 // Joint angles in radians. Shoulder x < 0 swings the arm forward, z > 0 lifts it out sideways; elbow < 0 bends forward;
 // hip < 0 lifts the thigh forward; knee > 0 bends back. lean tips the body forward, y drops the pelvis (sitting).
+// lie: lying on the back (head towards -Z, face up); br: breathing depth (gasping when large).
 type Pose = {sh: [V2, V2]; el: [number, number]; hip: [number, number]; knee: [number, number];
-  lean?: number; yaw?: number; pitch?: number; y?: number};
+  lean?: number; yaw?: number; pitch?: number; y?: number; lie?: boolean; br?: number};
 type V2 = [number, number];
 const POSE: Record<string, (f: number) => Pose> = {
   berdiri: () => ({sh: [[0, 0.12], [0, 0.12]], el: [-0.15, -0.15], hip: [0, 0], knee: [0, 0]}),
@@ -29,6 +31,36 @@ const POSE: Record<string, (f: number) => Pose> = {
   },
   memegang: () => ({sh: [[-1.15, 0.12], [-1.15, 0.12]], el: [-0.45, -0.45], hip: [0, 0], knee: [0, 0], lean: 0.05}),
   menoleh: () => ({sh: [[0.1, 0.1], [-0.2, 0.12]], el: [-0.15, -0.35], hip: [0, 0], knee: [0, 0], yaw: 0.95}),
+  // the actions: each one moves, so a scene shows the verb of its sentence instead of a still pose
+  menekan: (f) => {  // chest compressions, ~110 a minute: arms locked, the body pumping down from the hips
+    const b = Math.max(Math.sin(f * 0.38), 0);
+    return {sh: [[-1.05, 0.05], [-1.05, 0.05]], el: [0, 0], hip: [-0.5, -0.5], knee: [0.6, 0.6], lean: 0.65 + b * 0.12, y: -0.18 - b * 0.03, pitch: 0.3};
+  },
+  memeriksa: (f) => ({sh: [[-1.0, 0.1], [-0.3, 0.12]], el: [-0.5 + Math.sin(f * 0.08) * 0.15, -0.3], hip: [-0.2, -0.2], knee: [0.25, 0.25],
+    lean: 0.45, pitch: 0.4}),
+  menghitung: (f) => ({sh: [[-1.3, 0.25], [0, 0.12]], el: [-1.5 + Math.sin(f * 0.5) * 0.12, -0.15], hip: [0, 0], knee: [0, 0], pitch: 0.15}),
+  menyetir: (f) => {
+    const s = Math.sin(f * 0.05) * 0.12;
+    return {sh: [[-1.1, 0.12 + s], [-1.1, 0.12 - s]], el: [-0.55, -0.55], hip: [-1.55, -1.55], knee: [1.55, 1.55], y: -0.3, yaw: s * 0.5};
+  },
+  menelepon: (f) => ({sh: [[-0.35, 0.55], [0, 0.12]], el: [-2.45, -0.15], hip: [0, 0], knee: [0, 0], yaw: Math.sin(f * 0.04) * 0.15}),
+  mengetik: (f) => ({sh: [[-0.75 + Math.sin(f * 0.9) * 0.04, 0.12], [-0.75 - Math.sin(f * 0.9) * 0.04, 0.12]], el: [-0.95, -0.95],
+    hip: [0, 0], knee: [0, 0], lean: 0.12, pitch: 0.25}),
+  mengangkat: (f) => {
+    const u = 0.5 + 0.5 * Math.sin(f * 0.12);
+    return {sh: [[-1.6 - u * 1.2, 0.15], [-1.6 - u * 1.2, 0.15]], el: [-0.4, -0.4], hip: [-0.15, -0.15], knee: [0.3 - u * 0.25, 0.3 - u * 0.25],
+      lean: -0.05, y: -0.06 + u * 0.05};
+  },
+  melambai: (f) => ({sh: [[0, 2.7], [0, 0.12]], el: [-0.6 + Math.sin(f * 0.6) * 0.5, -0.15], hip: [0, 0], knee: [0, 0]}),
+  berjalan: (f) => {
+    const s = Math.sin(f * 0.25);
+    return {sh: [[s * 0.45, 0.1], [-s * 0.45, 0.1]], el: [-0.3, -0.3], hip: [-s * 0.45, s * 0.45],
+      knee: [0.1 + Math.max(s, 0) * 0.5, 0.1 + Math.max(-s, 0) * 0.5], y: Math.abs(s) * 0.02};
+  },
+  jongkok: () => ({sh: [[-0.8, 0.1], [-0.8, 0.1]], el: [-0.6, -0.6], hip: [-1.9, -1.9], knee: [2.3, 2.3], y: -0.45, lean: 0.25, pitch: 0.2}),
+  berbaring: () => ({sh: [[0, 0.1], [0, 0.1]], el: [0, 0], hip: [0, 0], knee: [0, 0], lie: true}),
+  sesak: (f) => ({sh: [[-0.2, 0.35], [-0.6, 0.15]], el: [-0.4, -1.4], hip: [0, 0], knee: [0.3, 0.3], lie: true, br: 0.07,
+    pitch: -0.2 + Math.sin(f * 0.5) * 0.12}),
 };
 
 const D = {seragam: '#2b4c8c', celana: '#2a2f38', kulit: '#c68a5e', rambut: '#1a1a1a'};
@@ -122,10 +154,10 @@ export const Person: React.FC<{hero?: Hero3D; pose?: string; expr?: string; fram
   ({hero = {}, pose = 'berdiri', expr = 'biasa', frame, position = [0, 0, 0], rotationY = 0, scale = 1}) => {
     const p = (POSE[pose] ?? POSE.berdiri)(frame);
     const c = {...D, ...Object.fromEntries(Object.entries(hero).filter(([, v]) => v))} as typeof D & Hero3D;
-    const breath = 1 + Math.sin(frame * 0.12) * 0.012;
+    const breath = 1 + Math.sin(frame * (p.br ? 0.5 : 0.12)) * (p.br ?? 0.012);
     return (
       <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
-        <group position={[0, p.y ?? 0, 0]}>
+        <group position={[0, p.lie ? 0.16 : p.y ?? 0, p.lie ? 0.75 : 0]} rotation={[p.lie ? -Math.PI / 2 : 0, 0, 0]}>
           <Leg side={1} hip={p.hip[0]} knee={p.knee[0]} pants={c.celana} />
           <Leg side={-1} hip={p.hip[1]} knee={p.knee[1]} pants={c.celana} />
           <Box p={[0, 0.8, 0]} s={[0.34, 0.16, 0.22]} c={c.celana} />

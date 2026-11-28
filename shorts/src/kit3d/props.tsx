@@ -4,8 +4,9 @@ import {Person} from './person';
 // Generic low-poly props a script may place on a shot's named anchors. Each stands on the ground at the origin, real
 // size in metres, front towards +Z, long side along X. Keys are the names scripts use (and worlds.json lists).
 
-export type PropSpec = {jenis: string; di: string};
-type P = React.FC<{frame: number}>;
+// aksi: what a person prop ("orang") is doing, one of the hero's poses (a patient lying, a colleague pumping a chest)
+export type PropSpec = {jenis: string; di: string; aksi?: string};
+type P = React.FC<{frame: number; aksi?: string}>;
 
 const Wheel: React.FC<{p: [number, number, number]; r: number; w?: number}> = ({p, r, w = 0.2}) => (
   <mesh position={p} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[r, r, w, 16]} /><Mat c="#151515" /></mesh>
@@ -41,7 +42,7 @@ export const PROPS: Record<string, P> = {
       {[2.5, -0.4, -1.8].flatMap((x) => [1.05, -1.05].map((z) => <Wheel key={`${x}${z}`} p={[x, 0.48, z]} r={0.48} w={0.35} />))}
     </group>
   ),
-  orang: ({frame}) => <Person frame={frame + 31} hero={{seragam: '#6c757d', celana: '#3b3b3b'}} />,
+  orang: ({frame, aksi}) => <Person frame={frame + 31} pose={aksi} expr={aksi === 'sesak' ? 'takut' : 'biasa'} hero={{seragam: '#6c757d', celana: '#3b3b3b'}} />,
   kotak: () => <Box p={[0, 0.3, 0]} s={[0.6, 0.6, 0.6]} c="#b8864b" r={0.9} />,
   tabung_gas: () => (
     <group>
@@ -174,7 +175,7 @@ export const PlacedProps: React.FC<{props?: PropSpec[]; anchors: Record<string, 
     <>
       {keep.map((x) => {
         const a = anchors[x.di], Prop = PROPS[x.jenis];
-        return <group key={x.di} position={a.p} rotation={[0, a.ry ?? 0, 0]} scale={a.s ?? 1}><Prop frame={frame} /></group>;
+        return <group key={x.di} position={a.p} rotation={[0, a.ry ?? 0, 0]} scale={a.s ?? 1}><Prop frame={frame} aksi={x.aksi} /></group>;
       })}
     </>
   );
