@@ -12,6 +12,14 @@ import {kantor} from './latar/kantor';
 import {ketinggian} from './latar/ketinggian';
 import {kokpit} from './latar/kokpit';
 import {laut} from './latar/laut';
+import {bandara} from './latar/bandara';
+import {gunung} from './latar/gunung';
+import {kebakaran} from './latar/kebakaran';
+import {konter} from './latar/konter';
+import {luar_angkasa} from './latar/luar_angkasa';
+import {pantai} from './latar/pantai';
+import {studio} from './latar/studio';
+import {terowongan} from './latar/terowongan';
 import {rumah_sakit} from './latar/rumah_sakit';
 import {server} from './latar/server';
 import type {Latar} from './latar/types';
@@ -19,7 +27,8 @@ import type {Latar} from './latar/types';
 // The profession template: every scene picks a latar (set) and one of the standard shots below. Each shot is worked
 // out from the latar's data (where you stand, what you work on, the wide camera), so adding a latar is only scenery.
 
-export const LATAR: Record<string, Latar> = {dapur, bengkel, jalan, rumah_sakit, kantor, server, ketinggian, laut, kokpit};
+export const LATAR: Record<string, Latar> = {dapur, bengkel, jalan, rumah_sakit, kantor, server, ketinggian, laut, kokpit,
+  konter, pantai, gunung, terowongan, studio, bandara, kebakaran, luar_angkasa};
 const STAGE: V3 = [1000, 0, 0];  // the explainer stage, far from every set
 
 type PLook = Look & {latar: string; danger?: boolean; explain?: boolean; detail?: boolean};

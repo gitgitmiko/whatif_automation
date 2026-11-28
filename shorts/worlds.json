@@ -123,7 +123,7 @@
   },
   "profesi": {
     "aktif": true,
-    "cocok": "hampir semua profesi POV yang latarnya tersedia: pedagang makanan/chef (dapur), montir (bengkel), ojol/kurir/tukang parkir/petugas lalu lintas (jalan), dokter/perawat IGD (rumah_sakit), operator CCTV/ATC/bendungan/listrik (kantor), teknisi data center (server), teknisi tower/PLN (ketinggian), pekerja anjungan/ABK (laut), pilot (kokpit)",
+    "cocok": "hampir semua profesi POV yang latarnya tersedia: pedagang makanan/chef (dapur), montir (bengkel), ojol/kurir/tukang parkir/petugas lalu lintas (jalan), dokter/perawat IGD (rumah_sakit), operator CCTV/ATC/bendungan/listrik (kantor), teknisi data center (server), teknisi tower/PLN (ketinggian), pekerja anjungan/ABK (laut), pilot (kokpit); kasir minimarket/resepsionis hotel/petugas gerbang tol/SPBU/loket (konter), lifeguard/penjaga mercusuar/nelayan/penyelam (pantai), pemandu gunung/tim SAR/polhut (gunung), penambang/kru terowongan MRT/petugas gorong-gorong (terowongan), penerjemah isyarat/presenter berita/MC (studio), petugas darat/marshaller bandara (bandara), pemadam kebakaran (kebakaran), astronaut (luar_angkasa)",
     "latar": {
       "dapur": {
         "arti": "warung gorengan kaki lima di pinggir jalan saat senja: meja gerobak, kompor gas dengan wajan minyak panas, etalase gorengan, tabung gas 3 kg di samping, tenda oranye dengan lampu kecil, bangku pembeli, jalan raya di depan",
@@ -192,6 +192,63 @@
         "arti": "kokpit pesawat penumpang di atas awan: kaca depan, layar-layar menyala, kemudi, tuas gas, lampu peringatan merah, kopilot di sebelah; kamu duduk di kursi kapten",
         "anchors": [
           "kursi_kanan"
+        ]
+      },
+      "konter": {
+        "arti": "konter layanan di dalam toko/minimarket (juga loket hotel, gerbang tol, kasir SPBU, loket tiket): kamu berdiri di balik meja kasir merah menghadap pembeli yang antre, layar kasir dan mesin kartu di depanmu, rak barang warna-warni di belakang, lampu neon",
+        "anchors": [
+          "meja",
+          "depan_kiri",
+          "depan_kanan"
+        ]
+      },
+      "pantai": {
+        "arti": "pantai saat senja: pasir, ombak bergulung di depanmu, menara penjaga pantai kayu dengan bendera merah-kuning, pohon kelapa, mercusuar di tanjung di belakang; kamu memegang pelampung oranye",
+        "anchors": [
+          "pasir_kiri",
+          "pasir_kanan"
+        ]
+      },
+      "gunung": {
+        "arti": "jalur pendakian dekat puncak: jalan setapak berbatu, pohon pinus, tenda oranye, papan penunjuk jalur, puncak bersalju di belakang, awan melintas; kamu memegang radio genggam",
+        "anchors": [
+          "jalur_kiri",
+          "jalur_kanan"
+        ]
+      },
+      "terowongan": {
+        "arti": "terowongan bawah tanah (tambang, terowongan MRT, gorong-gorong, gua): dinding batu kasar dengan rangka kayu, rel kecil dan lori tambang, lampu berkedip, kotak kendali bor di depan kananmu",
+        "anchors": [
+          "lorong_depan",
+          "lorong_belakang"
+        ]
+      },
+      "studio": {
+        "arti": "studio TV / panggung konferensi pers: layar besar menyala di belakangmu, podium dengan mikrofon, lampu sorot di rangka atas, kamera TV dengan lampu ON-AIR merah di depanmu",
+        "anchors": [
+          "panggung_kiri",
+          "panggung_kanan"
+        ]
+      },
+      "bandara": {
+        "arti": "apron bandara saat senja: pesawat penumpang parkir menghadapmu, garis kuning pemandu, kereta bagasi, truk avtur, terminal menyala di belakang pesawat; kamu memegang tongkat marshalling oranye",
+        "anchors": [
+          "apron_kiri",
+          "apron_kanan"
+        ]
+      },
+      "kebakaran": {
+        "arti": "ruko tiga lantai terbakar: jendela menyala oranye, asap hitam mengepul, mobil pemadam merah dengan tangga terangkat dan lampu berkedip, selang di jalan; kamu memegang nozel menghadap gedung",
+        "anchors": [
+          "jalan_kiri",
+          "jalan_kanan"
+        ]
+      },
+      "luar_angkasa": {
+        "arti": "di dalam modul stasiun luar angkasa: dinding putih dengan panel dan pegangan, jendela bulat di belakangmu dengan Bumi biru dan bintang, konsol kendali di depan kananmu, tablet dan kantong air melayang",
+        "anchors": [
+          "modul_kiri",
+          "modul_kanan"
         ]
       }
     },
