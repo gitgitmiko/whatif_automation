@@ -106,7 +106,10 @@ const Short3D: React.FC<ShortProps> = ({title, hook, scenes, narration, series, 
     })}
     {scenes.map((s, i) => (
       <Sequence key={i} from={s.from} durationInFrames={s.frames} name={`${i} ${s.camera ?? ''}`}>
-        {s.info ? <Infographic info={s.info} frames={s.frames} /> : <Label scene={s} />}
+        {s.info ? (
+          // the opening scene's card waits for the hook card to leave the screen
+          <Sequence from={i === 0 && hook ? HOOK_FRAMES : 0}><Infographic info={s.info} frames={s.frames - (i === 0 && hook ? HOOK_FRAMES : 0)} /></Sequence>
+        ) : <Label scene={s} />}
         <Captions words={s.words} top={1150} />
         {s.audio && <Audio src={staticFile(s.audio)} startFrom={s.audioFrom} />}
         {i > 0 && <Audio src={staticFile('sfx/whoosh.wav')} volume={0.15} />}

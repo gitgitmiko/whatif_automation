@@ -155,7 +155,7 @@ const Carriage: React.FC<{x: number; L: number; frame: number; seats: string; de
 const Explain: React.FC<{sistem?: string; prop?: string; frame: number}> = ({sistem, prop, frame}) => {
   const key = SISTEM[sistem ?? ''] ? sistem! : prop && PROPS[prop] ? '' : 'rem';
   const Model = key ? SISTEM[key] : PROPS[prop!];
-  const scale = key ? 1.7 / SIZE[key] : 1;  // a portrait frame is only ~2.4 m wide at the stage camera's distance
+  const scale = key ? 1.35 / SIZE[key] : 1;  // a portrait frame is only ~2.4 m wide at the stage camera's distance
   return (
     <group position={STAGE}>
       <mesh position={[0, 3, -1]}><cylinderGeometry args={[9, 9, 12, 32, 1, true]} /><meshStandardMaterial color="#1f8a9a" side={1} roughness={1} /></mesh>
@@ -174,6 +174,9 @@ const ANCHORS: Record<string, Anchor> = {
   samping_kanan: {p: [6, 0, 6.5], ry: -0.5},
 };
 
+// the driver sits at the controls: only poses that work seated (others would bend him out of the close-up)
+const SEATED = new Set(['duduk', 'menoleh', 'panik', 'menunjuk', 'menghitung', 'menelepon', 'menyetir']);
+
 const View: React.FC<WorldViewProps> = ({look, frame, night, hero, heroPose, heroExpr, props = [], efek}) => {
   const k = look as RLook, o = k.opsi ?? {}, s = spec(o.kereta), L = lokasi(k.latar);
   if (k.explain) return <Explain sistem={o.sistem} prop={props.find((p) => p.jenis !== 'orang')?.jenis} frame={frame} />;
@@ -191,7 +194,7 @@ const View: React.FC<WorldViewProps> = ({look, frame, night, hero, heroPose, her
         density={CROWD[(o.penumpang ?? 'ramai') as keyof typeof CROWD] ?? CROWD.ramai} props={props.filter((p) => ['lantai', 'kursi'].includes(p.di))} />}
       <Sparks x={sparkAt(o.kereta, k.front)[0]} y={RAIL_Y + 0.05} zs={[-RAIL_Z, RAIL_Z]} offsets={[1.1, -1.1]} frame={frame} on={k.braking && !k.inside} />
       {k.dash && <Dash x={k.front - 0.2} frame={frame} alarm={k.braking} />}
-      {k.driver && <Person hero={{topi: 'masinis', ...hero}} pose={heroPose ?? 'duduk'} expr={heroExpr ?? (k.braking ? 'kaget' : 'fokus')} frame={frame}
+      {k.driver && <Person hero={{topi: 'masinis', ...hero}} pose={SEATED.has(heroPose ?? '') ? heroPose : 'duduk'} expr={heroExpr ?? (k.braking ? 'kaget' : 'fokus')} frame={frame}
         position={[k.front - 2.25, 1.7, -0.6]} rotationY={Math.PI / 2} />}
       <PlacedProps props={outside} anchors={ANCHORS} frame={frame} />
       {fx && fx({frame, at: [k.front - 6, 3, 0]})}
