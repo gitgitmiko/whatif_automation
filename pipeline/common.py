@@ -6,6 +6,19 @@ ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
 # From this day (WIB) ideas with a real-time 3D world are researched and rendered in it (shorts/src/worlds).
 STYLE_REMOTION_FROM = "2026-11-29"
+# Which channel this is: "profesi" (POV professions) or "kereta" (Andai Kereta, trains in the 3D world "rel").
+# WHATIF_FORMAT in the environment wins over the line in .env, so a test run can try the other format.
+def _format():
+    if os.environ.get("WHATIF_FORMAT"):
+        return os.environ["WHATIF_FORMAT"]
+    env = ROOT / ".env"
+    for line in env.read_text().splitlines() if env.exists() else []:
+        if line.startswith("WHATIF_FORMAT="):
+            return line.split("=", 1)[1].strip()
+    return "profesi"
+
+
+FORMAT = _format()
 CLAUDE = os.path.expanduser("~/.local/bin/claude")
 CLAUDE_CWD = ROOT / "runs" / ".claude-cwd"  # empty, so no project CLAUDE.md is picked up
 

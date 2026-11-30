@@ -19,7 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from common import STYLE_REMOTION_FROM, load, log, save  # noqa: E402
+from common import FORMAT, STYLE_REMOTION_FROM, load, log, save  # noqa: E402
+import kereta  # noqa: E402
 from peran import ask_json, asker  # noqa: E402
 import bank  # noqa: E402
 from produce import ENDING_BY_SLOT, SERIES, WORLDS, YT_POLICY, brief_for, check_draft, policy_hit, write_draft  # noqa: E402
@@ -158,7 +159,13 @@ ACTIVE = (dt.date.today() + dt.timedelta(days=1)).isoformat() >= STYLE_REMOTION_
 _WORLD_RULE = SYS[SYS.index("6. DUNIA 3D YANG TERSEDIA"):SYS.index("\n\nBalas HANYA JSON:") + 1]
 
 
+if FORMAT == "kereta":  # Andai Kereta: train what-ifs, every idea in the railway world
+    SEARCHES = kereta.SEARCHES
+
+
 def research_sys():
+    if FORMAT == "kereta":
+        return kereta.research_sys(YT_POLICY)
     if not ACTIVE:
         return SYS.replace(_WORLD_RULE, "").replace('"world":"nama dunia atau flow",', "")
     return SYS.replace("{WORLDS}", "\n".join(f"   - {k}: {w['cocok']}" for k, w in WORLDS.items() if w.get("aktif") and not w.get("sisipan")))
@@ -167,6 +174,8 @@ def research_sys():
 def world_of(idea):
     """The idea's 3D world when the worlds are active and it names one that exists; None means the old picture
     styles (Flow, then cartoon)."""
+    if FORMAT == "kereta":
+        return kereta.WORLD
     w = (idea or {}).get("world")
     # "sisipan" worlds (inside the body) only ever appear as one-scene cuts inside another world's video
     return w if ACTIVE and w in WORLDS and WORLDS[w].get("aktif") and not WORLDS[w].get("sisipan") else None

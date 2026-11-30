@@ -20,7 +20,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, str(Path(__file__).parent))
-from common import ROOT, RUNS, STYLE_REMOTION_FROM, load, log, save
+from common import FORMAT, ROOT, RUNS, STYLE_REMOTION_FROM, load, log, save
+sys.path.insert(0, str(ROOT / "shorts"))
+import kereta  # noqa: E402  (Andai Kereta: train channel texts)
 from peran import catat
 import bank
 
@@ -78,6 +80,14 @@ def stage_of(rid):
 def mark_rendered(rid, d, s):
     """Records a finished final.mp4 with its YouTube title, description and tags; /api/ready then serves it."""
     sources = "\n".join(f"- {u}" for u in s.get("sources", [])[:4])
+    if FORMAT == "kereta":
+        desc = f"{s.get('description', '')}\n\n" + (f"Sumber:\n{sources}\n\n" if sources else "") + kereta.DESCRIPTION_TAIL
+        tags = list(dict.fromkeys([*s.get("tags", []), *kereta.TAGS]))[:15]
+        title = s["yt_title"] + (" #shorts" if len(s["yt_title"]) + 8 <= 100 else "")
+        dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", d / "final.mp4"]))
+        update(rid, status="rendered", stage=None, error=None, finished_at=now().isoformat(), data=json.dumps(
+            {"title": title[:100], "description": desc[:4900], "tags": tags, "duration_s": round(dur)}, ensure_ascii=False))
+        return
     desc = (f"{s.get('description', '')}\n\n" + (f"Sumber:\n{sources}\n\n" if sources else "") +
             "Animasi dan narasi dibuat dengan bantuan AI; fakta dicek dari sumber di atas. Efek suara CC0 "
             "(OpenGameArt, Kenney).\n\nMau tahu gimana jadinya kalau kamu jadi apa lagi? Tulis di komentar, siapa tahu jadi "
@@ -96,6 +106,9 @@ def mark_rendered(rid, d, s):
 def attempts(idea, today, research_script):
     """The produce.py arguments to try in order, each a fallback for the one before: the idea's real-time 3D world,
     then Flow 3D pictures, then the cartoon style. The evening's script goes only to the style it was written for."""
+    if FORMAT == "kereta":  # Andai Kereta: only the railway world, a second try on a failed render; no Flow pictures
+        one = ["--style", "remotion3d", "--world", kereta.WORLD] + (["--script", research_script] if research_script else [])
+        return [one, one]
     world = (idea or {}).get("world")
     styled = load(research_script).get("style") if research_script else None
     out = []

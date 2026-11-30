@@ -108,12 +108,14 @@ export const SoftCaptions: React.FC<{words: Word[]}> = ({words}) => {
 // instead of running off the screen.
 const ROLE = /^\s*(kalau|gimana jadinya kalau)?\s*kamu\s+jadi\s+/i;
 // series: "NIGHT SHIFT · EP. 4" in a small chip beside the tab (red for horror), so a viewer knows there is more.
-export const TopTag: React.FC<{title: string; from?: number; series?: string; horror?: boolean}> = ({title, from = 0, series, horror}) => {
+// brand "kereta": the Andai Kereta channel, tab ANDAI KERETA and the title read as the end of "APA YANG TERJADI JIKA ...".
+export const TopTag: React.FC<{title: string; from?: number; series?: string; horror?: boolean; brand?: string}> = ({title, from = 0, series, horror, brand}) => {
   const frame = useCurrentFrame();
   if (frame < from) return null;
   const clean = title.replace(/[?!.]+\s*$/, '').trim();
-  const lead = ROLE.test(clean) ? 'KALAU KAMU JADI' : '';
-  const role = clean.replace(ROLE, '').toUpperCase();
+  const train = brand === 'kereta';
+  const lead = train ? 'APA YANG TERJADI JIKA' : ROLE.test(clean) ? 'KALAU KAMU JADI' : '';
+  const role = (train ? clean.replace(/^\s*(apa yang terjadi jika|apa jadinya kalau|andai)\s+/i, '') : clean.replace(ROLE, '')).toUpperCase();
   const size = role.length <= 12 ? 120 : role.length <= 18 ? 100 : role.length <= 26 ? 84 : 70;
   const p = spring({frame: frame - from, fps: 30, config: {damping: 10, stiffness: 180}});
   const tab = spring({frame: frame - from - 5, fps: 30, config: {damping: 8, stiffness: 220}});
@@ -127,7 +129,7 @@ export const TopTag: React.FC<{title: string; from?: number; series?: string; ho
         <div style={{display: 'inline-block', fontFamily: 'Anton', fontSize: 50, letterSpacing: 2, color: '#111',
           background: '#FFD400', padding: '2px 28px', borderRadius: 14, boxShadow: '0 8px 0 #B38F00, 0 12px 30px rgba(0,0,0,.5)',
           transform: `rotate(${interpolate(tab, [0, 1], [-12, -3])}deg) scale(${interpolate(tab, [0, 1], [0.6, 1])})`}}>
-          GIMANA JADINYA?</div>
+          {train ? 'ANDAI KERETA' : 'GIMANA JADINYA?'}</div>
         {series && <div style={{display: 'inline-block', marginLeft: 18, verticalAlign: 'top', marginTop: 10,
           fontFamily: SANS, fontWeight: 800, fontSize: 30, letterSpacing: 2, color: 'white',
           background: horror ? '#b3141b' : 'rgba(0,0,0,.7)', border: '3px solid rgba(255,255,255,.85)',

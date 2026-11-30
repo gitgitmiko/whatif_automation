@@ -24,7 +24,8 @@ export type Cut = {kata: string; shot: string; hero_pose?: string; hero_expr?: s
 export type Info = {angka?: string; satuan?: string; ikon?: string; teks?: string};
 // narration: one voice track for the whole video (Gemini); without it each scene plays its own audio (edge-tts).
 export type ShortProps = {title: string; hook?: string; fps: number; frames: number; scenes: Scene[]; hero?: Hero; theme?: string; style?: string; narration?: string; series?: string; mode?: string;
-  world?: string; hero3d?: Hero3D};  // set: every scene is a shot of this real-time 3D world (src/worlds)
+  world?: string; hero3d?: Hero3D;  // set: every scene is a shot of this real-time 3D world (src/worlds)
+  brand?: string};  // "kereta": Andai Kereta channel branding
 
 const SceneView: React.FC<{scene: Scene; pov: boolean}> = ({scene, pov}) => {
   const frame = useCurrentFrame();
@@ -88,7 +89,7 @@ const SceneShots: React.FC<{s: Scene; world: string; lead: number; total: number
     );
   };
 
-const Short3D: React.FC<ShortProps> = ({title, hook, scenes, narration, series, mode, world, hero3d}) => {
+const Short3D: React.FC<ShortProps> = ({title, hook, scenes, narration, series, mode, world, hero3d, brand}) => {
   const placed = world ? sceneProps(world, scenes.map((s) => s.props)) : [];
   return (
   <AbsoluteFill style={{background: '#000'}}>
@@ -116,7 +117,7 @@ const Short3D: React.FC<ShortProps> = ({title, hook, scenes, narration, series, 
         )}
       </Sequence>
     ))}
-    <TopTag title={title} from={hook ? HOOK_FRAMES : 0} series={series} horror={mode === 'horor'} />
+    <TopTag title={title} from={hook ? HOOK_FRAMES : 0} series={series} horror={mode === 'horor'} brand={brand} />
     <HookCard text={hook ?? ''} />
   </AbsoluteFill>
   );

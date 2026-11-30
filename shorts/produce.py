@@ -20,7 +20,8 @@ import edge_tts
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from common import RUNS, claude_json, load, log, save  # noqa: E402
+from common import FORMAT, RUNS, claude_json, load, log, save  # noqa: E402
+import kereta  # noqa: E402  (the train channel's prompts and series)
 from peran import asker, catat  # noqa: E402
 
 VOICE, RATE = "id-ID-ArdiNeural", "+8%"
@@ -58,6 +59,9 @@ SERIES = {
 # procedures and tools are true. The night slot is horror; the others stay factual.
 MODE_BY_SLOT = {"slot1": "fakta", "slot2": "fakta", "slot3": "fakta", "slot4": "fakta", "slot5": "horor",  # slot5 = 20:00
                 "cadangan": "fakta"}  # stok cadangan (pipeline/server.py RESERVE_SLOT)
+if FORMAT == "kereta":  # Andai Kereta: every slot factual, its own series
+    SERIES = kereta.SERIES
+    MODE_BY_SLOT = {k: "fakta" for k in MODE_BY_SLOT}
 
 LIBRARY = """JENIS VISUAL (field "visual" tiap adegan; semua teks di layar HURUF BESAR otomatis, buat SINGKAT):
 - {"type":"pov","mood":"happy|shock|tired|angry|sad|dizzy|love|smug|scared|proud","say":"...","motion":"idle|shake|jump|spin|shiver|tilt","props":["🧍","💳"],"props_motion":"around|rain|queue|burst|in|hit","stamp":"..."}  SANG TOKOH (benda yang kamu perankan, dari field "hero") digambar besar dengan wajah dan ekspresi mood. say = isi hati/ucapan tokoh di gelembung bicara, maks 5 kata, lucu, BUKAN pengulangan narasi (boleh kosong). motion terjadi di kata cue (shake = terguncang, jump = melompat kaget, spin = berputar, shiver = gemetar terus, tilt = miring lesu). props = 0-4 emoji: around = mengelilingi, queue = antre di depan, rain = berjatuhan dari atas, burst = menyembur keluar dari tokoh di kata cue (uang keluar dari ATM), in = melesat masuk ke tokoh di kata cue (kartu masuk, koin dimasukkan), hit = menghantam tokoh dari samping tepat di kata cue (tendangan, linggis, bola). Pilih props dan motion yang MEMPERAGAKAN kalimatnya, bukan hiasan.
@@ -224,6 +228,8 @@ def world_menu(world):
 
 def prompts_remotion(world, ending, mode="fakta"):
     """Writer and checker for a script told as shots of a real-time 3D world instead of picture prompts."""
+    if world == kereta.WORLD:  # the train channel: its own narrator writer and checker
+        return kereta.prompts(ENDINGS[ending], world_menu(world), YT_POLICY, SFX, EMOSI)
     writer, checker = prompts(True, ending, mode)
     rules = (f'5. Video ini animasi 3D real-time di dunia yang sudah jadi. "world" WAJIB "{world}". "hero" adalah tokoh "kamu": '
              '{"seragam":"#hex warna seragam profesi itu","topi":"salah satu topi di daftar"}; tokoh hanya tampil di shot bertanda TOKOH TAMPIL.\n'
@@ -554,7 +560,7 @@ def pictures(s, d, pub):
 
 def suggestions():
     out = []
-    for q in ("kalau kamu jadi", "pov jadi", "sehari jadi", "pov kamu jadi pilot"):
+    for q in kereta.SUGGEST if FORMAT == "kereta" else ("kalau kamu jadi", "pov jadi", "sehari jadi", "pov kamu jadi pilot"):
         try:
             u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode(
                 {"client": "firefox", "ds": "yt", "hl": "id", "gl": "ID", "q": q})
@@ -681,7 +687,8 @@ def props_from(s, scenes, frames):
             "style": s.get("style"), "fps": FPS, "frames": frames, "scenes": scenes,
             "series": f"{s['seri']} · EP. {s['episode']}" if s.get("seri") and s.get("episode") else "",
             "mode": s.get("mode") or "fakta",
-            **({"world": s["world"], "hero3d": s.get("hero") or {}} if s.get("style") == "remotion3d" else {})}
+            **({"world": s["world"], "hero3d": s.get("hero") or {}} if s.get("style") == "remotion3d" else {}),
+            **({"brand": "kereta"} if s.get("world") == kereta.WORLD else {})}
 
 
 def voice_gemini(s, d, pub):
@@ -820,10 +827,10 @@ def brief_for(idea=None, topic=None):
     """What the writer gets: the research idea (or a forced topic) and the titles already made."""
     made = previous_titles()
     if idea:
-        return {"topik_wajib": f"kamu jadi {idea['topic']}", "ide_dari_riset": {k: idea.get(k) for k in (
+        return {"topik_wajib": idea["topic"] if FORMAT == "kereta" else f"kamu jadi {idea['topic']}", "ide_dari_riset": {k: idea.get(k) for k in (
             "angle", "hook", "facts", "inspired_by", "seri")}, "judul_yang_sudah_pernah_dibuat": made}
     if topic:
-        return {"topik_wajib": f"kamu jadi {topic}", "judul_yang_sudah_pernah_dibuat": made}
+        return {"topik_wajib": topic if FORMAT == "kereta" else f"kamu jadi {topic}", "judul_yang_sudah_pernah_dibuat": made}
     return {"judul_yang_sudah_pernah_dibuat": made, "saran_pencarian_youtube": suggestions()}
 
 
@@ -876,14 +883,17 @@ DIRECTOR = ('Kamu sutradara animasi 3D YouTube Shorts "Gimana Jadinya?" (POV pro
             'pada kata tertentu), info (infografik angka), label, cue, atau pindah ke dunia sisipan. Periksa tiap adegan: apakah kata kerja '
             'dan benda utama kalimatnya benar-benar terlihat? Kalau tidak, perbaiki. JANGAN mengubah "text", urutan, atau jumlah adegan, '
             'dan jangan menambah field di luar yang disebut.\n')
-VISUAL_KEYS = ("shot", "latar", "efek", "hero_pose", "hero_expr", "props", "potong", "info", "label", "cue", "world")
+VISUAL_KEYS = ("shot", "latar", "efek", "hero_pose", "hero_expr", "props", "potong", "info", "label", "cue", "world", "opsi")
 
 
 def direct_visuals(s, world, ask):
     """The director pass: one more AI read of the checked script that may change only how each scene is shown.
     A reply that touches the narration or the scene count is ignored, so this step can never cost a script."""
     menus = world_menu(world) + "".join("\n" + world_menu(i) for i in sorted(INSETS) if i != world and WORLDS[i].get("aktif"))
-    system = DIRECTOR + VISUAL_RULES + menus + '\nBalas HANYA JSON: {"scenes":[semua adegan lengkap, text persis sama],"catatan":["perubahan singkat"]}'
+    director = DIRECTOR.replace('"Gimana Jadinya?" (POV profesi, penonton Indonesia)', '"Andai Kereta" (apa yang terjadi jika seputar kereta, '
+                                'gaya narator, penonton Indonesia)').replace("hero_expr, props", "hero_expr, opsi (kereta, gerak, suasana, sistem, penumpang), props") \
+        if world == kereta.WORLD else DIRECTOR
+    system = director + (kereta.VISUAL_RULES if world == kereta.WORLD else VISUAL_RULES) + menus + '\nBalas HANYA JSON: {"scenes":[semua adegan lengkap, text persis sama],"catatan":["perubahan singkat"]}'
     try:
         out = ask(system, json.dumps({"scenes": s["scenes"]}, ensure_ascii=False))
     except Exception as e:  # noqa: BLE001 - the checked script stands as it is
