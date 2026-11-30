@@ -459,5 +459,237 @@
       "perawat"
     ],
     "sisipan": true
+  },
+  "rel": {
+    "aktif": false,
+    "cocok": "semua cerita seputar kereta api Indonesia dan dunia: KRL, MRT/LRT, kereta jarak jauh, kereta cepat, kereta barang, kereta uap; rel, stasiun, perlintasan, terowongan, jembatan, sistem kereta",
+    "latar": {
+      "perlintasan": {
+        "arti": "perlintasan sebidang di desa: palang merah-putih dan lampu berkedip, jalan aspal memotong rel, rumah-rumah",
+        "anchors": [
+          "rel",
+          "samping_kiri",
+          "samping_kanan"
+        ]
+      },
+      "stasiun": {
+        "arti": "stasiun: dua peron beratap, bangku, lampu, gedung stasiun dan papan nama; kereta yang berhenti tepat di peron",
+        "anchors": [
+          "rel",
+          "peron_kiri",
+          "peron_kanan",
+          "samping_kiri",
+          "samping_kanan"
+        ]
+      },
+      "terowongan": {
+        "arti": "jalur menuju mulut terowongan di kaki gunung; di dalam terowongan gelap dengan lampu dinding",
+        "anchors": [
+          "rel",
+          "samping_kiri",
+          "samping_kanan"
+        ]
+      },
+      "jembatan": {
+        "arti": "jembatan rangka baja merah di atas lembah dan sungai, 28 meter di atas air",
+        "anchors": [
+          "rel"
+        ]
+      },
+      "sawah": {
+        "arti": "jalur di tengah sawah hijau, pohon kelapa, gubuk, gunung di kejauhan (khas Jawa)",
+        "anchors": [
+          "rel",
+          "samping_kiri",
+          "samping_kanan"
+        ]
+      },
+      "kota": {
+        "arti": "jalur layang di tengah kota, gedung tinggi, jalan raya 9 meter di bawah (khas KRL/MRT)",
+        "anchors": [
+          "rel"
+        ]
+      },
+      "gunung": {
+        "arti": "jalur pegunungan: hutan pinus, bukit, puncak bersalju di kejauhan, kabut",
+        "anchors": [
+          "rel",
+          "samping_kiri",
+          "samping_kanan"
+        ]
+      },
+      "salju": {
+        "arti": "jalur bersalju (kereta luar negeri): tanah putih, pohon bersalju, salju turun",
+        "anchors": [
+          "rel",
+          "samping_kiri",
+          "samping_kanan"
+        ]
+      }
+    },
+    "shots": {
+      "lebar": {
+        "arti": "tampak tiga-perempat dari depan mengikuti moncong kereta yang melaju: wajah dan panjang kereta",
+        "anchors": [],
+        "tokoh": false
+      },
+      "depan": {
+        "arti": "kamera rendah di depan, kereta datang menerjang ke arah penonton",
+        "anchors": [],
+        "tokoh": false
+      },
+      "atas": {
+        "arti": "drone dari atas: seluruh rangkaian dan tempatnya",
+        "anchors": [],
+        "tokoh": false
+      },
+      "jauh": {
+        "arti": "pemandangan jauh lokasi, kereta melintas (pembuka atau suasana)",
+        "anchors": [],
+        "tokoh": false
+      },
+      "belakang": {
+        "arti": "dari belakang gerbong terakhir, kereta menjauh",
+        "anchors": [],
+        "tokoh": false
+      },
+      "pinggir": {
+        "arti": "dari pinggir rel di lokasi (dari peron bila di stasiun), kereta lewat dekat sekali",
+        "anchors": [],
+        "tokoh": false
+      },
+      "kabin": {
+        "arti": "pandangan masinis lewat kaca depan, rel melesat ke depan (lampu alarm menyala bila mengerem)",
+        "anchors": [],
+        "tokoh": false
+      },
+      "masinis": {
+        "arti": "close-up masinis di kursi kendali, ekspresi wajah terlihat",
+        "anchors": [],
+        "tokoh": true
+      },
+      "roda": {
+        "arti": "close-up roda baja di atas rel (memercikkan api bila mengerem)",
+        "anchors": [],
+        "tokoh": false
+      },
+      "gerbong": {
+        "arti": "di dalam gerbong penumpang yang melaju; kepadatan dari opsi penumpang",
+        "anchors": [
+          "lantai",
+          "kursi"
+        ],
+        "tokoh": false
+      },
+      "penjelasan": {
+        "arti": "panggung penjelasan: model 3D bergerak dari opsi sistem (cara kerja rem, pantograf, sinyal, dll.)",
+        "anchors": [],
+        "tokoh": false
+      }
+    },
+    "opsi": {
+      "kereta": {
+        "krl": "KRL commuter putih-merah",
+        "mrt": "MRT/LRT perak-biru",
+        "jarak_jauh": "lokomotif oranye + gerbong jarak jauh",
+        "cepat": "kereta cepat moncong panjang (Whoosh/Shinkansen)",
+        "barang": "lokomotif kuning + gerbong barang, tangki, kontainer",
+        "uap": "kereta uap hitam berasap (sejarah)"
+      },
+      "gerak": {
+        "melaju": "melaju normal",
+        "mengerem": "mengerem keras, roda memercikkan api, berhenti",
+        "berhenti": "diam berhenti",
+        "berangkat": "mulai berjalan perlahan",
+        "oleng": "melaju sambil bergoyang/oleng"
+      },
+      "suasana": {
+        "siang": "siang cerah",
+        "senja": "senja oranye",
+        "malam": "malam, lampu menyala",
+        "hujan": "hujan deras, langit kelabu"
+      },
+      "sistem": {
+        "rem": "rem cakram menjepit roda, percikan api",
+        "pantograf": "pantograf naik menyentuh kabel listrik atas, percikan listrik",
+        "roda_rel": "potongan roda kerucut dan flens di atas rel, bergoyang",
+        "sinyal": "sinyal kereta berganti hijau-kuning-merah",
+        "wesel": "wesel memindahkan jalur",
+        "sambungan": "sambungan antar gerbong mengunci",
+        "mesin": "mesin diesel, piston bergerak",
+        "maglev": "kereta maglev melayang di atas magnet"
+      },
+      "penumpang": {
+        "sepi": "gerbong sepi",
+        "ramai": "gerbong ramai",
+        "penuh": "gerbong penuh sesak, banyak yang berdiri"
+      }
+    },
+    "props": [
+      "mobil",
+      "motor",
+      "truk",
+      "orang",
+      "kotak",
+      "tabung_gas",
+      "pohon",
+      "rumah",
+      "lampu_peringatan",
+      "tiang",
+      "panel_layar",
+      "kerucut_lalu_lintas",
+      "sapi",
+      "gerobak",
+      "koper",
+      "kompor",
+      "ban",
+      "jerigen",
+      "ember",
+      "apar",
+      "botol_oli"
+    ],
+    "poses": [
+      "berdiri",
+      "duduk",
+      "lari",
+      "menunjuk",
+      "panik",
+      "memegang",
+      "menoleh",
+      "menekan",
+      "memeriksa",
+      "menghitung",
+      "menyetir",
+      "menelepon",
+      "mengetik",
+      "mengangkat",
+      "melambai",
+      "berjalan",
+      "jongkok",
+      "berbaring",
+      "sesak"
+    ],
+    "exprs": [
+      "biasa",
+      "kaget",
+      "takut",
+      "lega",
+      "fokus"
+    ],
+    "topi": [
+      "none",
+      "masinis",
+      "helm",
+      "pet",
+      "perawat"
+    ],
+    "efek": [
+      "api",
+      "asap",
+      "percikan",
+      "air",
+      "alarm"
+    ],
+    "catatan": "Tiap adegan WAJIB punya \"latar\" (lokasi) dan \"opsi\": {\"kereta\":..., \"gerak\":..., \"suasana\":..., \"sistem\": hanya untuk shot penjelasan, \"penumpang\": hanya untuk shot gerbong}. Pakai kereta yang sama sepanjang video kecuali cerita memang pindah kereta. Benda di anchor \"rel\" tetap ada di rel sepanjang video (misalnya mobil mogok). \"efek\" opsional: api, asap, percikan, air, alarm (menyala di kereta)."
   }
 }

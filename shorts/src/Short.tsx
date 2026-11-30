@@ -18,6 +18,7 @@ export type Scene = {
   world?: string;  // this scene cuts to another world (inside the body) for one shot
   potong?: Cut[];  // hard cuts inside the scene, each on a spoken word: a new shot, pose or expression
   info?: Info;     // an animated infographic over the shot: counting number, unit, icon, one line
+  opsi?: Record<string, string>;  // a configurable world's choices for this scene (railway: kereta, suasana, gerak, sistem, penumpang)
 };
 export type Cut = {kata: string; shot: string; hero_pose?: string; hero_expr?: string};
 export type Info = {angka?: string; satuan?: string; ikon?: string; teks?: string};
@@ -79,7 +80,7 @@ const SceneShots: React.FC<{s: Scene; world: string; lead: number; total: number
           return (
             <Sequence key={k} from={c.at} durationInFrames={end - c.at}>
               <WorldShot world={s.world ?? world} shot={c.shot} frames={end - c.at} lead={k ? 0 : lead} night={night}
-                hero={hero} heroPose={c.pose} heroExpr={c.expr} props={props} latar={s.latar} efek={s.efek} />
+                hero={hero} heroPose={c.pose} heroExpr={c.expr} props={props} latar={s.latar} efek={s.efek} opsi={s.opsi} />
             </Sequence>
           );
         })}

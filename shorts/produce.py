@@ -218,7 +218,8 @@ def world_menu(world):
             f'   {w.get("catatan", "")}\n   Benda: {", ".join(w["props"])}. Pose/aksi tokoh: '
             f'{", ".join(f"{x} ({POSE_ARTI[x]})" if x in POSE_ARTI else x for x in w["poses"])}. '
             f'Ekspresi: {", ".join(w["exprs"])}. Topi: {", ".join(w["topi"])}.'
-            + (f' Efek: {", ".join(w["efek"])}.' if w.get("efek") else ""))
+            + (f' Efek: {", ".join(w["efek"])}.' if w.get("efek") else "")
+            + "".join(f'\n   opsi "{k}": ' + ", ".join(f"{n} ({a})" for n, a in v.items()) for k, v in w.get("opsi", {}).items()))
 
 
 def prompts_remotion(world, ending, mode="fakta"):
@@ -283,6 +284,8 @@ def _tidy_common(x):
 
 # A long sentence left as one shot reads as a still picture: the shot to cut to when the script gave no cut of its own.
 NEXT_SHOT = {"lebar": "wajah", "wajah": "pov", "pov": "wajah", "bahu": "wajah", "detail": "wajah", "bahaya": "wajah", "malam": "wajah"}
+NEXT_SHOT_WORLD = {"rel": {"lebar": "roda", "depan": "kabin", "atas": "lebar", "jauh": "lebar", "belakang": "atas", "pinggir": "depan",
+                           "kabin": "masinis", "masinis": "kabin", "roda": "lebar", "gerbong": "lebar"}}
 CUT_MIN_WORDS = 9
 
 
@@ -290,7 +293,7 @@ def _words(text):
     return [t.lower().strip(".,?!;:\"'()") for t in text.split()]
 
 
-def _tidy_cuts(x, w):
+def _tidy_cuts(x, w, nxt=NEXT_SHOT):
     """Up to 2 cuts on words really spoken in the scene, each to a shot different from the one before; a long scene
     without a usable cut gets one near the middle (shots worlds without the profesi names keep their own)."""
     spoken = _words(x["text"])
@@ -311,11 +314,11 @@ def _tidy_cuts(x, w):
         cuts.append(cut)
         used.add(hit)
         prev = c["shot"]
-    if not cuts and len(spoken) >= CUT_MIN_WORDS and NEXT_SHOT.get(x["shot"]) in w["shots"]:
+    if not cuts and len(spoken) >= CUT_MIN_WORDS and nxt.get(x["shot"]) in w["shots"]:
         mid = len(spoken) // 2
         hit = next((i for i in list(range(mid, len(spoken) - 2)) + list(range(mid - 1, 1, -1)) if len(spoken[i]) >= 3), None)
         if hit is not None:
-            cuts.append({"kata": spoken[hit], "shot": NEXT_SHOT[x["shot"]], "_i": hit})
+            cuts.append({"kata": spoken[hit], "shot": nxt[x["shot"]], "_i": hit})
     # the render finds a cut by the first spoken word starting with "kata": take the word as it first appears
     out = []
     for c in cuts:
@@ -342,7 +345,7 @@ def tidy_remotion(s):
     if len(scenes) < 4:
         raise ValueError(f"script has only {len(scenes)} scenes")
     names = list(w["shots"])
-    prev, place = None, None
+    prev, place, prev_opsi = None, None, {}
     for i, x in enumerate(scenes):
         inset = x.get("world") if isinstance(x.get("world"), str) else None
         if inset in INSETS and inset != s["world"] and WORLDS[inset].get("aktif"):  # an unapproved world never renders  # a cut to a shared world (inside the body) for one scene
@@ -376,7 +379,14 @@ def tidy_remotion(s):
             props = [p for p in x.get("props") or [] if isinstance(p, dict) and p.get("jenis") in w["props"] and p.get("di") in anchors]
             x["props"] = [{"jenis": p["jenis"], "di": p["di"], **({"aksi": p["aksi"]} if p["jenis"] == "orang" and p.get("aksi") in w["poses"] else {})}
                           for p in props][:3]
-        x["potong"] = _tidy_cuts(x, w)
+        x["potong"] = _tidy_cuts(x, w, NEXT_SHOT_WORLD.get(s["world"], NEXT_SHOT))
+        if w.get("opsi"):  # a configurable world: known choices only, the train carried over from the scene before
+            own = x.get("opsi") if isinstance(x.get("opsi"), dict) else {}
+            x["opsi"] = {k: own[k] for k in w["opsi"] if own.get(k) in w["opsi"][k]}
+            for k in ("kereta", "suasana"):
+                if k not in x["opsi"] and prev_opsi.get(k):
+                    x["opsi"][k] = prev_opsi[k]
+            prev_opsi = x["opsi"]
         x["info"] = _tidy_info(x.get("info"))
         if x["info"]:
             x.pop("label", None)  # the infographic carries the number
