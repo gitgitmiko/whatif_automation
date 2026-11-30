@@ -1,4 +1,4 @@
-import {AbsoluteFill, random} from 'remotion';
+import {AbsoluteFill, Img, random, staticFile} from 'remotion';
 import {Earth} from './visuals';
 
 // Channel art for "Gimana Jadinya?", in the Shorts' own look: navy space, Anton, yellow, a globe.
@@ -85,6 +85,64 @@ export const Banner: React.FC = () => (
         <div style={{fontFamily: 'Anton', fontSize: 62, color: 'white', marginTop: 22, letterSpacing: 2}}>
           PERTANYAAN GILA. JAWABAN ILMIAH.
         </div>
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+// ------------------------------------------------------------------------------------------------------------------
+// Channel art for the train channel. The name lives in one place: change KANAL and re-render the three stills.
+export const KANAL = {nama: 'ANDAI KERETA', tagline: 'APA YANG TERJADI JIKA… DI DUNIA KERETA API'};
+const RED = '#d4202a';
+
+// The mark: a train's face seen head-on, its windscreen holding a yellow question mark.
+export const TrainMark: React.FC<{size: number}> = ({size}) => (
+  <svg width={size} height={size} viewBox="0 0 200 200">
+    <defs>
+      <linearGradient id="tm-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#d9dde2" /></linearGradient>
+    </defs>
+    <path d="M38,182 L38,62 Q38,22 100,22 Q162,22 162,62 L162,182 Z" fill="url(#tm-body)" stroke="#000" strokeWidth={9} strokeLinejoin="round" />
+    <path d="M52,104 L52,66 Q52,40 100,40 Q148,40 148,66 L148,104 Z" fill="#0e1622" stroke="#000" strokeWidth={6} />
+    <path d="M84,62 Q84,52 100,52 Q116,52 116,64 Q116,73 106,78 Q100,81 100,88" stroke="#000" strokeWidth={15} fill="none" strokeLinecap="round" />
+    <path d="M84,62 Q84,52 100,52 Q116,52 116,64 Q116,73 106,78 Q100,81 100,88" stroke={YELLOW} strokeWidth={9} fill="none" strokeLinecap="round" />
+    <circle cx={100} cy={97} r={6} fill={YELLOW} stroke="#000" strokeWidth={3} />
+    <rect x={38} y={122} width={124} height={18} fill={RED} stroke="#000" strokeWidth={5} />
+    <circle cx={64} cy={158} r={11} fill="#fff6c8" stroke="#000" strokeWidth={5} />
+    <circle cx={136} cy={158} r={11} fill="#fff6c8" stroke="#000" strokeWidth={5} />
+  </svg>
+);
+
+const Title: React.FC<{size: number}> = ({size}) => (
+  <div style={{fontFamily: 'Anton', fontSize: size, lineHeight: 0.95, color: YELLOW, letterSpacing: 3,
+    WebkitTextStroke: `${size * 0.095}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${size * 0.08}px 0 rgba(0,0,0,.45)`}}>{KANAL.nama}</div>
+);
+
+// 800x800, shown as a circle: the 3D KRL rushing in behind, the mark big in the middle.
+export const ProfilKereta: React.FC = () => (
+  <AbsoluteFill style={{background: '#9fd0f5'}}>
+    <Img src={staticFile('brand/profil-bg.png')} style={{width: 800, height: 800, objectFit: 'cover'}} />
+    <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 30%, rgba(0,0,0,.45) 75%)'}} />
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}><TrainMark size={520} /></AbsoluteFill>
+  </AbsoluteFill>
+);
+
+export const WatermarkKereta: React.FC = () => (
+  <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}><TrainMark size={140} /></AbsoluteFill>
+);
+
+// 2560x1440: the 3D bullet train crossing the bridge at dusk; the background is rendered 3500 wide so the train's nose
+// lands at x = 1750, the right side of YouTube's 1546x423 centre (the only part every device shows), and the name sits
+// on the left of that centre.
+export const BannerKereta: React.FC = () => (
+  <AbsoluteFill style={{overflow: 'hidden'}}>
+    <Img src={staticFile('brand/banner-bg.png')} style={{position: 'absolute', left: 0, top: 0, width: 3500, height: 1440}} />
+    <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(0,0,0,.6) 18%, rgba(0,0,0,.25) 52%, rgba(0,0,0,0) 62%)'}} />
+    <div style={{position: 'absolute', left: 540, top: 508, height: 423, display: 'flex', alignItems: 'center', gap: 36}}>
+      <TrainMark size={230} />
+      <div>
+        <Title size={150} />
+        <div style={{fontFamily: 'Anton', fontSize: 40, color: 'white', marginTop: 18, letterSpacing: 2,
+          WebkitTextStroke: '7px #000', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>{KANAL.tagline}</div>
       </div>
     </div>
   </AbsoluteFill>

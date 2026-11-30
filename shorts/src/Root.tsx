@@ -1,6 +1,7 @@
 import {Composition, Still} from 'remotion';
 import {Short, ShortProps} from './Short';
-import {Banner, Profile, Watermark} from './Brand';
+import {Banner, BannerKereta, Profile, ProfilKereta, Watermark, WatermarkKereta} from './Brand';
+import {Pemandangan, PemandanganProps} from './worlds/Pemandangan';
 import sample from './sample.json';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 
@@ -22,5 +23,12 @@ export const Root: React.FC = () => (
     <Still id="PropSheet" component={PropSheet} width={1080} height={1920} />
     <Still id="EffectSheet" component={EffectSheet} width={1080} height={1920} />
     <Still id="Watermark" component={Watermark} width={150} height={150} />
+    {/* the train channel ("Andai Kereta") */}
+    <Still id="ProfilKereta" component={ProfilKereta} width={800} height={800} />
+    <Still id="BannerKereta" component={BannerKereta} width={2560} height={1440} />
+    <Still id="WatermarkKereta" component={WatermarkKereta} width={150} height={150} />
+    {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
+    <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}
+      defaultProps={{world: 'rel', shot: 'lebar', latar: 'jembatan', opsi: {kereta: 'cepat', gerak: 'melaju', suasana: 'senja'}} as PemandanganProps} />
   </>
 );
