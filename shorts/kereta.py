@@ -5,6 +5,7 @@ rule); produce.py, ideas.py and pipeline/server.py switch to it when WHATIF_FORM
 """
 
 WORLD = "rel"
+START = "20261201"  # first day of the train channel: older runs (professions) say nothing about train videos
 BRAND = "ANDAI KERETA"
 
 # Recurring series, so viewers come back; the tag shows after the hook.

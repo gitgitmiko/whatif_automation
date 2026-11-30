@@ -137,6 +137,8 @@ def own_performance():
     if not f.exists():
         return None
     vids = [v for v in load(f).get("videos", []) if v.get("run") and v.get("views") is not None]
+    if FORMAT == "kereta":  # only the train channel's own videos teach the train research
+        vids = [v for v in vids if str(v["run"])[:8] >= kereta.START]
     if len(vids) < 6:
         return None
     def row(v):
