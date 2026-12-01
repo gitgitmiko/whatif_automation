@@ -6,17 +6,19 @@ import {Box, Mat, V3} from './core';
 export type Hero3D = {seragam?: string; celana?: string; kulit?: string; rambut?: string;
   topi?: 'none' | 'masinis' | 'helm' | 'pet' | 'perawat'};
 export const POSES = ['berdiri', 'duduk', 'lari', 'menunjuk', 'panik', 'memegang', 'menoleh', 'menekan', 'memeriksa', 'menghitung',
-  'menyetir', 'menelepon', 'mengetik', 'mengangkat', 'melambai', 'berjalan', 'jongkok', 'berbaring', 'sesak'] as const;
+  'menyetir', 'menelepon', 'mengetik', 'mengangkat', 'melambai', 'berjalan', 'jongkok', 'berbaring', 'sesak', 'menarik'] as const;
 export const EXPRS = ['biasa', 'kaget', 'takut', 'lega', 'fokus'] as const;
 export const HATS = ['none', 'masinis', 'helm', 'pet', 'perawat'] as const;
 
 // Joint angles in radians. Shoulder x < 0 swings the arm forward, z > 0 lifts it out sideways; elbow < 0 bends forward;
 // hip < 0 lifts the thigh forward; knee > 0 bends back. lean tips the body forward, y drops the pelvis (sitting).
 // lie: lying on the back (head towards -Z, face up); br: breathing depth (gasping when large).
-type Pose = {sh: [V2, V2]; el: [number, number]; hip: [number, number]; knee: [number, number];
+export type Pose = {sh: [V2, V2]; el: [number, number]; hip: [number, number]; knee: [number, number];
   lean?: number; yaw?: number; pitch?: number; y?: number; lie?: boolean; br?: number};
 type V2 = [number, number];
-const POSE: Record<string, (f: number) => Pose> = {
+// u: progress of a one-off action (0..1), for poses a scene drives itself, such as pulling a lever
+export const poseAt = (pose: string, f: number, u = 0): Pose => (POSE[pose] ?? POSE.berdiri)(f, u);
+const POSE: Record<string, (f: number, u: number) => Pose> = {
   berdiri: () => ({sh: [[0, 0.12], [0, 0.12]], el: [-0.15, -0.15], hip: [0, 0], knee: [0, 0]}),
   duduk: () => ({sh: [[-0.7, 0.1], [-0.7, 0.1]], el: [-0.7, -0.7], hip: [-1.55, -1.55], knee: [1.55, 1.55], y: -0.3}),
   lari: (f) => {
@@ -61,6 +63,9 @@ const POSE: Record<string, (f: number) => Pose> = {
   berbaring: () => ({sh: [[0, 0.1], [0, 0.1]], el: [0, 0], hip: [0, 0], knee: [0, 0], lie: true}),
   sesak: (f) => ({sh: [[-0.2, 0.35], [-0.6, 0.15]], el: [-0.4, -1.4], hip: [0, 0], knee: [0.3, 0.3], lie: true, br: 0.07,
     pitch: -0.2 + Math.sin(f * 0.5) * 0.12}),
+  // both hands on a lever top in front, hauling it back towards the body: reach and lean in, then sit back on the heels
+  menarik: (_f, u) => ({sh: [[-1.55 + u, 0.08], [-1.55 + u, 0.08]], el: [-0.15 - u * 1.1, -0.15 - u * 1.1],
+    hip: [-0.25 - u * 0.25, 0.15 - u * 0.1], knee: [0.3 + u * 0.35, 0.15 + u * 0.2], lean: 0.45 - u * 0.6, y: -0.03 - u * 0.1, pitch: 0.15 - u * 0.2}),
 };
 
 const D = {seragam: '#2b4c8c', celana: '#2a2f38', kulit: '#c68a5e', rambut: '#1a1a1a'};
@@ -150,9 +155,9 @@ const Hat: React.FC<{kind: string; hair: string; uniform: string}> = ({kind, hai
   }
 };
 
-export const Person: React.FC<{hero?: Hero3D; pose?: string; expr?: string; frame: number; position?: V3; rotationY?: number; scale?: number}> =
-  ({hero = {}, pose = 'berdiri', expr = 'biasa', frame, position = [0, 0, 0], rotationY = 0, scale = 1}) => {
-    const p = (POSE[pose] ?? POSE.berdiri)(frame);
+export const Person: React.FC<{hero?: Hero3D; pose?: string; expr?: string; frame: number; position?: V3; rotationY?: number; scale?: number; u?: number}> =
+  ({hero = {}, pose = 'berdiri', expr = 'biasa', frame, position = [0, 0, 0], rotationY = 0, scale = 1, u = 0}) => {
+    const p = (POSE[pose] ?? POSE.berdiri)(frame, u);
     const c = {...D, ...Object.fromEntries(Object.entries(hero).filter(([, v]) => v))} as typeof D & Hero3D;
     const breath = 1 + Math.sin(frame * (p.br ? 0.5 : 0.12)) * (p.br ?? 0.012);
     return (

@@ -57,7 +57,7 @@ const Pantograph: React.FC<{x: number; top: number; frame: number}> = ({x, top, 
 };
 
 // A passenger coach body (also the KRL/MRT/bullet trailing cars): body, bands, window strip, doors, roof, bogies.
-const Coach: React.FC<{s: Spec; x: number; spin: number; lit: boolean; pan: boolean; frame: number; roll: number}> = ({s, x, spin, lit, pan, frame, roll}) => {
+export const Coach: React.FC<{s: Spec; x: number; spin: number; lit: boolean; pan: boolean; frame: number; roll: number}> = ({s, x, spin, lit, pan, frame, roll}) => {
   const L = s.carL, H = s.nose === 'bullet' ? 3.2 : 3.4, top = 1.3 + H;
   return (
     <group position={[x, 0, 0]}>
@@ -104,7 +104,7 @@ const Headlights: React.FC<{x: number; y: number; lit: boolean}> = ({x, y, lit})
 );
 
 // Lead units, nose at local x = 0, body extending to -len.
-const Lead: React.FC<{s: Spec; front: number; spin: number; lit: boolean; frame: number; roll: number}> = ({s, front, spin, lit, frame, roll}) => {
+export const Lead: React.FC<{s: Spec; front: number; spin: number; lit: boolean; frame: number; roll: number}> = ({s, front, spin, lit, frame, roll}) => {
   if (s.nose === 'flat') {
     return (
       <group>
