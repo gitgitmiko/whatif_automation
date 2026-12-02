@@ -8,7 +8,7 @@ import {Many, V3, rand, smooth} from '../kit3d/core';
 import {PersonReal} from '../kit3d/personReal';
 import {PROPS} from '../kit3d/props';
 import {SoftCaptions} from '../scene3d';
-import naskah from './wesel-naskah.json';
+import contoh from './wesel-naskah.json';
 import {Coach, Lead, RAIL_Y, SPEC, WHEEL_R} from '../worlds/rel/trains';
 
 // Prototype of the "how it works" format: a railway switch (wesel). A train comes up the line, a pointsman hauls the
@@ -27,11 +27,12 @@ const GAP = 0.3;          // an open blade's stand-off at the toe (about twice r
 const TOP = 0.36;         // rail foot height (top of sleepers)
 const S0 = -260, S1 = 110; // the stretch of road that is drawn
 
-// the narration (edge-tts Ardi, one file a line) and when each line starts; the shots below are cut to it
-export const WESEL_FRAMES = Math.round(naskah.length * 30);
-const lineAt = (i: number) => naskah.lines[i].at;
-// when word w of line i is spoken (Gemini take, faster-whisper timings): events land on their words after a re-take
-const said = (i: number, w: string) => naskah.lines[i].words.find((x) => x.w.toLowerCase().startsWith(w))!.s;
+// The script comes in as props (shorts/mekanisme.py writes it from the Gemini take): five lines, one per beat (hook,
+// lever, blades, flanges, payoff), each with its start and the moment its key word is spoken (kunci, seconds), which
+// is when that beat's motion happens. rintangan: what is stalled on the straight road in the hook.
+export type Naskah = {voice: string; length: number; rintangan?: string;
+  lines: {text: string; at: number; kunci?: number; words: {w: string; s: number}[]}[]};
+export const WESEL_DEFAULT = contoh as Naskah;
 
 // ------------------------------------------------------------------ geometry of the two roads
 type P = {x: number; z: number; yaw: number};
@@ -46,16 +47,21 @@ const off = (p: P, o: number): [number, number] => [p.x + o * Math.cos(p.yaw), p
 // where the straight road's right rail meets the branch's left rail: the frog
 const FROG = (() => { let s = 0; while (off(along(true, s), -G / 2)[0] < G / 2) s += 0.05; return s; })();
 
-// ------------------------------------------------------------------ timeline (seconds)
+// ------------------------------------------------------------------ timeline (seconds), from the script's beats
 const SPEED = 8;                                       // ~30 km/h, the usual limit over a branch
-const AT_TOE = said(3, 'bibir') - 0.45;               // the front wheels reach the blades as "bibir" (the flange) is said
+const TRUCK_S = 40;                                    // the stalled obstacle straddles the straight road this far past the toe
 const ramp = (t: number, a: number, d: number) => smooth(Math.min(Math.max((t - a) / d, 0), 1));
-const LEVER_AT = said(1, 'harapan') - 0.4, BLADES_AT = said(2, 'menggeser') - 0.15, BLADES_FOR = 1.6;
-const lever = (t: number) => ramp(t, LEVER_AT, 1.4);   // hauled over on "harapan: tuas ini"
-const setting = (t: number) => ramp(t, BLADES_AT, BLADES_FOR);   // 0 straight, 1 branch: slides on "menggeser"
-const moving = (t: number) => t > BLADES_AT && t < BLADES_AT + BLADES_FOR;
-const TRUCK_S = 40;                                    // the stalled truck straddles the straight road this far past the toe
-const nose = (t: number) => SPEED * (t - AT_TOE);
+const timeline = (n: Naskah) => {
+  const at = (i: number) => n.lines[i].at, key = (i: number) => n.lines[i].kunci ?? n.lines[i].at + 0.6;
+  const LEVER_AT = key(1) - 0.4, BLADES_AT = key(2) - 0.15, BLADES_FOR = 1.6;
+  const AT_TOE = key(3) - 0.45;                        // the front wheels reach the blades as the flange's word is said
+  return {at, LEVER_AT, BLADES_AT, BLADES_FOR, length: n.length,
+    lever: (t: number) => ramp(t, LEVER_AT, 1.4),
+    setting: (t: number) => ramp(t, BLADES_AT, BLADES_FOR),   // 0 straight, 1 branch
+    moving: (t: number) => t > BLADES_AT && t < BLADES_AT + BLADES_FOR,
+    nose: (t: number) => SPEED * (t - AT_TOE)};
+};
+type TL = ReturnType<typeof timeline>;
 
 // ------------------------------------------------------------------ deterministic textures
 const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
@@ -281,8 +287,8 @@ const Train: React.FC<{front: number; frame: number; xray?: boolean; curved?: bo
 };
 
 // ------------------------------------------------------------------ the stalled truck, hazard lights blinking
-const Truck: React.FC<{frame: number}> = ({frame}) => {
-  const on = Math.floor(frame / 12) % 2 === 0, Body = PROPS.truk;
+const Truck: React.FC<{frame: number; jenis?: string}> = ({frame, jenis = 'truk'}) => {
+  const on = Math.floor(frame / 12) % 2 === 0, Body = PROPS[jenis] ?? PROPS.truk;
   return (
     <group position={[0.6, TOP + 0.1, Z0 - TRUCK_S]} rotation={[0, Math.PI + 0.25, 0]}>
       <Body frame={frame} />
@@ -323,35 +329,36 @@ const LeverStand: React.FC<{u: number; set: number; glow: number; left: (s: numb
 // ------------------------------------------------------------------ cameras: four held shots
 // nose: the hook's own train, bearing down the straight road on the truck (a flash-forward: the rest of the video rewinds)
 type Shot = {cam: V3; at: V3; fov: number; shadow: number; up?: V3; xray?: boolean; nose?: (t: number) => number};
-const SHOTS: {from: number; look: (u: number) => Shot}[] = [
+const shotsOf = (tl: TL): {from: number; look: (u: number) => Shot}[] => [
   // the hook: behind the truck stalled across the rails, a long lens down the line at the train coming
   // the hook: above and behind the stalled truck, the train rushing straight at it, horn blaring, the camera pushing in
   {from: 0, look: (u) => ({cam: [-0.8, 7.5 - 0.8 * u, Z0 - TRUCK_S - 9 + 2.5 * u], at: [0.3, 0.4, Z0 - 6], fov: 44 - 4 * u, shadow: 50,
     nose: (t) => -40 + 14 * t})},
   // the pointsman at the lever
-  {from: lineAt(1) - 0.1, look: (u) => ({cam: [LX + 1.3 - 0.2 * u, 1.45, LZ + 3.3 - 0.3 * u], at: [LX - 0.35, 0.95, LZ], fov: 40, shadow: 8})},
+  {from: tl.at(1) - 0.1, look: (u) => ({cam: [LX + 1.3 - 0.2 * u, 1.45, LZ + 3.3 - 0.3 * u], at: [LX - 0.35, 0.95, LZ], fov: 40, shadow: 8})},
   // straight down on the points: the blades finish their swing, then the wheels are steered onto the branch
-  {from: lineAt(2) - 0.1, look: () => ({cam: [0.9, 13, Z0 + 2.4], at: [0.9, 0, Z0 - 3.2], fov: 40, shadow: 14, up: [0, 0, -1]})},
+  {from: tl.at(2) - 0.1, look: () => ({cam: [0.9, 13, Z0 + 2.4], at: [0.9, 0, Z0 - 3.2], fov: 40, shadow: 14, up: [0, 0, -1]})},
   // the same view with the train's bodies turned to glass: the flanges being steered
-  {from: lineAt(3) - 0.1, look: () => ({cam: [0.9, 13, Z0 + 2.4], at: [0.9, 0, Z0 - 3.2], fov: 40, shadow: 14, up: [0, 0, -1], xray: true})},
+  {from: tl.at(3) - 0.1, look: () => ({cam: [0.9, 13, Z0 + 2.4], at: [0.9, 0, Z0 - 3.2], fov: 40, shadow: 14, up: [0, 0, -1], xray: true})},
   // drone: the whole train taking the branch, past the truck
-  {from: lineAt(4) - 0.1, look: (u) => ({cam: [-30 + 6 * u, 30, Z0 + 4], at: [3, 0, Z0 - 28], fov: 46, shadow: 90})},
+  {from: tl.at(4) - 0.1, look: (u) => ({cam: [-30 + 6 * u, 30, Z0 + 4], at: [3, 0, Z0 - 28], fov: 46, shadow: 90})},
 ];
-const shotAt = (t: number) => {
+const shotAt = (tl: TL, t: number) => {
+  const SHOTS = shotsOf(tl);
   let i = 0;
   while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].from) i++;
-  const end = SHOTS[i + 1]?.from ?? WESEL_FRAMES / 30;
+  const end = SHOTS[i + 1]?.from ?? tl.length;
   return SHOTS[i].look((t - SHOTS[i].from) / (end - SHOTS[i].from));
 };
 
 // ------------------------------------------------------------------ the scene
-const Scene: React.FC<{frame: number; t: number}> = ({frame, t}) => {
+const Scene: React.FC<{frame: number; t: number; tl: TL; rintangan?: string}> = ({frame, t, tl, rintangan}) => {
   const tex = useMemo(makeTextures, []);
   // the bed's top, then a wider, lower shoulder: two flat steps read as a sloped bank without stretching the stones
   const beds = useMemo(() => [bedShape(false, S0, S1, G / 2 + 1.0), bedShape(true, 0, S1, G / 2 + 1.0),
     bedShape(false, S0, S1, G / 2 + 2.0), bedShape(true, 0, S1, G / 2 + 2.0)], []);
   const lay = useMemo(sleeperLayout, []);
-  const shot = shotAt(t);
+  const shot = shotAt(tl, t);
   const {camera} = useThree();
   const cam = camera as THREE.PerspectiveCamera;
   cam.up.set(...(shot.up ?? [0, 1, 0]));
@@ -360,7 +367,7 @@ const Scene: React.FC<{frame: number; t: number}> = ({frame, t}) => {
   cam.fov = shot.fov; cam.near = 0.1; cam.far = 1500;
   cam.updateProjectionMatrix();
 
-  const set = setting(t), pulse = moving(t) ? 1.5 + Math.sin(frame * 0.9) * 0.5 : 0.45;
+  const set = tl.setting(t), pulse = tl.moving(t) ? 1.5 + Math.sin(frame * 0.9) * 0.5 : 0.45;
   const swing = (s: number) => 1 - Math.min(Math.max(s / BLADE, 0), 1);
   // the left blade belongs to the branch and closes on the left stock rail; the right one belongs to the straight road
   const left = (s: number) => -G / 2 + 0.09 + GAP * (1 - set) * swing(s);
@@ -404,30 +411,32 @@ const Scene: React.FC<{frame: number; t: number}> = ({frame, t}) => {
         const l = off(along(true, s), left(s))[0], r = right(s);
         return <mesh key={s} position={[(l + r) / 2, TOP + 0.02, Z0 - s]} castShadow><boxGeometry args={[r - l, 0.04, 0.07]} /><meshStandardMaterial color="#2c2e31" metalness={0.6} roughness={0.5} /></mesh>;
       })}
-      <LeverStand u={lever(t)} set={set} glow={pulse} left={left} woodTex={tex.wood} />
-      <PersonReal pose="menarik" u={lever(t)} frame={frame} position={[LX - 0.38 - 0.3 * lever(t), 0, LZ]} rotationY={Math.PI / 2} />
-      <Train front={shot.nose ? shot.nose(t) : nose(t)} frame={frame} xray={shot.xray} curved={!shot.nose} />
-      <Truck frame={frame} />
+      <LeverStand u={tl.lever(t)} set={set} glow={pulse} left={left} woodTex={tex.wood} />
+      <PersonReal pose="menarik" u={tl.lever(t)} frame={frame} position={[LX - 0.38 - 0.3 * tl.lever(t), 0, LZ]} rotationY={Math.PI / 2} />
+      <Train front={shot.nose ? shot.nose(t) : tl.nose(t)} frame={frame} xray={shot.xray} curved={!shot.nose} />
+      <Truck frame={frame} jenis={rintangan} />
     </>
   );
 };
 
 // captions line by line (a group never spans two lines), gone half a second after the line's last word
 // (and never past the next line's start, so two lines' captions are never on screen together)
-const lines = naskah.lines.map((l, i) => {
-  const from = Math.round(l.at * 30), next = naskah.lines[i + 1] ? Math.round(naskah.lines[i + 1].at * 30) : WESEL_FRAMES;
+const captionLines = (naskah: Naskah) => naskah.lines.map((l, i) => {
+  const from = Math.round(l.at * 30), next = naskah.lines[i + 1] ? Math.round(naskah.lines[i + 1].at * 30) : Math.round(naskah.length * 30);
   const words = l.words.map((w) => ({w: w.w.replace(/\.\.\.$/, ''), s: Math.round(w.s * 30) - from, e: Math.round(w.s * 30) - from + 8}));
   return {from, frames: Math.min(words[words.length - 1].s + 25, next - from), words};
 });
 
-export const Wesel: React.FC = () => {
+export const Wesel: React.FC<Naskah> = (naskah) => {
   const frame = useCurrentFrame();
+  const tl = useMemo(() => timeline(naskah), [naskah]), lines = useMemo(() => captionLines(naskah), [naskah]);
+  const {LEVER_AT, BLADES_AT, BLADES_FOR} = tl;
   const {width, height, fps} = useVideoConfig();
   const t = frame / fps;
   return (
     <AbsoluteFill style={{background: '#a9c6e3'}}>
       <ThreeCanvas width={width} height={height} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 40, position: [0, 20, 10]}}>
-        <Scene frame={frame} t={t} />
+        <Scene frame={frame} t={t} tl={tl} rintangan={naskah.rintangan} />
       </ThreeCanvas>
       <Audio src={staticFile(naskah.voice)} />
       <Sequence from={4}><Audio src={staticFile('wesel/horn.wav')} volume={0.55} /></Sequence>

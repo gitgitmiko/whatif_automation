@@ -100,7 +100,8 @@
      "w": "ini.",
      "s": 6.567
     }
-   ]
+   ],
+   "kunci": 6.367
   },
   {
    "text": "Tuas menggeser dua batang rel tipis. Namanya lidah wesel.",
@@ -142,7 +143,8 @@
      "w": "wesel.",
      "s": 10.567
     }
-   ]
+   ],
+   "kunci": 7.567
   },
   {
    "text": "Roda kereta punya bibir di sisi dalam. Lidah wesel menuntun bibir itu ke jalur kanan.",
@@ -208,7 +210,8 @@
      "w": "kanan.",
      "s": 15.267
     }
-   ]
+   ],
+   "kunci": 12.333
   },
   {
    "text": "Dan seratus lima puluh meter kereta ikut berbelok... tanpa satu pun setir.",
@@ -264,5 +267,6 @@
     }
    ]
   }
- ]
+ ],
+ "rintangan": "truk"
 }

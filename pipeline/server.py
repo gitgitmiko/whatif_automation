@@ -125,6 +125,24 @@ def attempts(idea, today, research_script):
     return out + [[]]
 
 
+# Slots that first try the "how it works" format (shorts/mekanisme.py: a hand-built mechanism, used once each); with no
+# new mechanism waiting, or when it fails, the same run goes on in the old format so the slot is never empty.
+MEKANISME_SLOTS = ("slot5",)
+
+
+def mekanisme(rid, d):
+    """True when shorts/mekanisme.py made this run's final.mp4 and script.json."""
+    with open(d / "run.log", "w") as f:
+        p = subprocess.run([PYTHON, SHORTS / "mekanisme.py", rid], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=4 * 3600)
+    if p.returncode == 0:
+        return True
+    (d / "run.log").rename(d / "run.mekanisme.log")  # the old format's log starts fresh; this one stays for a look
+    if p.returncode != 3:  # 3: no new mechanism built yet, nothing went wrong
+        log(rid, "mekanisme format failed, making the slot in the old format")
+        catat("whatif", "mekanisme-gagal", f"{rid}: format cara kerja gagal (lihat run.mekanisme.log), slot dibuat format lama")
+    return False
+
+
 def produce(slot):
     rid = f"{now():%Y%m%d}-{slot}-{secrets.token_hex(2)}"
     d = RUNS / rid
@@ -135,6 +153,12 @@ def produce(slot):
     state["busy"] = rid
     banked, used_script = None, False
     try:
+        if FORMAT == "kereta" and slot in MEKANISME_SLOTS and mekanisme(rid, d):
+            s = load(d / "script.json")
+            update(rid, topic=s["title"], title=s["yt_title"])
+            mark_rendered(rid, d, s)
+            log(rid, "rendered (mekanisme)", s["yt_title"])
+            return
         ideas = IDEAS / f"{now():%Y-%m-%d}.json"
         cmd = [PYTHON, SHORTS / "produce.py", rid]
         idea = next((i for i in load(ideas).get("ideas", []) if i.get("slot") == slot), None) if ideas.exists() else None

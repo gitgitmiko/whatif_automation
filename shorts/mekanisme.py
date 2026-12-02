@@ -1,0 +1,193 @@
+"""The "how it works" format: one railway mechanism a video, a hand-built Remotion 3D composition per mechanism, the
+script written by AI to the mechanism's beats. python3 shorts/mekanisme.py <run id>
+
+Each mechanism in MEKANISME is used once (data/mekanisme.jsonl), so the format only runs while a new one is waiting;
+otherwise this exits with NONE_LEFT and the server makes the slot in the old format. Flow: pick -> Opus writes five
+lines (one per beat, each with the word its motion lands on) -> Opus checks -> Gemini take (produce.voice_gemini) ->
+the composition renders with the take's timings -> loudness -> script.json for the server's mark_rendered.
+"""
+import datetime as dt, json, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "pipeline"))
+import produce  # noqa: E402
+from tts import alnum  # noqa: E402
+from common import RUNS, load, log, save  # noqa: E402
+
+USED = ROOT / "data" / "mekanisme.jsonl"
+NONE_LEFT = 3  # exit code: every built mechanism has had its video
+
+# One entry per built composition. beats: what each of the five lines must say, in order; the composition moves on
+# each line's key word (kunci). rintangan: obstacles the composition can stall on the line in the hook.
+MEKANISME = {
+    "wesel": {
+        "komposisi": "Wesel",
+        "topik": "wesel: cara kereta pindah jalur padahal tidak punya setir",
+        "rintangan": ["truk", "mobil", "sapi"],
+        "beats": [
+            "HOOK: kereta sedang melaju ke rintangan yang mogok/diam di jalur lurus, rem tidak akan cukup. Kunci: kata rintangannya.",
+            "Kereta tidak punya setir; satu-satunya cara adalah tuas wesel yang ditarik petugas. Kunci: kata saat tuas ditarik (mis. 'tuas').",
+            "Tuas menggeser dua rel tipis yang disebut lidah wesel. Kunci: kata kerja geraknya (mis. 'menggeser').",
+            "Roda kereta punya flens (bibir) di sisi dalam; lidah wesel menuntun flens itu ke jalur cabang. Kunci: 'bibir' atau 'flens'.",
+            "Seluruh rangkaian ikut berbelok dan lolos dari rintangan, tanpa setir. Kunci: kata kerja beloknya.",
+        ],
+        "fakta": [
+            "Kereta tidak punya kemudi; arah ditentukan rel dan wesel.",
+            "Lidah wesel: dua rel runcing yang bisa digeser; satu menempel ke rel lantak, satu menjauh.",
+            "Flens adalah bibir di sisi dalam roda; lidah wesel menuntun flens ke jalur yang dipilih.",
+            "Rangkaian di video: lokomotif 17 m + 6 kereta 22 m, sekitar 150 m.",
+            "Di jalur modern, wesel digerakkan motor listrik dari ruang sinyal dan dikunci persinyalan (interlocking).",
+        ],
+        "sumber": ["https://en.wikipedia.org/wiki/Railroad_switch", "https://en.wikipedia.org/wiki/Wheelset_(rail_transport)"],
+    },
+}
+
+RULES = """Kamu penulis Shorts kereta api (penonton Indonesia) untuk format "cara kerja": satu mekanisme kereta dijelaskan dalam animasi 3D yang SUDAH JADI, 18-24 detik, lima kalimat.
+
+Hook (hasil riset 6 detik pertama Shorts 35-79 juta views, WAJIB):
+- Kalimat 1 dimulai dengan AKSI yang sedang terlihat dan taruhannya, bukan keadaan, bukan pertanyaan, bukan perkenalan. Contoh POLA (jangan disalin, tulis kalimatmu sendiri untuk mekanisme ini): "Kereta ini meluncur ke arah truk yang mogok... dan remnya tidak akan sempat." DILARANG membuka dengan "Ada...", "Pernahkah...", "Tahukah kamu", "Apa jadinya".
+- Bahaya atau keanehan terasa dalam 1,5 detik pertama.
+- Kalimat 2 langsung memberi kejutan atau kunci rasa penasaran (mis. kereta tidak punya setir).
+- Tanpa ajakan komentar/subscribe; kalimat 5 menutup tuntas dan nyambung bila video diulang.
+
+Aturan lain:
+- Tepat 5 kalimat, satu per BEAT di bawah, urutannya sama. Total 45-65 kata. Bahasa lisan yang enak dibaca narator, tidak kaku.
+- Tiap kalimat punya "kunci": SATU kata yang ADA PERSIS di kalimat itu, saat gerakan beat itu terjadi.
+- Tiap kalimat punya "emosi": salah satu dari panik, tegang, serius, kagum, senang, lega, kaget.
+- Fakta harus benar; pakai fakta yang diberikan, boleh cek web. Skenario hook boleh hipotetis, jangan sebut kecelakaan nyata atau menyalahkan perusahaan/instansi nyata, jangan menakut-nakuti orang naik kereta.
+- Pilih "rintangan" dari daftar yang diberikan dan sebut rintangan itu di kalimat 1.
+- Judul YouTube: rasa penasaran, maks 70 karakter, 1 emoji, tanpa clickbait palsu. Deskripsi 2 paragraf: penjelasan, lalu catatan bahwa ini ilustrasi animasi (sebut cara kerja sebenarnya di jalur modern bila relevan).
+- Jangan mengulang judul yang sudah pernah dibuat.
+{YT_POLICY}
+
+Balas HANYA JSON:
+{"rintangan":"...","yt_title":"...","description":"...","tags":["8-12 tag"],
+ "lines":[{"text":"...","kunci":"...","emosi":"..."}, ...5]}"""
+
+CHECK = """Kamu editor Shorts kereta. Kamu menerima naskah format "cara kerja" (5 kalimat, satu per beat) beserta beat, fakta dan aturan. Periksa dan PERBAIKI langsung:
+1. Fakta salah atau dilebihkan -> perbaiki (boleh cek web).
+2. Kalimat 1 harus aksi + taruhan yang terlihat (bukan "Ada...", bukan pertanyaan); kalau lemah, tulis ulang lebih tajam.
+3. Tiap "kunci" harus satu kata yang ada persis di kalimatnya; tiap kalimat harus sesuai beat-nya; total 45-65 kata.
+4. Aturan YouTube dan larangan (kecelakaan nyata, menakut-nakuti, CTA) dipatuhi.
+Balas HANYA JSON: {"issues":["apa yang kamu ubah"],"script":{...naskah lengkap dengan skema yang sama...}}"""
+
+
+def used():
+    return {json.loads(l)["mekanisme"] for l in USED.read_text().splitlines() if l.strip()} if USED.exists() else set()
+
+
+def next_mechanism():
+    return next((k for k in MEKANISME if k not in used()), None)
+
+
+def words(text):
+    return text.split()
+
+
+def check_script(s, m):
+    """Raises on a script the composition cannot follow."""
+    lines = s.get("lines") or []
+    if len(lines) != 5:
+        raise ValueError(f"need 5 lines, got {len(lines)}")
+    n = sum(len(words(x["text"])) for x in lines)
+    if not 35 <= n <= 75:
+        raise ValueError(f"{n} words, want 45-65")
+    for i, x in enumerate(lines):
+        if alnum(x.get("kunci", "").lower()) not in {alnum(w.lower()) for w in words(x["text"])}:
+            raise ValueError(f"line {i + 1}: key word {x.get('kunci')!r} not in {x['text']!r}")
+        if x.get("emosi") not in produce.EMOSI:
+            x["emosi"] = "tegang"
+    if re.match(r"\s*(ada|pernah|tahukah|apa jadinya|bagaimana)\b", lines[0]["text"], re.I):
+        raise ValueError(f"line 1 opens with a state or question: {lines[0]['text']!r}")
+    if s.get("rintangan") not in m["rintangan"]:
+        s["rintangan"] = m["rintangan"][0]
+    hit = produce.policy_hit(" ".join(x["text"] for x in lines) + " " + s.get("yt_title", ""))
+    if hit:
+        raise ValueError(f"YouTube policy word {hit!r}")
+    return s
+
+
+def write(key, m):
+    brief = {"mekanisme": m["topik"], "beat": m["beats"], "fakta": m["fakta"], "rintangan_pilihan": m["rintangan"],
+             "judul_yang_sudah_pernah_dibuat": produce.previous_titles()}
+    system = RULES.replace("{YT_POLICY}", produce.YT_POLICY)
+    draft = produce.opus(system, json.dumps(brief, ensure_ascii=False))
+    checked = produce.opus(CHECK, json.dumps({"naskah": draft, **brief, "aturan": system}, ensure_ascii=False))
+    for i in checked.get("issues", []):
+        log("fixed:", i)
+    s = checked.get("script") or draft
+    try:
+        return check_script(s, m)
+    except ValueError as e:  # one more pass with the reason
+        log("script rejected:", e)
+        again = produce.opus(CHECK, json.dumps({"naskah": s, **brief, "aturan": system, "masalah": str(e)}, ensure_ascii=False))
+        return check_script(again.get("script") or s, m)
+
+
+def key_time(line, kunci):
+    k = alnum(kunci.lower())
+    return next((w["s"] for w in line["words"] if alnum(w["w"].lower()) == k), line["at"] + 0.6)
+
+
+def main(rid):
+    key = next_mechanism()
+    if not key:
+        log("every built mechanism has had its video")
+        sys.exit(NONE_LEFT)
+    m = MEKANISME[key]
+    d = RUNS / rid
+    pub = d / "public"
+    pub.mkdir(parents=True, exist_ok=True)
+    print("STAGE naskah", flush=True)
+    log(f"mekanisme: {key}")
+    s = write(key, m)
+    save(d / "script.draft.json", s)
+    print("STAGE suara", flush=True)
+    take = {"title": s["yt_title"], "mode": "fakta", "ending": "loop",
+            "scenes": [{"text": x["text"], "emosi": x["emosi"]} for x in s["lines"]]}
+    p = produce.voice_gemini(take, d, pub)
+    fps = p["fps"]
+    lines = []
+    for x, sc in zip(s["lines"], p["scenes"]):
+        line = {"text": x["text"], "at": sc["from"] / fps,
+                "words": [{"w": w["w"], "s": round((sc["from"] + w["s"]) / fps, 3)} for w in sc["words"]]}
+        line["kunci"] = key_time(line, x["kunci"])
+        lines.append(line)
+    naskah = {"voice": "voice.mp3", "length": p["frames"] / fps, "rintangan": s["rintangan"], "lines": lines}
+    save(d / "naskah.json", naskah)
+    for f in ("Anton-Regular.ttf", "Montserrat.ttf"):
+        shutil.copy(HERE / "public" / f, pub)
+    shutil.copytree(HERE / "public" / "sfx", pub / "sfx", dirs_exist_ok=True)
+    (pub / "wesel").mkdir(exist_ok=True)
+    shutil.copy(HERE / "public" / "wesel" / "horn.wav", pub / "wesel")
+    print("STAGE render", flush=True)
+    t0 = time.time()
+    raw = d / "render.mp4"
+    subprocess.run(["npx", "remotion", "render", m["komposisi"], str(raw), f"--props={d / 'naskah.json'}", f"--public-dir={pub}",
+                    "--gl=swangle", "--concurrency=3", "--timeout=180000", "--crf=20", "--log=error"],
+                   cwd=HERE, check=True, timeout=3 * 3600)
+    log(f"render: {time.time() - t0:.0f} s")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                    "-ar", "48000", "-b:a", "192k", str(d / "final.mp4")], check=True)
+    raw.unlink()
+    shutil.rmtree(pub / "sfx", ignore_errors=True)
+    length = produce.duration(d / "final.mp4")
+    if abs(length - naskah["length"]) > 1:
+        raise RuntimeError(f"render is {length:.1f} s, the take {naskah['length']:.1f} s")
+    save(d / "script.json", {
+        "title": s["yt_title"], "yt_title": s["yt_title"], "description": s["description"], "tags": s.get("tags", []),
+        "sources": m["sumber"], "scenes": [{"text": x["text"]} for x in s["lines"]], "style": "mekanisme", "mekanisme": key})
+    with open(USED, "a") as fh:
+        fh.write(json.dumps({"run": rid, "mekanisme": key, "title": s["yt_title"], "at": dt.datetime.now().isoformat()},
+                            ensure_ascii=False) + "\n")
+    log("done:", d / "final.mp4", f"{length:.1f} s")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--next"]:  # what the server asks before trying this format
+        print(next_mechanism() or "")
+    else:
+        main(sys.argv[1])
