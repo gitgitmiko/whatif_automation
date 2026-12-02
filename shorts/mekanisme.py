@@ -43,6 +43,27 @@ MEKANISME = {
         ],
         "sumber": ["https://en.wikipedia.org/wiki/Railroad_switch", "https://en.wikipedia.org/wiki/Wheelset_(rail_transport)"],
     },
+    "kerucut": {
+        "komposisi": "Kerucut",
+        "topik": "roda kerucut: kenapa kereta bisa menikung padahal kedua rodanya terkunci di satu poros",
+        "rintangan": [],
+        "beats": [
+            "HOOK: kereta sedang menikung dengan kecepatan tinggi, padahal kedua rodanya dikunci mati di satu poros (tidak bisa berputar beda kecepatan). Kunci: kata menikung/tikungan.",
+            "Masalahnya: di tikungan rel luar lebih panjang dari rel dalam, jadi roda luar harus menempuh jarak lebih jauh. Kunci: 'luar' atau 'panjang' (rel luar dan dalam menyala).",
+            "Rahasianya: tapak roda kereta bukan silinder, tapi miring seperti kerucut. Kunci: 'kerucut' atau 'miring' (bagian miringnya menyala).",
+            "Saat menikung, pasangan roda bergeser sedikit ke arah luar: roda luar menapak di bagian yang lebar, roda dalam di bagian yang sempit. Kunci: 'bergeser'.",
+            "Lingkar roda luar jadi lebih besar, sehingga seluruh kereta berbelok sendiri tanpa setir. Kunci: kata kerja beloknya.",
+        ],
+        "fakta": [
+            "Kedua roda kereta terpasang mati di satu poros (wheelset), jadi selalu berputar sama cepat; tidak ada diferensial seperti mobil.",
+            "Di tikungan, rel luar lebih panjang dari rel dalam.",
+            "Tapak roda kereta dibuat miring (konis), kemiringannya umumnya sekitar 1:20 sampai 1:40.",
+            "Saat menikung, pasangan roda bergeser ke arah rel luar; roda luar menapak di diameter lebih besar, roda dalam di diameter lebih kecil, sehingga roda luar menempuh jarak lebih jauh tiap putaran.",
+            "Flens (bibir roda) adalah pengaman terakhir; di tikungan landai bentuk konis sudah cukup, di tikungan tajam flens ikut bekerja.",
+            "Di animasi, kemiringan roda dan pergeserannya dibuat jauh lebih besar dari aslinya agar terlihat.",
+        ],
+        "sumber": ["https://en.wikipedia.org/wiki/Wheelset_(rail_transport)", "https://en.wikipedia.org/wiki/Hunting_oscillation"],
+    },
 }
 
 RULES = """Kamu penulis Shorts kereta api (penonton Indonesia) untuk format "cara kerja": satu mekanisme kereta dijelaskan dalam animasi 3D yang SUDAH JADI, 18-24 detik, lima kalimat.
@@ -58,7 +79,7 @@ Aturan lain:
 - Tiap kalimat punya "kunci": SATU kata yang ADA PERSIS di kalimat itu, saat gerakan beat itu terjadi.
 - Tiap kalimat punya "emosi": salah satu dari panik, tegang, serius, kagum, senang, lega, kaget.
 - Fakta harus benar; pakai fakta yang diberikan, boleh cek web. Skenario hook boleh hipotetis, jangan sebut kecelakaan nyata atau menyalahkan perusahaan/instansi nyata, jangan menakut-nakuti orang naik kereta.
-- Pilih "rintangan" dari daftar yang diberikan dan sebut rintangan itu di kalimat 1.
+- Bila "rintangan_pilihan" tidak kosong: pilih satu sebagai "rintangan" dan sebut di kalimat 1. Bila kosong: "rintangan" = null.
 - Judul YouTube: rasa penasaran, maks 70 karakter, 1 emoji, tanpa clickbait palsu. Deskripsi 2 paragraf: penjelasan, lalu catatan bahwa ini ilustrasi animasi (sebut cara kerja sebenarnya di jalur modern bila relevan).
 - Jangan mengulang judul yang sudah pernah dibuat.
 {YT_POLICY}
@@ -102,7 +123,9 @@ def check_script(s, m):
             x["emosi"] = "tegang"
     if re.match(r"\s*(ada|pernah|tahukah|apa jadinya|bagaimana)\b", lines[0]["text"], re.I):
         raise ValueError(f"line 1 opens with a state or question: {lines[0]['text']!r}")
-    if s.get("rintangan") not in m["rintangan"]:
+    if not m["rintangan"]:
+        s["rintangan"] = None
+    elif s.get("rintangan") not in m["rintangan"]:
         s["rintangan"] = m["rintangan"][0]
     hit = produce.policy_hit(" ".join(x["text"] for x in lines) + " " + s.get("yt_title", ""))
     if hit:

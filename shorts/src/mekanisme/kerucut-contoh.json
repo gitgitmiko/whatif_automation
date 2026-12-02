@@ -1,0 +1,297 @@
+{
+ "voice": "",
+ "length": 25.34,
+ "lines": [
+  {
+   "text": "Kereta ini menikung dengan kecepatan penuh, padahal kedua rodanya dikunci mati di satu poros.",
+   "at": 0,
+   "kunci": 0.72,
+   "words": [
+    {
+     "w": "Kereta",
+     "s": 0
+    },
+    {
+     "w": "ini",
+     "s": 0.36
+    },
+    {
+     "w": "menikung",
+     "s": 0.72
+    },
+    {
+     "w": "dengan",
+     "s": 1.08
+    },
+    {
+     "w": "kecepatan",
+     "s": 1.44
+    },
+    {
+     "w": "penuh,",
+     "s": 1.8
+    },
+    {
+     "w": "padahal",
+     "s": 2.16
+    },
+    {
+     "w": "kedua",
+     "s": 2.52
+    },
+    {
+     "w": "rodanya",
+     "s": 2.88
+    },
+    {
+     "w": "dikunci",
+     "s": 3.24
+    },
+    {
+     "w": "mati",
+     "s": 3.6
+    },
+    {
+     "w": "di",
+     "s": 3.96
+    },
+    {
+     "w": "satu",
+     "s": 4.32
+    },
+    {
+     "w": "poros.",
+     "s": 4.68
+    }
+   ]
+  },
+  {
+   "text": "Masalahnya, rel luar lebih panjang, jadi roda luar harus menempuh jarak lebih jauh.",
+   "at": 5.44,
+   "kunci": 6.16,
+   "words": [
+    {
+     "w": "Masalahnya,",
+     "s": 5.44
+    },
+    {
+     "w": "rel",
+     "s": 5.8
+    },
+    {
+     "w": "luar",
+     "s": 6.16
+    },
+    {
+     "w": "lebih",
+     "s": 6.52
+    },
+    {
+     "w": "panjang,",
+     "s": 6.88
+    },
+    {
+     "w": "jadi",
+     "s": 7.24
+    },
+    {
+     "w": "roda",
+     "s": 7.6
+    },
+    {
+     "w": "luar",
+     "s": 7.96
+    },
+    {
+     "w": "harus",
+     "s": 8.32
+    },
+    {
+     "w": "menempuh",
+     "s": 8.68
+    },
+    {
+     "w": "jarak",
+     "s": 9.04
+    },
+    {
+     "w": "lebih",
+     "s": 9.4
+    },
+    {
+     "w": "jauh.",
+     "s": 9.76
+    }
+   ]
+  },
+  {
+   "text": "Rahasianya: roda kereta bukan silinder, tapi berbentuk kerucut.",
+   "at": 10.52,
+   "kunci": 13.04,
+   "words": [
+    {
+     "w": "Rahasianya:",
+     "s": 10.52
+    },
+    {
+     "w": "roda",
+     "s": 10.88
+    },
+    {
+     "w": "kereta",
+     "s": 11.24
+    },
+    {
+     "w": "bukan",
+     "s": 11.6
+    },
+    {
+     "w": "silinder,",
+     "s": 11.96
+    },
+    {
+     "w": "tapi",
+     "s": 12.32
+    },
+    {
+     "w": "berbentuk",
+     "s": 12.68
+    },
+    {
+     "w": "kerucut.",
+     "s": 13.04
+    }
+   ]
+  },
+  {
+   "text": "Saat menikung, rodanya bergeser ke luar: roda luar menapak di bagian lebar, roda dalam di bagian sempit.",
+   "at": 13.8,
+   "kunci": 14.88,
+   "words": [
+    {
+     "w": "Saat",
+     "s": 13.8
+    },
+    {
+     "w": "menikung,",
+     "s": 14.16
+    },
+    {
+     "w": "rodanya",
+     "s": 14.52
+    },
+    {
+     "w": "bergeser",
+     "s": 14.88
+    },
+    {
+     "w": "ke",
+     "s": 15.24
+    },
+    {
+     "w": "luar:",
+     "s": 15.6
+    },
+    {
+     "w": "roda",
+     "s": 15.96
+    },
+    {
+     "w": "luar",
+     "s": 16.32
+    },
+    {
+     "w": "menapak",
+     "s": 16.68
+    },
+    {
+     "w": "di",
+     "s": 17.04
+    },
+    {
+     "w": "bagian",
+     "s": 17.4
+    },
+    {
+     "w": "lebar,",
+     "s": 17.76
+    },
+    {
+     "w": "roda",
+     "s": 18.12
+    },
+    {
+     "w": "dalam",
+     "s": 18.48
+    },
+    {
+     "w": "di",
+     "s": 18.84
+    },
+    {
+     "w": "bagian",
+     "s": 19.2
+    },
+    {
+     "w": "sempit.",
+     "s": 19.56
+    }
+   ]
+  },
+  {
+   "text": "Lingkar roda luar jadi lebih besar, dan kereta berbelok sendiri tanpa setir.",
+   "at": 20.32,
+   "kunci": 23.2,
+   "words": [
+    {
+     "w": "Lingkar",
+     "s": 20.32
+    },
+    {
+     "w": "roda",
+     "s": 20.68
+    },
+    {
+     "w": "luar",
+     "s": 21.04
+    },
+    {
+     "w": "jadi",
+     "s": 21.4
+    },
+    {
+     "w": "lebih",
+     "s": 21.76
+    },
+    {
+     "w": "besar,",
+     "s": 22.12
+    },
+    {
+     "w": "dan",
+     "s": 22.48
+    },
+    {
+     "w": "kereta",
+     "s": 22.84
+    },
+    {
+     "w": "berbelok",
+     "s": 23.2
+    },
+    {
+     "w": "sendiri",
+     "s": 23.56
+    },
+    {
+     "w": "tanpa",
+     "s": 23.92
+    },
+    {
+     "w": "setir.",
+     "s": 24.28
+    }
+   ]
+  }
+ ]
+}
