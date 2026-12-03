@@ -64,6 +64,27 @@ MEKANISME = {
         ],
         "sumber": ["https://en.wikipedia.org/wiki/Wheelset_(rail_transport)", "https://en.wikipedia.org/wiki/Hunting_oscillation"],
     },
+    "rem": {
+        "komposisi": "Rem",
+        "topik": "rem udara: gimana kereta yang beratnya ratusan ton bisa berhenti dari kecepatan penuh",
+        "rintangan": ["truk", "mobil"],
+        "beats": [
+            "HOOK: kereta meluncur kencang ke arah rintangan yang mogok/diam di jalur lurus, jaraknya makin dekat dan rem belum bekerja. Kunci: kata rintangannya.",
+            "Masinis menarik tuas rem; perintah pengereman merambat ke seluruh rangkaian lewat pipa udara. Kunci: kata 'pipa' atau 'udara'.",
+            "Di tiap kereta, udara terkompresi dari tabung cadangan mendorong piston keluar dari silinder rem. Kunci: kata 'piston'.",
+            "Piston menekan bantalan rem sampai menempel ke roda; gesekannya mengubah laju kereta jadi panas. Kunci: kata 'bantalan' atau 'gesekan'.",
+            "Seluruh rangkaian berhenti dengan selamat tepat sebelum rintangan itu. Kunci: kata kerja berhentinya.",
+        ],
+        "fakta": [
+            "Rem kereta digerakkan udara terkompresi (sistem rem udara Westinghouse, dipakai sejak 1869), bukan kabel atau minyak seperti rem mobil.",
+            "Pipa rem menjulang di sepanjang rangkaian dengan tekanan sekitar 5 bar; untuk mengerem, masinis menurunkan tekanan pipa itu dan seluruh kereta mengerem bersamaan.",
+            "Sistemnya gagal-aman: kalau pipa rem putus atau bocor, tekanannya hilang dan rem otomatis aktif penuh.",
+            "Tiap kereta membawa tabung cadangan udara dan silinder rem sendiri; piston silinder itu yang menekan bantalan ke roda.",
+            "Jarak berhenti kereta dari kecepatan 80 km/jam bisa mencapai ratusan meter; dalam animasi ini jarak dan waktunya dipercepat supaya muat di layar.",
+            "Panas gesekan bantalan rem bisa mencapai beberapa ratus derajat Celsius; KRL modern juga memakai rem listrik untuk memperlambat sebelum berhenti penuh.",
+        ],
+        "sumber": ["https://en.wikipedia.org/wiki/Railway_air_brake", "https://en.wikipedia.org/wiki/Brake_shoe"],
+    },
 }
 
 RULES = """Kamu penulis Shorts kereta api (penonton Indonesia) untuk format "cara kerja": satu mekanisme kereta dijelaskan dalam animasi 3D yang SUDAH JADI, 18-24 detik, lima kalimat.

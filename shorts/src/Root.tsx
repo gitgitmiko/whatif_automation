@@ -5,7 +5,9 @@ import {Pemandangan, PemandanganProps} from './worlds/Pemandangan';
 import sample from './sample.json';
 import {WESEL_DEFAULT, Wesel} from './mekanisme/Wesel';
 import {Kerucut} from './mekanisme/Kerucut';
+import {Rem} from './mekanisme/Rem';
 import kerucutContoh from './mekanisme/kerucut-contoh.json';
+import remContoh from './mekanisme/rem-contoh.json';
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 
@@ -35,6 +37,8 @@ export const Root: React.FC = () => (
     <Composition id="Wesel" component={Wesel} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={WESEL_DEFAULT}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="Kerucut" component={Kerucut} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={kerucutContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="Rem" component={Rem} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={remContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
     <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}

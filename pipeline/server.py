@@ -127,7 +127,8 @@ def attempts(idea, today, research_script):
 
 # Slots that first try the "how it works" format (shorts/mekanisme.py: a hand-built mechanism, used once each); with no
 # new mechanism waiting, or when it fails, the same run goes on in the old format so the slot is never empty.
-MEKANISME_SLOTS = ("slot5",)
+# Every scheduled slot runs the format (the user wants one format on the channel); the reserve stock keeps the old one.
+MEKANISME_SLOTS = tuple(SLOTS)
 
 
 def mekanisme(rid, d):

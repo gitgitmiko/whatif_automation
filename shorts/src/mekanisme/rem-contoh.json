@@ -1,0 +1,274 @@
+{
+ "voice": "",
+ "length": 22.59,
+ "rintangan": "truk",
+ "lines": [
+  {
+   "text": "Truk mogok persis di depan, dan kereta ini meluncur ke arahnya dengan kecepatan penuh.",
+   "at": 0.0,
+   "kunci": 0.0,
+   "words": [
+    {
+     "w": "Truk",
+     "s": 0.0
+    },
+    {
+     "w": "mogok",
+     "s": 0.33
+    },
+    {
+     "w": "persis",
+     "s": 0.66
+    },
+    {
+     "w": "di",
+     "s": 0.99
+    },
+    {
+     "w": "depan,",
+     "s": 1.32
+    },
+    {
+     "w": "dan",
+     "s": 1.65
+    },
+    {
+     "w": "kereta",
+     "s": 1.98
+    },
+    {
+     "w": "ini",
+     "s": 2.31
+    },
+    {
+     "w": "meluncur",
+     "s": 2.64
+    },
+    {
+     "w": "ke",
+     "s": 2.97
+    },
+    {
+     "w": "arahnya",
+     "s": 3.3
+    },
+    {
+     "w": "dengan",
+     "s": 3.63
+    },
+    {
+     "w": "kecepatan",
+     "s": 3.96
+    },
+    {
+     "w": "penuh.",
+     "s": 4.29
+    }
+   ]
+  },
+  {
+   "text": "Masinis menarik tuas rem, dan perintahnya merambat lewat pipa udara.",
+   "at": 5.07,
+   "kunci": 7.71,
+   "words": [
+    {
+     "w": "Masinis",
+     "s": 5.07
+    },
+    {
+     "w": "menarik",
+     "s": 5.4
+    },
+    {
+     "w": "tuas",
+     "s": 5.73
+    },
+    {
+     "w": "rem,",
+     "s": 6.06
+    },
+    {
+     "w": "dan",
+     "s": 6.39
+    },
+    {
+     "w": "perintahnya",
+     "s": 6.72
+    },
+    {
+     "w": "merambat",
+     "s": 7.05
+    },
+    {
+     "w": "lewat",
+     "s": 7.38
+    },
+    {
+     "w": "pipa",
+     "s": 7.71
+    },
+    {
+     "w": "udara.",
+     "s": 8.04
+    }
+   ]
+  },
+  {
+   "text": "Di tiap kereta, udara terkompresi mendorong piston keluar silinder.",
+   "at": 8.82,
+   "kunci": 10.8,
+   "words": [
+    {
+     "w": "Di",
+     "s": 8.82
+    },
+    {
+     "w": "tiap",
+     "s": 9.15
+    },
+    {
+     "w": "kereta,",
+     "s": 9.48
+    },
+    {
+     "w": "udara",
+     "s": 9.81
+    },
+    {
+     "w": "terkompresi",
+     "s": 10.14
+    },
+    {
+     "w": "mendorong",
+     "s": 10.47
+    },
+    {
+     "w": "piston",
+     "s": 10.8
+    },
+    {
+     "w": "keluar",
+     "s": 11.13
+    },
+    {
+     "w": "silinder.",
+     "s": 11.46
+    }
+   ]
+  },
+  {
+   "text": "Piston itu menekan bantalan rem ke roda, dan gesekannya mengubah laju jadi panas.",
+   "at": 12.24,
+   "kunci": 13.23,
+   "words": [
+    {
+     "w": "Piston",
+     "s": 12.24
+    },
+    {
+     "w": "itu",
+     "s": 12.57
+    },
+    {
+     "w": "menekan",
+     "s": 12.9
+    },
+    {
+     "w": "bantalan",
+     "s": 13.23
+    },
+    {
+     "w": "rem",
+     "s": 13.56
+    },
+    {
+     "w": "ke",
+     "s": 13.89
+    },
+    {
+     "w": "roda,",
+     "s": 14.22
+    },
+    {
+     "w": "dan",
+     "s": 14.55
+    },
+    {
+     "w": "gesekannya",
+     "s": 14.88
+    },
+    {
+     "w": "mengubah",
+     "s": 15.21
+    },
+    {
+     "w": "laju",
+     "s": 15.54
+    },
+    {
+     "w": "jadi",
+     "s": 15.87
+    },
+    {
+     "w": "panas.",
+     "s": 16.2
+    }
+   ]
+  },
+  {
+   "text": "Rangkaian seberat ratusan ton ini berhenti, persis beberapa meter sebelum truk itu.",
+   "at": 16.98,
+   "kunci": 18.63,
+   "words": [
+    {
+     "w": "Rangkaian",
+     "s": 16.98
+    },
+    {
+     "w": "seberat",
+     "s": 17.31
+    },
+    {
+     "w": "ratusan",
+     "s": 17.64
+    },
+    {
+     "w": "ton",
+     "s": 17.97
+    },
+    {
+     "w": "ini",
+     "s": 18.3
+    },
+    {
+     "w": "berhenti,",
+     "s": 18.63
+    },
+    {
+     "w": "persis",
+     "s": 18.96
+    },
+    {
+     "w": "beberapa",
+     "s": 19.29
+    },
+    {
+     "w": "meter",
+     "s": 19.62
+    },
+    {
+     "w": "sebelum",
+     "s": 19.95
+    },
+    {
+     "w": "truk",
+     "s": 20.28
+    },
+    {
+     "w": "itu.",
+     "s": 20.61
+    }
+   ]
+  }
+ ]
+}
