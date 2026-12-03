@@ -1,0 +1,285 @@
+{
+ "voice": "",
+ "length": 23.58,
+ "lines": [
+  {
+   "text": "Lokomotif ini menarik ribuan ton, padahal mesinnya tidak pernah menyentuh rodanya.",
+   "at": 0.0,
+   "kunci": 3.3,
+   "words": [
+    {
+     "w": "Lokomotif",
+     "s": 0.0
+    },
+    {
+     "w": "ini",
+     "s": 0.33
+    },
+    {
+     "w": "menarik",
+     "s": 0.66
+    },
+    {
+     "w": "ribuan",
+     "s": 0.99
+    },
+    {
+     "w": "ton,",
+     "s": 1.32
+    },
+    {
+     "w": "padahal",
+     "s": 1.65
+    },
+    {
+     "w": "mesinnya",
+     "s": 1.98
+    },
+    {
+     "w": "tidak",
+     "s": 2.31
+    },
+    {
+     "w": "pernah",
+     "s": 2.64
+    },
+    {
+     "w": "menyentuh",
+     "s": 2.97
+    },
+    {
+     "w": "rodanya.",
+     "s": 3.3
+    }
+   ]
+  },
+  {
+   "text": "Mesin dieselnya memutar generator, lalu listriknya dialirkan lewat kabel ke motor roda.",
+   "at": 4.08,
+   "kunci": 5.07,
+   "words": [
+    {
+     "w": "Mesin",
+     "s": 4.08
+    },
+    {
+     "w": "dieselnya",
+     "s": 4.41
+    },
+    {
+     "w": "memutar",
+     "s": 4.74
+    },
+    {
+     "w": "generator,",
+     "s": 5.07
+    },
+    {
+     "w": "lalu",
+     "s": 5.4
+    },
+    {
+     "w": "listriknya",
+     "s": 5.73
+    },
+    {
+     "w": "dialirkan",
+     "s": 6.06
+    },
+    {
+     "w": "lewat",
+     "s": 6.39
+    },
+    {
+     "w": "kabel",
+     "s": 6.72
+    },
+    {
+     "w": "ke",
+     "s": 7.05
+    },
+    {
+     "w": "motor",
+     "s": 7.38
+    },
+    {
+     "w": "roda.",
+     "s": 7.71
+    }
+   ]
+  },
+  {
+   "text": "Motor traksi itulah yang memutar roda, dengan torsi terbesar justru saat kereta diam.",
+   "at": 8.49,
+   "kunci": 9.81,
+   "words": [
+    {
+     "w": "Motor",
+     "s": 8.49
+    },
+    {
+     "w": "traksi",
+     "s": 8.82
+    },
+    {
+     "w": "itulah",
+     "s": 9.15
+    },
+    {
+     "w": "yang",
+     "s": 9.48
+    },
+    {
+     "w": "memutar",
+     "s": 9.81
+    },
+    {
+     "w": "roda,",
+     "s": 10.14
+    },
+    {
+     "w": "dengan",
+     "s": 10.47
+    },
+    {
+     "w": "torsi",
+     "s": 10.8
+    },
+    {
+     "w": "terbesar",
+     "s": 11.13
+    },
+    {
+     "w": "justru",
+     "s": 11.46
+    },
+    {
+     "w": "saat",
+     "s": 11.79
+    },
+    {
+     "w": "kereta",
+     "s": 12.12
+    },
+    {
+     "w": "diam.",
+     "s": 12.45
+    }
+   ]
+  },
+  {
+   "text": "Saat mengerem, motor berbalik jadi generator dan energinya dibuang sebagai panas di resistor.",
+   "at": 13.23,
+   "kunci": 16.53,
+   "words": [
+    {
+     "w": "Saat",
+     "s": 13.23
+    },
+    {
+     "w": "mengerem,",
+     "s": 13.56
+    },
+    {
+     "w": "motor",
+     "s": 13.89
+    },
+    {
+     "w": "berbalik",
+     "s": 14.22
+    },
+    {
+     "w": "jadi",
+     "s": 14.55
+    },
+    {
+     "w": "generator",
+     "s": 14.88
+    },
+    {
+     "w": "dan",
+     "s": 15.21
+    },
+    {
+     "w": "energinya",
+     "s": 15.54
+    },
+    {
+     "w": "dibuang",
+     "s": 15.87
+    },
+    {
+     "w": "sebagai",
+     "s": 16.2
+    },
+    {
+     "w": "panas",
+     "s": 16.53
+    },
+    {
+     "w": "di",
+     "s": 16.86
+    },
+    {
+     "w": "resistor.",
+     "s": 17.19
+    }
+   ]
+  },
+  {
+   "text": "Susunan mesin-listrik inilah yang membuat lokomotif menarik ribuan ton dari keadaan diam.",
+   "at": 17.97,
+   "kunci": 19.95,
+   "words": [
+    {
+     "w": "Susunan",
+     "s": 17.97
+    },
+    {
+     "w": "mesin-listrik",
+     "s": 18.3
+    },
+    {
+     "w": "inilah",
+     "s": 18.63
+    },
+    {
+     "w": "yang",
+     "s": 18.96
+    },
+    {
+     "w": "membuat",
+     "s": 19.29
+    },
+    {
+     "w": "lokomotif",
+     "s": 19.62
+    },
+    {
+     "w": "menarik",
+     "s": 19.95
+    },
+    {
+     "w": "ribuan",
+     "s": 20.28
+    },
+    {
+     "w": "ton",
+     "s": 20.61
+    },
+    {
+     "w": "dari",
+     "s": 20.94
+    },
+    {
+     "w": "keadaan",
+     "s": 21.27
+    },
+    {
+     "w": "diam.",
+     "s": 21.6
+    }
+   ]
+  }
+ ]
+}

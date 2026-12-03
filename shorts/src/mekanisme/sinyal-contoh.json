@@ -1,0 +1,297 @@
+{
+ "voice": "",
+ "length": 24.57,
+ "lines": [
+  {
+   "text": "Kereta melaju kencang menuju sinyal merah yang menyala sendirian di jalur kosong.",
+   "at": 0.0,
+   "kunci": 1.65,
+   "words": [
+    {
+     "w": "Kereta",
+     "s": 0.0
+    },
+    {
+     "w": "melaju",
+     "s": 0.33
+    },
+    {
+     "w": "kencang",
+     "s": 0.66
+    },
+    {
+     "w": "menuju",
+     "s": 0.99
+    },
+    {
+     "w": "sinyal",
+     "s": 1.32
+    },
+    {
+     "w": "merah",
+     "s": 1.65
+    },
+    {
+     "w": "yang",
+     "s": 1.98
+    },
+    {
+     "w": "menyala",
+     "s": 2.31
+    },
+    {
+     "w": "sendirian",
+     "s": 2.64
+    },
+    {
+     "w": "di",
+     "s": 2.97
+    },
+    {
+     "w": "jalur",
+     "s": 3.3
+    },
+    {
+     "w": "kosong.",
+     "s": 3.63
+    }
+   ]
+  },
+  {
+   "text": "Jalur kereta dibagi menjadi ruas-ruas blok, dan hanya satu kereta boleh berada di tiap ruas.",
+   "at": 4.41,
+   "kunci": 6.06,
+   "words": [
+    {
+     "w": "Jalur",
+     "s": 4.41
+    },
+    {
+     "w": "kereta",
+     "s": 4.74
+    },
+    {
+     "w": "dibagi",
+     "s": 5.07
+    },
+    {
+     "w": "menjadi",
+     "s": 5.4
+    },
+    {
+     "w": "ruas-ruas",
+     "s": 5.73
+    },
+    {
+     "w": "blok,",
+     "s": 6.06
+    },
+    {
+     "w": "dan",
+     "s": 6.39
+    },
+    {
+     "w": "hanya",
+     "s": 6.72
+    },
+    {
+     "w": "satu",
+     "s": 7.05
+    },
+    {
+     "w": "kereta",
+     "s": 7.38
+    },
+    {
+     "w": "boleh",
+     "s": 7.71
+    },
+    {
+     "w": "berada",
+     "s": 8.04
+    },
+    {
+     "w": "di",
+     "s": 8.37
+    },
+    {
+     "w": "tiap",
+     "s": 8.7
+    },
+    {
+     "w": "ruas.",
+     "s": 9.03
+    }
+   ]
+  },
+  {
+   "text": "Begitu roda masuk sebuah ruas, sirkuit di rel mendeteksinya dan menyalakan lampu merah di belakangnya.",
+   "at": 9.81,
+   "kunci": 12.45,
+   "words": [
+    {
+     "w": "Begitu",
+     "s": 9.81
+    },
+    {
+     "w": "roda",
+     "s": 10.14
+    },
+    {
+     "w": "masuk",
+     "s": 10.47
+    },
+    {
+     "w": "sebuah",
+     "s": 10.8
+    },
+    {
+     "w": "ruas,",
+     "s": 11.13
+    },
+    {
+     "w": "sirkuit",
+     "s": 11.46
+    },
+    {
+     "w": "di",
+     "s": 11.79
+    },
+    {
+     "w": "rel",
+     "s": 12.12
+    },
+    {
+     "w": "mendeteksinya",
+     "s": 12.45
+    },
+    {
+     "w": "dan",
+     "s": 12.78
+    },
+    {
+     "w": "menyalakan",
+     "s": 13.11
+    },
+    {
+     "w": "lampu",
+     "s": 13.44
+    },
+    {
+     "w": "merah",
+     "s": 13.77
+    },
+    {
+     "w": "di",
+     "s": 14.1
+    },
+    {
+     "w": "belakangnya.",
+     "s": 14.43
+    }
+   ]
+  },
+  {
+   "text": "Lampu merah itu memaksa kereta berikutnya berhenti sebelum masuk ruas yang sama.",
+   "at": 15.21,
+   "kunci": 17.19,
+   "words": [
+    {
+     "w": "Lampu",
+     "s": 15.21
+    },
+    {
+     "w": "merah",
+     "s": 15.54
+    },
+    {
+     "w": "itu",
+     "s": 15.87
+    },
+    {
+     "w": "memaksa",
+     "s": 16.2
+    },
+    {
+     "w": "kereta",
+     "s": 16.53
+    },
+    {
+     "w": "berikutnya",
+     "s": 16.86
+    },
+    {
+     "w": "berhenti",
+     "s": 17.19
+    },
+    {
+     "w": "sebelum",
+     "s": 17.52
+    },
+    {
+     "w": "masuk",
+     "s": 17.85
+    },
+    {
+     "w": "ruas",
+     "s": 18.18
+    },
+    {
+     "w": "yang",
+     "s": 18.51
+    },
+    {
+     "w": "sama.",
+     "s": 18.84
+    }
+   ]
+  },
+  {
+   "text": "Karena semua deteksinya otomatis, kereta bisa berjalan berurutan dengan aman.",
+   "at": 19.62,
+   "kunci": 22.59,
+   "words": [
+    {
+     "w": "Karena",
+     "s": 19.62
+    },
+    {
+     "w": "semua",
+     "s": 19.95
+    },
+    {
+     "w": "deteksinya",
+     "s": 20.28
+    },
+    {
+     "w": "otomatis,",
+     "s": 20.61
+    },
+    {
+     "w": "kereta",
+     "s": 20.94
+    },
+    {
+     "w": "bisa",
+     "s": 21.27
+    },
+    {
+     "w": "berjalan",
+     "s": 21.6
+    },
+    {
+     "w": "berurutan",
+     "s": 21.93
+    },
+    {
+     "w": "dengan",
+     "s": 22.26
+    },
+    {
+     "w": "aman.",
+     "s": 22.59
+    }
+   ]
+  }
+ ]
+}

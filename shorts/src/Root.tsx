@@ -6,8 +6,16 @@ import sample from './sample.json';
 import {WESEL_DEFAULT, Wesel} from './mekanisme/Wesel';
 import {Kerucut} from './mekanisme/Kerucut';
 import {Rem} from './mekanisme/Rem';
+import {Pantograf} from './mekanisme/Pantograf';
+import {Sambungan} from './mekanisme/Sambungan';
+import {Sinyal} from './mekanisme/Sinyal';
+import {Diesel} from './mekanisme/Diesel';
 import kerucutContoh from './mekanisme/kerucut-contoh.json';
 import remContoh from './mekanisme/rem-contoh.json';
+import pantografContoh from './mekanisme/pantograf-contoh.json';
+import sambunganContoh from './mekanisme/sambungan-contoh.json';
+import sinyalContoh from './mekanisme/sinyal-contoh.json';
+import dieselContoh from './mekanisme/diesel-contoh.json';
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 
@@ -39,6 +47,14 @@ export const Root: React.FC = () => (
     <Composition id="Kerucut" component={Kerucut} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={kerucutContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="Rem" component={Rem} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={remContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="Pantograf" component={Pantograf} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={pantografContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="Sambungan" component={Sambungan} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={sambunganContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="Sinyal" component={Sinyal} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={sinyalContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="Diesel" component={Diesel} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={dieselContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
     <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}

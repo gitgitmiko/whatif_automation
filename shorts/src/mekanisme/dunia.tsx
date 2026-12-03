@@ -3,6 +3,7 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {Many, V3, rand} from '../kit3d/core';
+import {PROPS} from '../kit3d/props';
 import {Coach, Lead, RAIL_Y, SPEC, WHEEL_R} from '../worlds/rel/trains';
 
 // Shared pieces of the mechanism worlds (src/mekanisme): procedural textures, rails, ballast bed, sky, trees, light, a
@@ -218,3 +219,103 @@ export const captionLines = (naskah: Naskah) => naskah.lines.map((l, i) => {
   return {from, frames: Math.min(words[words.length - 1].s + 25, next - from), words};
 });
 
+
+// --------------------------------------------------------------- the living world beside the line
+// Seeded and deterministic (parallel renders must agree frame to frame); a different seed per video keeps
+// the daily videos from showing the same countryside. The hero stretch of line (z -170..80) stays free of
+// woods, and the crossing roads sit outside every mechanism's camera band, so nothing new blocks a shot.
+const scenery = (seed: number) => {
+  const r = (i: number) => rand(i * 31 + seed * 7919 + 17);
+  const mountains: {p: V3; s: V3; ry: number; c: string}[] = [], clouds: {p: V3; s: V3}[] = [],
+    fields: {p: V3; s: V3; c: string}[] = [], forest: {p: V3; s: V3}[] = [], huts: {p: V3; ry: number}[] = [],
+    palms: {p: V3; s: number; ry: number}[] = [], buildings: {p: V3; s: V3; c: string}[] = [],
+    cars: {p: V3; ry: number; v: number; i: number}[] = [], crossings: number[] = [];
+  for (let i = 0; i < 22; i++) {
+    const side = i % 2 ? 1 : -1, x = side * (200 + r(i) * 260), z = -520 + r(i + 40) * 940, h = 70 + r(i + 80) * 80;
+    mountains.push({p: [x, h * 0.32, z], s: [h * 1.7, h, h * 1.7], ry: r(i + 120) * 3, c: r(i + 160) > 0.5 ? '#6f8698' : '#8299a8'});
+  }
+  for (let i = 0; i < 12; i++) clouds.push({p: [-300 + r(i + 200) * 600, 95 + r(i + 210) * 55, -560 + r(i + 220) * 980], s: [26 + r(i + 230) * 26, 8, 15 + r(i + 240) * 12]});
+  const FIELD = ['#a3bd4e', '#b9cf56', '#8fb43f', '#cdd45e'];
+  for (let i = 0; i < 12; i++) {
+    const side = i % 2 ? 1 : -1;
+    fields.push({p: [side * (20 + r(i + 300) * 52), 0.03, -320 + r(i + 310) * 620], s: [22 + r(i + 320) * 28, 1, 18 + r(i + 330) * 26], c: FIELD[i % 4]});
+  }
+  for (let i = 0; i < 3; i++) huts.push({p: [(i % 2 ? 1 : -1) * (24 + r(i + 350) * 30), 0, -180 + r(i + 360) * 380], ry: r(i + 370) * 3});
+  for (let i = 0; i < 110; i++) {
+    const x = (r(i + 400) > 0.5 ? 1 : -1) * (16 + r(i + 410) * 44), z = -320 + r(i + 420) * 620, h = 5 + r(i + 430) * 11;
+    if (Math.abs(x) < 22 && z > -170 && z < 80) continue;
+    forest.push({p: [x, h * 0.62, z], s: [h * 0.42, h * 0.38, h * 0.42]});
+  }
+  for (let i = 0; i < 10; i++) palms.push({p: [(i % 2 ? 1 : -1) * (18 + r(i + 450) * 26), 0, -260 + r(i + 460) * 520], s: 7 + r(i + 470) * 4, ry: r(i + 480) * 6});
+  const CITY = ['#7c8794', '#93a0ab', '#6c7887', '#a2acb6'];
+  for (let i = 0; i < 18; i++) {
+    const side = i % 2 ? 1 : -1, x = side * (74 + r(i + 500) * 110), z = -300 + r(i + 510) * 580, h = 18 + r(i + 520) * 56;
+    buildings.push({p: [x, h / 2, z], s: [13 + r(i + 530) * 13, h, 11 + r(i + 540) * 11], c: CITY[i % 4]});
+  }
+  crossings.push(-255 + Math.round(r(700) * 30), 115 + Math.round(r(701) * 40), 255 + Math.round(r(702) * 30));
+  for (let i = 0; i < 6; i++) cars.push({p: [i % 2 ? 34.8 : -34.8, 0, 0], ry: i % 2 ? Math.PI / 2 : -Math.PI / 2, v: (i % 2 ? -1 : 1) * (0.7 + r(i + 600) * 0.5), i});
+  return {mountains, clouds, fields, forest, huts, palms, buildings, cars, crossings};
+};
+
+const Palma: React.FC<{s: number}> = ({s}) => (
+  <group scale={s}>
+    <mesh position={[0, 2.6, 0]}><cylinderGeometry args={[0.14, 0.22, 5.2, 6]} /><meshStandardMaterial color="#6b5138" roughness={1} /></mesh>
+    {[0, 1, 2, 3, 4, 5].map((k) => (
+      <mesh key={k} position={[Math.cos(k * 1.05) * 1.35, 5.3, Math.sin(k * 1.05) * 1.35]} rotation={[0.5 * Math.sin(k * 1.05 + 1), k * 1.05, 0.5 * Math.cos(k * 1.05 + 1)]}>
+        <boxGeometry args={[2.9, 0.08, 0.8]} /><meshStandardMaterial color="#2f6b33" roughness={1} />
+      </mesh>
+    ))}
+  </group>
+);
+
+const Gubuk: React.FC<{ry: number}> = ({ry}) => (
+  <group rotation={[0, ry, 0]}>
+    <mesh position={[0, 1.1, 0]} castShadow><boxGeometry args={[3.4, 2.2, 3]} /><meshStandardMaterial color="#8a6a44" roughness={1} /></mesh>
+    <mesh position={[0, 2.9, 0]} castShadow><coneGeometry args={[2.9, 1.6, 4]} /><meshStandardMaterial color="#5d452c" roughness={1} flatShading /></mesh>
+  </group>
+);
+
+const Perlintasan: React.FC<{zc: number; frame: number}> = ({zc, frame}) => (
+  <group position={[0, 0, zc]}>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, 0]} receiveShadow><planeGeometry args={[64, 8]} /><meshStandardMaterial color="#45484d" roughness={0.95} /></mesh>
+    {[[-5.8, 5.4, 1], [5.8, -5.4, -1]].map(([x, dz, way], i) => (
+      <group key={i} position={[x, 0, dz]}>
+        <mesh position={[0, 1.3, 0]} castShadow><boxGeometry args={[0.18, 2.6, 0.18]} /><meshStandardMaterial color="#5a6068" metalness={0.6} roughness={0.4} /></mesh>
+        <mesh position={[-way * 2.1, 2.32, 0]} rotation={[0, 0, way * 0.1]} castShadow><boxGeometry args={[4.2, 0.16, 0.16]} /><meshStandardMaterial color="#c2272d" roughness={0.6} /></mesh>
+        <mesh position={[0, 2.86, 0]}><sphereGeometry args={[0.17, 8, 8]} /><meshBasicMaterial color={Math.floor(frame / 15) % 2 ? '#ff3b30' : '#4d1310'} toneMapped={false} /></mesh>
+      </group>
+    ))}
+    <group position={[7.4, 0.02, 7.2]} rotation={[0, Math.PI, 0]}><PROPS.mobil frame={frame} /></group>
+    <group position={[-7.8, 0.02, -7]}><PROPS.motor frame={frame} /></group>
+  </group>
+);
+
+export const Pemandangan: React.FC<{frame: number; seed?: number}> = ({frame, seed = 0}) => {
+  const L = useMemo(() => scenery(seed), [seed]);
+  const groups = <T extends {c: string}>(items: T[]) => [...new Set(items.map((x) => x.c))].map((c) => ({c, items: items.filter((x) => x.c === c)}));
+  return (
+    <>
+      {groups(L.mountains).map(({c, items}) => (
+        <Many key={c} at={items}><coneGeometry args={[1, 1, 7]} /><meshStandardMaterial color={c} roughness={1} flatShading /></Many>
+      ))}
+      <Many at={L.clouds}><sphereGeometry args={[1, 10, 8]} /><meshStandardMaterial color="#fdfefe" roughness={1} emissive="#dfe9f2" emissiveIntensity={0.35} /></Many>
+      {groups(L.fields).map(({c, items}) => (
+        <Many key={c} at={items}><boxGeometry args={[1, 0.06, 1]} /><meshStandardMaterial color={c} roughness={1} /></Many>
+      ))}
+      <Many at={L.forest} shadow><icosahedronGeometry args={[1, 2]} /><meshStandardMaterial color="#33582a" roughness={0.95} flatShading /></Many>
+      {L.huts.map((h, i) => <Gubuk key={i} ry={h.ry} />)}
+      {L.palms.map((p, i) => <group key={i} position={p.p} rotation={[0, p.ry, 0]}><Palma s={p.s / 8} /></group>)}
+      {groups(L.buildings).map(({c, items}) => (
+        <Many key={c} at={items}><boxGeometry args={[1, 1, 1]} /><meshStandardMaterial color={c} roughness={0.85} /></Many>
+      ))}
+      {[34.5, -34.5].map((x) => (
+        <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.03, -40]} receiveShadow><planeGeometry args={[8, 880]} /><meshStandardMaterial color="#45484d" roughness={0.95} /></mesh>
+      ))}
+      {L.crossings.map((zc) => <Perlintasan key={zc} zc={zc} frame={frame} />)}
+      {L.cars.map((c) => {
+        const z = (((frame * c.v * 0.32 + c.i * 137) % 840) + 840) % 840 - 420;
+        return <group key={c.i} position={[c.p[0], 0.02, z]} rotation={[0, c.ry, 0]}>{c.i % 3 ? <PROPS.mobil frame={frame} /> : <PROPS.motor frame={frame} />}</group>;
+      })}
+    </>
+  );
+};

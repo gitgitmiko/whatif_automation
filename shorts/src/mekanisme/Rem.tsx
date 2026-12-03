@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import {Many, V3, rand, smooth} from '../kit3d/core';
 import {SoftCaptions} from '../scene3d';
 import {PROPS} from '../kit3d/props';
-import {Environment, G, Naskah, Path, Rail, Sky, TOP, Train, Trees, bedShape, captionLines, makeTextures, off} from './dunia';
+import {Environment, G, Naskah, Path, Pemandangan, Rail, Sky, TOP, Train, Trees, bedShape, captionLines, makeTextures, off} from './dunia';
 
 // Mechanism 3, the air brake: how a train of hundreds of tons stops from speed. Beats (one script line each, motion on
 // its key word): 1 the train races at a stalled obstacle; 2 the brake order runs along the train in the air pipe (it
@@ -201,6 +201,7 @@ const Scene: React.FC<{frame: number; t: number; tl: TL; rintangan?: string}> = 
         <>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} receiveShadow><planeGeometry args={[1600, 1600]} /><meshStandardMaterial map={tex.grass} roughness={1} /></mesh>
           <Trees layout={trees} />
+          <Pemandangan frame={frame} seed={1} />
           {beds.map((g, i) => (
             <mesh key={i} geometry={g} rotation={[-Math.PI / 2, 0, 0]} position={[0, i ? -0.02 : 0.1, 0]} receiveShadow>
               <meshStandardMaterial map={tex.ballast} bumpMap={tex.ballast} bumpScale={2.5} roughness={1} />

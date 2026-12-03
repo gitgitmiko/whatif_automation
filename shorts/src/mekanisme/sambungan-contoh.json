@@ -1,0 +1,277 @@
+{
+ "voice": "",
+ "length": 22.92,
+ "lines": [
+  {
+   "text": "Kereta mulai mengerem, dan gerbong di belakang terus meluncur merapat ke depan.",
+   "at": 0.0,
+   "kunci": 2.97,
+   "words": [
+    {
+     "w": "Kereta",
+     "s": 0.0
+    },
+    {
+     "w": "mulai",
+     "s": 0.33
+    },
+    {
+     "w": "mengerem,",
+     "s": 0.66
+    },
+    {
+     "w": "dan",
+     "s": 0.99
+    },
+    {
+     "w": "gerbong",
+     "s": 1.32
+    },
+    {
+     "w": "di",
+     "s": 1.65
+    },
+    {
+     "w": "belakang",
+     "s": 1.98
+    },
+    {
+     "w": "terus",
+     "s": 2.31
+    },
+    {
+     "w": "meluncur",
+     "s": 2.64
+    },
+    {
+     "w": "merapat",
+     "s": 2.97
+    },
+    {
+     "w": "ke",
+     "s": 3.3
+    },
+    {
+     "w": "depan.",
+     "s": 3.63
+    }
+   ]
+  },
+  {
+   "text": "Yang menahan dorongan itu dua bantalan besi besar di ujung setiap gerbong.",
+   "at": 4.41,
+   "kunci": 6.06,
+   "words": [
+    {
+     "w": "Yang",
+     "s": 4.41
+    },
+    {
+     "w": "menahan",
+     "s": 4.74
+    },
+    {
+     "w": "dorongan",
+     "s": 5.07
+    },
+    {
+     "w": "itu",
+     "s": 5.4
+    },
+    {
+     "w": "dua",
+     "s": 5.73
+    },
+    {
+     "w": "bantalan",
+     "s": 6.06
+    },
+    {
+     "w": "besi",
+     "s": 6.39
+    },
+    {
+     "w": "besar",
+     "s": 6.72
+    },
+    {
+     "w": "di",
+     "s": 7.05
+    },
+    {
+     "w": "ujung",
+     "s": 7.38
+    },
+    {
+     "w": "setiap",
+     "s": 7.71
+    },
+    {
+     "w": "gerbong.",
+     "s": 8.04
+    }
+   ]
+  },
+  {
+   "text": "Di tengahnya, satu kait kopling menghubungkan semua gerbong seperti sebuah rantai.",
+   "at": 8.82,
+   "kunci": 9.81,
+   "words": [
+    {
+     "w": "Di",
+     "s": 8.82
+    },
+    {
+     "w": "tengahnya,",
+     "s": 9.15
+    },
+    {
+     "w": "satu",
+     "s": 9.48
+    },
+    {
+     "w": "kait",
+     "s": 9.81
+    },
+    {
+     "w": "kopling",
+     "s": 10.14
+    },
+    {
+     "w": "menghubungkan",
+     "s": 10.47
+    },
+    {
+     "w": "semua",
+     "s": 10.8
+    },
+    {
+     "w": "gerbong",
+     "s": 11.13
+    },
+    {
+     "w": "seperti",
+     "s": 11.46
+    },
+    {
+     "w": "sebuah",
+     "s": 11.79
+    },
+    {
+     "w": "rantai.",
+     "s": 12.12
+    }
+   ]
+  },
+  {
+   "text": "Saat kereta mulai jalan, kait itu meregang sedikit demi sedikit dari depan ke belakang.",
+   "at": 12.9,
+   "kunci": 14.88,
+   "words": [
+    {
+     "w": "Saat",
+     "s": 12.9
+    },
+    {
+     "w": "kereta",
+     "s": 13.23
+    },
+    {
+     "w": "mulai",
+     "s": 13.56
+    },
+    {
+     "w": "jalan,",
+     "s": 13.89
+    },
+    {
+     "w": "kait",
+     "s": 14.22
+    },
+    {
+     "w": "itu",
+     "s": 14.55
+    },
+    {
+     "w": "meregang",
+     "s": 14.88
+    },
+    {
+     "w": "sedikit",
+     "s": 15.21
+    },
+    {
+     "w": "demi",
+     "s": 15.54
+    },
+    {
+     "w": "sedikit",
+     "s": 15.87
+    },
+    {
+     "w": "dari",
+     "s": 16.2
+    },
+    {
+     "w": "depan",
+     "s": 16.53
+    },
+    {
+     "w": "ke",
+     "s": 16.86
+    },
+    {
+     "w": "belakang.",
+     "s": 17.19
+    }
+   ]
+  },
+  {
+   "text": "Setiap sambungan menyerap kejutannya sendiri, sehingga seluruh rangkaian bergerak halus.",
+   "at": 17.97,
+   "kunci": 20.94,
+   "words": [
+    {
+     "w": "Setiap",
+     "s": 17.97
+    },
+    {
+     "w": "sambungan",
+     "s": 18.3
+    },
+    {
+     "w": "menyerap",
+     "s": 18.63
+    },
+    {
+     "w": "kejutannya",
+     "s": 18.96
+    },
+    {
+     "w": "sendiri,",
+     "s": 19.29
+    },
+    {
+     "w": "sehingga",
+     "s": 19.62
+    },
+    {
+     "w": "seluruh",
+     "s": 19.95
+    },
+    {
+     "w": "rangkaian",
+     "s": 20.28
+    },
+    {
+     "w": "bergerak",
+     "s": 20.61
+    },
+    {
+     "w": "halus.",
+     "s": 20.94
+    }
+   ]
+  }
+ ]
+}

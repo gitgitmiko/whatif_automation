@@ -1,0 +1,289 @@
+{
+ "voice": "",
+ "length": 23.91,
+ "lines": [
+  {
+   "text": "Kereta ini melaju kencang tanpa bahan bakar, karena tenaganya datang dari kawat di atasnya.",
+   "at": 0.0,
+   "kunci": 3.63,
+   "words": [
+    {
+     "w": "Kereta",
+     "s": 0.0
+    },
+    {
+     "w": "ini",
+     "s": 0.33
+    },
+    {
+     "w": "melaju",
+     "s": 0.66
+    },
+    {
+     "w": "kencang",
+     "s": 0.99
+    },
+    {
+     "w": "tanpa",
+     "s": 1.32
+    },
+    {
+     "w": "bahan",
+     "s": 1.65
+    },
+    {
+     "w": "bakar,",
+     "s": 1.98
+    },
+    {
+     "w": "karena",
+     "s": 2.31
+    },
+    {
+     "w": "tenaganya",
+     "s": 2.64
+    },
+    {
+     "w": "datang",
+     "s": 2.97
+    },
+    {
+     "w": "dari",
+     "s": 3.3
+    },
+    {
+     "w": "kawat",
+     "s": 3.63
+    },
+    {
+     "w": "di",
+     "s": 3.96
+    },
+    {
+     "w": "atasnya.",
+     "s": 4.29
+    }
+   ]
+  },
+  {
+   "text": "Di atas atapnya, pantograf menekan kawat kontak dengan tekanan yang selalu stabil.",
+   "at": 5.07,
+   "kunci": 6.06,
+   "words": [
+    {
+     "w": "Di",
+     "s": 5.07
+    },
+    {
+     "w": "atas",
+     "s": 5.4
+    },
+    {
+     "w": "atapnya,",
+     "s": 5.73
+    },
+    {
+     "w": "pantograf",
+     "s": 6.06
+    },
+    {
+     "w": "menekan",
+     "s": 6.39
+    },
+    {
+     "w": "kawat",
+     "s": 6.72
+    },
+    {
+     "w": "kontak",
+     "s": 7.05
+    },
+    {
+     "w": "dengan",
+     "s": 7.38
+    },
+    {
+     "w": "tekanan",
+     "s": 7.71
+    },
+    {
+     "w": "yang",
+     "s": 8.04
+    },
+    {
+     "w": "selalu",
+     "s": 8.37
+    },
+    {
+     "w": "stabil.",
+     "s": 8.7
+    }
+   ]
+  },
+  {
+   "text": "Listrik bertegangan tinggi itu mengalir turun dari kawat ke motor di bawah lantai kereta.",
+   "at": 9.48,
+   "kunci": 10.8,
+   "words": [
+    {
+     "w": "Listrik",
+     "s": 9.48
+    },
+    {
+     "w": "bertegangan",
+     "s": 9.81
+    },
+    {
+     "w": "tinggi",
+     "s": 10.14
+    },
+    {
+     "w": "itu",
+     "s": 10.47
+    },
+    {
+     "w": "mengalir",
+     "s": 10.8
+    },
+    {
+     "w": "turun",
+     "s": 11.13
+    },
+    {
+     "w": "dari",
+     "s": 11.46
+    },
+    {
+     "w": "kawat",
+     "s": 11.79
+    },
+    {
+     "w": "ke",
+     "s": 12.12
+    },
+    {
+     "w": "motor",
+     "s": 12.45
+    },
+    {
+     "w": "di",
+     "s": 12.78
+    },
+    {
+     "w": "bawah",
+     "s": 13.11
+    },
+    {
+     "w": "lantai",
+     "s": 13.44
+    },
+    {
+     "w": "kereta.",
+     "s": 13.77
+    }
+   ]
+  },
+  {
+   "text": "Motor listrik inilah yang memutar roda kereta dengan tenaga besar.",
+   "at": 14.55,
+   "kunci": 15.87,
+   "words": [
+    {
+     "w": "Motor",
+     "s": 14.55
+    },
+    {
+     "w": "listrik",
+     "s": 14.88
+    },
+    {
+     "w": "inilah",
+     "s": 15.21
+    },
+    {
+     "w": "yang",
+     "s": 15.54
+    },
+    {
+     "w": "memutar",
+     "s": 15.87
+    },
+    {
+     "w": "roda",
+     "s": 16.2
+    },
+    {
+     "w": "kereta",
+     "s": 16.53
+    },
+    {
+     "w": "dengan",
+     "s": 16.86
+    },
+    {
+     "w": "tenaga",
+     "s": 17.19
+    },
+    {
+     "w": "besar.",
+     "s": 17.52
+    }
+   ]
+  },
+  {
+   "text": "Saat mengerem, motor berbalik jadi generator dan listriknya dikirim kembali ke kawat.",
+   "at": 18.3,
+   "kunci": 20.94,
+   "words": [
+    {
+     "w": "Saat",
+     "s": 18.3
+    },
+    {
+     "w": "mengerem,",
+     "s": 18.63
+    },
+    {
+     "w": "motor",
+     "s": 18.96
+    },
+    {
+     "w": "berbalik",
+     "s": 19.29
+    },
+    {
+     "w": "jadi",
+     "s": 19.62
+    },
+    {
+     "w": "generator",
+     "s": 19.95
+    },
+    {
+     "w": "dan",
+     "s": 20.28
+    },
+    {
+     "w": "listriknya",
+     "s": 20.61
+    },
+    {
+     "w": "dikirim",
+     "s": 20.94
+    },
+    {
+     "w": "kembali",
+     "s": 21.27
+    },
+    {
+     "w": "ke",
+     "s": 21.6
+    },
+    {
+     "w": "kawat.",
+     "s": 21.93
+    }
+   ]
+  }
+ ]
+}
