@@ -21,7 +21,7 @@ const STAGE: V3 = [3000, 0, 0];
 const ramp = (t: number, a: number, d: number) => smooth(Math.min(Math.max((t - a) / d, 0), 1));
 const timeline = (n: Naskah) => {
   const at = (i: number) => n.lines[i].at, key = (i: number) => n.lines[i].kunci ?? n.lines[i].at + 0.6;
-  return {at, length: n.length, nose: (t: number) => -32 + 2 * t + 0.42 * t * t,   // a heavy train gathering speed
+  return {at, length: n.length, seed: n.seed ?? 0, nose: (t: number) => -32 + 2 * t + 0.42 * t * t,   // a heavy train gathering speed
     gen: (t: number) => ramp(t, key(1) - 0.1, 0.7),     // the diesel spins the generator
     motor: (t: number) => ramp(t, key(2) - 0.1, 0.8),   // the traction motor turns the wheels
     panas: (t: number) => ramp(t, key(3) - 0.1, 0.9),   // braking: the resistor grids glow hot
@@ -157,7 +157,7 @@ const Scene: React.FC<{frame: number; t: number; tl: TL}> = ({frame, t, tl}) => 
         <>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} receiveShadow><planeGeometry args={[1600, 1600]} /><meshStandardMaterial map={tex.grass} roughness={1} /></mesh>
           <Trees layout={trees} views={views} />
-          <Pemandangan frame={frame} seed={5} views={views} />
+          <Pemandangan frame={frame} seed={5 + tl.seed} views={views} />
           {beds.map((g, i) => (
             <mesh key={i} geometry={g} rotation={[-Math.PI / 2, 0, 0]} position={[0, i ? -0.02 : 0.1, 0]} receiveShadow>
               <meshStandardMaterial map={tex.ballast} bumpMap={tex.ballast} bumpScale={2.5} roughness={1} />

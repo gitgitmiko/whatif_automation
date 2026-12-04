@@ -1,10 +1,11 @@
 """The "how it works" format: one railway mechanism a video, a hand-built Remotion 3D composition per mechanism, the
 script written by AI to the mechanism's beats. python3 shorts/mekanisme.py <run id>
 
-Each mechanism in MEKANISME is used once (data/mekanisme.jsonl), so the format only runs while a new one is waiting;
-otherwise this exits with NONE_LEFT and the server makes the slot in the old format. Flow: pick -> Opus writes five
-lines (one per beat, each with the word its motion lands on) -> Opus checks -> Gemini take (produce.voice_gemini) ->
-the composition renders with the take's timings -> loudness -> script.json for the server's mark_rendered.
+Each mechanism is a reusable set: every run takes the set used longest ago (never the one just used), Opus pitches
+five ideas the set can show, scores each for likely views and writes the best one, avoiding that set's earlier titles
+(data/mekanisme.jsonl). Flow: pick -> Opus pitches and writes five lines (one per beat, each with the word its
+motion lands on) -> Opus checks -> Gemini take (produce.voice_gemini) -> the composition renders with the take's
+timings and a per-run scenery seed -> loudness -> frame check -> thumbnail -> script.json for mark_rendered.
 """
 import datetime as dt, json, re, shutil, subprocess, sys, time
 from pathlib import Path
@@ -18,7 +19,7 @@ from tts import alnum  # noqa: E402
 from common import RUNS, load, log, save  # noqa: E402
 
 USED = ROOT / "data" / "mekanisme.jsonl"
-NONE_LEFT = 3  # exit code: every built mechanism has had its video
+NONE_LEFT = 3  # exit code: no set to use (none built)
 
 # One entry per built composition. beats: what each of the five lines must say, in order; the composition moves on
 # each line's key word (kunci). rintangan: obstacles the composition can stall on the line in the hook.
@@ -185,8 +186,12 @@ Aturan lain:
 - Jangan mengulang judul yang sudah pernah dibuat.
 {YT_POLICY}
 
+Pilih ide dulu: set animasi ini sudah pernah dipakai (lihat "judul_set_ini_sebelumnya"), jadi cari SUDUT BARU yang tetap bisa diperagakan beat yang sama (skenario, pertanyaan, angka, atau jenis kereta lain), bukan mengulang. Tulis 5 kandidat, beri skor potensi views 1-10 (hook aksi+taruhan di 1,5 detik, rasa penasaran, relevan untuk penonton Indonesia, belum pernah dibuat), lalu tulis naskah untuk kandidat dengan skor tertinggi.
+"thumb": 2-4 kata huruf besar untuk thumbnail, inti rasa penasarannya (mis. "TANPA SETIR?!").
+
 Balas HANYA JSON:
-{"rintangan":"...","yt_title":"...","description":"...","tags":["8-12 tag"],
+{"kandidat":[{"ide":"...","skor":8,"alasan":"..."}, ...5],
+ "rintangan":"...","yt_title":"...","thumb":"...","description":"...","tags":["8-12 tag"],
  "lines":[{"text":"...","kunci":"...","emosi":"..."}, ...5]}"""
 
 CHECK = """Kamu editor Shorts kereta. Kamu menerima naskah format "cara kerja" (5 kalimat, satu per beat) beserta beat, fakta dan aturan. Periksa dan PERBAIKI langsung:
@@ -197,12 +202,18 @@ CHECK = """Kamu editor Shorts kereta. Kamu menerima naskah format "cara kerja" (
 Balas HANYA JSON: {"issues":["apa yang kamu ubah"],"script":{...naskah lengkap dengan skema yang sama...}}"""
 
 
-def used():
-    return {json.loads(l)["mekanisme"] for l in USED.read_text().splitlines() if l.strip()} if USED.exists() else set()
+def history():
+    return [json.loads(l) for l in USED.read_text().splitlines() if l.strip()] if USED.exists() else []
 
 
 def next_mechanism():
-    return next((k for k in MEKANISME if k not in used()), None)
+    """The set used longest ago (a never-used set first), never the one used last."""
+    last = {}
+    for i, h in enumerate(history()):
+        last[h["mekanisme"]] = i
+    order = sorted(MEKANISME, key=lambda k: last.get(k, -1))
+    recent = history()[-1]["mekanisme"] if history() else None
+    return next((k for k in order if k != recent), order[0] if order else None)
 
 
 def words(text):
@@ -236,9 +247,12 @@ def check_script(s, m):
 
 def write(key, m):
     brief = {"mekanisme": m["topik"], "beat": m["beats"], "fakta": m["fakta"], "rintangan_pilihan": m["rintangan"],
-             "judul_yang_sudah_pernah_dibuat": produce.previous_titles()}
+             "judul_yang_sudah_pernah_dibuat": produce.previous_titles(),
+             "judul_set_ini_sebelumnya": [h["title"] for h in history() if h["mekanisme"] == key]}
     system = RULES.replace("{YT_POLICY}", produce.YT_POLICY)
     draft = produce.opus(system, json.dumps(brief, ensure_ascii=False))
+    for k in sorted(draft.get("kandidat", []), key=lambda k: -float(k.get("skor") or 0)):
+        log(f"ide {k.get('skor')}: {k.get('ide')}")
     checked = produce.opus(CHECK, json.dumps({"naskah": draft, **brief, "aturan": system}, ensure_ascii=False))
     for i in checked.get("issues", []):
         log("fixed:", i)
@@ -249,6 +263,14 @@ def write(key, m):
         log("script rejected:", e)
         again = produce.opus(CHECK, json.dumps({"naskah": s, **brief, "aturan": system, "masalah": str(e)}, ensure_ascii=False))
         return check_script(again.get("script") or s, m)
+
+
+def thumbnail(d, text):
+    """The hook's frame (1.2 s in) with 2-4 words in big type (composition Thumb): thumbnail.jpg for the upload."""
+    pub = d / "public"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1.2", "-i", str(d / "final.mp4"), "-frames:v", "1", str(pub / "thumb-frame.jpg")], check=True)
+    subprocess.run(["npx", "remotion", "still", "Thumb", str(d / "thumbnail.jpg"), f"--props={json.dumps({'src': 'thumb-frame.jpg', 'text': text})}",
+                    f"--public-dir={pub}", "--jpeg-quality=88", "--log=error"], cwd=HERE, check=True, timeout=600)
 
 
 def key_time(line, kunci):
@@ -280,7 +302,8 @@ def main(rid):
                 "words": [{"w": w["w"], "s": round((sc["from"] + w["s"]) / fps, 3)} for w in sc["words"]]}
         line["kunci"] = key_time(line, x["kunci"])
         lines.append(line)
-    naskah = {"voice": "voice.mp3", "length": p["frames"] / fps, "rintangan": s["rintangan"], "lines": lines}
+    seed = sum(map(ord, rid)) % 997  # a different countryside each run
+    naskah = {"voice": "voice.mp3", "length": p["frames"] / fps, "rintangan": s["rintangan"], "seed": seed, "lines": lines}
     save(d / "naskah.json", naskah)
     for f in ("Anton-Regular.ttf", "Montserrat.ttf"):
         shutil.copy(HERE / "public" / f, pub)
@@ -306,6 +329,7 @@ def main(rid):
     bad = produce.frame_check(d / "final.mp4", [{"from": round(x["at"] * 30), "frames": e - round(x["at"] * 30)} for x, e in zip(lines, ends)])
     if bad:
         raise RuntimeError("render looks empty: " + "; ".join(bad))
+    thumbnail(d, s.get("thumb") or s["yt_title"])
     save(d / "script.json", {
         "title": s["yt_title"], "yt_title": s["yt_title"], "description": s["description"], "tags": s.get("tags", []),
         "sources": m["sumber"], "scenes": [{"text": x["text"]} for x in s["lines"]], "style": "mekanisme", "mekanisme": key})

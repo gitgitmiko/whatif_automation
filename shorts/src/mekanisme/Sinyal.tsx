@@ -29,7 +29,7 @@ const timeline = (n: Naskah) => {
     : t >= STOP ? S_STOP
     : t >= BRAKE ? S_STOP - V0 * (STOP - t) ** 2 / (2 * span)
     : S_STOP - V0 * span / 2 - V0 * (BRAKE - t);
-  return {at, length: n.length, nose,
+  return {at, length: n.length, seed: n.seed ?? 0, nose,
     blok: (t: number) => ramp(t, key(1) - 0.1, 0.7),   // the block boundaries draw themselves along the line
     detek: (t: number) => ramp(t, key(2) - 0.1, 0.8),  // the block lights up under the train: it is detected
     merah: (t: number) => ramp(t, key(3) - 0.1, 0.5),  // the red lamp behind it burns hard
@@ -160,7 +160,7 @@ const Scene: React.FC<{frame: number; t: number; tl: TL}> = ({frame, t, tl}) => 
         <>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} receiveShadow><planeGeometry args={[1600, 1600]} /><meshStandardMaterial map={tex.grass} roughness={1} /></mesh>
           <Trees layout={trees} views={views} />
-          <Pemandangan frame={frame} seed={4} views={views} />
+          <Pemandangan frame={frame} seed={4 + tl.seed} views={views} />
           {beds.map((g, i) => (
             <mesh key={i} geometry={g} rotation={[-Math.PI / 2, 0, 0]} position={[0, i ? -0.02 : 0.1, 0]} receiveShadow>
               <meshStandardMaterial map={tex.ballast} bumpMap={tex.ballast} bumpScale={2.5} roughness={1} />

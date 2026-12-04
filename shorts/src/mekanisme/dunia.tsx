@@ -231,7 +231,7 @@ export const Train: React.FC<{path: Path; front: number; frame: number; xray?: b
 // ------------------------------------------------------------------ the script, as props
 // shorts/mekanisme.py writes it from the Gemini take: one line per beat, each with its start and the moment its key
 // word is spoken (kunci, seconds), when that beat's motion happens; rintangan: an obstacle, for mechanisms that have one.
-export type Naskah = {voice: string; length: number; rintangan?: string;
+export type Naskah = {voice: string; length: number; rintangan?: string; seed?: number;  // seed: the run's countryside
   lines: {text: string; at: number; kunci?: number; words: {w: string; s: number}[]}[]};
 
 // captions line by line (a group never spans two lines), gone half a second after the line's last word
