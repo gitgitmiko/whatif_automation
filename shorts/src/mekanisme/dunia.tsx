@@ -104,6 +104,28 @@ export const Rail: React.FC<{path: Path; dense?: (s: number) => boolean; o: (s: 
     );
   };
 
+// ------------------------------------------------------------------ keeping every shot's view clear
+// A shot's sight line runs from its camera to what it looks at. Scenery standing in front of the subject, inside the
+// lens's cone and taller than the line at that point, would block the picture (a tree filling the screen), so it goes.
+// Anything behind the subject, behind the camera or under a drone's line stays.
+export type View = {cam: V3; at: V3};
+export const viewsOf = (look: (t: number) => View & {stage?: boolean}, length: number): View[] =>
+  Array.from({length: Math.ceil(length * 4) + 1}, (_, i) => look(i / 4))
+    .filter((v) => !v.stage && Math.abs(v.cam[0]) < 1500)
+    .map((v) => ({cam: v.cam, at: v.at}));
+export const clearOf = <T extends {p: V3; s?: V3 | number}>(items: T[], views: View[] = []) => items.filter((it) => {
+  const size = typeof it.s === 'number' ? [it.s, it.s, it.s] : it.s ?? [3, 6, 3];
+  return views.every(({cam: c, at: a}) => {
+    const dx = a[0] - c[0], dz = a[2] - c[2], L = Math.hypot(dx, dz);
+    if (L < 1) return true;
+    const qx = it.p[0] - c[0], qz = it.p[2] - c[2], proj = (qx * dx + qz * dz) / L;
+    if (proj <= -size[0] || proj > L + 4) return true;
+    const lineY = c[1] + (a[1] - c[1]) * Math.max(proj, 0) / L, top = it.p[1] + size[1];
+    if (lineY > top + 1) return true;
+    return Math.abs(qx * dz - qz * dx) / L > 1.5 + Math.max(proj, 0) * 0.24 + size[0];
+  });
+});
+
 // ------------------------------------------------------------------ ballast bed
 export const bedShape = (path: Path, s1: number, s2: number, w: number) => {
   const sh = new THREE.Shape(), ss: number[] = [];
@@ -129,7 +151,8 @@ export const Sky: React.FC = () => {
 };
 
 // trees as a few overlapping crowns in three greens on a trunk, so the tree line is not one repeated blob
-export const Trees: React.FC<{layout: {p: V3; s: V3}[]}> = ({layout: t}) => {
+export const Trees: React.FC<{layout: {p: V3; s: V3}[]; views?: View[]}> = ({layout, views}) => {
+  const t = useMemo(() => clearOf(layout, views), [layout, views]);
   const crowns = useMemo(() => [0, 1, 2].map((k) => t.filter((_, i) => i % 3 === k).flatMap((x, i) => [0, 1, 2].map((j) => ({
     p: [x.p[0] + (rand(i * 7 + j) - 0.5) * x.s[0] * 1.2, x.p[1] + (j - 1) * x.s[1] * 0.35 + rand(i + j * 5) * 0.8, x.p[2] + (rand(i * 3 + j + 9) - 0.5) * x.s[0] * 1.2] as V3,
     s: x.s.map((v) => v * (0.6 + rand(i + j * 11) * 0.35)) as V3, ry: rand(i + j) * 6})))), [t]);
@@ -232,13 +255,13 @@ const scenery = (seed: number) => {
     cars: {p: V3; ry: number; v: number; i: number}[] = [], crossings: number[] = [];
   for (let i = 0; i < 22; i++) {
     const side = i % 2 ? 1 : -1, x = side * (200 + r(i) * 260), z = -520 + r(i + 40) * 940, h = 70 + r(i + 80) * 80;
-    mountains.push({p: [x, h * 0.32, z], s: [h * 1.7, h, h * 1.7], ry: r(i + 120) * 3, c: r(i + 160) > 0.5 ? '#6f8698' : '#8299a8'});
+    mountains.push({p: [x, h * 0.32, z], s: [h * 1.7, h, h * 1.7], ry: r(i + 120) * 3, c: r(i + 160) > 0.5 ? '#7d93a3' : '#91a6b4'});
   }
   for (let i = 0; i < 12; i++) clouds.push({p: [-300 + r(i + 200) * 600, 95 + r(i + 210) * 55, -560 + r(i + 220) * 980], s: [26 + r(i + 230) * 26, 8, 15 + r(i + 240) * 12]});
-  const FIELD = ['#a3bd4e', '#b9cf56', '#8fb43f', '#cdd45e'];
+  const FIELD = ['#5f7f34', '#6b8a38', '#55772f', '#768f3e'];  // a shade off the grass: patches, not panels
   for (let i = 0; i < 12; i++) {
     const side = i % 2 ? 1 : -1;
-    fields.push({p: [side * (20 + r(i + 300) * 52), 0.03, -320 + r(i + 310) * 620], s: [22 + r(i + 320) * 28, 1, 18 + r(i + 330) * 26], c: FIELD[i % 4]});
+    fields.push({p: [side * (20 + r(i + 300) * 52), 0.0, -320 + r(i + 310) * 620], s: [22 + r(i + 320) * 28, 1, 18 + r(i + 330) * 26], c: FIELD[i % 4]});
   }
   for (let i = 0; i < 3; i++) huts.push({p: [(i % 2 ? 1 : -1) * (24 + r(i + 350) * 30), 0, -180 + r(i + 360) * 380], ry: r(i + 370) * 3});
   for (let i = 0; i < 110; i++) {
@@ -290,17 +313,21 @@ const Perlintasan: React.FC<{zc: number; frame: number}> = ({zc, frame}) => (
   </group>
 );
 
-export const Pemandangan: React.FC<{frame: number; seed?: number}> = ({frame, seed = 0}) => {
-  const L = useMemo(() => scenery(seed), [seed]);
+export const Pemandangan: React.FC<{frame: number; seed?: number; views?: View[]}> = ({frame, seed = 0, views}) => {
+  const L = useMemo(() => {
+    const l = scenery(seed);
+    return {...l, fields: clearOf(l.fields, views), forest: clearOf(l.forest, views), huts: clearOf(l.huts, views),
+      palms: clearOf(l.palms, views), buildings: clearOf(l.buildings, views)};
+  }, [seed, views]);
   const groups = <T extends {c: string}>(items: T[]) => [...new Set(items.map((x) => x.c))].map((c) => ({c, items: items.filter((x) => x.c === c)}));
   return (
     <>
       {groups(L.mountains).map(({c, items}) => (
-        <Many key={c} at={items}><coneGeometry args={[1, 1, 7]} /><meshStandardMaterial color={c} roughness={1} flatShading /></Many>
+        <Many key={c} at={items}><coneGeometry args={[1, 1, 28, 4]} /><meshStandardMaterial color={c} roughness={1} /></Many>
       ))}
       <Many at={L.clouds}><sphereGeometry args={[1, 10, 8]} /><meshStandardMaterial color="#fdfefe" roughness={1} emissive="#dfe9f2" emissiveIntensity={0.35} /></Many>
       {groups(L.fields).map(({c, items}) => (
-        <Many key={c} at={items}><boxGeometry args={[1, 0.06, 1]} /><meshStandardMaterial color={c} roughness={1} /></Many>
+        <Many key={c} at={items}><boxGeometry args={[1, 0.005, 1]} /><meshStandardMaterial color={c} roughness={1} /></Many>
       ))}
       <Many at={L.forest} shadow><icosahedronGeometry args={[1, 2]} /><meshStandardMaterial color="#33582a" roughness={0.95} flatShading /></Many>
       {L.huts.map((h, i) => <Gubuk key={i} ry={h.ry} />)}

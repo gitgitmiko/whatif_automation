@@ -301,6 +301,11 @@ def main(rid):
     length = produce.duration(d / "final.mp4")
     if abs(length - naskah["length"]) > 1:
         raise RuntimeError(f"render is {length:.1f} s, the take {naskah['length']:.1f} s")
+    # one frame from the middle of each line: dark or flat ones fail the run (the slot falls back); contact.jpg stays
+    ends = [round(x["at"] * 30) for x in lines[1:]] + [round(naskah["length"] * 30)]
+    bad = produce.frame_check(d / "final.mp4", [{"from": round(x["at"] * 30), "frames": e - round(x["at"] * 30)} for x, e in zip(lines, ends)])
+    if bad:
+        raise RuntimeError("render looks empty: " + "; ".join(bad))
     save(d / "script.json", {
         "title": s["yt_title"], "yt_title": s["yt_title"], "description": s["description"], "tags": s.get("tags", []),
         "sources": m["sumber"], "scenes": [{"text": x["text"]} for x in s["lines"]], "style": "mekanisme", "mekanisme": key})

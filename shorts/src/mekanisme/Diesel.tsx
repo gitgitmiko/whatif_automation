@@ -5,7 +5,7 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Many, V3, rand, smooth} from '../kit3d/core';
 import {SoftCaptions} from '../scene3d';
-import {Environment, G, Naskah, Path, Pemandangan, Rail, Sky, Train, Trees, bedShape, captionLines, makeTextures} from './dunia';
+import {Environment, G, Naskah, Path, Pemandangan, Rail, Sky, Train, Trees, bedShape, captionLines, makeTextures, viewsOf} from './dunia';
 
 // Mechanism 7, the diesel-electric locomotive: how a diesel pulls thousands of tons without ever touching its wheels.
 // Beats (motion on each line's key word): 1 the locomotive starts a heavy train although the engine is not linked to
@@ -136,6 +136,7 @@ const Scene: React.FC<{frame: number; t: number; tl: TL}> = ({frame, t, tl}) => 
   const beds = useMemo(() => [bedShape(path, S0, S1, G / 2 + 1.0), bedShape(path, S0, S1, G / 2 + 2.0)], []);
   const sleepers = useMemo(sleeperLayout, []), trees = useMemo(treeLayout, []);
   const shot = shotAt(tl, t);
+  const views = useMemo(() => viewsOf((u) => shotAt(tl, u), tl.length), [tl]);
   const {camera} = useThree();
   const cam = camera as THREE.PerspectiveCamera;
   cam.position.set(...shot.cam);
@@ -155,8 +156,8 @@ const Scene: React.FC<{frame: number; t: number; tl: TL}> = ({frame, t, tl}) => 
       {shot.stage ? <Stage t={t} tl={tl} /> : (
         <>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} receiveShadow><planeGeometry args={[1600, 1600]} /><meshStandardMaterial map={tex.grass} roughness={1} /></mesh>
-          <Trees layout={trees} />
-          <Pemandangan frame={frame} seed={5} />
+          <Trees layout={trees} views={views} />
+          <Pemandangan frame={frame} seed={5} views={views} />
           {beds.map((g, i) => (
             <mesh key={i} geometry={g} rotation={[-Math.PI / 2, 0, 0]} position={[0, i ? -0.02 : 0.1, 0]} receiveShadow>
               <meshStandardMaterial map={tex.ballast} bumpMap={tex.ballast} bumpScale={2.5} roughness={1} />

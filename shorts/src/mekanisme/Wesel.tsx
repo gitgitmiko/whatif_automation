@@ -4,7 +4,7 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Many, V3, rand, smooth} from '../kit3d/core';
-import {Environment, G, Naskah, P, Path, Rail as RailOn, Sky, TOP, Train, Trees, bedShape as bedOn, captionLines, makeTextures, off} from './dunia';
+import {Environment, G, Naskah, P, Path, Rail as RailOn, Sky, TOP, Train, Trees, bedShape as bedOn, captionLines, makeTextures, off, viewsOf} from './dunia';
 import {PersonReal} from '../kit3d/personReal';
 import {PROPS} from '../kit3d/props';
 import {SoftCaptions} from '../scene3d';
@@ -169,6 +169,7 @@ const Scene: React.FC<{frame: number; t: number; tl: TL; rintangan?: string}> = 
   const lay = useMemo(sleeperLayout, []);
   const trees = useMemo(treeLayout, []);
   const shot = shotAt(tl, t);
+  const views = useMemo(() => viewsOf((u) => shotAt(tl, u), tl.length), [tl]);
   const {camera} = useThree();
   const cam = camera as THREE.PerspectiveCamera;
   cam.up.set(...(shot.up ?? [0, 1, 0]));
@@ -194,7 +195,7 @@ const Scene: React.FC<{frame: number; t: number; tl: TL; rintangan?: string}> = 
         shadow-mapSize={[4096, 4096]} shadow-camera-left={-S} shadow-camera-right={S} shadow-camera-top={S} shadow-camera-bottom={-S}
         shadow-camera-far={200} shadow-bias={-0.0002} shadow-normalBias={0.02} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} receiveShadow><planeGeometry args={[1200, 1200]} /><meshStandardMaterial map={tex.grass} roughness={1} /></mesh>
-      <Trees layout={trees} />
+      <Trees layout={trees} views={views} />
       {beds.map((g, i) => (
         <mesh key={i} geometry={g} rotation={[-Math.PI / 2, 0, 0]} position={[0, i < 2 ? 0.1 + i * 0.004 : -0.02 + i * 0.002, 0]} receiveShadow>
           <meshStandardMaterial map={tex.ballast} bumpMap={tex.ballast} bumpScale={2.5} roughness={1} />
