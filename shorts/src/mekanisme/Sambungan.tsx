@@ -32,49 +32,77 @@ const timeline = (n: Naskah) => {
 };
 type TL = ReturnType<typeof timeline>;
 
-// --------------------------------------------- the explainer: two car ends, buffers, one coupler knuckle
-const Stage: React.FC<{t: number; tl: TL}> = ({t, tl}) => {
-  const remuk = tl.remuk(t), kait = tl.kait(t), regang = tl.regang(t), halus = tl.halus(t);
-  const G2 = 0.95 - 0.25 * remuk + 0.35 * regang;   // the gap between the two end faces: closes on the buffers, then stretches
-  const pump = Math.sin(t * 2.2) * 0.012 * (1 - halus);  // the joints' slack settling down to nothing
+// --------------------------------------------- the explainer: two car ends, sprung buffers, one knuckle coupler
+// Two KRL car ends face each other along z. Each end has two side buffers (housing, plunger, pad, a coil spring that
+// squeezes and glows orange) and a knuckle coupler head in the middle; the knuckle swings shut and locks (blue).
+const BUF_Y = 1.05, CPL_Y = 0.92;
+const Spring: React.FC<{len: number; glow: number}> = ({len, glow}) => (
+  <>
+    {Array.from({length: 7}, (_, k) => (
+      <mesh key={k} position={[0, 0, (k + 0.5) * len / 7]}><torusGeometry args={[0.13, 0.022, 6, 18]} />
+        <meshStandardMaterial color={glow > 0.4 ? '#ffb15a' : '#9aa1a8'} emissive="#ff8a1e" emissiveIntensity={glow * 1.8} metalness={0.7} roughness={0.3} /></mesh>
+    ))}
+  </>
+);
+// one car end, its face at local z = 0, the body running to -z
+const CarEnd: React.FC<{squeeze: number; knuckle: number; lock: number; open?: boolean}> = ({squeeze, knuckle, lock, open}) => {
+  const plunger = 0.24 - 0.13 * squeeze;              // how far the buffer pad stands out from its housing
   return (
-    <group position={STAGE}>
-      <mesh><sphereGeometry args={[30, 32, 16]} /><meshBasicMaterial color="#0f1d2b" side={THREE.BackSide} fog={false} /></mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.17, 0]} receiveShadow><circleGeometry args={[8, 48]} /><meshStandardMaterial color="#16293b" roughness={0.9} /></mesh>
-      <gridHelper args={[16, 32, '#24435f', '#1c3449']} position={[0, -0.165, 0]} />
-      {[-G / 2, G / 2].map((x) => (
-        <group key={x} position={[x, 0, 0]}>
-          <mesh position={[0, -0.02, 0]} receiveShadow><boxGeometry args={[0.07, 0.04, 7]} /><meshStandardMaterial color="#c9ccd2" metalness={0.8} roughness={0.25} /></mesh>
-          <mesh position={[0, -0.09, 0]}><boxGeometry args={[0.03, 0.1, 7]} /><meshStandardMaterial color="#6e5242" metalness={0.4} roughness={0.7} /></mesh>
+    <group>
+      {/* body: white with the red band, the end door with its rubber gangway, an end window */}
+      <mesh position={[0, 2.75, -3.1]} castShadow><boxGeometry args={[2.9, 3.1, 6]} /><meshStandardMaterial color="#eef0f1" roughness={0.45} metalness={0.15} /></mesh>
+      <mesh position={[0, 2.05, -3.1]}><boxGeometry args={[2.92, 0.3, 6.02]} /><meshStandardMaterial color="#d4202a" roughness={0.5} /></mesh>
+      <mesh position={[0, 2.75, -0.08]}><boxGeometry args={[1.0, 2.3, 0.08]} /><meshStandardMaterial color="#3a3f46" roughness={0.6} /></mesh>
+      <mesh position={[0, 3.25, -0.03]}><boxGeometry args={[0.7, 0.8, 0.04]} /><meshStandardMaterial color="#1b2633" roughness={0.15} metalness={0.4} /></mesh>
+      {[-0.95, 0.95].map((x) => <mesh key={x} position={[x, 3.3, -0.06]}><boxGeometry args={[0.55, 0.65, 0.04]} /><meshStandardMaterial color="#1b2633" roughness={0.15} metalness={0.4} /></mesh>)}
+      {/* underframe and headstock beam */}
+      <mesh position={[0, 1.05, -0.2]} castShadow><boxGeometry args={[2.6, 0.38, 0.4]} /><meshStandardMaterial color="#2c3034" metalness={0.5} roughness={0.5} /></mesh>
+      <mesh position={[0, 1.15, -3.1]}><boxGeometry args={[2.3, 0.3, 5.6]} /><meshStandardMaterial color="#2c3034" metalness={0.5} roughness={0.5} /></mesh>
+      {/* two sprung buffers */}
+      {[-0.875, 0.875].map((x) => (
+        <group key={x} position={[x, BUF_Y, 0]}>
+          <mesh position={[0, 0, 0.12]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.17, 0.17, 0.24, 20, 1, true]} /><meshStandardMaterial color="#454b52" metalness={0.6} roughness={0.4} transparent opacity={0.55} side={THREE.DoubleSide} /></mesh>
+          <Spring len={0.22 + plunger * 0.5} glow={squeeze} />
+          <mesh position={[0, 0, 0.12 + plunger / 2]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.08, 0.08, 0.24 + plunger, 14]} /><meshStandardMaterial color="#8d939a" metalness={0.8} roughness={0.25} /></mesh>
+          <mesh position={[0, 0, 0.26 + plunger]} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.22, 0.22, 0.05, 28]} /><meshStandardMaterial color="#6b7078" metalness={0.8} roughness={0.25} emissive="#ff8a1e" emissiveIntensity={squeeze * 0.6} /></mesh>
         </group>
       ))}
-      {/* the left-hand car end: body, buffers and the draw bar with its knuckle */}
-      <group position={[0, 0, -G2 / 2 + pump]}>
-        <mesh position={[0, 1.45, -1.45]} castShadow><boxGeometry args={[2.6, 2.1, 2.8]} /><meshStandardMaterial color="#6a727a" metalness={0.5} roughness={0.5} /></mesh>
-        <mesh position={[0, 1.45, 0]}><boxGeometry args={[2.62, 2.12, 0.12]} /><meshStandardMaterial color="#5d6168" metalness={0.5} roughness={0.5} /></mesh>
-        {[-0.85, 0.85].map((x) => (
-          <mesh key={x} position={[x, 1.15, 0.26 + 0.12 * remuk]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.23, 0.23, 0.55, 20]} />
-            <meshStandardMaterial color="#454b52" metalness={0.7} roughness={0.35} /></mesh>
-        ))}
-        <mesh position={[0, 0.85, 0.42]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.09, 0.09, 0.85, 12]} />
-          <meshStandardMaterial color="#6b7078" metalness={0.6} roughness={0.35} emissive="#2fd2ff" emissiveIntensity={kait * 1.6} /></mesh>
-        <group position={[0, 0.85, 0.72 - 0.16 * kait]} rotation={[0, (1 - kait) * 0.5, 0]}>
-          <mesh position={[0, 0, 0.14]} castShadow><boxGeometry args={[0.24, 0.38, 0.52]} /><meshStandardMaterial color="#575d64" metalness={0.7} roughness={0.35} emissive="#2fd2ff" emissiveIntensity={kait * 1.2} /></mesh>
+      {/* the knuckle coupler: shank, head and the knuckle jaw that swings shut */}
+      <group position={[0, CPL_Y, 0]}>
+        <mesh position={[0, 0, 0.25]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.07, 0.07, 0.5, 12]} /><meshStandardMaterial color="#565c63" metalness={0.7} roughness={0.35} /></mesh>
+        <mesh position={[0, 0, 0.56]} castShadow><boxGeometry args={[0.34, 0.3, 0.22]} /><meshStandardMaterial color="#4a5057" metalness={0.7} roughness={0.35} emissive="#2fd2ff" emissiveIntensity={lock * 1.2} /></mesh>
+        <group position={[0.14, 0, 0.66]} rotation={[0, open ? 1.0 * (1 - knuckle) : 0, 0]}>
+          <mesh position={[-0.05, 0, 0.1]} castShadow><boxGeometry args={[0.1, 0.28, 0.2]} /><meshStandardMaterial color="#4a5057" metalness={0.7} roughness={0.35} emissive="#2fd2ff" emissiveIntensity={lock * 1.6} /></mesh>
+          <mesh position={[-0.13, 0, 0.18]}><boxGeometry args={[0.16, 0.28, 0.06]} /><meshStandardMaterial color="#4a5057" metalness={0.7} roughness={0.35} emissive="#2fd2ff" emissiveIntensity={lock * 1.6} /></mesh>
         </group>
       </group>
-      {/* the right-hand end that rolls up against it */}
-      <group position={[0, 0, G2 / 2 - pump]}>
-        <mesh position={[0, 1.45, 1.45]} castShadow><boxGeometry args={[2.6, 2.1, 2.8]} /><meshStandardMaterial color="#5c636a" metalness={0.5} roughness={0.5} /></mesh>
-        <mesh position={[0, 1.45, 0]}><boxGeometry args={[2.62, 2.12, 0.12]} /><meshStandardMaterial color="#5d6168" metalness={0.5} roughness={0.5} /></mesh>
-        {[-0.85, 0.85].map((x) => (
-          <mesh key={x} position={[x, 1.15, -0.08]}><boxGeometry args={[0.5, 0.5, 0.12]} /><meshStandardMaterial color="#3f444a" metalness={0.7} roughness={0.4} /></mesh>
-        ))}
-        <mesh position={[0, 0.85, -0.08]}><boxGeometry args={[0.42, 0.42, 0.12]} /><meshStandardMaterial color="#3f444a" metalness={0.7} roughness={0.4} /></mesh>
-      </group>
-      {/* the brake hose arching between the ends: one joint carries air and signals too */}
-      <mesh position={[0.55, 1.02, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.42, 0.055, 8, 16, Math.PI]} /><meshStandardMaterial color="#2b2f34" roughness={0.8} /></mesh>
-      <pointLight position={[0, 2.2, 2]} intensity={5} distance={9} color="#fff4e6" />
-      <pointLight position={[-2, 1.2, -2]} intensity={6} distance={8} color="#7fb6ff" />
+    </group>
+  );
+};
+
+const Stage: React.FC<{t: number; tl: TL}> = ({t, tl}) => {
+  const remuk = tl.remuk(t), kait = tl.kait(t), regang = tl.regang(t), halus = tl.halus(t);
+  const pump = Math.sin(t * 2.2) * 0.012 * (1 - halus);   // the joints' slack settling down to nothing
+  // the gap between the two headstocks: buffers apart, then pressed together (springs squeezed), then the chain stretched
+  const gap = 1.22 - 0.36 * remuk + 0.3 * regang;
+  const squeeze = Math.min(Math.max((1.04 - gap) / 0.18, 0), 1);
+  return (
+    <group position={STAGE}>
+      <mesh><sphereGeometry args={[40, 32, 16]} /><meshBasicMaterial color="#0f1d2b" side={THREE.BackSide} fog={false} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.17, 0]} receiveShadow><circleGeometry args={[12, 48]} /><meshStandardMaterial color="#16293b" roughness={0.9} /></mesh>
+      <gridHelper args={[24, 48, '#24435f', '#1c3449']} position={[0, -0.165, 0]} />
+      {[-G / 2, G / 2].map((x) => (
+        <group key={x} position={[x, 0, 0]}>
+          <mesh position={[0, -0.02, 0]} receiveShadow><boxGeometry args={[0.07, 0.04, 16]} /><meshStandardMaterial color="#c9ccd2" metalness={0.8} roughness={0.25} /></mesh>
+          <mesh position={[0, -0.09, 0]}><boxGeometry args={[0.03, 0.1, 16]} /><meshStandardMaterial color="#6e5242" metalness={0.4} roughness={0.7} /></mesh>
+        </group>
+      ))}
+      <group position={[0, 0, -gap / 2 + pump]}><CarEnd squeeze={squeeze} knuckle={kait} lock={kait} open /></group>
+      <group position={[0, 0, gap / 2 - pump]} rotation={[0, Math.PI, 0]}><CarEnd squeeze={squeeze} knuckle={1} lock={kait} /></group>
+      {/* the brake hose arching across: one joint carries the air too */}
+      <mesh position={[0.55, 0.78, 0]} rotation={[Math.PI / 2, 0, Math.PI / 2]}><torusGeometry args={[gap / 2 + 0.05, 0.04, 8, 18, Math.PI]} /><meshStandardMaterial color="#1f2226" roughness={0.8} /></mesh>
+      <pointLight position={[3, 3, 2]} intensity={20} distance={14} color="#fff4e6" />
+      <pointLight position={[-3, 1.2, -1]} intensity={8} distance={10} color="#7fb6ff" />
     </group>
   );
 };
@@ -116,9 +144,9 @@ const shotsOf = (tl: TL): {from: number; look: (u: number, t: number) => Shot}[]
     // the hook: low beside the line, the train rolling in and thundering past the camera
     {from: 0, look: (u) => ({cam: [-6.2, 1.35 + 0.25 * u, -15], at: [0, 2.1, 52 - 14 * u], fov: 40, shadow: 60})},
     // the stage: the coupling in profile — the buffers squeeze as the car ends close up
-    {from: tl.at(1) - 0.1, look: (u) => ({cam: st([7.0 - 0.4 * u, 2.35, 0]), at: st([0, 1.15, 0]), fov: 40, shadow: 6, stage: true})},
-    // the stage, looking down into the gap: the coupler knuckle locks the two ends together
-    {from: tl.at(2) - 0.1, look: (u) => ({cam: st([0, 5.3 - 0.35 * u, 0.85]), at: st([0, 0.85, 0.1]), fov: 46, shadow: 6, stage: true})},
+    {from: tl.at(1) - 0.1, look: (u) => ({cam: st([5.4 - 0.4 * u, 1.75, 0.4]), at: st([0, 1.15, 0]), fov: 40, shadow: 8, stage: true})},
+    // the stage, from above the gap between the two ends: the coupler knuckle swings shut and locks
+    {from: tl.at(2) - 0.1, look: (u) => ({cam: st([0.75 - 0.15 * u, 2.5 - 0.2 * u, 0]), at: st([0, 0.92, 0]), fov: 50, shadow: 8, stage: true})},
     // across the line: the joints stretch from the front as the train moves off
     {from: tl.at(3) - 0.1, look: (_u, t) => ({cam: [-24, 5.5, -tl.nose(t) + 6], at: [0, 2.2, -tl.nose(t) + 60], fov: 46, shadow: 90, chain: true})},
     // the end: the whole train glides away, every joint settled

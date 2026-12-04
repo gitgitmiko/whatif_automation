@@ -4,7 +4,7 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Many, V3, rand, smooth} from '../kit3d/core';
-import {Environment, G, Naskah, P, Path, Rail as RailOn, Sky, TOP, Train, Trees, bedShape as bedOn, captionLines, makeTextures, off, viewsOf} from './dunia';
+import {Environment, G, Naskah, P, Path, Rail as RailOn, Pemandangan, Sky, TOP, Train, Trees, bedShape as bedOn, captionLines, makeTextures, off, viewsOf} from './dunia';
 import {PersonReal} from '../kit3d/personReal';
 import {PROPS} from '../kit3d/props';
 import {SoftCaptions} from '../scene3d';
@@ -51,7 +51,7 @@ const timeline = (n: Naskah) => {
   const at = (i: number) => n.lines[i].at, key = (i: number) => n.lines[i].kunci ?? n.lines[i].at + 0.6;
   const LEVER_AT = key(1) - 0.4, BLADES_AT = key(2) - 0.15, BLADES_FOR = 1.6;
   const AT_TOE = key(3) - 0.45;                        // the front wheels reach the blades as the flange's word is said
-  return {at, LEVER_AT, BLADES_AT, BLADES_FOR, length: n.length,
+  return {at, LEVER_AT, BLADES_AT, BLADES_FOR, length: n.length, seed: n.seed ?? 0,
     lever: (t: number) => ramp(t, LEVER_AT, 1.4),
     setting: (t: number) => ramp(t, BLADES_AT, BLADES_FOR),   // 0 straight, 1 branch
     moving: (t: number) => t > BLADES_AT && t < BLADES_AT + BLADES_FOR,
@@ -196,6 +196,7 @@ const Scene: React.FC<{frame: number; t: number; tl: TL; rintangan?: string}> = 
         shadow-camera-far={200} shadow-bias={-0.0002} shadow-normalBias={0.02} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} receiveShadow><planeGeometry args={[1200, 1200]} /><meshStandardMaterial map={tex.grass} roughness={1} /></mesh>
       <Trees layout={trees} views={views} />
+      <Pemandangan frame={frame} seed={6 + tl.seed} views={views} />
       {beds.map((g, i) => (
         <mesh key={i} geometry={g} rotation={[-Math.PI / 2, 0, 0]} position={[0, i < 2 ? 0.1 + i * 0.004 : -0.02 + i * 0.002, 0]} receiveShadow>
           <meshStandardMaterial map={tex.ballast} bumpMap={tex.ballast} bumpScale={2.5} roughness={1} />

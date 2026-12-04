@@ -104,6 +104,17 @@ export const Rail: React.FC<{path: Path; dense?: (s: number) => boolean; o: (s: 
     );
   };
 
+// a rod between two points
+export const Rod: React.FC<{a: V3; b: V3; r: number; c: string; glow?: number}> = ({a, b, r, c, glow = 0}) => {
+  const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), len = d.length();
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+  return (
+    <mesh position={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]} quaternion={q} castShadow>
+      <cylinderGeometry args={[r, r, len, 10]} />
+      <meshStandardMaterial color={glow > 0.5 ? '#9be9ff' : c} emissive="#2fd2ff" emissiveIntensity={glow * 2.2} metalness={0.55} roughness={0.35} />
+    </mesh>
+  );
+};
 // ------------------------------------------------------------------ keeping every shot's view clear
 // A shot's sight line runs from its camera to what it looks at. Scenery standing in front of the subject, inside the
 // lens's cone and taller than the line at that point, would block the picture (a tree filling the screen), so it goes.
@@ -199,8 +210,8 @@ export const Bogie: React.FC<{p: P; spin: number}> = ({p, spin}) => (
   </group>
 );
 
-export const Train: React.FC<{path: Path; front: number; frame: number; xray?: boolean}> = ({path, front, frame, xray}) => {
-  const units = [{L: TRAIN.loco!.len, lead: true}, ...Array.from({length: TRAIN.cars}, () => ({L: TRAIN.carL, lead: false}))];
+export const Train: React.FC<{path: Path; front: number; frame: number; xray?: boolean; cars?: number}> = ({path, front, frame, xray, cars = TRAIN.cars}) => {
+  const units = [{L: TRAIN.loco!.len, lead: true}, ...Array.from({length: cars}, () => ({L: TRAIN.carL, lead: false}))];
   let s = front;
   return (
     <>
@@ -250,7 +261,7 @@ export const captionLines = (naskah: Naskah) => naskah.lines.map((l, i) => {
 const scenery = (seed: number) => {
   const r = (i: number) => rand(i * 31 + seed * 7919 + 17);
   const mountains: {p: V3; s: V3; ry: number; c: string}[] = [], clouds: {p: V3; s: V3}[] = [],
-    fields: {p: V3; s: V3; c: string}[] = [], forest: {p: V3; s: V3}[] = [], huts: {p: V3; ry: number}[] = [],
+    fields: {p: V3; s: V3; c: string}[] = [], forest: {p: V3; s: V3}[] = [], huts: {p: V3; ry: number; s: V3; c: string}[] = [],
     palms: {p: V3; s: number; ry: number}[] = [], buildings: {p: V3; s: V3; c: string}[] = [],
     cars: {p: V3; ry: number; v: number; i: number}[] = [], crossings: number[] = [];
   for (let i = 0; i < 22; i++) {
@@ -263,7 +274,24 @@ const scenery = (seed: number) => {
     const side = i % 2 ? 1 : -1;
     fields.push({p: [side * (20 + r(i + 300) * 52), 0.0, -320 + r(i + 310) * 620], s: [22 + r(i + 320) * 28, 1, 18 + r(i + 330) * 26], c: FIELD[i % 4]});
   }
-  for (let i = 0; i < 3; i++) huts.push({p: [(i % 2 ? 1 : -1) * (24 + r(i + 350) * 30), 0, -180 + r(i + 360) * 380], ry: r(i + 370) * 3});
+  // kampung houses in small clusters beside the fields
+  const WALL = ['#e9dcc3', '#d9e4d0', '#f0e0c8', '#cfdbe6', '#ead7d7'];
+  for (let c = 0; c < 5; c++) {
+    const side = c % 2 ? 1 : -1, cx = side * (26 + r(c + 340) * 34), cz = -260 + r(c + 345) * 520;
+    for (let k = 0; k < 3 + Math.floor(r(c + 348) * 3); k++)
+      huts.push({p: [cx + (r(c * 9 + k) - 0.5) * 22, 0, cz + (r(c * 7 + k + 3) - 0.5) * 26], ry: r(c * 5 + k) * 0.6 - 0.3 + (side > 0 ? Math.PI / 2 : -Math.PI / 2),
+        s: [4.6, 3.2, 4.6], c: WALL[(c + k) % WALL.length]});
+  }
+  // a telegraph line along the track, kilometre posts, low bushes on the embankment, cows grazing, birds overhead
+  const poles: {p: V3; s: V3}[] = [], posts: {p: V3; s: V3}[] = [], bushes: {p: V3; s: V3}[] = [], cows: {p: V3; ry: number; s: V3}[] = [], birds: {p: V3; i: number}[] = [];
+  for (let z = -420; z <= 420; z += 45) poles.push({p: [-6.8, 3.75, z], s: [0.4, 7.5, 0.4]});
+  for (let z = -400; z <= 400; z += 100) posts.push({p: [3.4, 0.55, z], s: [0.3, 1.1, 0.3]});
+  for (let i = 0; i < 90; i++) {
+    const side = r(i + 800) > 0.5 ? 1 : -1, h = 0.5 + r(i + 810) * 0.8;
+    bushes.push({p: [side * (5 + r(i + 820) * 6), h * 0.45, -330 + r(i + 830) * 660], s: [h * 0.9, h * 0.6, h * 0.9]});
+  }
+  for (let i = 0; i < 7; i++) cows.push({p: [(i % 2 ? 1 : -1) * (18 + r(i + 850) * 30), 0, -200 + r(i + 860) * 400], ry: r(i + 870) * 6, s: [1.5, 1.6, 1.5]});
+  for (let i = 0; i < 9; i++) birds.push({p: [-40 + r(i + 880) * 12 + i * 2.2, 34 + r(i + 890) * 6 - Math.abs(i - 4) * 1.4, -60 + Math.abs(i - 4) * 2.5], i});
   for (let i = 0; i < 110; i++) {
     const x = (r(i + 400) > 0.5 ? 1 : -1) * (16 + r(i + 410) * 44), z = -320 + r(i + 420) * 620, h = 5 + r(i + 430) * 11;
     if (Math.abs(x) < 22 && z > -170 && z < 80) continue;
@@ -277,7 +305,7 @@ const scenery = (seed: number) => {
   }
   crossings.push(-255 + Math.round(r(700) * 30), 115 + Math.round(r(701) * 40), 255 + Math.round(r(702) * 30));
   for (let i = 0; i < 6; i++) cars.push({p: [i % 2 ? 34.8 : -34.8, 0, 0], ry: i % 2 ? Math.PI / 2 : -Math.PI / 2, v: (i % 2 ? -1 : 1) * (0.7 + r(i + 600) * 0.5), i});
-  return {mountains, clouds, fields, forest, huts, palms, buildings, cars, crossings};
+  return {mountains, clouds, fields, forest, huts, palms, buildings, cars, crossings, poles, posts, bushes, cows, birds};
 };
 
 const Palma: React.FC<{s: number}> = ({s}) => (
@@ -290,6 +318,27 @@ const Palma: React.FC<{s: number}> = ({s}) => (
     ))}
   </group>
 );
+
+// a kampung house: pastel walls on a plinth, a clay-tile hip roof, a door and two windows
+const Rumah: React.FC<{ry: number; c: string}> = ({ry, c}) => (
+  <group rotation={[0, ry, 0]}>
+    <mesh position={[0, 0.15, 0]} receiveShadow><boxGeometry args={[5, 0.3, 4.6]} /><meshStandardMaterial color="#9a9286" roughness={1} /></mesh>
+    <mesh position={[0, 1.6, 0]} castShadow receiveShadow><boxGeometry args={[4.4, 2.6, 4]} /><meshStandardMaterial color={c} roughness={0.95} /></mesh>
+    <mesh position={[0, 3.55, 0]} rotation={[0, Math.PI / 4, 0]} scale={[1, 1, 1]} castShadow><coneGeometry args={[3.7, 1.7, 4]} /><meshStandardMaterial color="#a04a2c" roughness={0.85} flatShading /></mesh>
+    <mesh position={[0, 1.2, 2.01]}><boxGeometry args={[0.9, 1.8, 0.04]} /><meshStandardMaterial color="#5b3a24" roughness={0.8} /></mesh>
+    {[-1.35, 1.35].map((x) => <mesh key={x} position={[x, 1.85, 2.01]}><boxGeometry args={[0.8, 0.7, 0.04]} /><meshStandardMaterial color="#2c3c4a" roughness={0.2} metalness={0.3} /></mesh>)}
+  </group>
+);
+
+// a bird in a flock: two wings beating
+const Burung: React.FC<{frame: number; i: number}> = ({frame, i}) => {
+  const a = Math.sin(frame * 0.45 + i * 1.3) * 0.6;
+  return (
+    <group>
+      {[1, -1].map((sd) => <mesh key={sd} position={[sd * 0.45, 0, 0]} rotation={[0, 0, sd * a]}><boxGeometry args={[0.9, 0.04, 0.32]} /><meshStandardMaterial color="#2a2a2e" roughness={1} /></mesh>)}
+    </group>
+  );
+};
 
 const Gubuk: React.FC<{ry: number}> = ({ry}) => (
   <group rotation={[0, ry, 0]}>
@@ -313,11 +362,28 @@ const Perlintasan: React.FC<{zc: number; frame: number}> = ({zc, frame}) => (
   </group>
 );
 
+// sawah: rows of young rice over standing water, tiled over each field
+const sawahTex = () => {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#6f8f6a'; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 8) {
+    g.fillStyle = 'rgba(70,120,40,0.85)'; g.fillRect(0, y, 256, 4);
+    for (let x = 0; x < 256; x += 6) { g.fillStyle = `rgba(${90 + rand(x + y) * 40},${150 + rand(x * y) * 50},60,0.9)`; g.fillRect(x, y, 3, 4); }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+};
+
 export const Pemandangan: React.FC<{frame: number; seed?: number; views?: View[]}> = ({frame, seed = 0, views}) => {
+  const sawah = useMemo(sawahTex, []);
   const L = useMemo(() => {
     const l = scenery(seed);
     return {...l, fields: clearOf(l.fields, views), forest: clearOf(l.forest, views), huts: clearOf(l.huts, views),
-      palms: clearOf(l.palms, views), buildings: clearOf(l.buildings, views)};
+      palms: clearOf(l.palms, views), buildings: clearOf(l.buildings, views), poles: clearOf(l.poles, views),
+      posts: clearOf(l.posts, views), bushes: clearOf(l.bushes, views), cows: clearOf(l.cows, views)};
   }, [seed, views]);
   const groups = <T extends {c: string}>(items: T[]) => [...new Set(items.map((x) => x.c))].map((c) => ({c, items: items.filter((x) => x.c === c)}));
   return (
@@ -326,11 +392,22 @@ export const Pemandangan: React.FC<{frame: number; seed?: number; views?: View[]
         <Many key={c} at={items}><coneGeometry args={[1, 1, 28, 4]} /><meshStandardMaterial color={c} roughness={1} /></Many>
       ))}
       <Many at={L.clouds}><sphereGeometry args={[1, 10, 8]} /><meshStandardMaterial color="#fdfefe" roughness={1} emissive="#dfe9f2" emissiveIntensity={0.35} /></Many>
-      {groups(L.fields).map(({c, items}) => (
-        <Many key={c} at={items}><boxGeometry args={[1, 0.005, 1]} /><meshStandardMaterial color={c} roughness={1} /></Many>
-      ))}
+      <Many at={L.fields}><boxGeometry args={[1, 0.005, 1]} /><meshStandardMaterial map={sawah} color="#a9c48e" roughness={0.8} /></Many>
       <Many at={L.forest} shadow><icosahedronGeometry args={[1, 2]} /><meshStandardMaterial color="#33582a" roughness={0.95} flatShading /></Many>
-      {L.huts.map((h, i) => <Gubuk key={i} ry={h.ry} />)}
+      {L.huts.map((h, i) => <group key={i} position={h.p}><Rumah ry={h.ry} c={h.c} /></group>)}
+      <Many at={L.poles} shadow><cylinderGeometry args={[0.12, 0.16, 1, 8]} /><meshStandardMaterial color="#6b5a46" roughness={1} /></Many>
+      {L.poles.slice(1).map((q, i) => {
+        const a = L.poles[i];
+        if (Math.abs(q.p[2] - a.p[2]) > 50) return null;  // a gap where a pole was cleared from a shot: no wire across it
+        return [-0.5, 0, 0.5].map((dx) => (
+          <mesh key={`${i}${dx}`} position={[a.p[0] + dx, 7.0, (a.p[2] + q.p[2]) / 2]}><boxGeometry args={[0.025, 0.025, Math.abs(q.p[2] - a.p[2])]} /><meshStandardMaterial color="#2b2b2b" /></mesh>
+        ));
+      })}
+      {L.poles.map((q, i) => <mesh key={`x${i}`} position={[q.p[0], 7.2, q.p[2]]}><boxGeometry args={[1.4, 0.1, 0.1]} /><meshStandardMaterial color="#6b5a46" roughness={1} /></mesh>)}
+      <Many at={L.posts}><boxGeometry args={[1, 1, 1]} /><meshStandardMaterial color="#f2f2ee" roughness={0.7} /></Many>
+      <Many at={L.bushes} shadow><icosahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#3f6a2c" roughness={1} flatShading /></Many>
+      {L.cows.map((c, i) => <group key={`c${i}`} position={c.p} rotation={[0, c.ry + Math.sin(frame * 0.02 + i) * 0.15, 0]}><PROPS.sapi frame={frame} /></group>)}
+      {L.birds.map((b) => <group key={`b${b.i}`} position={[b.p[0] + frame * 0.22, b.p[1] + Math.sin(frame * 0.05 + b.i) * 0.4, b.p[2] - frame * 0.1]}><Burung frame={frame} i={b.i} /></group>)}
       {L.palms.map((p, i) => <group key={i} position={p.p} rotation={[0, p.ry, 0]}><Palma s={p.s / 8} /></group>)}
       {groups(L.buildings).map(({c, items}) => (
         <Many key={c} at={items}><boxGeometry args={[1, 1, 1]} /><meshStandardMaterial color={c} roughness={0.85} /></Many>

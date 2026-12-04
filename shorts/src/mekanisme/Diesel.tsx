@@ -5,7 +5,7 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Many, V3, rand, smooth} from '../kit3d/core';
 import {SoftCaptions} from '../scene3d';
-import {Environment, G, Naskah, Path, Pemandangan, Rail, Sky, Train, Trees, bedShape, captionLines, makeTextures, viewsOf} from './dunia';
+import {Environment, G, Naskah, Path, Pemandangan, Rail, Rod, Sky, Train, Trees, bedShape, captionLines, makeTextures, viewsOf} from './dunia';
 
 // Mechanism 7, the diesel-electric locomotive: how a diesel pulls thousands of tons without ever touching its wheels.
 // Beats (motion on each line's key word): 1 the locomotive starts a heavy train although the engine is not linked to
@@ -24,70 +24,90 @@ const timeline = (n: Naskah) => {
   return {at, length: n.length, seed: n.seed ?? 0, nose: (t: number) => -32 + 2 * t + 0.42 * t * t,   // a heavy train gathering speed
     gen: (t: number) => ramp(t, key(1) - 0.1, 0.7),     // the diesel spins the generator
     motor: (t: number) => ramp(t, key(2) - 0.1, 0.8),   // the traction motor turns the wheels
-    panas: (t: number) => ramp(t, key(3) - 0.1, 0.9),   // braking: the resistor grids glow hot
+    panas: (t: number) => ramp(t, Math.min(key(3), at(3) + 1.2) - 0.1, 0.9),   // braking: the grids glow early in the line
     tarik: (t: number) => ramp(t, key(4) - 0.1, 0.8)};  // full power again: the train really pulls
 };
 type TL = ReturnType<typeof timeline>;
 
-// --------------------------------- the explainer: diesel engine, generator, cables, one traction motor
+// --------------------------------- the explainer: a cut-away diesel-electric locomotive (half size)
+// Inside a glass shell: the V engine with its flywheel and exhaust, the generator it spins, the electrical cabinet,
+// the cables down to two three-axle bogies with a traction motor on every axle, the radiator fan, and the dynamic
+// brake's resistor grid on the roof. The loco runs along x; light runs along the cables as the current flows.
+const LOCO = 0.5;
+const AXLES = [-7.4, -5.5, -3.6, 3.6, 5.5, 7.4];
 const Stage: React.FC<{t: number; tl: TL}> = ({t, tl}) => {
   const gen = tl.gen(t), motor = tl.motor(t), panas = tl.panas(t), tarik = tl.tarik(t);
-  const spin = t * (2 + 16 * gen + 6 * tarik);                       // the engine's flywheel
-  const roll = t * (0.6 + 9 * motor) * (1 - 0.45 * panas) + tarik * t * 4;  // the axle, slowed by the braking heat
+  const spin = t * (2 + 16 * gen + 6 * tarik);
+  const roll = t * (0.6 + 9 * motor) * (1 - 0.45 * panas) + tarik * t * 4;
+  const route: [V3, V3][] = [[[3.4, 2.4, 0], [4.6, 2.6, 0]], [[4.6, 2.6, 0], [4.6, 1.25, 0]], [[4.6, 1.25, 0], [5.5, 1.0, 0]], [[4.6, 1.25, 0], [-5.5, 1.0, 0]]];
+  const lit = (k: number) => Math.min(Math.max(motor * route.length - k, 0), 1);
   return (
     <group position={STAGE}>
-      <mesh><sphereGeometry args={[30, 32, 16]} /><meshBasicMaterial color="#0f1d2b" side={THREE.BackSide} fog={false} /></mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.17, 0]} receiveShadow><circleGeometry args={[9, 48]} /><meshStandardMaterial color="#16293b" roughness={0.9} /></mesh>
-      <gridHelper args={[18, 36, '#24435f', '#1c3449']} position={[0, -0.165, 0]} />
-      {/* the diesel engine with its flywheel */}
-      <mesh position={[-2.3, 1.6, 0]} castShadow><boxGeometry args={[1.7, 1.35, 1.25]} /><meshStandardMaterial color="#5d6168" metalness={0.55} roughness={0.45} /></mesh>
-      <mesh position={[-2.3, 1.6, 0.66]}><boxGeometry args={[1.35, 0.85, 0.1]} /><meshStandardMaterial color="#2b2f34" roughness={0.8} /></mesh>
-      <group position={[-1.28, 1.6, 0]} rotation={[spin, 0, 0]}>
-        <mesh rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.58, 0.58, 0.2, 28]} /><meshStandardMaterial color="#8a9096" metalness={0.7} roughness={0.3} /></mesh>
-        <mesh position={[0, 0.3, 0.14]}><boxGeometry args={[0.2, 0.42, 0.004]} /><meshStandardMaterial color="#f4f4f0" emissive="#ffffff" emissiveIntensity={0.25} /></mesh>
-      </group>
-      <mesh position={[-0.62, 1.6, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.1, 0.1, 1.1, 12]} /><meshStandardMaterial color="#6b7078" metalness={0.6} roughness={0.35} /></mesh>
-      {/* the generator: diesel turns it, it makes the current */}
-      <group position={[0, 1.6, 0]} rotation={[spin * 0.6, 0, 0]}>
-        <mesh rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.52, 0.52, 1.15, 24]} />
-          <meshStandardMaterial color="#2f6da8" metalness={0.55} roughness={0.4} emissive="#2fd2ff" emissiveIntensity={gen * 0.7} /></mesh>
-      </group>
-      {/* the cable run: the current's path down to the axle motor */}
-      <mesh position={[0.95, 1.95, 0]} rotation={[0, 0, Math.PI / 2]}><boxGeometry args={[0.13, 0.13, 1.2]} />
-        <meshStandardMaterial color={gen > 0 ? '#2fd2ff' : '#5d6168'} emissive="#2fd2ff" emissiveIntensity={motor * 2.2} /></mesh>
-      <mesh position={[1.55, 1.5, 0]}><boxGeometry args={[0.13, 1.15, 0.13]} />
-        <meshStandardMaterial color={gen > 0 ? '#2fd2ff' : '#5d6168'} emissive="#2fd2ff" emissiveIntensity={motor * 2.2} /></mesh>
-      {/* the traction motor on the axle, and the two wheels it turns */}
-      <mesh position={[1.55, 0.72, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.44, 0.44, 0.95, 20]} />
-        <meshStandardMaterial color="#2f6da8" metalness={0.55} roughness={0.4} emissive="#2fd2ff" emissiveIntensity={motor * 1.5} /></mesh>
-      <mesh position={[1.55, 0.72, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.08, 0.08, 2.4, 12]} /><meshStandardMaterial color="#6b7078" metalness={0.6} roughness={0.35} /></mesh>
-      <group position={[1.55, 0.72, 1.12]} rotation={[roll, 0, 0]}>
-        <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.72, 0.72, 0.15, 28]} /><meshStandardMaterial color="#9ca2a9" metalness={0.75} roughness={0.32} /></mesh>
-        <mesh position={[0, 0.37, 0.11]}><boxGeometry args={[0.12, 0.5, 0.004]} /><meshStandardMaterial color="#f4f4f0" emissive="#ffffff" emissiveIntensity={0.25} /></mesh>
-      </group>
-      <group position={[1.55, 0.72, -1.12]} rotation={[roll, 0, 0]}>
-        <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.72, 0.72, 0.15, 28]} /><meshStandardMaterial color="#9ca2a9" metalness={0.75} roughness={0.32} /></mesh>
-        <mesh position={[0, 0.37, -0.11]}><boxGeometry args={[0.12, 0.5, 0.004]} /><meshStandardMaterial color="#f4f4f0" emissive="#ffffff" emissiveIntensity={0.25} /></mesh>
-      </group>
-      {[-1.12, 1.12].map((z) => (
-        <mesh key={z} position={[1.55, -0.13, z]}><boxGeometry args={[0.07, 0.04, 4.5]} /><meshStandardMaterial color="#c9ccd2" metalness={0.8} roughness={0.25} /></mesh>
-      ))}
-      {/* the resistor grid that burns the braking energy off as heat */}
-      <group position={[0.2, 2.75, -1.15]}>
-        <mesh><boxGeometry args={[1.15, 0.75, 0.5]} />
-          <meshStandardMaterial color="#575d64" metalness={0.6} roughness={0.45} emissive="#ff5a1e" emissiveIntensity={panas * 1.6} /></mesh>
-        {[0.32, 0.16, 0, -0.16, -0.32].map((x) => (
-          <mesh key={x} position={[x, 0, 0.28]}><boxGeometry args={[0.06, 0.62, 0.04]} /><meshStandardMaterial color="#3f444a" metalness={0.6} roughness={0.5} emissive="#ff8a3c" emissiveIntensity={panas * 2} /></mesh>
+      <mesh><sphereGeometry args={[40, 32, 16]} /><meshBasicMaterial color="#0f1d2b" side={THREE.BackSide} fog={false} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} receiveShadow><circleGeometry args={[12, 48]} /><meshStandardMaterial color="#16293b" roughness={0.9} /></mesh>
+      <gridHelper args={[24, 48, '#24435f', '#1c3449']} position={[0, 0, 0]} />
+      <group scale={LOCO}>
+        {[-0.75, 0.75].map((z) => <mesh key={z} position={[0, 0.07, z]}><boxGeometry args={[22, 0.14, 0.08]} /><meshStandardMaterial color="#c9ccd2" metalness={0.8} roughness={0.25} /></mesh>)}
+        {/* underframe, fuel tank */}
+        <mesh position={[0, 1.4, 0]} castShadow><boxGeometry args={[18, 0.45, 2.8]} /><meshStandardMaterial color="#2a2c30" metalness={0.5} roughness={0.5} /></mesh>
+        <mesh position={[0, 0.95, 0]}><boxGeometry args={[5, 0.6, 2.2]} /><meshStandardMaterial color="#3a3d42" metalness={0.4} roughness={0.6} /></mesh>
+        {/* bogies: frames, wheels, a traction motor on every axle */}
+        {AXLES.map((x) => (
+          <group key={x} position={[x, 0.66, 0]}>
+            <group rotation={[0, 0, -roll]}>
+              {[-0.75, 0.75].map((z) => (
+                <group key={z} position={[0, 0, z]}>
+                  <mesh rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.52, 0.52, 0.14, 26]} /><meshStandardMaterial color="#a3a8ae" metalness={0.8} roughness={0.3} /></mesh>
+                  <mesh position={[0.28, 0, z > 0 ? 0.075 : -0.075]}><boxGeometry args={[0.4, 0.06, 0.01]} /><meshStandardMaterial color="#f4f4f0" emissive="#ffffff" emissiveIntensity={0.3} /></mesh>
+                </group>
+              ))}
+              <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.08, 0.08, 1.7, 12]} /><meshStandardMaterial color="#5d6168" metalness={0.6} roughness={0.4} /></mesh>
+            </group>
+            <mesh position={[0.35, 0.05, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.36, 0.36, 1.05, 20]} />
+              <meshStandardMaterial color="#2f6da8" metalness={0.55} roughness={0.4} emissive="#2fd2ff" emissiveIntensity={lit(x > 0 ? 2 : 3) * 1.6} /></mesh>
+          </group>
         ))}
-        {panas > 0.05 && (
-          <Many at={Array.from({length: 10}, (_, i) => ({p: [(rand(i) - 0.5) * 1.1, 0.5 + rand(i + 30) * 0.5, (rand(i + 60) - 0.5) * 0.5] as V3, s: [1, 1, 1], ry: rand(i + 90) * 6}))}>
-            <boxGeometry args={[0.02, 0.02, 0.02]} />
-            <meshBasicMaterial color="#ffb347" transparent opacity={panas * (0.35 + 0.4 * Math.abs(Math.sin(t * 6)))} toneMapped={false} />
-          </Many>
-        )}
+        {[-5.5, 5.5].map((x) => [-0.95, 0.95].map((z) => <mesh key={`${x}${z}`} position={[x, 0.75, z]}><boxGeometry args={[5, 0.3, 0.14]} /><meshStandardMaterial color="#1f2124" metalness={0.5} roughness={0.5} /></mesh>))}
+        {/* the V engine: block, two banks of cylinder heads, flywheel; exhaust smoke while it works */}
+        <mesh position={[-1.4, 2.35, 0]} castShadow><boxGeometry args={[6, 1.3, 1.2]} /><meshStandardMaterial color="#5d6168" metalness={0.55} roughness={0.45} /></mesh>
+        {[-1, 1].map((sd) => Array.from({length: 6}, (_, k) => (
+          <mesh key={`${sd}${k}`} position={[-3.8 + k * 0.95, 3.2, sd * 0.45]} rotation={[sd * 0.55, 0, 0]} castShadow><boxGeometry args={[0.7, 0.55, 0.5]} /><meshStandardMaterial color="#73787e" metalness={0.6} roughness={0.4} /></mesh>
+        )))}
+        <group position={[1.75, 2.35, 0]} rotation={[0, 0, -spin]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.85, 0.85, 0.25, 30]} /><meshStandardMaterial color="#8a9096" metalness={0.7} roughness={0.3} /></mesh>
+          <mesh position={[0.45, 0, 0.14]}><boxGeometry args={[0.6, 0.12, 0.01]} /><meshStandardMaterial color="#f4f4f0" emissive="#ffffff" emissiveIntensity={0.3} /></mesh>
+        </group>
+        <mesh position={[-3.6, 4.3, 0]}><cylinderGeometry args={[0.18, 0.22, 1.0, 12]} /><meshStandardMaterial color="#2a2a2a" roughness={0.7} /></mesh>
+        {gen > 0.05 && Array.from({length: 7}, (_, k) => {
+          const a = (t * 0.6 + k / 7) % 1;
+          return <mesh key={k} position={[-3.6 - a * 1.5, 4.9 + a * 3, (rand(k) - 0.5) * a]}><sphereGeometry args={[0.3 + a * 0.9, 10, 8]} /><meshStandardMaterial color="#8d9196" transparent opacity={gen * 0.5 * (1 - a)} depthWrite={false} /></mesh>;
+        })}
+        {/* the generator (main alternator) the engine spins */}
+        <group position={[2.9, 2.4, 0]} rotation={[spin * 0.7, 0, 0]}>
+          <mesh rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.75, 0.75, 1.5, 28]} />
+            <meshStandardMaterial color="#2f6da8" metalness={0.55} roughness={0.4} emissive="#2fd2ff" emissiveIntensity={gen * 1.2} /></mesh>
+        </group>
+        {/* electrical cabinet, then the cables to the bogies, lit as the current flows */}
+        <mesh position={[4.6, 2.6, 0.2]} castShadow><boxGeometry args={[1.0, 1.9, 2.2]} /><meshStandardMaterial color="#4a5f72" metalness={0.4} roughness={0.5} /></mesh>
+        {route.map(([a, b], k) => <Rod key={k} a={a} b={b} r={0.09} c="#3a3f46" glow={lit(k) > 0 ? 1 : 0} />)}
+        {route.map(([a, b], k) => lit(k) > 0 && lit(k) < 1 && <mesh key={`h${k}`} position={[a[0] + (b[0] - a[0]) * lit(k), a[1] + (b[1] - a[1]) * lit(k), 0]}><sphereGeometry args={[0.2, 12, 8]} /><meshBasicMaterial color="#bff2ff" toneMapped={false} /></mesh>)}
+        {/* roof: radiator fan, and the dynamic brake's resistor grid glowing with the heat */}
+        <group position={[-6.2, 4.85, 0]} rotation={[0, spin * 0.5, 0]}>
+          {[0, 1, 2, 3, 4].map((k) => <mesh key={k} rotation={[0, (k * Math.PI * 2) / 5, 0.25]}><boxGeometry args={[1.0, 0.03, 0.22]} /><meshStandardMaterial color="#454b52" metalness={0.6} roughness={0.4} /></mesh>)}
+        </group>
+        <group position={[-1.2, 4.85, 0]}>
+          <mesh><boxGeometry args={[2.6, 0.5, 2.0]} /><meshStandardMaterial color="#454b52" metalness={0.6} roughness={0.45} emissive="#ff5a1e" emissiveIntensity={panas * 1.2} /></mesh>
+          {Array.from({length: 9}, (_, k) => <mesh key={k} position={[-1.1 + k * 0.275, 0.3, 0]}><boxGeometry args={[0.08, 0.12, 1.9]} /><meshStandardMaterial color="#3f444a" metalness={0.6} roughness={0.5} emissive="#ff8a3c" emissiveIntensity={panas * 2.5} /></mesh>)}
+          {panas > 0.05 && Array.from({length: 14}, (_, k) => <mesh key={`s${k}`} position={[(rand(k) - 0.5) * 2.4, 0.5 + ((t * 0.8 + rand(k + 9)) % 1) * 1.6, (rand(k + 30) - 0.5) * 1.8]}><boxGeometry args={[0.05, 0.05, 0.05]} /><meshBasicMaterial color="#ffb347" transparent opacity={panas * 0.8} toneMapped={false} /></mesh>)}
+        </group>
+        {/* the glass shell with its outline and the cab windows */}
+        <mesh position={[0, 3.25, 0]}><boxGeometry args={[18, 3.2, 3.0]} /><meshStandardMaterial color="#e86a1c" transparent opacity={0.1} depthWrite={false} /></mesh>
+        <lineSegments position={[0, 3.25, 0]}><edgesGeometry args={[new THREE.BoxGeometry(18, 3.2, 3.0)]} /><lineBasicMaterial color="#f2a46a" /></lineSegments>
+        <mesh position={[8.4, 4.2, 0]}><boxGeometry args={[1.2, 0.9, 2.9]} /><meshStandardMaterial color="#1b2633" transparent opacity={0.6} roughness={0.15} /></mesh>
+        <mesh position={[0, 2.0, 0]}><boxGeometry args={[18.05, 0.35, 3.05]} /><meshStandardMaterial color="#1f4e9c" transparent opacity={0.35} depthWrite={false} /></mesh>
       </group>
-      <pointLight position={[0, 3, 2.4]} intensity={9} distance={11} color="#fff4e6" />
-      <pointLight position={[-2.4, 1.2, -2]} intensity={6} distance={8} color="#7fb6ff" />
+      <pointLight position={[3, 5, 6]} intensity={30} distance={22} color="#fff4e6" />
+      <pointLight position={[-4, 2, -4]} intensity={10} distance={14} color="#7fb6ff" />
     </group>
   );
 };
@@ -114,11 +134,11 @@ const shotsOf = (tl: TL): {from: number; look: (u: number, t: number) => Shot}[]
     // the hook: low beside the line as the heavy locomotive starts and looms past
     {from: 0, look: (u) => ({cam: [-5.8, 1.3 + 0.25 * u, -8], at: [0, 2.4, 40 - 8 * u], fov: 42, shadow: 60})},
     // the stage: the diesel spins the generator and the current starts flowing
-    {from: tl.at(1) - 0.1, look: (u) => ({cam: st([8.2 - 0.6 * u, 4.1, 9.2 - 0.7 * u]), at: st([-0.4, 1.3, 0]), fov: 42, shadow: 6, stage: true})},
+    {from: tl.at(1) - 0.1, look: (u) => ({cam: st([6.2 - 0.6 * u, 3.6, 6.8 - 0.6 * u]), at: st([0.4, 1.3, 0]), fov: 44, shadow: 10, stage: true})},
     // the stage, close: the traction motor turns the wheels
-    {from: tl.at(2) - 0.1, look: (u) => ({cam: st([4.8, 1.9 + 0.3 * u, 4.8]), at: st([1.55, 0.8, 0]), fov: 33, shadow: 6, stage: true})},
+    {from: tl.at(2) - 0.1, look: (u) => ({cam: st([4.4 - 0.3 * u, 0.45, 3.4]), at: st([2.75, 0.33, 0]), fov: 36, shadow: 8, stage: true})},
     // the stage: the resistor grids burn the braking energy off as heat
-    {from: tl.at(3) - 0.1, look: (u) => ({cam: st([2.3, 3.5, 1.9 - 0.3 * u]), at: st([0.1, 2.55, -1.1]), fov: 34, shadow: 6, stage: true})},
+    {from: tl.at(3) - 0.1, look: (u) => ({cam: st([0.6 - 0.2 * u, 5.4, 2.8]), at: st([-0.6, 2.35, 0]), fov: 38, shadow: 8, stage: true})},
     // the end: the whole train is pulling now, gathering speed down the line
     {from: tl.at(4) - 0.1, look: (_u, t) => ({cam: [-26, 6, -tl.nose(t) - 10], at: [0, 2.6, -tl.nose(t) + 55], fov: 46, shadow: 90})},
   ];

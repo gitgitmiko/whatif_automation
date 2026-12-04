@@ -152,12 +152,13 @@ const Truck: React.FC<{frame: number; jenis?: string}> = ({frame, jenis = 'truk'
   );
 };
 
-type Shot = {cam: V3; at: V3; fov: number; shadow: number; stage?: boolean; pipe?: boolean};
+type Shot = {cam: V3; at: V3; fov: number; shadow: number; stage?: boolean; pipe?: boolean; nose?: (t: number) => number};  // nose: the hook's flash-forward train
 const shotsOf = (tl: TL): {from: number; look: (u: number, t: number) => Shot}[] => {
   const st = (v: V3): V3 => [STAGE[0] + v[0], STAGE[1] + v[1], STAGE[2] + v[2]];
   return [
-    // the hook: low beside the line, the train racing in and thundering past the camera
-    {from: 0, look: (u) => ({cam: [-6.2, 1.35 + 0.25 * u, -15], at: [0, 2.1, 52 - 14 * u], fov: 40, shadow: 60})},
+    // the hook (the Wesel hook that drew 18K views): above and behind the stalled truck, the train coming straight at it
+    {from: 0, look: (u) => ({cam: [-0.8, 7.5 - 0.8 * u, -TRUCK_S - 9 + 2.5 * u], at: [0.3, 0.6, -TRUCK_S + 40], fov: 36 - 4 * u, shadow: 60,
+      nose: (t) => TRUCK_S - 62 + 14 * t})},
     // across the line: the train thunders past and the brake order runs down the glowing pipe
     {from: tl.at(1) - 0.1, look: (_u, t) => ({cam: [-30, 6, -78], at: [0, 2.5, -tl.nose(t) + 2], fov: 44, shadow: 90, pipe: true})},
     // the stage, three-quarter: compressed air pushes the piston out of the brake cylinder
@@ -211,8 +212,8 @@ const Scene: React.FC<{frame: number; t: number; tl: TL; rintangan?: string}> = 
           <Many at={sleepers} shadow><boxGeometry args={[1, 0.16, 0.26]} /><meshStandardMaterial map={tex.wood} bumpMap={tex.wood} bumpScale={1.5} roughness={0.9} /></Many>
           <Rail path={path} o={() => -G / 2} s1={S0} s2={S1} step={1.5} />
           <Rail path={path} o={() => G / 2} s1={S0} s2={S1} step={1.5} />
-          {shot.pipe && <Pipe front={tl.nose(t)} prog={tl.prog(t)} />}
-          <Train path={path} front={tl.nose(t)} frame={frame} />
+          {shot.pipe && <Pipe front={shot.nose ? shot.nose(t) : tl.nose(t)} prog={tl.prog(t)} />}
+          <Train path={path} front={shot.nose ? shot.nose(t) : tl.nose(t)} frame={frame} />
           <Truck frame={frame} jenis={rintangan} />
         </>
       )}

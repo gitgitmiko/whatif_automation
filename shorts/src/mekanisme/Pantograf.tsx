@@ -5,7 +5,7 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Many, V3, rand, smooth} from '../kit3d/core';
 import {SoftCaptions} from '../scene3d';
-import {Environment, G, Naskah, Path, Pemandangan, Rail, Sky, Train, Trees, bedShape, captionLines, makeTextures, off, viewsOf} from './dunia';
+import {Environment, G, Naskah, Path, Pemandangan, Rail, Rod, Sky, Train, Trees, bedShape, captionLines, makeTextures, off, viewsOf} from './dunia';
 
 // Mechanism 4, the pantograph: how a train with no fuel tank runs, its power coming down from the overhead wire.
 // Beats (motion on each line's key word): 1 the train races along under the wire with nothing to burn; 2 the pantograph
@@ -29,56 +29,85 @@ const timeline = (n: Naskah) => {
 };
 type TL = ReturnType<typeof timeline>;
 
-// ------------------------------------------------------------------ the explainer: pantograph, wire, one motor
+// ------------------------------------------------------------------ the explainer: a roof, a real pantograph, one motor
+// A single-arm pantograph on insulators on a car roof (roof top at y = 0), the contact wire hung from its messenger
+// above, the car body below drawn as glass so the bogie's traction motor shows. The current is drawn as light running
+// along the path wire -> head -> arms -> roof cable -> down through the car -> motor.
+const HINGE: V3 = [0, 0.42, -0.6], L1 = 1.45, L2 = 1.55, WIRE_Y = 2.75;
+// the knuckle where the two arms meet, for the head at height y above the hinge's z-plane (forward solution)
+const knee = (headY: number): V3 => {
+  const dz = 0 - HINGE[2], dy = headY - HINGE[1], d = Math.hypot(dz, dy), a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(L1 * L1 - a * a, 0)), mz = HINGE[2] + a * dz / d, my = HINGE[1] + a * dy / d;
+  return [0, my - h * dz / d, mz + h * dy / d];
+};
+const Insulator: React.FC<{p: V3}> = ({p}) => (
+  <group position={p}>
+    {[0, 1, 2, 3].map((k) => <mesh key={k} position={[0, 0.06 + k * 0.075, 0]}><cylinderGeometry args={[0.1, 0.1, 0.035, 16]} /><meshStandardMaterial color="#e8e2d6" roughness={0.35} /></mesh>)}
+    <mesh position={[0, 0.17, 0]}><cylinderGeometry args={[0.045, 0.045, 0.34, 10]} /><meshStandardMaterial color="#d8d0c0" roughness={0.4} /></mesh>
+  </group>
+);
+
 const Stage: React.FC<{t: number; tl: TL}> = ({t, tl}) => {
-  const tekan = tl.tekan(t), alir = tl.alir(t), putar = tl.putar(t), balik = tl.balik(t);
-  const H = 1.15 + 1.05 * tekan;                   // the pantograph head's height, pressed up by air
-  const spin = t * (1 + 9 * putar);
+  const tekan = tl.tekan(t), alir = tl.alir(t), putar = tl.putar(t);
+  const headY = 1.75 + (WIRE_Y - 0.08 - 1.75) * tekan;    // folded down, then pressed up against the wire
+  const K = knee(headY), P: V3 = [0, headY, 0];
+  // the current's path and how far along it the light has run (0..1 over the 'alir' beat)
+  const route: V3[] = [[0, WIRE_Y, 0], P, K, HINGE, [0.55, 0.42, -0.6], [1.3, 0.05, -0.6], [1.3, -2.2, -0.6], [0.35, -2.9, 0.4]];
+  const seg = route.slice(1).map((b, k) => ({a: route[k], b}));
+  const lit = (k: number) => Math.min(Math.max(alir * seg.length - k, 0), 1);
+  const spin = t * (0.6 + 9 * putar);
   return (
     <group position={STAGE}>
-      <mesh><sphereGeometry args={[30, 32, 16]} /><meshBasicMaterial color="#0f1d2b" side={THREE.BackSide} fog={false} /></mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.17, 0]} receiveShadow><circleGeometry args={[8, 48]} /><meshStandardMaterial color="#16293b" roughness={0.9} /></mesh>
-      <gridHelper args={[16, 32, '#24435f', '#1c3449']} position={[0, -0.165, 0]} />
-      {/* the contact wire the pantograph presses */}
-      <mesh position={[0, 2.42, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.045, 0.045, 6.5, 12]} />
-        <meshStandardMaterial color={alir > 0 ? '#2fd2ff' : '#8a9096'} emissive="#2fd2ff" emissiveIntensity={alir * (2 + balik * 1.2)} metalness={0.6} roughness={0.35} /></mesh>
-      <mesh position={[0, 2.62, 0]}><boxGeometry args={[6.5, 0.03, 0.03]} /><meshStandardMaterial color="#454b52" metalness={0.5} roughness={0.5} /></mesh>
-      {/* the pantograph: a lifting arm with the carbon head on top, pressed up against the wire */}
-      <group position={[0, 0.4, 0]} rotation={[0, 0, -0.5 + 0.22 * tekan]}>
-        <mesh position={[0, 1.05, 0]} castShadow><boxGeometry args={[0.11, 2.1, 0.11]} />
-          <meshStandardMaterial color="#c4382c" metalness={0.55} roughness={0.4} emissive="#2fd2ff" emissiveIntensity={alir * 1.4} /></mesh>
-        <mesh position={[0, 2.12, 0]} rotation={[0, 0, 0.5 - 0.22 * tekan]}><boxGeometry args={[0.75, 0.07, 0.16]} />
-          <meshStandardMaterial color="#33373c" metalness={0.7} roughness={0.3} emissive="#2fd2ff" emissiveIntensity={alir * 1.8} /></mesh>
+      <mesh><sphereGeometry args={[40, 32, 16]} /><meshBasicMaterial color="#0f1d2b" side={THREE.BackSide} fog={false} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -4.05, 0]} receiveShadow><circleGeometry args={[10, 48]} /><meshStandardMaterial color="#16293b" roughness={0.9} /></mesh>
+      <gridHelper args={[20, 40, '#24435f', '#1c3449']} position={[0, -4.04, 0]} />
+      {/* the roof: a curved white KRL roof panel, the car body below as glass with its outline */}
+      <mesh position={[0, -0.1, 0]} castShadow receiveShadow><boxGeometry args={[2.6, 0.2, 6]} /><meshStandardMaterial color="#e6e8ea" roughness={0.5} metalness={0.2} /></mesh>
+      {[-1.3, 1.3].map((x) => <mesh key={x} position={[x, -0.25, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.22, 0.22, 6, 16, 1, false, x > 0 ? 0 : Math.PI, Math.PI]} /><meshStandardMaterial color="#e6e8ea" roughness={0.5} side={THREE.DoubleSide} /></mesh>)}
+      <mesh position={[0, -1.85, 0]}><boxGeometry args={[3.0, 3.3, 6]} /><meshStandardMaterial color="#cfe3f2" transparent opacity={0.1} depthWrite={false} /></mesh>
+      <lineSegments position={[0, -1.85, 0]}><edgesGeometry args={[new THREE.BoxGeometry(3.0, 3.3, 6)]} /><lineBasicMaterial color="#6fb6e8" /></lineSegments>
+      <mesh position={[0, -2.6, 0]}><boxGeometry args={[3.02, 0.22, 6.02]} /><meshStandardMaterial color="#d4202a" transparent opacity={0.22} depthWrite={false} /></mesh>
+      {/* insulators, base frame and the single arm: lower arm, knuckle, upper arm, head with carbon strips and horns */}
+      {[[-0.5, -0.75], [0.5, -0.75], [-0.5, 0.45], [0.5, 0.45]].map(([x, z]) => <Insulator key={`${x}${z}`} p={[x, 0, z]} />)}
+      <mesh position={[0, 0.38, -0.15]} castShadow><boxGeometry args={[1.25, 0.07, 1.45]} /><meshStandardMaterial color="#565c63" metalness={0.6} roughness={0.4} /></mesh>
+      <Rod a={HINGE} b={K} r={0.055} c="#c4382c" glow={lit(2)} />
+      <Rod a={[0, HINGE[1] + 0.12, HINGE[2] + 0.18]} b={[0, K[1] - 0.12, K[2] - 0.05]} r={0.022} c="#8a9096" />
+      <Rod a={K} b={P} r={0.045} c="#c4382c" glow={lit(1)} />
+      <mesh position={K}><sphereGeometry args={[0.075, 14, 10]} /><meshStandardMaterial color="#33373c" metalness={0.7} roughness={0.3} /></mesh>
+      <group position={P}>
+        <mesh castShadow><boxGeometry args={[1.5, 0.05, 0.1]} /><meshStandardMaterial color="#454b52" metalness={0.6} roughness={0.35} emissive="#2fd2ff" emissiveIntensity={lit(0) * 2} /></mesh>
+        {[-0.07, 0.07].map((z) => <mesh key={z} position={[0, 0.045, z]}><boxGeometry args={[1.3, 0.04, 0.05]} /><meshStandardMaterial color="#1c1c1e" roughness={0.6} emissive="#2fd2ff" emissiveIntensity={lit(0) * 1.4} /></mesh>)}
+        {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.75, -0.18, 0]} rotation={[0, 0, sd > 0 ? 0 : Math.PI]}><torusGeometry args={[0.2, 0.02, 6, 16, Math.PI / 2]} /><meshStandardMaterial color="#454b52" metalness={0.6} roughness={0.35} /></mesh>)}
       </group>
-      {/* the roof box and the cable running the current down to the motor */}
-      <mesh position={[0, 0.32, 0]} castShadow><boxGeometry args={[1.1, 0.45, 0.8]} /><meshStandardMaterial color="#5d6168" metalness={0.6} roughness={0.4} /></mesh>
-      <mesh position={[0.62, 0.1, 0.35]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.06, 0.06, 1.6, 10]} />
-        <meshStandardMaterial color={alir > 0 ? '#2fd2ff' : '#5d6168'} emissive="#2fd2ff" emissiveIntensity={alir * 2} /></mesh>
-      {/* one traction motor turning a wheel on a rail stub */}
-      <group position={[1.45, 0, 0.75]}>
-        <mesh position={[0, -0.14, 0]} receiveShadow><boxGeometry args={[0.55, 0.04, 2]} /><meshStandardMaterial color="#c9ccd2" metalness={0.8} roughness={0.25} /></mesh>
-        <mesh position={[0, 0.62, 0.35]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.34, 0.34, 0.12, 24]} />
-          <meshStandardMaterial color="#9ca2a9" metalness={0.75} roughness={0.32} /></mesh>
-        <group position={[0, 0.62, -0.35]} rotation={[0, spin, 0]}>
-          <mesh rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.34, 0.34, 0.12, 24]} />
-            <meshStandardMaterial color="#9ca2a9" metalness={0.75} roughness={0.32} /></mesh>
-          <mesh position={[0, 0.17, 0.28]}><boxGeometry args={[0.18, 0.035, 0.004]} /><meshStandardMaterial color="#f4f4f0" emissive="#ffffff" emissiveIntensity={0.25} /></mesh>
-        </group>
-        <mesh position={[0, 0.62, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.07, 0.07, 0.75, 12]} /><meshStandardMaterial color="#6b7078" metalness={0.6} roughness={0.35} /></mesh>
-        <mesh position={[0, 0.62, 0.02]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.17, 0.17, 0.5, 16]} />
-          <meshStandardMaterial color="#2f6da8" metalness={0.55} roughness={0.4} emissive="#2fd2ff" emissiveIntensity={alir * 1.6} /></mesh>
+      {/* the catenary: messenger wire, droppers, contact wire along the track (z) */}
+      <mesh position={[0, WIRE_Y, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.022, 0.022, 9, 8]} />
+        <meshStandardMaterial color={alir > 0 ? '#9be9ff' : '#b07a3a'} emissive="#2fd2ff" emissiveIntensity={alir * 1.6} metalness={0.7} roughness={0.3} /></mesh>
+      <mesh position={[0, WIRE_Y + 1.0, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.018, 0.018, 9, 8]} /><meshStandardMaterial color="#8a9096" metalness={0.6} roughness={0.4} /></mesh>
+      {[-3.6, -2.4, -1.2, 1.2, 2.4, 3.6].map((z) => <mesh key={z} position={[0, WIRE_Y + 0.5, z]}><boxGeometry args={[0.01, 1.0, 0.01]} /><meshStandardMaterial color="#8a9096" /></mesh>)}
+      {/* the current's light, segment by segment from the wire down to the motor */}
+      {seg.map(({a, b}, k) => lit(k) > 0 && <Rod key={k} a={a} b={[a[0] + (b[0] - a[0]) * lit(k), a[1] + (b[1] - a[1]) * lit(k), a[2] + (b[2] - a[2]) * lit(k)]} r={0.03} c="#2fd2ff" glow={1} />)}
+      {/* under the floor: one bogie, its traction motor (blue) turning the wheels on rail stubs */}
+      <group position={[0, -3.55, 0.4]}>
+        {[-G / 2, G / 2].map((x) => <mesh key={x} position={[x, -0.48, 0]}><boxGeometry args={[0.07, 0.05, 3.4]} /><meshStandardMaterial color="#c9ccd2" metalness={0.8} roughness={0.25} /></mesh>)}
+        {[-0.9, 0.9].map((z) => (
+          <group key={z} position={[0, 0, z]} rotation={[-spin, 0, 0]}>
+            <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.07, 0.07, G + 0.3, 12]} /><meshStandardMaterial color="#5d6168" metalness={0.6} roughness={0.4} /></mesh>
+            {[-G / 2, G / 2].map((x) => (
+              <group key={x} position={[x, 0, 0]}>
+                <mesh rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.43, 0.43, 0.12, 28]} /><meshStandardMaterial color="#a3a8ae" metalness={0.8} roughness={0.3} /></mesh>
+                <mesh position={[x > 0 ? 0.065 : -0.065, 0.2, 0]}><boxGeometry args={[0.01, 0.2, 0.05]} /><meshStandardMaterial color="#f4f4f0" emissive="#ffffff" emissiveIntensity={0.3} /></mesh>
+              </group>
+            ))}
+          </group>
+        ))}
+        {[-1.0, 1.0].map((x) => <mesh key={x} position={[x, 0.1, 0]}><boxGeometry args={[0.12, 0.25, 2.6]} /><meshStandardMaterial color="#2a2c30" metalness={0.5} roughness={0.5} /></mesh>)}
+        <mesh position={[0, 0.12, 0]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.3, 0.3, 1.0, 20]} />
+          <meshStandardMaterial color="#2f6da8" metalness={0.55} roughness={0.4} emissive="#2fd2ff" emissiveIntensity={lit(seg.length - 1) * 1.6} /></mesh>
       </group>
-      {/* sparks at the head-wire contact and the current's glow */}
-      {alir > 0.05 && (
-        <Many at={Array.from({length: 12}, (_, i) => ({
-          p: [(rand(i) - 0.5) * 0.6, 2.42 + (rand(i + 30) - 0.5) * 0.22, (rand(i + 60) - 0.5) * 0.3] as V3,
-          s: [1, 1, 1], ry: rand(i + 90) * 6}))}>
-          <boxGeometry args={[0.022, 0.022, 0.022]} />
-          <meshBasicMaterial color="#bfe9ff" transparent opacity={alir * (0.5 + 0.5 * Math.abs(Math.sin(t * 26)))} toneMapped={false} />
-        </Many>
-      )}
-      <pointLight position={[0, 2.5, 1.6]} intensity={8 + balik * 8} distance={9} color="#7fd8ff" />
-      <pointLight position={[-2, 1.2, -2]} intensity={6} distance={8} color="#7fb6ff" />
+      {/* the arc where the carbon meets the wire */}
+      {tekan > 0.95 && rand(Math.floor(t * 20)) > 0.55 && <mesh position={[(rand(Math.floor(t * 20) + 3) - 0.5) * 0.8, WIRE_Y - 0.02, 0]}><sphereGeometry args={[0.07, 8, 6]} /><meshBasicMaterial color="#d8f4ff" toneMapped={false} /></mesh>}
+      <pointLight position={[2.5, 3.2, 3]} intensity={22} distance={14} color="#fff4e6" />
+      <pointLight position={[-2.5, -1.5, 3]} intensity={10} distance={12} color="#7fb6ff" />
     </group>
   );
 };
@@ -136,9 +165,9 @@ const shotsOf = (tl: TL): {from: number; look: (u: number, t: number) => Shot}[]
     // the hook: low beside the line and looking up, the wire overhead and the train thundering past below
     {from: 0, look: (u) => ({cam: [-6.5, 1.5 + 0.3 * u, -15], at: [0, 6.5, 40 - 12 * u], fov: 46, shadow: 60, wire: true})},
     // the stage: the pantograph rises and presses the contact wire
-    {from: tl.at(1) - 0.1, look: (u) => ({cam: st([5.2 - 0.4 * u, 2.6, 6.2 - 0.5 * u]), at: st([0, 1.35, 0.2]), fov: 33, shadow: 6, stage: true})},
+    {from: tl.at(1) - 0.1, look: (u) => ({cam: st([4.6 - 0.5 * u, 2.3, 5.4 - 0.5 * u]), at: st([0, 1.45, 0]), fov: 34, shadow: 8, stage: true})},
     // the stage, close: the current runs down the arm into the traction motor
-    {from: tl.at(2) - 0.1, look: (u) => ({cam: st([3.9 - 0.3 * u, 2.15, 4.7 - 0.35 * u]), at: st([0.85, 0.85, 0.6]), fov: 34, shadow: 6, stage: true})},
+    {from: tl.at(2) - 0.1, look: (u) => ({cam: st([7.6 - 0.6 * u, 0.4, 8.6 - 0.6 * u]), at: st([0.3, -0.7, 0]), fov: 40, shadow: 10, stage: true})},
     // wide: the whole train running under the lit wire
     {from: tl.at(3) - 0.1, look: (_u, t) => ({cam: [-24, 7, -tl.nose(t) - 6], at: [0, 3.8, -tl.nose(t) + 40], fov: 46, shadow: 90, wire: true})},
     // the end: the train moves away and braking sends the power back up the wire (green)
