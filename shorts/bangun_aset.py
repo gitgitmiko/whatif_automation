@@ -66,7 +66,8 @@ def validate(wt, key, komp, base, contoh, day):
     """Raises with the reason a build is not fit for production."""
     sw = wt / "shorts"
     changed = sh(["git", "diff", "--name-only", base], wt).stdout.split() + sh(["git", "ls-files", "--others", "--exclude-standard"], wt).stdout.split()
-    bad = [f for f in changed if not (f.startswith("shorts/src/mekanisme/") or f == "shorts/src/Root.tsx")]
+    # shorts/node_modules is this script's own link to the main checkout's packages
+    bad = [f for f in changed if not (f.startswith("shorts/src/mekanisme/") or f == "shorts/src/Root.tsx" or f == "shorts/node_modules")]
     if bad:
         raise ValueError(f"changed files outside the set: {bad[:5]}")
     old = json.loads(sh(["git", "show", f"{base}:shorts/src/mekanisme/katalog.json"], wt).stdout)
@@ -154,6 +155,10 @@ def main(day):
         save(marker, {"status": "ok", "mekanisme": key, "komposisi": komp, "menit": round((time.time() - started) / 60)})
         log(f"built {key}: merged and pushed")
     except Exception as e:  # noqa: BLE001 - any failure: no new set tonight, the slot uses a built one
+        keep = OUT / f"{day}-gagal"  # the agent's work, kept for a look before the worktree goes
+        shutil.copytree(wt / "shorts" / "src" / "mekanisme", keep / "mekanisme", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.png"))
+        if (wt / "shorts" / "src" / "Root.tsx").exists():
+            shutil.copy(wt / "shorts" / "src" / "Root.tsx", keep)
         save(marker, {"status": "gagal", "mekanisme": key, "alasan": str(e)[:500], "menit": round((time.time() - started) / 60)})
         log(f"build of {key} failed: {e}")
         try:
