@@ -21,152 +21,11 @@ from common import RUNS, load, log, save  # noqa: E402
 USED = ROOT / "data" / "mekanisme.jsonl"
 NONE_LEFT = 3  # exit code: no set to use (none built)
 
-# One entry per built composition. beats: what each of the five lines must say, in order; the composition moves on
-# each line's key word (kunci). rintangan: obstacles the composition can stall on the line in the hook.
-MEKANISME = {
-    "wesel": {
-        "komposisi": "Wesel",
-        "topik": "wesel: cara kereta pindah jalur padahal tidak punya setir",
-        "rintangan": ["truk", "mobil", "sapi"],
-        "beats": [
-            "HOOK: kereta sedang melaju ke rintangan yang mogok/diam di jalur lurus, rem tidak akan cukup. Kunci: kata rintangannya.",
-            "Kereta tidak punya setir; satu-satunya cara adalah tuas wesel yang ditarik petugas. Kunci: kata saat tuas ditarik (mis. 'tuas').",
-            "Tuas menggeser dua rel tipis yang disebut lidah wesel. Kunci: kata kerja geraknya (mis. 'menggeser').",
-            "Roda kereta punya flens (bibir) di sisi dalam; lidah wesel menuntun flens itu ke jalur cabang. Kunci: 'bibir' atau 'flens'.",
-            "Seluruh rangkaian ikut berbelok dan lolos dari rintangan, tanpa setir. Kunci: kata kerja beloknya.",
-        ],
-        "fakta": [
-            "Kereta tidak punya kemudi; arah ditentukan rel dan wesel.",
-            "Lidah wesel: dua rel runcing yang bisa digeser; satu menempel ke rel lantak, satu menjauh.",
-            "Flens adalah bibir di sisi dalam roda; lidah wesel menuntun flens ke jalur yang dipilih.",
-            "Rangkaian di video: lokomotif 17 m + 6 kereta 22 m, sekitar 150 m.",
-            "Di jalur modern, wesel digerakkan motor listrik dari ruang sinyal dan dikunci persinyalan (interlocking).",
-        ],
-        "sumber": ["https://en.wikipedia.org/wiki/Railroad_switch", "https://en.wikipedia.org/wiki/Wheelset_(rail_transport)"],
-    },
-    "kerucut": {
-        "komposisi": "Kerucut",
-        "topik": "roda kerucut: kenapa kereta bisa menikung padahal kedua rodanya terkunci di satu poros",
-        "rintangan": [],
-        "beats": [
-            "HOOK: kereta sedang menikung dengan kecepatan tinggi, padahal kedua rodanya dikunci mati di satu poros (tidak bisa berputar beda kecepatan). Kunci: kata menikung/tikungan.",
-            "Masalahnya: di tikungan rel luar lebih panjang dari rel dalam, jadi roda luar harus menempuh jarak lebih jauh. Kunci: 'luar' atau 'panjang' (rel luar dan dalam menyala).",
-            "Rahasianya: tapak roda kereta bukan silinder, tapi miring seperti kerucut. Kunci: 'kerucut' atau 'miring' (bagian miringnya menyala).",
-            "Saat menikung, pasangan roda bergeser sedikit ke arah luar: roda luar menapak di bagian yang lebar, roda dalam di bagian yang sempit. Kunci: 'bergeser'.",
-            "Lingkar roda luar jadi lebih besar, sehingga seluruh kereta berbelok sendiri tanpa setir. Kunci: kata kerja beloknya.",
-        ],
-        "fakta": [
-            "Kedua roda kereta terpasang mati di satu poros (wheelset), jadi selalu berputar sama cepat; tidak ada diferensial seperti mobil.",
-            "Di tikungan, rel luar lebih panjang dari rel dalam.",
-            "Tapak roda kereta dibuat miring (konis), kemiringannya umumnya sekitar 1:20 sampai 1:40.",
-            "Saat menikung, pasangan roda bergeser ke arah rel luar; roda luar menapak di diameter lebih besar, roda dalam di diameter lebih kecil, sehingga roda luar menempuh jarak lebih jauh tiap putaran.",
-            "Flens (bibir roda) adalah pengaman terakhir; di tikungan landai bentuk konis sudah cukup, di tikungan tajam flens ikut bekerja.",
-            "Di animasi, kemiringan roda dan pergeserannya dibuat jauh lebih besar dari aslinya agar terlihat.",
-        ],
-        "sumber": ["https://en.wikipedia.org/wiki/Wheelset_(rail_transport)", "https://en.wikipedia.org/wiki/Hunting_oscillation"],
-    },
-    "rem": {
-        "komposisi": "Rem",
-        "topik": "rem udara: gimana kereta yang beratnya ratusan ton bisa berhenti dari kecepatan penuh",
-        "rintangan": ["truk", "mobil"],
-        "beats": [
-            "HOOK: kereta meluncur kencang ke arah rintangan yang mogok/diam di jalur lurus, jaraknya makin dekat dan rem belum bekerja. Kunci: kata rintangannya.",
-            "Masinis menarik tuas rem; perintah pengereman merambat ke seluruh rangkaian lewat pipa udara. Kunci: kata 'pipa' atau 'udara'.",
-            "Di tiap kereta, udara terkompresi dari tabung cadangan mendorong piston keluar dari silinder rem. Kunci: kata 'piston'.",
-            "Piston menekan bantalan rem sampai menempel ke roda; gesekannya mengubah laju kereta jadi panas. Kunci: kata 'bantalan' atau 'gesekan'.",
-            "Seluruh rangkaian berhenti dengan selamat tepat sebelum rintangan itu. Kunci: kata kerja berhentinya.",
-        ],
-        "fakta": [
-            "Rem kereta digerakkan udara terkompresi (sistem rem udara Westinghouse, dipakai sejak 1869), bukan kabel atau minyak seperti rem mobil.",
-            "Pipa rem menjulang di sepanjang rangkaian dengan tekanan sekitar 5 bar; untuk mengerem, masinis menurunkan tekanan pipa itu dan seluruh kereta mengerem bersamaan.",
-            "Sistemnya gagal-aman: kalau pipa rem putus atau bocor, tekanannya hilang dan rem otomatis aktif penuh.",
-            "Tiap kereta membawa tabung cadangan udara dan silinder rem sendiri; piston silinder itu yang menekan bantalan ke roda.",
-            "Jarak berhenti kereta dari kecepatan 80 km/jam bisa mencapai ratusan meter; dalam animasi ini jarak dan waktunya dipercepat supaya muat di layar.",
-            "Panas gesekan bantalan rem bisa mencapai beberapa ratus derajat Celsius; KRL modern juga memakai rem listrik untuk memperlambat sebelum berhenti penuh.",
-        ],
-        "sumber": ["https://en.wikipedia.org/wiki/Railway_air_brake", "https://en.wikipedia.org/wiki/Brake_shoe"],
-    },
-    "pantograf": {
-        "komposisi": "Pantograf",
-        "topik": "pantograf: cara kereta listrik mengambil tenaga dari kawat di atasnya tanpa bahan bakar",
-        "rintangan": [],
-        "beats": [
-            "HOOK: kereta melaju kencang tanpa bahan bakar sama sekali; tenaganya ada di kawat di atas jalur. Kunci: kata 'kawat'.",
-            "Di atap kereta ada pantograf yang menekan kawat kontak dengan tekanan yang selalu stabil. Kunci: kata 'pantograf' atau 'menekan'.",
-            "Listrik bertegangan tinggi mengalir turun dari kawat lewat pantograf ke motor di bawah lantai kereta. Kunci: kata 'mengalir'.",
-            "Motor listrik itulah yang memutar roda kereta. Kunci: kata 'memutar'.",
-            "Saat mengerem, motor berbalik jadi generator dan listriknya dikirim kembali ke kawat. Kunci: kata 'dikirim' atau 'kembali'.",
-        ],
-        "fakta": [
-            "Kereta listrik tidak membawa bahan bakar untuk bergerak; tenaganya diambil dari kawat aliran atas di sepanjang jalur.",
-            "KRL Commuter Line memakai listrik 1.500 volt DC dari kawat aliran atas; kereta cepat dan lokomotif listrik jarak jauh umumnya 25.000 volt AC.",
-            "Yang menyentuh kawat itu kepala pantograf berbahan karbon, ditekan ke atas oleh pegas atau udara bertekanan agar tidak melompat walau kereta bergoyang.",
-            "Listrik mengalir dari kawat, lewat pantograf, ke motor traksi, lalu kembali lewat roda dan rel ke gardu listrik.",
-            "Saat memperlambat, motor listrik bekerja sebagai generator (rem listrik) dan sebagian listriknya dikirim balik ke kawat.",
-        ],
-        "sumber": ["https://en.wikipedia.org/wiki/Pantograph_(transport)", "https://en.wikipedia.org/wiki/Railway_electrification"],
-    },
-    "sambungan": {
-        "komposisi": "Sambungan",
-        "topik": "kopling dan bantalan: cara belasan gerbong bergerak sebagai satu rangkaian yang halus",
-        "rintangan": [],
-        "beats": [
-            "HOOK: kereta sedang mengerem dan gerbong di belakang terus meluncur merapat ke gerbong di depannya. Kunci: kata 'merapat' atau 'meluncur'.",
-            "Yang menahan dorongan itu dua bantalan besi besar di ujung setiap gerbong. Kunci: kata 'bantalan'.",
-            "Di tengahnya, satu kait kopling menghubungkan semua gerbong seperti sebuah rantai. Kunci: kata 'kait'.",
-            "Saat kereta mulai jalan, kait itu meregang sedikit demi sedikit dari depan ke belakang. Kunci: kata 'meregang'.",
-            "Setiap sambungan menyerap kejutannya sendiri sehingga seluruh rangkaian bergerak halus. Kunci: kata 'halus' atau 'menyerap'.",
-        ],
-        "fakta": [
-            "Gerbong tidak disambung dengan baut ke gerbong lain; yang menghubungkannya satu kait kopling di tengah ujung tiap kereta.",
-            "Di kiri dan kanan kait ada dua bantalan (buffer) yang menahan dorongan saat rangkaian merapat; keduanya bekerja seperti peredam.",
-            "Ada jarak main beberapa sentimeter di tiap sambungan, sehingga rangkaian meregang atau merapat berurutan dari depan saat menambah atau mengurangi tenaga.",
-            "Pada rangkaian panjang, regangan total seluruh sambungan bisa mencapai beberapa meter.",
-            "Kopling modern juga membawa selang udara rem dan kabel listrik, jadi satu sambungan menyatukan tenaga, rem, dan sinyal seluruh rangkaian.",
-        ],
-        "sumber": ["https://en.wikipedia.org/wiki/Railway_coupling", "https://en.wikipedia.org/wiki/Buffer_(rail_transport)"],
-    },
-    "sinyal": {
-        "komposisi": "Sinyal",
-        "topik": "persinyalan blok: cara dua kereta bisa berjalan berurutan di jalur yang sama tanpa saling melihat",
-        "rintangan": [],
-        "beats": [
-            "HOOK: kereta sedang melaju kencang menuju sinyal merah yang menyala sendirian di jalur kosong. Kunci: kata 'merah'.",
-            "Jalur kereta dibagi menjadi ruas-ruas blok, dan hanya satu kereta boleh berada di tiap ruas. Kunci: kata 'blok' atau 'ruas'.",
-            "Begitu roda kereta masuk sebuah ruas, sirkuit di rel mendeteksinya dan menyalakan lampu merah di belakangnya. Kunci: kata 'mendeteksi' atau 'menyalakan'.",
-            "Lampu merah itu memaksa kereta berikutnya berhenti sebelum masuk ruas yang sama. Kunci: kata 'berhenti'.",
-            "Karena semua deteksinya otomatis, kereta bisa berjalan berurutan dengan aman. Kunci: kata 'aman' atau 'otomatis'.",
-        ],
-        "fakta": [
-            "Jalur kereta dibagi menjadi ruas-ruas yang disebut blok; aturannya hanya satu kereta boleh berada di satu blok pada satu waktu.",
-            "Saat kereta masuk sebuah blok, sirkuit trek mendeteksi roda logamnya yang mempersingkat kedua rel, lalu otomatis menyalakan sinyal merah di belakangnya.",
-            "Sinyal merah berarti berhenti, hijau berarti blok di depan kosong, dan kuning berarti bersiap berhenti di sinyal berikutnya.",
-            "Sistem persinyalan saling mengunci (interlocking): sinyal dan wesel yang berbahaya tidak bisa aktif bersamaan.",
-            "Karena deteksinya otomatis lewat rel, kereta bisa berjalan berurutan dengan jarak satu blok tanpa laporan manusia.",
-        ],
-        "sumber": ["https://en.wikipedia.org/wiki/Railway_signalling", "https://en.wikipedia.org/wiki/Track_circuit"],
-    },
-    "diesel": {
-        "komposisi": "Diesel",
-        "topik": "lokomotif diesel-elektrik: cara mesin diesel menarik ribuan ton tanpa pernah menyentuh rodanya",
-        "rintangan": [],
-        "beats": [
-            "HOOK: lokomotif sedang menarik rangkaian seberat ribuan ton, padahal mesinnya tidak tersambung ke rodanya. Kunci: kata 'ton' atau 'rodanya'.",
-            "Mesin diesel memutar generator, lalu listriknya dialirkan lewat kabel ke motor di dekat roda. Kunci: kata 'generator' atau 'kabel'.",
-            "Motor traksi itulah yang memutar roda, dengan torsi terbesar justru saat kereta masih diam. Kunci: kata 'memutar' atau 'torsi'.",
-            "Saat mengerem, motor berbalik jadi generator dan energinya dibuang sebagai panas di resistor. Kunci: kata 'panas' atau 'resistor'.",
-            "Susunan mesin-listrik inilah yang membuat lokomotif menarik ribuan ton dari keadaan diam. Kunci: kata 'menarik' atau 'diam'.",
-        ],
-        "fakta": [
-            "Lokomotif diesel di jalur umum umumnya diesel-elektrik: mesin dieselnya memutar generator, bukan rodanya secara langsung.",
-            "Listrik dari generator dikirim ke motor traksi yang dipasang di dekat roda; motor itulah yang memutar roda.",
-            "Motor traksi memberi torsi terbesar justru dari keadaan diam, hal yang sulit dicapai mesin diesel dengan rasio gigi tetap.",
-            "Saat mengerem, motor traksi bekerja sebagai generator yang menahan laju; energinya dibuang jadi panas lewat kisi-kisi resistor.",
-            "Karena tenaganya dialirkan lewat listrik, satu lokomotif diesel-elektrik bisa menarik ribuan ton dari keadaan diam.",
-        ],
-        "sumber": ["https://en.wikipedia.org/wiki/Diesel%E2%80%93electric_locomotive", "https://en.wikipedia.org/wiki/Traction_motor"],
-    },
-}
+# The sets: shorts/src/mekanisme/katalog.json, one entry per built composition (the nightly asset builder adds to
+# it). beats: what each of the five lines must say, in order; the composition moves on each line's key word (kunci).
+# rintangan: obstacles the composition can stall on the line in the hook.
+KATALOG = HERE / "src" / "mekanisme" / "katalog.json"
+MEKANISME = json.loads(KATALOG.read_text())
 
 RULES = """Kamu penulis Shorts kereta api (penonton Indonesia) untuk format "cara kerja": satu mekanisme kereta dijelaskan dalam animasi 3D yang SUDAH JADI, 18-24 detik, lima kalimat.
 
@@ -186,7 +45,7 @@ Aturan lain:
 - Jangan mengulang judul yang sudah pernah dibuat.
 {YT_POLICY}
 
-Pilih ide dulu: set animasi ini sudah pernah dipakai (lihat "judul_set_ini_sebelumnya"), jadi cari SUDUT BARU yang tetap bisa diperagakan beat yang sama (skenario, pertanyaan, angka, atau jenis kereta lain), bukan mengulang. Tulis 5 kandidat, beri skor potensi views 1-10 (hook aksi+taruhan di 1,5 detik, rasa penasaran, relevan untuk penonton Indonesia, belum pernah dibuat), lalu tulis naskah untuk kandidat dengan skor tertinggi.
+Kalau ada "ide_terpilih", tulis ide itu (boleh dipertajam, jangan diganti); "kandidat" cukup berisi ide itu. Kalau tidak ada: pilih ide dulu. Set animasi ini sudah pernah dipakai (lihat "judul_set_ini_sebelumnya"), jadi cari SUDUT BARU yang tetap bisa diperagakan beat yang sama (skenario, pertanyaan, angka, atau jenis kereta lain), bukan mengulang. Tulis 5 kandidat, beri skor potensi views 1-10 (hook aksi+taruhan di 1,5 detik, rasa penasaran, relevan untuk penonton Indonesia, belum pernah dibuat), lalu tulis naskah untuk kandidat dengan skor tertinggi.
 "thumb": 2-4 kata huruf besar untuk thumbnail, inti rasa penasarannya (mis. "TANPA SETIR?!").
 
 Balas HANYA JSON:
@@ -245,10 +104,12 @@ def check_script(s, m):
     return s
 
 
-def write(key, m):
+def write(key, m, idea=None):
     brief = {"mekanisme": m["topik"], "beat": m["beats"], "fakta": m["fakta"], "rintangan_pilihan": m["rintangan"],
              "judul_yang_sudah_pernah_dibuat": produce.previous_titles(),
              "judul_set_ini_sebelumnya": [h["title"] for h in history() if h["mekanisme"] == key]}
+    if idea and idea.get("mekanisme") == key:  # the evening research already chose the angle: write that one
+        brief["ide_terpilih"] = {k: idea.get(k) for k in ("topic", "angle", "hook", "yt_title", "alasan")}
     system = RULES.replace("{YT_POLICY}", produce.YT_POLICY)
     draft = produce.opus(system, json.dumps(brief, ensure_ascii=False))
     for k in sorted(draft.get("kandidat", []), key=lambda k: -float(k.get("skor") or 0)):
@@ -278,8 +139,9 @@ def key_time(line, kunci):
     return next((w["s"] for w in line["words"] if alnum(w["w"].lower()) == k), line["at"] + 0.6)
 
 
-def main(rid):
-    key = next_mechanism()
+def main(rid, idea=None):
+    # the evening research's pick for this slot; a set that does not exist (the night's build failed) falls back
+    key = idea["mekanisme"] if idea and idea.get("mekanisme") in MEKANISME else next_mechanism()
     if not key:
         log("every built mechanism has had its video")
         sys.exit(NONE_LEFT)
@@ -289,7 +151,9 @@ def main(rid):
     pub.mkdir(parents=True, exist_ok=True)
     print("STAGE naskah", flush=True)
     log(f"mekanisme: {key}")
-    s = write(key, m)
+    if idea and idea.get("mekanisme") != key:
+        log(f"idea's set {idea.get('mekanisme')!r} is not built, using {key}")
+    s = write(key, m, idea)
     save(d / "script.draft.json", s)
     print("STAGE suara", flush=True)
     take = {"title": s["yt_title"], "mode": "fakta", "ending": "loop",
@@ -340,7 +204,12 @@ def main(rid):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--next"]:  # what the server asks before trying this format
+    a = sys.argv[1:]
+    if a == ["--next"]:  # what the server asks before trying this format
         print(next_mechanism() or "")
-    else:
-        main(sys.argv[1])
+    else:  # <run id> [--idea <ideas file> <slot>]
+        idea = None
+        if "--idea" in a:
+            k = a.index("--idea")
+            idea = next((i for i in load(a[k + 1]).get("ideas", []) if i.get("slot") == a[k + 2]), None)
+        main(a[0], idea)

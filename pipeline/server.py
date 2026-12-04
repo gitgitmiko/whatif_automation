@@ -32,11 +32,15 @@ WIB = dt.timezone(dt.timedelta(hours=7))
 # slot -> (production starts, upload time). A Short takes 10-20 minutes to make (most of it Claude writing and
 # fact-checking); the rest of the hour and a half is room for a retry.
 # Every production starts after midnight: the scheduler, ideas_due and todays() compare times within one day.
-SLOTS = {"slot1": ("01:00", "10:00"), "slot2": ("02:30", "12:00"), "slot3": ("04:00", "15:00"), "slot4": ("05:30", "18:00"), "slot5": ("07:00", "20:00")}
+# 2026-12-04: three Shorts a day (12:00, 15:00, 18:00), each a "how it works" mechanism; a render takes ~70 minutes,
+# so productions are 1.5 h apart. n8n still calls 10:00 and 20:00: those slots are gone, so it gets 404 and skips.
+SLOTS = {"slot2": ("01:00", "12:00"), "slot3": ("02:30", "15:00"), "slot4": ("04:00", "18:00")}
 # Reserve stock: a few extra Shorts a day, kept for slots whose production fails (Claude/Flow down). /api/ready falls
 # back to them, the newest first.
 RESERVE_SLOT, RESERVE_TARGET, RESERVE_PER_DAY, RESERVE_WINDOW = "cadangan", 15, 2, ("08:30", "18:30")
-IDEAS_AT = "19:00"  # shorts/ideas.py researches, drafts and judges TOMORROW's 5 Shorts (Sonnet writes, Opus judges)
+IDEAS_AT = "19:00"  # tomorrow's ideas: shorts/ide_mekanisme.py for the train channel, shorts/ideas.py otherwise
+ASET_AT = "22:00"   # shorts/bangun_aset.py builds tomorrow's new mechanism set (done by 00:20)
+ASET = ROOT / "data" / "aset"
 IDEAS = ROOT / "data" / "ideas"
 STYLE_3D_FROM = "2026-11-16"  # from this day each Short is drawn as Flow 3D renders, the cartoon style is the fallback
 RETRY_UNTIL = dt.timedelta(minutes=25)  # a failed production is tried again until this long before its upload
@@ -48,7 +52,7 @@ PIPE = ROOT / "pipeline"
 DB = ROOT / "data" / "whatif.db"
 lock = threading.Lock()
 ANALYTICS = ROOT / "data" / "analytics"
-state = {"busy": None, "ideas": None, "researching": False}  # ideas: when the evening research last started
+state = {"busy": None, "ideas": None, "researching": False, "building": False}  # ideas: when the evening research last started
 
 
 def db():
@@ -131,10 +135,12 @@ def attempts(idea, today, research_script):
 MEKANISME_SLOTS = tuple(SLOTS)
 
 
-def mekanisme(rid, d):
-    """True when shorts/mekanisme.py made this run's final.mp4 and script.json."""
+def mekanisme(rid, d, slot):
+    """True when shorts/mekanisme.py made this run's final.mp4 and script.json (from the evening's idea for the slot)."""
+    ideas = IDEAS / f"{now():%Y-%m-%d}.json"
     with open(d / "run.log", "w") as f:
-        p = subprocess.run([PYTHON, SHORTS / "mekanisme.py", rid], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=4 * 3600)
+        p = subprocess.run([PYTHON, SHORTS / "mekanisme.py", rid] + (["--idea", str(ideas), slot] if ideas.exists() else []),
+                           stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=4 * 3600)
     if p.returncode == 0:
         return True
     (d / "run.log").rename(d / "run.mekanisme.log")  # the old format's log starts fresh; this one stays for a look
@@ -154,7 +160,7 @@ def produce(slot):
     state["busy"] = rid
     banked, used_script = None, False
     try:
-        if FORMAT == "kereta" and slot in MEKANISME_SLOTS and mekanisme(rid, d):
+        if FORMAT == "kereta" and slot in MEKANISME_SLOTS and mekanisme(rid, d, slot):
             s = load(d / "script.json")
             update(rid, topic=s["title"], title=s["yt_title"])
             mark_rendered(rid, d, s)
@@ -230,7 +236,8 @@ def research():
         with open(ROOT / "data" / "ideas.log", "a") as f:
             f.write(f"\n=== {now().isoformat()} (untuk {day})\n")
             f.flush()
-            r = subprocess.run([PYTHON, SHORTS / "ideas.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=3 * 3600)
+            script = "ide_mekanisme.py" if FORMAT == "kereta" else "ideas.py"
+            r = subprocess.run([PYTHON, SHORTS / script, day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=3 * 3600)
         log("ideas:", "ready" if r.returncode == 0 else f"failed ({r.returncode}), see data/ideas.log")
     except Exception as e:  # noqa: BLE001 - the scheduler retries
         log("ideas failed:", e)
@@ -245,6 +252,29 @@ def ideas_due(t):
     last = state["ideas"]
     return (t >= start_at and not state["researching"] and not (IDEAS / f"{tomorrow}.json").exists()
             and ENV.get("PAUSE_PRODUCTION") != "1" and (last is None or t - last > dt.timedelta(minutes=15)))
+
+
+def aset():
+    """Tomorrow's new mechanism set, built by an agent in a worktree and merged only if it passes its checks."""
+    day = (now().date() + dt.timedelta(days=1)).isoformat()
+    try:
+        with open(ROOT / "data" / "aset.log", "a") as f:
+            f.write(f"\n=== {now().isoformat()} (untuk {day})\n")
+            f.flush()
+            subprocess.run([PYTHON, SHORTS / "bangun_aset.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=3 * 3600)
+        log("aset:", load(ASET / f"{day}.json") if (ASET / f"{day}.json").exists() else "no outcome, see data/aset.log")
+    except Exception as e:  # noqa: BLE001 - tomorrow's slot falls back to a built set
+        log("aset failed:", e)
+    finally:
+        state["building"] = False
+
+
+def aset_due(t):
+    """From 22:00 until 23:00, once: tomorrow's ideas are there and no build has run for that day."""
+    tomorrow = (t.date() + dt.timedelta(days=1)).isoformat()
+    start_at = t.replace(hour=int(ASET_AT[:2]), minute=int(ASET_AT[3:]), second=0, microsecond=0)
+    return (FORMAT == "kereta" and start_at <= t < start_at + dt.timedelta(hours=1) and not state["building"] and not state["busy"]
+            and (IDEAS / f"{tomorrow}.json").exists() and not (ASET / f"{tomorrow}.json").exists() and ENV.get("PAUSE_PRODUCTION") != "1")
 
 
 def todays(slot, day):
@@ -262,6 +292,10 @@ def scheduler():
             state["ideas"], state["researching"] = t, True
             log("scheduler: researching tomorrow's Shorts")
             threading.Thread(target=research, daemon=True).start()
+        if aset_due(t):
+            state["building"] = True
+            log("scheduler: building tomorrow's mechanism set")
+            threading.Thread(target=aset, daemon=True).start()
         for slot, (make, up) in SLOTS.items():
             due = t.replace(hour=int(make[:2]), minute=int(make[3:]), second=0, microsecond=0)
             upload = t.replace(hour=int(up[:2]), minute=int(up[3:]), second=0, microsecond=0)

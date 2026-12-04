@@ -1,0 +1,170 @@
+"""The nightly asset build (22:00): turns tomorrow's new-mechanism idea into a composition. python3 shorts/bangun_aset.py <day>
+
+Claude Code works alone in a separate git worktree (never the production folder), allowed only to edit files, render
+stills and typecheck. Then this script checks the result: the catalog entry is complete, only src/mekanisme/ and
+Root.tsx changed and no built set was touched, the typecheck passes, a still from the middle of every line is neither
+dark nor flat, and Wesel still renders. Pass: committed, merged into main, pushed. Fail: thrown away; the slot then
+uses a built set (mekanisme.py falls back). Outcome in data/aset/<day>.json, stills in data/aset/<day>.jpg.
+"""
+import datetime as dt, json, os, re, shutil, subprocess, sys, time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "pipeline"))
+from common import load, log, save  # noqa: E402
+
+CLAUDE = Path.home() / ".local" / "bin" / "claude"
+OUT = ROOT / "data" / "aset"
+DEADLINE = "00:20"  # the 01:00 production needs the CPU and a settled main branch
+FIELDS = ("komposisi", "topik", "rintangan", "beats", "fakta", "sumber")
+
+PROMPT = """You are building ONE new mechanism set for an automated YouTube Shorts channel about how trains work. The set is a Remotion + three.js composition in this repository (you are in a git worktree of it; cwd is shorts/).
+
+Read first: src/mekanisme/README.md (the quality bar), src/mekanisme/dunia.tsx (shared world: rails, train, scenery, Rod, viewsOf/clearOf, captions), and as examples of the expected quality src/mekanisme/Wesel.tsx (hook), src/mekanisme/Pantograf.tsx and src/mekanisme/Sambungan.tsx (structure, stage, shots).
+
+Build the mechanism in this spec (JSON):
+{spec}
+Its key is "{key}". Tomorrow's script idea for it: {idea}
+
+Deliver exactly this, nothing else:
+1. src/mekanisme/{komp}.tsx exporting `{komp}: React.FC<Naskah>`, built like Pantograf.tsx: timeline from the script's line starts and key-word times (kunci) - one beat per line, each beat's motion on its line's kunci; a world (straight line, `Pemandangan` + `Trees` with `views` from `viewsOf`) and a dark explainer stage far away; 5 shots, one per line; captions with `captionLines` + `SoftCaptions`; audio like the others (voice when naskah.voice is set, horn wav at the start, an sfx on a beat). The hook shot must be close action that grows in the first 1.5 s (see the Wesel/Rem hooks: a flash-forward train rushing at the camera or obstacle). The stage model must be recognisable as the real object (shaped parts, the moving part lit), never plain boxes.
+2. Register it in src/Root.tsx exactly like Pantograf: import, then a <Composition id="{komp}" ... defaultProps={...contoh json as Naskah} calculateMetadata={...props.length...} />. The sample script src/mekanisme/{key}-contoh.json already exists; use it as defaultProps.
+3. Add the entry "{key}" to src/mekanisme/katalog.json with the fields komposisi, topik, rintangan, beats (5), fakta, sumber, taken from the spec. Do not change other entries.
+4. Check your work: run `npx tsc --noEmit -p .`, then render a still from the middle of EVERY line and LOOK at each one (Read the png):
+   npx remotion still {komp} out/aset/s<N>.png --props=src/mekanisme/{key}-contoh.json --frame=<N> --gl=swangle --scale=0.3 --timeout=150000 --log=error
+   (frames: {frames}). Fix what is wrong (subject too small or cut off in the portrait frame, things blocking the camera, an unreadable model) and render again. Keep it to about 25 renders.
+Do not touch any other file. Do not run git. Finish within {minutes} minutes; a simpler set that reads clearly beats an ambitious broken one."""
+
+
+def sh(cmd, cwd, timeout=600, check=True):
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=check)
+
+
+def sample(spec):
+    """A sample script for the studio and the checks: one placeholder line per beat, even timings, key word mid-line."""
+    lines, t = [], 0.0
+    for b in spec["beats"]:
+        words = re.sub(r"[^\w\s-]", " ", b).split()[:11] or ["beat"]
+        ws = []
+        for w in words:
+            ws.append({"w": w, "s": round(t, 2)})
+            t += 0.38
+        lines.append({"text": " ".join(words), "at": ws[0]["s"], "kunci": ws[len(ws) // 2]["s"], "words": ws})
+        t += 0.5
+    return {"voice": "", "length": round(t + 0.3, 2), "rintangan": (spec.get("rintangan") or [None])[0], "seed": 1, "lines": lines}
+
+
+def gray(png):
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(png), "-vf", "scale=54:96,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).astype(float)
+
+
+def validate(wt, key, komp, base, contoh, day):
+    """Raises with the reason a build is not fit for production."""
+    sw = wt / "shorts"
+    changed = sh(["git", "diff", "--name-only", base], wt).stdout.split() + sh(["git", "ls-files", "--others", "--exclude-standard"], wt).stdout.split()
+    bad = [f for f in changed if not (f.startswith("shorts/src/mekanisme/") or f == "shorts/src/Root.tsx")]
+    if bad:
+        raise ValueError(f"changed files outside the set: {bad[:5]}")
+    old = json.loads(sh(["git", "show", f"{base}:shorts/src/mekanisme/katalog.json"], wt).stdout)
+    new = json.loads((sw / "src" / "mekanisme" / "katalog.json").read_text())
+    if any(new.get(k) != v for k, v in old.items()):
+        raise ValueError("a built set's catalog entry was changed")
+    e = new.get(key) or {}
+    if any(f not in e for f in FIELDS) or e["komposisi"] != komp or len(e["beats"]) != 5:
+        raise ValueError(f"catalog entry {key!r} incomplete")
+    if not (sw / "src" / "mekanisme" / f"{komp}.tsx").exists() or f'id="{komp}"' not in (sw / "src" / "Root.tsx").read_text():
+        raise ValueError("composition file or its registration missing")
+    p = sh(["npx", "tsc", "--noEmit", "-p", "."], sw, timeout=600, check=False)
+    if p.returncode:
+        raise ValueError("typecheck: " + (p.stdout + p.stderr)[:300])
+    OUT.mkdir(parents=True, exist_ok=True)
+    stills = []
+    ends = [x["at"] for x in contoh["lines"][1:]] + [contoh["length"]]
+    for i, (x, e2) in enumerate(zip(contoh["lines"], ends)):
+        f = sw / "out" / "aset" / f"cek{i}.png"
+        sh(["npx", "remotion", "still", komp, str(f), f"--props=src/mekanisme/{key}-contoh.json", f"--frame={round((x['at'] + e2) / 2 * 30)}",
+            "--gl=swangle", "--scale=0.3", "--timeout=150000", "--log=error"], sw, timeout=600)
+        g = gray(f)
+        if g.size == 0 or g.mean() < 10 or g.std() < 5:
+            raise ValueError(f"line {i + 1}: the still is dark or flat")
+        stills.append(f)
+    sh(["ffmpeg", "-v", "error", "-y", *sum([["-i", str(f)] for f in stills], []), "-filter_complex", f"hstack={len(stills)}",
+        str(OUT / f"{day}.jpg")], sw)
+    w = sw / "out" / "aset" / "wesel.png"
+    sh(["npx", "remotion", "still", "Wesel", str(w), "--frame=40", "--gl=swangle", "--scale=0.25", "--timeout=150000", "--log=error"], sw, timeout=600)
+    if gray(w).std() < 5:
+        raise ValueError("Wesel no longer renders")
+
+
+def main(day):
+    marker = OUT / f"{day}.json"
+    if marker.exists():
+        log("already built:", load(marker))
+        return
+    OUT.mkdir(parents=True, exist_ok=True)
+    ideas = ROOT / "data" / "ideas" / f"{day}.json"
+    new = next((i for i in load(ideas).get("ideas", []) if i.get("baru")), None) if ideas.exists() else None
+    if not new:
+        save(marker, {"status": "tidak ada ide set baru"})
+        return
+    key, spec = new["mekanisme"], new["spec"]
+    komp = spec["komposisi"]
+    base = sh(["git", "rev-parse", "HEAD"], ROOT).stdout.strip()
+    wt, branch = ROOT.parent / f"whatif-aset-{day}", f"aset/{day}"
+    if wt.exists():
+        sh(["git", "worktree", "remove", "--force", str(wt)], ROOT, check=False)
+    sh(["git", "worktree", "add", "-B", branch, str(wt), base], ROOT)
+    started = time.time()
+    try:
+        (wt / "shorts" / "node_modules").symlink_to(ROOT / "shorts" / "node_modules")
+        contoh = sample(spec)
+        save(wt / "shorts" / "src" / "mekanisme" / f"{key}-contoh.json", contoh)
+        ends = [x["at"] for x in contoh["lines"][1:]] + [contoh["length"]]
+        frames = ", ".join(str(round((x["at"] + e) / 2 * 30)) for x, e in zip(contoh["lines"], ends))
+        now = dt.datetime.now()
+        stop = now.replace(hour=int(DEADLINE[:2]), minute=int(DEADLINE[3:]), second=0) + dt.timedelta(days=1 if now.hour >= 12 else 0)
+        budget = max(min((stop - now).total_seconds() - 25 * 60, 100 * 60), 20 * 60)  # leave time for the checks
+        prompt = PROMPT.format(spec=json.dumps(spec, ensure_ascii=False, indent=1), key=key, komp=komp, frames=frames,
+                               idea=json.dumps({k: new.get(k) for k in ("topic", "angle", "hook")}, ensure_ascii=False), minutes=int(budget / 60) - 5)
+        env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_CODE") and k != "CLAUDECODE"}
+        log(f"building {key} ({komp}) in {wt}, {budget / 60:.0f} min")
+        with open(OUT / f"{day}.log", "w") as fh:
+            subprocess.run([str(CLAUDE), "-p", "--model", "opus", "--permission-mode", "acceptEdits", "--no-session-persistence",
+                            "--strict-mcp-config", "--setting-sources", "", "--output-format", "text",
+                            "--allowedTools", "Read", "Write", "Edit", "Glob", "Grep", "Bash(npx tsc:*)", "Bash(npx remotion still:*)",
+                            "Bash(ls:*)", "Bash(mkdir:*)"],
+                           input=prompt, cwd=wt / "shorts", stdout=fh, stderr=subprocess.STDOUT, text=True, env=env, timeout=budget)
+        validate(wt, key, komp, base, contoh, day)
+        sh(["git", "add", "-A", "shorts/src/mekanisme", "shorts/src/Root.tsx"], wt)
+        sh(["git", "commit", "-q", "-m",
+            f"Mechanism set \"{key}\" ({komp}), built by the nightly asset builder for {day}\n\n{spec.get('topik', '')}\n\n"
+            "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"], wt)
+        head = sh(["git", "rev-parse", "HEAD"], ROOT).stdout.strip()
+        if head != base:  # main moved while the agent worked: replay the set on top of it
+            sh(["git", "rebase", head], wt)
+        sh(["git", "merge", "--ff-only", branch], ROOT)
+        for k in range(4):
+            if sh(["git", "push", "origin", "HEAD"], ROOT, check=False).returncode == 0:
+                break
+            time.sleep(5 * (k + 1))
+        save(marker, {"status": "ok", "mekanisme": key, "komposisi": komp, "menit": round((time.time() - started) / 60)})
+        log(f"built {key}: merged and pushed")
+    except Exception as e:  # noqa: BLE001 - any failure: no new set tonight, the slot uses a built one
+        save(marker, {"status": "gagal", "mekanisme": key, "alasan": str(e)[:500], "menit": round((time.time() - started) / 60)})
+        log(f"build of {key} failed: {e}")
+        try:
+            from peran import catat
+            catat("whatif", "aset-gagal", f"set baru {key} gagal dibangun ({str(e)[:150]}); slot pakai set lama")
+        except Exception:  # noqa: BLE001
+            pass
+    finally:
+        sh(["git", "worktree", "remove", "--force", str(wt)], ROOT, check=False)
+        sh(["git", "branch", "-D", branch], ROOT, check=False)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
