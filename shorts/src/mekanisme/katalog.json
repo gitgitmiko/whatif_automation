@@ -168,5 +168,33 @@
    "https://en.wikipedia.org/wiki/Diesel%E2%80%93electric_locomotive",
    "https://en.wikipedia.org/wiki/Traction_motor"
   ]
+ },
+ "pintu_krl": {
+  "komposisi": "PintuKrl",
+  "topik": "Interlock pintu KRL: sakelar pengunci di setiap pintu dirangkai berantai. Lampu kabin baru menyala dan motor baru boleh menarik setelah semua pintu benar-benar menutup dan terkunci.",
+  "rintangan": [
+   "satu daun pintu tertahan beberapa cm (diperagakan dengan tas/benda kotak, bukan tangan orang)",
+   "rantai sirkuit putus sehingga lampu kabin padam",
+   "tuas tenaga didorong tetapi kereta tidak bergerak"
+  ],
+  "beats": [
+   "1 HOOK: 'Satu pintu KRL ini masih terbuka selebar jari, dan rangkaian ratusan ton itu menolak bergerak.' Peragaan: close-up pintu ganda yang menutup lalu berhenti di celah kecil karena sebuah tas kotak, lampu indikator merah di sisi gerbong berkedip. Kata kunci: SELEBAR JARI, MENOLAK",
+   "2 PENGGERAK: 'Di atas atau di bawah pintu ada silinder udara yang mendorong batang bergerigi untuk menggeser daun pintu.' Peragaan: panggung gelap, rumah pintu dibuat transparan, piston silinder memanjang, rak mendorong gigi, dua daun pintu bergeser ke tengah. Kata kunci: SILINDER UDARA",
+   "3 KUNCI: 'Begitu kedua daun rapat, pengunci jatuh dan sebuah sakelar kecil ikut tertekan, klik.' Peragaan: kait kecil turun mengunci, tombol sakelar tertekan, satu titik lampu hijau menyala di atasnya. Kata kunci: KLIK, TERKUNCI",
+   "4 RANTAI: 'Sakelar dari semua pintu disambung berantai, jadi satu pintu terbuka sudah cukup untuk memutus rantainya.' Peragaan: kamera mundur memperlihatkan semua pintu satu rangkaian dengan garis kabel bercahaya yang menyambung dari pintu ke pintu menuju kabin. Satu pintu masih terbuka sehingga garisnya putus dan lampu kabin padam. Benda pengganjal diambil, pintu menutup, klik, lalu garis menyala sampai kabin. Kata kunci: BERANTAI, SATU PINTU",
+   "5 PENUTUP/LOOP: 'Baru setelah lampu di kabin menyala, motor mau menarik, jadi kereta yang menunggu itu sebenarnya sedang menjagamu.' Peragaan: lampu kabin menyala hijau, tuas didorong, KRL meluncur meninggalkan peron, lalu kembali ke close-up pintu yang terbuka lagi di stasiun berikutnya (loop). Kata kunci: LAMPU MENYALA, MENJAGAMU"
+  ],
+  "fakta": [
+   "KRL Commuter Line Jabodetabek memakai rangkaian bekas Jepang, salah satunya seri 205. Pintu seri 205 digerakkan mesin pintu tenaga udara tipe silinder ganda dengan rak (batang bergerigi), yang pada kebanyakan kereta dipasang di bawah kursi.",
+   "Setiap pintu punya sakelar yang mendeteksi pintu sudah menutup dan terkunci. Sakelar-sakelar ini dirangkai menjadi satu sirkuit pengaman (safety loop).",
+   "Setelah semua pintu terdeteksi menutup dan terkunci, lampu pilot (penanda pintu tertutup) di kabin menyala sebagai tanda kereta boleh berangkat.",
+   "Kereta dirancang tidak bisa mulai berjalan selama pintu belum dipastikan tertutup (contoh: pernyataan EMSD Hong Kong).",
+   "FTA Amerika merekomendasikan uji berkala interlock tenaga motor, untuk memastikan kendaraan tidak bisa bergerak kalau ada pintu ber-interlock yang belum tertutup sempurna."
+  ],
+  "sumber": [
+   "https://emsd.gov.hk/railway_city/faq_con9.html",
+   "https://www.transit.dot.gov/sites/fta.dot.gov/files/2022-10/FTA-Safety-Advisory-22-1-Rail-Car-Passenger-Door-Inspection-and-Function-Testing.pdf",
+   "https://ja.wikid.org/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A"
+  ]
  }
 }
