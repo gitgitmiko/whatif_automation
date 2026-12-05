@@ -224,5 +224,33 @@
    "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-II/part-234/subpart-D/subject-group-ECFRd6e6e5a7a3a6b1e/section-234.225",
    "https://en.wikipedia.org/wiki/Level_crossing"
   ]
+ },
+ "deadman": {
+  "komposisi": "Deadman",
+  "topik": "Sakelar deadman dan sistem kewaspadaan masinis: tuas atau pedal harus terus ditekan dan dijawab berkala. Kalau dilepas atau tidak dijawab, alarm berbunyi lalu katup membuang udara dari pipa rem sehingga rem darurat bekerja otomatis.",
+  "rintangan": [
+   "tangan masinis lepas dari tuas kendali (masinis hanya berpaling/menoleh, tidak diperlihatkan sakit atau pingsan)",
+   "alarm kewaspadaan tidak dijawab",
+   "kereta melaju kencang di jalur lurus"
+  ],
+  "beats": [
+   "1 HOOK: 'Tangan masinis lepas dari tuas, dan beberapa detik kemudian kereta seberat ratusan ton mengerem sendiri.' Peragaan: close-up tuas kendali di kabin; tangan (model sederhana, tanpa wajah) terangkat dari tuas, lampu kuning berkedip, lalu dari luar terlihat kereta yang melaju mulai mengerem dengan percikan di roda. Kata kunci: LEPAS, SENDIRI",
+   "2 TUAS: 'Di tuas kendali ada sakelar pegas yang harus terus ditekan selama kereta berjalan.' Peragaan: panggung gelap, tuas transparan, pegas di dalamnya tertekan, kontak listrik menyambung, garis hijau bercahaya ke kotak kendali. Kata kunci: DITEKAN",
+   "3 ALARM: 'Begitu dilepas, atau tidak ditekan ulang tiap beberapa puluh detik, alarm berbunyi dan menghitung mundur.' Peragaan: pegas memanjang, kontak terbuka, garis hijau padam; lampu kuning dan bel berbunyi, cincin hitung mundur mengecil. Kata kunci: ALARM",
+   "4 KATUP: 'Tidak ada jawaban, katup membuang udara dari pipa rem, dan kampas langsung menjepit setiap roda.' Peragaan: katup terbuka, semburan udara keluar, garis tekanan biru di pipa sepanjang rangkaian mengosong, silinder rem di tiap roda mendorong kampas ke roda. Kata kunci: KATUP",
+   "5 PENUTUP/LOOP: 'Kereta berhenti mulus, karena ia memang dirancang tidak pernah berjalan tanpa ada yang menjaga.' Peragaan: kereta berhenti di jalur lurus yang tenang, lampu kabin kembali tenang; lalu potong ke close-up tangan yang kembali ke tuas dan perlahan terangkat lagi (loop). Kata kunci: MENJAGA"
+  ],
+  "fakta": [
+   "Sakelar deadman (dead man's switch) adalah sakelar yang harus terus ditekan operator. Begitu dilepas, mesin berhenti atau rem bekerja otomatis. Di kereta, sakelar ini dipasang di tuas kendali atau berupa pedal.",
+   "Kelemahan deadman sederhana adalah tuas bisa tetap tertekan oleh beban tubuh. Karena itu dikembangkan sistem kewaspadaan (vigilance) yang meminta masinis menekan atau menjawab ulang secara berkala.",
+   "Kalau tidak dijawab, sistem kewaspadaan membunyikan alarm atau lampu peringatan beberapa detik dulu, lalu mengerem otomatis.",
+   "Pengereman otomatisnya bekerja dengan membuang udara dari pipa rem utama. Pada rem udara kereta, tekanan pipa yang turun membuat rem di setiap gerbong bekerja (desain fail-safe).",
+   "Prinsip yang sama membuat rem darurat bekerja sendiri saat rangkaian terputus, karena pipa rem ikut terbuka dan udaranya keluar."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Dead_man%27s_switch",
+   "https://en.wikipedia.org/wiki/Railway_air_brake",
+   "https://en.wikipedia.org/wiki/Driver_vigilance_device"
+  ]
  }
 }

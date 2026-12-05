@@ -1,0 +1,263 @@
+{
+ "voice": "",
+ "length": 23.7,
+ "rintangan": "tangan masinis lepas dari tuas kendali (masinis hanya berpaling/menoleh, tidak diperlihatkan sakit atau pingsan)",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "1 HOOK Tangan masinis lepas dari tuas dan beberapa detik kemudian",
+   "at": 0.0,
+   "kunci": 1.9,
+   "words": [
+    {
+     "w": "1",
+     "s": 0.0
+    },
+    {
+     "w": "HOOK",
+     "s": 0.38
+    },
+    {
+     "w": "Tangan",
+     "s": 0.76
+    },
+    {
+     "w": "masinis",
+     "s": 1.14
+    },
+    {
+     "w": "lepas",
+     "s": 1.52
+    },
+    {
+     "w": "dari",
+     "s": 1.9
+    },
+    {
+     "w": "tuas",
+     "s": 2.28
+    },
+    {
+     "w": "dan",
+     "s": 2.66
+    },
+    {
+     "w": "beberapa",
+     "s": 3.04
+    },
+    {
+     "w": "detik",
+     "s": 3.42
+    },
+    {
+     "w": "kemudian",
+     "s": 3.8
+    }
+   ]
+  },
+  {
+   "text": "2 TUAS Di tuas kendali ada sakelar pegas yang harus terus",
+   "at": 4.68,
+   "kunci": 6.58,
+   "words": [
+    {
+     "w": "2",
+     "s": 4.68
+    },
+    {
+     "w": "TUAS",
+     "s": 5.06
+    },
+    {
+     "w": "Di",
+     "s": 5.44
+    },
+    {
+     "w": "tuas",
+     "s": 5.82
+    },
+    {
+     "w": "kendali",
+     "s": 6.2
+    },
+    {
+     "w": "ada",
+     "s": 6.58
+    },
+    {
+     "w": "sakelar",
+     "s": 6.96
+    },
+    {
+     "w": "pegas",
+     "s": 7.34
+    },
+    {
+     "w": "yang",
+     "s": 7.72
+    },
+    {
+     "w": "harus",
+     "s": 8.1
+    },
+    {
+     "w": "terus",
+     "s": 8.48
+    }
+   ]
+  },
+  {
+   "text": "3 ALARM Begitu dilepas atau tidak ditekan ulang tiap beberapa puluh",
+   "at": 9.36,
+   "kunci": 11.26,
+   "words": [
+    {
+     "w": "3",
+     "s": 9.36
+    },
+    {
+     "w": "ALARM",
+     "s": 9.74
+    },
+    {
+     "w": "Begitu",
+     "s": 10.12
+    },
+    {
+     "w": "dilepas",
+     "s": 10.5
+    },
+    {
+     "w": "atau",
+     "s": 10.88
+    },
+    {
+     "w": "tidak",
+     "s": 11.26
+    },
+    {
+     "w": "ditekan",
+     "s": 11.64
+    },
+    {
+     "w": "ulang",
+     "s": 12.02
+    },
+    {
+     "w": "tiap",
+     "s": 12.4
+    },
+    {
+     "w": "beberapa",
+     "s": 12.78
+    },
+    {
+     "w": "puluh",
+     "s": 13.16
+    }
+   ]
+  },
+  {
+   "text": "4 KATUP Tidak ada jawaban katup membuang udara dari pipa rem",
+   "at": 14.04,
+   "kunci": 15.94,
+   "words": [
+    {
+     "w": "4",
+     "s": 14.04
+    },
+    {
+     "w": "KATUP",
+     "s": 14.42
+    },
+    {
+     "w": "Tidak",
+     "s": 14.8
+    },
+    {
+     "w": "ada",
+     "s": 15.18
+    },
+    {
+     "w": "jawaban",
+     "s": 15.56
+    },
+    {
+     "w": "katup",
+     "s": 15.94
+    },
+    {
+     "w": "membuang",
+     "s": 16.32
+    },
+    {
+     "w": "udara",
+     "s": 16.7
+    },
+    {
+     "w": "dari",
+     "s": 17.08
+    },
+    {
+     "w": "pipa",
+     "s": 17.46
+    },
+    {
+     "w": "rem",
+     "s": 17.84
+    }
+   ]
+  },
+  {
+   "text": "5 PENUTUP LOOP Kereta berhenti mulus karena ia memang dirancang tidak",
+   "at": 18.72,
+   "kunci": 20.62,
+   "words": [
+    {
+     "w": "5",
+     "s": 18.72
+    },
+    {
+     "w": "PENUTUP",
+     "s": 19.1
+    },
+    {
+     "w": "LOOP",
+     "s": 19.48
+    },
+    {
+     "w": "Kereta",
+     "s": 19.86
+    },
+    {
+     "w": "berhenti",
+     "s": 20.24
+    },
+    {
+     "w": "mulus",
+     "s": 20.62
+    },
+    {
+     "w": "karena",
+     "s": 21.0
+    },
+    {
+     "w": "ia",
+     "s": 21.38
+    },
+    {
+     "w": "memang",
+     "s": 21.76
+    },
+    {
+     "w": "dirancang",
+     "s": 22.14
+    },
+    {
+     "w": "tidak",
+     "s": 22.52
+    }
+   ]
+  }
+ ]
+}
