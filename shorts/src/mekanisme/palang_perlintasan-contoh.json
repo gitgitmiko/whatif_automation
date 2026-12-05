@@ -1,0 +1,263 @@
+{
+ "voice": "",
+ "length": 23.7,
+ "rintangan": "mobil yang berhenti di depan palang (berhenti dengan aman di belakang garis, tidak tertabrak)",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "1 HOOK Kereta ini masih jauh di balik tikungan tapi palang",
+   "at": 0.0,
+   "kunci": 1.9,
+   "words": [
+    {
+     "w": "1",
+     "s": 0.0
+    },
+    {
+     "w": "HOOK",
+     "s": 0.38
+    },
+    {
+     "w": "Kereta",
+     "s": 0.76
+    },
+    {
+     "w": "ini",
+     "s": 1.14
+    },
+    {
+     "w": "masih",
+     "s": 1.52
+    },
+    {
+     "w": "jauh",
+     "s": 1.9
+    },
+    {
+     "w": "di",
+     "s": 2.28
+    },
+    {
+     "w": "balik",
+     "s": 2.66
+    },
+    {
+     "w": "tikungan",
+     "s": 3.04
+    },
+    {
+     "w": "tapi",
+     "s": 3.42
+    },
+    {
+     "w": "palang",
+     "s": 3.8
+    }
+   ]
+  },
+  {
+   "text": "2 ARUS Rel sebelum perlintasan dialiri arus listrik kecil dari satu",
+   "at": 4.68,
+   "kunci": 6.58,
+   "words": [
+    {
+     "w": "2",
+     "s": 4.68
+    },
+    {
+     "w": "ARUS",
+     "s": 5.06
+    },
+    {
+     "w": "Rel",
+     "s": 5.44
+    },
+    {
+     "w": "sebelum",
+     "s": 5.82
+    },
+    {
+     "w": "perlintasan",
+     "s": 6.2
+    },
+    {
+     "w": "dialiri",
+     "s": 6.58
+    },
+    {
+     "w": "arus",
+     "s": 6.96
+    },
+    {
+     "w": "listrik",
+     "s": 7.34
+    },
+    {
+     "w": "kecil",
+     "s": 7.72
+    },
+    {
+     "w": "dari",
+     "s": 8.1
+    },
+    {
+     "w": "satu",
+     "s": 8.48
+    }
+   ]
+  },
+  {
+   "text": "3 AS RODA Begitu roda masuk as bajanya menyambungkan kedua rel",
+   "at": 9.36,
+   "kunci": 11.26,
+   "words": [
+    {
+     "w": "3",
+     "s": 9.36
+    },
+    {
+     "w": "AS",
+     "s": 9.74
+    },
+    {
+     "w": "RODA",
+     "s": 10.12
+    },
+    {
+     "w": "Begitu",
+     "s": 10.5
+    },
+    {
+     "w": "roda",
+     "s": 10.88
+    },
+    {
+     "w": "masuk",
+     "s": 11.26
+    },
+    {
+     "w": "as",
+     "s": 11.64
+    },
+    {
+     "w": "bajanya",
+     "s": 12.02
+    },
+    {
+     "w": "menyambungkan",
+     "s": 12.4
+    },
+    {
+     "w": "kedua",
+     "s": 12.78
+    },
+    {
+     "w": "rel",
+     "s": 13.16
+    }
+   ]
+  },
+  {
+   "text": "4 RELAI Relai kehilangan arus jatuh dan sentuhan itu menyalakan bel",
+   "at": 14.04,
+   "kunci": 15.94,
+   "words": [
+    {
+     "w": "4",
+     "s": 14.04
+    },
+    {
+     "w": "RELAI",
+     "s": 14.42
+    },
+    {
+     "w": "Relai",
+     "s": 14.8
+    },
+    {
+     "w": "kehilangan",
+     "s": 15.18
+    },
+    {
+     "w": "arus",
+     "s": 15.56
+    },
+    {
+     "w": "jatuh",
+     "s": 15.94
+    },
+    {
+     "w": "dan",
+     "s": 16.32
+    },
+    {
+     "w": "sentuhan",
+     "s": 16.7
+    },
+    {
+     "w": "itu",
+     "s": 17.08
+    },
+    {
+     "w": "menyalakan",
+     "s": 17.46
+    },
+    {
+     "w": "bel",
+     "s": 17.84
+    }
+   ]
+  },
+  {
+   "text": "5 PENUTUP LOOP Gerbong terakhir lewat arus kembali mengalir palang naik",
+   "at": 18.72,
+   "kunci": 20.62,
+   "words": [
+    {
+     "w": "5",
+     "s": 18.72
+    },
+    {
+     "w": "PENUTUP",
+     "s": 19.1
+    },
+    {
+     "w": "LOOP",
+     "s": 19.48
+    },
+    {
+     "w": "Gerbong",
+     "s": 19.86
+    },
+    {
+     "w": "terakhir",
+     "s": 20.24
+    },
+    {
+     "w": "lewat",
+     "s": 20.62
+    },
+    {
+     "w": "arus",
+     "s": 21.0
+    },
+    {
+     "w": "kembali",
+     "s": 21.38
+    },
+    {
+     "w": "mengalir",
+     "s": 21.76
+    },
+    {
+     "w": "palang",
+     "s": 22.14
+    },
+    {
+     "w": "naik",
+     "s": 22.52
+    }
+   ]
+  }
+ ]
+}

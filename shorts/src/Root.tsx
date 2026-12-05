@@ -12,6 +12,7 @@ import {Sambungan} from './mekanisme/Sambungan';
 import {Sinyal} from './mekanisme/Sinyal';
 import {Diesel} from './mekanisme/Diesel';
 import {PintuKrl} from './mekanisme/PintuKrl';
+import {PalangPerlintasan} from './mekanisme/PalangPerlintasan';
 import kerucutContoh from './mekanisme/kerucut-contoh.json';
 import remContoh from './mekanisme/rem-contoh.json';
 import pantografContoh from './mekanisme/pantograf-contoh.json';
@@ -19,6 +20,7 @@ import sambunganContoh from './mekanisme/sambungan-contoh.json';
 import sinyalContoh from './mekanisme/sinyal-contoh.json';
 import dieselContoh from './mekanisme/diesel-contoh.json';
 import pintuKrlContoh from './mekanisme/pintu_krl-contoh.json';
+import palangPerlintasanContoh from './mekanisme/palang_perlintasan-contoh.json';
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 
@@ -61,6 +63,8 @@ export const Root: React.FC = () => (
     <Composition id="Diesel" component={Diesel} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={dieselContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="PintuKrl" component={PintuKrl} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={pintuKrlContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="PalangPerlintasan" component={PalangPerlintasan} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={palangPerlintasanContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
     <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}

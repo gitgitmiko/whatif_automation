@@ -196,5 +196,33 @@
    "https://www.transit.dot.gov/sites/fta.dot.gov/files/2022-10/FTA-Safety-Advisory-22-1-Rail-Car-Passenger-Door-Inspection-and-Function-Testing.pdf",
    "https://ja.wikid.org/%E5%9B%BD%E9%89%84205%E7%B3%BB%E9%9B%BB%E8%BB%8A"
   ]
+ },
+ "palang_perlintasan": {
+  "komposisi": "PalangPerlintasan",
+  "topik": "Palang perlintasan otomatis dan sirkuit rel (track circuit): rel di depan perlintasan dialiri arus kecil, as roda kereta menyambungkan kedua rel sehingga relai melepas, lalu bel, lampu, dan palang bekerja sendiri sebelum kereta tiba.",
+  "rintangan": [
+   "mobil yang berhenti di depan palang (berhenti dengan aman di belakang garis, tidak tertabrak)",
+   "motor yang menunggu di belakang palang",
+   "jalan raya yang ramai di perlintasan"
+  ],
+  "beats": [
+   "1 HOOK: 'Kereta ini masih jauh di balik tikungan, tapi palang di depan sudah turun sendiri.' Peragaan: close-up lampu merah perlintasan mulai berkedip bergantian dan lengan palang belang merah-putih berayun turun di depan mobil yang berhenti; jauh di belakang, sorot lampu kereta baru muncul. Kata kunci: TURUN SENDIRI",
+   "2 ARUS: 'Rel sebelum perlintasan dialiri arus listrik kecil, dari satu batang rel ke batang di sebelahnya.' Peragaan: panggung gelap, dua batang rel transparan, garis arus bercahaya mengalir di rel menuju sebuah relai; relai tertarik dan lampu hijau 'RUANG KOSONG' menyala. Kata kunci: ARUS",
+   "3 AS RODA: 'Begitu roda masuk, as bajanya menyambungkan kedua rel, dan arus memilih jalan pintas itu.' Peragaan: sepasang roda dengan as baja meluncur masuk, kilat kecil di titik kontak roda-rel, arus berbelok lewat as, garis ke relai meredup. Kata kunci: AS",
+   "4 RELAI: 'Relai kehilangan arus, jatuh, dan sentuhan itu menyalakan bel, lampu, lalu motor palang.' Peragaan: jangkar relai jatuh (klik), dari situ garis sinyal bercahaya ke bel (bergetar), lampu merah (berkedip), dan motor palang yang memutar lengan turun 90 derajat. Kata kunci: JATUH",
+   "5 PENUTUP/LOOP: 'Gerbong terakhir lewat, arus kembali mengalir, palang naik, sampai roda berikutnya datang lagi.' Peragaan: kereta melintas cepat di depan palang, gerbong terakhir menjauh, palang terangkat, lampu padam; lalu potong kembali ke close-up lampu yang mulai berkedip lagi (loop). Kata kunci: NAIK"
+  ],
+  "fakta": [
+   "Sirkuit rel (track circuit) ditemukan William Robinson pada 1872: rel dibagi menjadi blok yang terisolasi, dan arus kecil mengalir dari satu rel ke rel lainnya melalui sebuah relai.",
+   "Saat blok kosong, relai tertarik (energized). Roda dan as baja kereta menghubungkan pendek kedua rel, sehingga relai kehilangan arus dan melepas. Itu tanda ada kereta.",
+   "Desainnya fail-safe: kabel putus atau listrik padam juga membuat relai melepas, jadi sistem menganggap ada kereta dan peringatan tetap aktif.",
+   "Di Amerika Serikat, aturan FRA (49 CFR 234.225) mewajibkan perlintasan otomatis memberi peringatan minimal 20 detik sebelum kereta tiba di perlintasan.",
+   "Peringatan di perlintasan otomatis terdiri dari lampu merah yang berkedip bergantian, bel atau sirene, dan lengan palang yang diturunkan motor listrik."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Track_circuit",
+   "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-II/part-234/subpart-D/subject-group-ECFRd6e6e5a7a3a6b1e/section-234.225",
+   "https://en.wikipedia.org/wiki/Level_crossing"
+  ]
  }
 }
