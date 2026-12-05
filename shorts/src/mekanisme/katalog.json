@@ -252,5 +252,32 @@
    "https://en.wikipedia.org/wiki/Railway_air_brake",
    "https://en.wikipedia.org/wiki/Driver_vigilance_device"
   ]
+ },
+ "bogie": {
+  "komposisi": "BogieBelok",
+  "topik": "Bogie: rangka beroda di bawah gerbong yang bisa berputar terhadap badan kereta, sehingga gerbong panjang yang kaku bisa menikung. Ada pegas primer (antara as roda dan rangka bogie) dan pegas sekunder/pegas udara (antara bogie dan badan kereta) yang meredam guncangan.",
+  "rintangan": [
+   "tikungan tajam",
+   "sambungan rel yang bergelombang"
+  ],
+  "beats": [
+   "1 HOOK, kata kunci 'kaku 20 meter': KRL memasuki tikungan dari sudut rendah. Badan kereta tetap lurus, lalu kamera menyelam ke kolong dan memperlihatkan rangka beroda yang berbelok sendiri.",
+   "2 MASALAH, kata kunci 'roda terkunci': kalau semua roda dipaku langsung ke badan kereta, roda depan dan belakang akan memaksa lurus dan menggerus rel di tikungan. Peragakan versi tembus pandang: roda yang dipaku merah, keluar dari garis rel (cukup diperlihatkan, tanpa kecelakaan).",
+   "3 MEKANISME, kata kunci 'bogie berputar': di panggung gelap, badan kereta terangkat. Terlihat dua bogie, masing-masing 2 as dan 4 roda. Tiap bogie berputar di titik tengahnya mengikuti lengkung rel, sementara badan kereta tetap lurus seperti jembatan di atasnya.",
+   "4 BONUS, kata kunci 'dua lapis pegas': rel bergelombang. Pegas spiral di dekat roda (primer) memendek lebih dulu, lalu pegas udara di atas bogie (sekunder) mengembang dan mengempis, sehingga badan kereta nyaris tidak bergoyang. Taruh gelas air di dalam kabin dan perlihatkan permukaannya tetap tenang.",
+   "5 PENUTUP/LOOP, kata kunci 'roda yang menyetir': kamera naik kembali ke tikungan pembuka. Narasi: 'Jadi kereta memang tak punya setir, rodanya yang menyetir dirinya sendiri.' Ini menyambung kembali ke hook."
+  ],
+  "fakta": [
+   "Hampir semua gerbong penumpang modern, termasuk KRL, berdiri di atas dua bogie, dan tiap bogie umumnya punya 2 as roda (4 roda).",
+   "Bogie bisa berputar terhadap badan kereta, sehingga gerbong panjang dan kaku tetap bisa mengikuti lengkung rel.",
+   "Suspensi primer ada di antara as roda dan rangka bogie, umumnya berupa pegas spiral atau karet.",
+   "Suspensi sekunder ada di antara bogie dan badan kereta. Pada kereta penumpang modern biasanya berupa pegas udara, yang juga bisa menjaga ketinggian lantai kereta tetap rata walau penumpang bertambah.",
+   "Pada bogie tanpa bolster yang banyak dipakai KRL modern, perputaran bogie diterima oleh lenturan pegas udara itu sendiri."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Bogie",
+   "https://taylorandfrancis.com/knowledge/Engineering_and_technology/Mechanical_engineering/Flexicoil",
+   "https://patents.google.com/patent/US4357879"
+  ]
  }
 }
