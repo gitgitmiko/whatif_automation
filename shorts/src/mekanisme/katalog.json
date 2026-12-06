@@ -279,5 +279,34 @@
    "https://taylorandfrancis.com/knowledge/Engineering_and_technology/Mechanical_engineering/Flexicoil",
    "https://patents.google.com/patent/US4357879"
   ]
+ },
+ "meja_putar": {
+  "komposisi": "MejaPutar",
+  "topik": "Meja putar (turntable) lokomotif: jembatan rel yang bertumpu pada satu poros tengah. Lokomotif berhenti tepat di tengah supaya beratnya seimbang, kunci dibuka, lalu jembatan didorong atau digerakkan motor sampai rel sejajar dengan jalur tujuan. Lokomotif pun berbalik arah tanpa tikungan.",
+  "rintangan": [
+   "rel buntu: tak ada ruang untuk tikungan U",
+   "lokomotif kabin tunggal harus menghadap depan",
+   "beban 75-80 ton harus diputar"
+  ],
+  "beats": [
+   "1 HOOK, kata kunci 'didorong beberapa orang': lokomotif sudah di atas jembatan, figur-figur pekerja mendorong tuas di ujung jembatan, jembatan mulai berputar.",
+   "2 MASALAH, kata kunci 'tak bisa putar U': panggung gelap, lokomotif di ujung rel buntu, panah putar U muncul lalu dicoret merah. Narasi: rel tak punya tikungan sesempit itu.",
+   "3 MEKANISME, kata kunci 'satu poros di tengah': jembatan rel dipotong (cutaway), poros tengah menyala kuning, roda kecil di ujung jembatan menyentuh rel lingkaran di dasar lubang.",
+   "4 KUNCI, kata kunci 'tepat seimbang': lokomotif maju pelan, penanda titik berat menyatu dengan poros (indikator hijau), pin pengunci di ujung jembatan terangkat, lalu jembatan berputar ringan.",
+   "5 PENUTUP/LOOP, kata kunci 'sejajar lagi': jembatan berhenti setelah 180°, pin mengunci 'klik', rel jembatan sejajar dengan rel keluar, lokomotif melaju ke arah sebaliknya, dan kamera kembali ke shot awal."
+  ],
+  "fakta": [
+   "Meja putar dipakai untuk membalik arah lokomotif. Di Indonesia ada jenis manual dan elektrik; jenis elektrik dijalankan operator depo.",
+   "Pada jenis manual, lokomotif ditempatkan di tengah meja lalu didorong tenaga manusia. Lokomotif sekitar 75-80 ton biasanya diputar oleh 2-5 orang.",
+   "Jembatan meja putar ditopang dan diseimbangkan oleh poros tengah. Lokomotif diposisikan supaya beratnya seimbang di sekitar poros itu, sehingga mudah diputar.",
+   "Sebelum diputar, rem lokomotif dipastikan terkunci dan kunci manual pada rel dibuka.",
+   "Meja putar peninggalan Belanda masih aktif, misalnya di Depo Lokomotif Ketapang, Banyuwangi, dan di Stasiun Malang yang sudah ada sejak 1879. Depo Lokomotif Cipinang juga punya meja putar manual.",
+   "Alternatif meja putar adalah segitiga pemutar: rel berbentuk segitiga dengan wesel di tiap ujungnya."
+  ],
+  "sumber": [
+   "https://economy.okezone.com/read/2023/08/01/320/2855520/ternyata-begini-cara-kereta-api-putar-balik?page=all",
+   "https://www.idxchannel.com/milenomic/penasaran-dengan-cara-kereta-putar-balik-begini-penjelasannya/all",
+   "https://en.wikipedia.org/wiki/Railway_turntable"
+  ]
  }
 }

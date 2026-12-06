@@ -1,0 +1,263 @@
+{
+ "voice": "",
+ "length": 23.7,
+ "rintangan": "rel buntu: tak ada ruang untuk tikungan U",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "1 HOOK kata kunci didorong beberapa orang lokomotif sudah di atas",
+   "at": 0.0,
+   "kunci": 1.9,
+   "words": [
+    {
+     "w": "1",
+     "s": 0.0
+    },
+    {
+     "w": "HOOK",
+     "s": 0.38
+    },
+    {
+     "w": "kata",
+     "s": 0.76
+    },
+    {
+     "w": "kunci",
+     "s": 1.14
+    },
+    {
+     "w": "didorong",
+     "s": 1.52
+    },
+    {
+     "w": "beberapa",
+     "s": 1.9
+    },
+    {
+     "w": "orang",
+     "s": 2.28
+    },
+    {
+     "w": "lokomotif",
+     "s": 2.66
+    },
+    {
+     "w": "sudah",
+     "s": 3.04
+    },
+    {
+     "w": "di",
+     "s": 3.42
+    },
+    {
+     "w": "atas",
+     "s": 3.8
+    }
+   ]
+  },
+  {
+   "text": "2 MASALAH kata kunci tak bisa putar U panggung gelap lokomotif",
+   "at": 4.68,
+   "kunci": 6.58,
+   "words": [
+    {
+     "w": "2",
+     "s": 4.68
+    },
+    {
+     "w": "MASALAH",
+     "s": 5.06
+    },
+    {
+     "w": "kata",
+     "s": 5.44
+    },
+    {
+     "w": "kunci",
+     "s": 5.82
+    },
+    {
+     "w": "tak",
+     "s": 6.2
+    },
+    {
+     "w": "bisa",
+     "s": 6.58
+    },
+    {
+     "w": "putar",
+     "s": 6.96
+    },
+    {
+     "w": "U",
+     "s": 7.34
+    },
+    {
+     "w": "panggung",
+     "s": 7.72
+    },
+    {
+     "w": "gelap",
+     "s": 8.1
+    },
+    {
+     "w": "lokomotif",
+     "s": 8.48
+    }
+   ]
+  },
+  {
+   "text": "3 MEKANISME kata kunci satu poros di tengah jembatan rel dipotong",
+   "at": 9.36,
+   "kunci": 11.26,
+   "words": [
+    {
+     "w": "3",
+     "s": 9.36
+    },
+    {
+     "w": "MEKANISME",
+     "s": 9.74
+    },
+    {
+     "w": "kata",
+     "s": 10.12
+    },
+    {
+     "w": "kunci",
+     "s": 10.5
+    },
+    {
+     "w": "satu",
+     "s": 10.88
+    },
+    {
+     "w": "poros",
+     "s": 11.26
+    },
+    {
+     "w": "di",
+     "s": 11.64
+    },
+    {
+     "w": "tengah",
+     "s": 12.02
+    },
+    {
+     "w": "jembatan",
+     "s": 12.4
+    },
+    {
+     "w": "rel",
+     "s": 12.78
+    },
+    {
+     "w": "dipotong",
+     "s": 13.16
+    }
+   ]
+  },
+  {
+   "text": "4 KUNCI kata kunci tepat seimbang lokomotif maju pelan penanda titik",
+   "at": 14.04,
+   "kunci": 15.94,
+   "words": [
+    {
+     "w": "4",
+     "s": 14.04
+    },
+    {
+     "w": "KUNCI",
+     "s": 14.42
+    },
+    {
+     "w": "kata",
+     "s": 14.8
+    },
+    {
+     "w": "kunci",
+     "s": 15.18
+    },
+    {
+     "w": "tepat",
+     "s": 15.56
+    },
+    {
+     "w": "seimbang",
+     "s": 15.94
+    },
+    {
+     "w": "lokomotif",
+     "s": 16.32
+    },
+    {
+     "w": "maju",
+     "s": 16.7
+    },
+    {
+     "w": "pelan",
+     "s": 17.08
+    },
+    {
+     "w": "penanda",
+     "s": 17.46
+    },
+    {
+     "w": "titik",
+     "s": 17.84
+    }
+   ]
+  },
+  {
+   "text": "5 PENUTUP LOOP kata kunci sejajar lagi jembatan berhenti setelah 180",
+   "at": 18.72,
+   "kunci": 20.62,
+   "words": [
+    {
+     "w": "5",
+     "s": 18.72
+    },
+    {
+     "w": "PENUTUP",
+     "s": 19.1
+    },
+    {
+     "w": "LOOP",
+     "s": 19.48
+    },
+    {
+     "w": "kata",
+     "s": 19.86
+    },
+    {
+     "w": "kunci",
+     "s": 20.24
+    },
+    {
+     "w": "sejajar",
+     "s": 20.62
+    },
+    {
+     "w": "lagi",
+     "s": 21.0
+    },
+    {
+     "w": "jembatan",
+     "s": 21.38
+    },
+    {
+     "w": "berhenti",
+     "s": 21.76
+    },
+    {
+     "w": "setelah",
+     "s": 22.14
+    },
+    {
+     "w": "180",
+     "s": 22.52
+    }
+   ]
+  }
+ ]
+}
