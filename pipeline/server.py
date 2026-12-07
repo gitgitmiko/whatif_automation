@@ -133,7 +133,7 @@ def attempts(idea, today, research_script):
 
 # Slots that first try the "how it works" format (shorts/mekanisme.py: a hand-built mechanism, used once each). With no
 # unused mechanism the slot is skipped (status 'dilewati', no reserve either: the user wants no repeats); when it
-# fails, the same run goes on in the old format.
+# fails, the run fails and the scheduler retries it. The kereta channel makes no old-format Shorts at all.
 # Every scheduled slot runs the format (the user wants one format on the channel); the reserve stock keeps the old one.
 MEKANISME_SLOTS = tuple(SLOTS)
 
@@ -150,8 +150,8 @@ def mekanisme(rid, d, slot):
     (d / "run.log").rename(d / "run.mekanisme.log")  # the old format's log starts fresh; this one stays for a look
     if p.returncode == 3:  # every built set already has its video: nothing went wrong
         return None
-    log(rid, "mekanisme format failed, making the slot in the old format")
-    catat("whatif", "mekanisme-gagal", f"{rid}: format cara kerja gagal (lihat run.mekanisme.log), slot dibuat format lama")
+    log(rid, "mekanisme format failed")
+    catat("whatif", "mekanisme-gagal", f"{rid}: format cara kerja gagal (lihat run.mekanisme.log)")
     return False
 
 
@@ -176,6 +176,8 @@ def produce(slot):
             mark_rendered(rid, d, s)
             log(rid, "rendered (mekanisme)", s["yt_title"])
             return
+        if FORMAT == "kereta":  # no old-format fallback on this channel
+            raise RuntimeError("format mekanisme gagal, lihat run.mekanisme.log")
         ideas = IDEAS / f"{now():%Y-%m-%d}.json"
         cmd = [PYTHON, SHORTS / "produce.py", rid]
         idea = next((i for i in load(ideas).get("ideas", []) if i.get("slot") == slot), None) if ideas.exists() else None
@@ -322,7 +324,7 @@ def scheduler():
                 continue
             log("scheduler:", "retrying" if runs else "starting", slot)
             start(slot)
-        if reserve_due(t):
+        if FORMAT != "kereta" and reserve_due(t):  # the reserve stock is old format: none for the kereta channel
             log("scheduler: making a reserve Short")
             start(RESERVE_SLOT)
         if t.minute % 5 == 0 and t.second < 30:  # MySQL copy (pipeline/mirror.py) in its own process, never awaited
@@ -508,7 +510,7 @@ class H(BaseHTTPRequestHandler):
                 r = c.execute("SELECT * FROM runs WHERE status='rendered' AND slot=? ORDER BY finished_at DESC LIMIT 1",
                               (slot,)).fetchone()
             skipped = slot in SLOTS and any(x["status"] == "dilewati" for x in todays(slot, now().date()))
-            if not r and slot in SLOTS and not skipped:  # this slot's production failed: take the newest reserve Short
+            if not r and slot in SLOTS and not skipped and FORMAT != "kereta":  # this slot's production failed: take the newest reserve Short
                 r = next(iter(reserve_runs()), None)
                 if r:
                     log("ready:", slot, "has no video of its own, serving reserve", r["id"])
