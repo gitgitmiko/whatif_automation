@@ -1,7 +1,8 @@
-"""Tomorrow's three "how it works" Shorts, chosen at 19:00. python3 shorts/ide_mekanisme.py <YYYY-MM-DD>
+"""Tomorrow's "how it works" Short, chosen at 19:00. python3 shorts/ide_mekanisme.py <YYYY-MM-DD>
 
-slot2 (12:00) gets a NEW mechanism with a spec the 22:00 asset builder (bangun_aset.py) turns into a composition;
-slot3 (15:00) and slot4 (18:00) reuse built sets (the least recently used) with fresh angles. Opus decides from the
+slot2 (12:00) gets a NEW mechanism with a spec the 22:00 asset builder (bangun_aset.py) turns into a composition.
+A set is never reused (same animation = looks like a reupload): slot3/slot4 take a built set that has no video yet,
+else they are skipped (mekanisme.py). Opus decides from the
 catalog, every title made so far and how our own mechanism videos did (data/analytics). Writes data/ideas/<day>.json
 in the shape server.produce and mekanisme.py read (each idea has slot, mekanisme, topic, angle, hook, yt_title).
 """
@@ -16,26 +17,22 @@ import mekanisme  # noqa: E402
 import produce  # noqa: E402
 from common import load, log, save  # noqa: E402
 
-NEW_SLOT, REUSE_SLOTS = "slot2", ("slot3", "slot4")
+NEW_SLOT = "slot2"
 
 SYS = """Kamu kepala konten channel YouTube Shorts kereta api format "cara kerja": tiap video menjelaskan SATU mekanisme kereta dalam animasi 3D (Remotion + three.js) 18-24 detik, 5 kalimat, narator. Video terbaik kita: wesel (kereta tak punya setir), 18 ribu views, ditonton 113%.
 
-Pilih 3 ide untuk BESOK:
-1. slot2: mekanisme BARU yang belum ada di katalog. Malam ini sebuah agen AI akan membangun animasinya dalam ~80 menit dengan bentuk dasar three.js (box, silinder, lathe, torus) di dunia rel yang sudah ada (rel, kereta KRL/lokomotif, pemandangan, panggung penjelas gelap). Jadi pilih mekanisme yang BENDANYA JELAS dan GERAKANNYA SEDERHANA tapi memuaskan dilihat (bagian yang bergeser, berputar, mengunci, menyala), bukan konsep abstrak. Contoh arah: palang pintu perlintasan otomatis, pintu otomatis KRL, rel gigi di tanjakan, sistem rem darurat masinis (deadman), bogie dan suspensinya, wesel pegas, kereta gantung. Sertakan "spec" lengkap untuk agen.
-2. slot3 dan slot4: pakai set yang SUDAH ADA (hanya dari "set_boleh_dipakai", dua set berbeda), masing-masing dengan SUDUT BARU yang belum pernah dibuat (lihat judul per set). Beat set itu tetap sama; yang berubah skenario, pertanyaan, angka, atau jenis keretanya.
+Pilih 1 ide untuk BESOK, slot2: mekanisme BARU yang belum ada di katalog. Malam ini sebuah agen AI akan membangun animasinya dalam ~80 menit dengan bentuk dasar three.js (box, silinder, lathe, torus) di dunia rel yang sudah ada (rel, kereta KRL/lokomotif, pemandangan, panggung penjelas gelap). Jadi pilih mekanisme yang BENDANYA JELAS dan GERAKANNYA SEDERHANA tapi memuaskan dilihat (bagian yang bergeser, berputar, mengunci, menyala), bukan konsep abstrak. Contoh arah: palang pintu perlintasan otomatis, pintu otomatis KRL, rel gigi di tanjakan, sistem rem darurat masinis (deadman), bogie dan suspensinya, wesel pegas, kereta gantung. Sertakan "spec" lengkap untuk agen.
 
 Prioritas: potensi views. Pakai data "performa" (views dan persen ditonton per video kita) untuk menilai pola yang menang. Hook = aksi + taruhan yang terlihat di 1,5 detik pertama (bukan pertanyaan, bukan "Ada..."). Fakta harus benar (boleh cek web). Hindari kecelakaan nyata, politik, SARA, menakut-nakuti orang naik kereta.
 {YT_POLICY}
 
 Balas HANYA JSON:
-{"insight":"2-4 kalimat: pola yang menang dan kenapa 3 ide ini",
+{"insight":"2-4 kalimat: pola yang menang dan kenapa ide ini",
  "ideas":[
   {"slot":"slot2","baru":true,"mekanisme":"slug_huruf_kecil","topic":"pertanyaan singkat","angle":"1-2 kalimat","hook":"draf kalimat 1","yt_title":"maks 70 karakter + 1 emoji","alasan":"kenapa views tinggi","skor":8,
    "spec":{"komposisi":"NamaPascalCase","topik":"...","rintangan":[],"beats":["5 beat: apa yang dikatakan DAN diperagakan, urut, masing-masing dengan saran kata kunci"],
      "fakta":["4-6 fakta nyata"],"sumber":["2-3 URL"],
-     "visual":"untuk agen: shot hook (aksi dekat, kamera bergerak), benda apa yang dimodelkan di panggung, bagian mana yang bergerak/menyala di tiap beat, shot penutup"}},
-  {"slot":"slot3","baru":false,"mekanisme":"kunci set","topic":"...","angle":"...","hook":"...","yt_title":"...","alasan":"...","skor":8},
-  {"slot":"slot4","baru":false,"mekanisme":"kunci set","topic":"...","angle":"...","hook":"...","yt_title":"...","alasan":"...","skor":8}]}"""
+     "visual":"untuk agen: shot hook (aksi dekat, kamera bergerak), benda apa yang dimodelkan di panggung, bagian mana yang bergerak/menyala di tiap beat, shot penutup"}}]}"""
 
 
 def performance():
@@ -50,7 +47,7 @@ def performance():
 
 
 def check(out):
-    """Raises unless the three ideas fit the plan: one new set with a usable spec, two different built sets."""
+    """Raises unless the idea fits the plan: one new set with a usable spec."""
     ideas = {i.get("slot"): i for i in out.get("ideas", [])}
     new = ideas.get(NEW_SLOT) or {}
     spec = new.get("spec") or {}
@@ -61,24 +58,18 @@ def check(out):
         raise ValueError(f"slot2 needs a new composition name, got {spec.get('komposisi')!r}")
     if len(spec.get("beats") or []) != 5 or not spec.get("fakta") or not spec.get("visual"):
         raise ValueError("slot2 spec needs 5 beats, facts and a visual brief")
-    used = [ideas.get(s, {}).get("mekanisme") for s in REUSE_SLOTS]
-    if any(k not in mekanisme.MEKANISME for k in used) or len(set(used)) != 2:
-        raise ValueError(f"slot3/slot4 need two different built sets, got {used}")
     new["baru"] = True
-    for s in REUSE_SLOTS:
-        ideas[s]["baru"] = False
+    out["ideas"] = [new]  # no reuse slots: a built set gets one video only
     return out
 
 
 def main(day):
     hist = mekanisme.history()
     last = {h["mekanisme"]: h.get("at", "")[:10] for h in hist}
-    order = sorted(mekanisme.MEKANISME, key=lambda k: last.get(k, ""))
     brief = {
         "besok": day,
         "katalog": [{"set": k, "topik": m["topik"], "terakhir_dipakai": last.get(k), "judul_set_ini": [h["title"] for h in hist if h["mekanisme"] == k]}
                     for k, m in mekanisme.MEKANISME.items()],
-        "set_boleh_dipakai": order[:4],  # the least recently used sets
         "performa": performance(),
         "judul_yang_sudah_pernah_dibuat": produce.previous_titles(),
     }

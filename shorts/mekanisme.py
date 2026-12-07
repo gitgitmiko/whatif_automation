@@ -65,14 +65,15 @@ def history():
     return [json.loads(l) for l in USED.read_text().splitlines() if l.strip()] if USED.exists() else []
 
 
+def unused():
+    """Built sets that have no video yet. Each set gets ONE video: a second one with the same animation looks like a reupload."""
+    done = {h["mekanisme"] for h in history()}
+    return [k for k in MEKANISME if k not in done]
+
+
 def next_mechanism():
-    """The set used longest ago (a never-used set first), never the one used last."""
-    last = {}
-    for i, h in enumerate(history()):
-        last[h["mekanisme"]] = i
-    order = sorted(MEKANISME, key=lambda k: last.get(k, -1))
-    recent = history()[-1]["mekanisme"] if history() else None
-    return next((k for k in order if k != recent), order[0] if order else None)
+    """The oldest built set without a video, or None."""
+    return next(iter(unused()), None)
 
 
 def words(text):
@@ -141,9 +142,9 @@ def key_time(line, kunci):
 
 def main(rid, idea=None):
     # the evening research's pick for this slot; a set that does not exist (the night's build failed) falls back
-    key = idea["mekanisme"] if idea and idea.get("mekanisme") in MEKANISME else next_mechanism()
+    key = idea["mekanisme"] if idea and idea.get("mekanisme") in unused() else next_mechanism()
     if not key:
-        log("every built mechanism has had its video")
+        log("every built mechanism has had its video, this slot is skipped")
         sys.exit(NONE_LEFT)
     m = MEKANISME[key]
     d = RUNS / rid

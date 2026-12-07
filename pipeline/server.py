@@ -129,14 +129,16 @@ def attempts(idea, today, research_script):
     return out + [[]]
 
 
-# Slots that first try the "how it works" format (shorts/mekanisme.py: a hand-built mechanism, used once each); with no
-# new mechanism waiting, or when it fails, the same run goes on in the old format so the slot is never empty.
+# Slots that first try the "how it works" format (shorts/mekanisme.py: a hand-built mechanism, used once each). With no
+# unused mechanism the slot is skipped (status 'dilewati', no reserve either: the user wants no repeats); when it
+# fails, the same run goes on in the old format.
 # Every scheduled slot runs the format (the user wants one format on the channel); the reserve stock keeps the old one.
 MEKANISME_SLOTS = tuple(SLOTS)
 
 
 def mekanisme(rid, d, slot):
-    """True when shorts/mekanisme.py made this run's final.mp4 and script.json (from the evening's idea for the slot)."""
+    """True when shorts/mekanisme.py made this run's final.mp4 and script.json (from the evening's idea for the slot),
+    None when every built set already has its video (skip the slot), False when it failed."""
     ideas = IDEAS / f"{now():%Y-%m-%d}.json"
     with open(d / "run.log", "w") as f:
         p = subprocess.run([PYTHON, SHORTS / "mekanisme.py", rid] + (["--idea", str(ideas), slot] if ideas.exists() else []),
@@ -144,9 +146,10 @@ def mekanisme(rid, d, slot):
     if p.returncode == 0:
         return True
     (d / "run.log").rename(d / "run.mekanisme.log")  # the old format's log starts fresh; this one stays for a look
-    if p.returncode != 3:  # 3: no new mechanism built yet, nothing went wrong
-        log(rid, "mekanisme format failed, making the slot in the old format")
-        catat("whatif", "mekanisme-gagal", f"{rid}: format cara kerja gagal (lihat run.mekanisme.log), slot dibuat format lama")
+    if p.returncode == 3:  # every built set already has its video: nothing went wrong
+        return None
+    log(rid, "mekanisme format failed, making the slot in the old format")
+    catat("whatif", "mekanisme-gagal", f"{rid}: format cara kerja gagal (lihat run.mekanisme.log), slot dibuat format lama")
     return False
 
 
@@ -160,7 +163,12 @@ def produce(slot):
     state["busy"] = rid
     banked, used_script = None, False
     try:
-        if FORMAT == "kereta" and slot in MEKANISME_SLOTS and mekanisme(rid, d, slot):
+        made = FORMAT == "kereta" and slot in MEKANISME_SLOTS and mekanisme(rid, d, slot)
+        if made is None:
+            update(rid, status="dilewati", stage=None, finished_at=now().isoformat(), error="semua set mekanisme sudah dipakai")
+            log(rid, "skipped: no unused mechanism set")
+            return
+        if made:
             s = load(d / "script.json")
             update(rid, topic=s["title"], title=s["yt_title"])
             mark_rendered(rid, d, s)
@@ -305,7 +313,7 @@ def scheduler():
             if t.date().isoformat() < ENV.get("UPLOAD_FROM", ""):  # it could not be uploaded anyway
                 continue
             runs = todays(slot, t.date())
-            if any(r["status"] in ("running", "rendered", "uploaded") for r in runs) or len(runs) >= 3:
+            if any(r["status"] in ("running", "rendered", "uploaded", "dilewati") for r in runs) or len(runs) >= 3:
                 continue
             # Give a passing outage (Claude, edge-tts) five minutes before trying again.
             if runs and runs[-1]["finished_at"] and t - dt.datetime.fromisoformat(runs[-1]["finished_at"]) < dt.timedelta(minutes=5):
@@ -497,7 +505,8 @@ class H(BaseHTTPRequestHandler):
             with db() as c:
                 r = c.execute("SELECT * FROM runs WHERE status='rendered' AND slot=? ORDER BY finished_at DESC LIMIT 1",
                               (slot,)).fetchone()
-            if not r and slot in SLOTS:  # this slot's production failed: take the newest reserve Short
+            skipped = slot in SLOTS and any(x["status"] == "dilewati" for x in todays(slot, now().date()))
+            if not r and slot in SLOTS and not skipped:  # this slot's production failed: take the newest reserve Short
                 r = next(iter(reserve_runs()), None)
                 if r:
                     log("ready:", slot, "has no video of its own, serving reserve", r["id"])
