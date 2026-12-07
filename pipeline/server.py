@@ -34,7 +34,9 @@ WIB = dt.timezone(dt.timedelta(hours=7))
 # Every production starts after midnight: the scheduler, ideas_due and todays() compare times within one day.
 # 2026-12-04: three Shorts a day (12:00, 15:00, 18:00), each a "how it works" mechanism; a render takes ~70 minutes,
 # so productions are 1.5 h apart. n8n still calls 10:00 and 20:00: those slots are gone, so it gets 404 and skips.
-SLOTS = {"slot2": ("01:00", "12:00"), "slot3": ("02:30", "15:00"), "slot4": ("04:00", "18:00")}
+# shortcut: 1 Short a day (slot2, 12:00) while only one new mechanism set is built per night; add slot3/slot4 back
+# ("02:30", "15:00") / ("04:00", "18:00") once more sets are built a night.
+SLOTS = {"slot2": ("01:00", "12:00")}
 # Reserve stock: a few extra Shorts a day, kept for slots whose production fails (Claude/Flow down). /api/ready falls
 # back to them, the newest first.
 RESERVE_SLOT, RESERVE_TARGET, RESERVE_PER_DAY, RESERVE_WINDOW = "cadangan", 15, 2, ("08:30", "18:30")
