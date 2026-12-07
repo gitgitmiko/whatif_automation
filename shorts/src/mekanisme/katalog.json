@@ -308,5 +308,33 @@
    "https://www.idxchannel.com/milenomic/penasaran-dengan-cara-kereta-putar-balik-begini-penjelasannya/all",
    "https://en.wikipedia.org/wiki/Railway_turntable"
   ]
+ },
+ "rel_gigi": {
+  "komposisi": "RelGigi",
+  "topik": "Rel gigi (rack railway): batang bergigi berbentuk tangga (sistem Riggenbach) dipasang di tengah rel. Roda gigi di bawah lokomotif mengunci ke batang itu, jadi lokomotif tidak lagi bergantung pada gesekan roda baja dan bisa mendaki tanjakan yang terlalu curam untuk kereta biasa tanpa selip ataupun merosot.",
+  "rintangan": [
+   "tanjakan curam",
+   "roda baja selip di rel baja yang licin"
+  ],
+  "beats": [
+   "1 HOOK (0-4 dtk), kata kunci 'berputar kencang' dan 'tak naik sesenti': 'Roda baja ini berputar kencang di tanjakan, tapi keretanya tak naik sesenti pun.' Diperagakan: close-up roda lokomotif berputar cepat di rel yang menanjak, badan lokomotif diam, garis gerak atau kilau tipis di titik kontak roda dan rel.",
+   "2 MASALAH (4-8 dtk), kata kunci 'baja di atas baja' dan 'licin': 'Baja di atas baja itu licin, dan di tanjakan curam gesekan roda kalah oleh berat kereta.' Diperagakan: panggung gelap, satu roda di atas potongan rel miring. Panah gesekan kecil (hijau) di titik kontak kalah oleh panah berat (merah) yang menarik ke bawah lereng. Roda selip di tempat.",
+   "3 SOLUSI MUNCUL (8-12 dtk), kata kunci 'batang bergigi' dan 'tangga yang ditidurkan': 'Solusinya, di tengah rel dipasang batang bergigi, seperti tangga yang ditidurkan.' Diperagakan: batang tangga naik dari bawah dan masuk di antara kedua rel. Anak tangga menyala berurutan dari bawah ke atas lereng.",
+   "4 MENGUNCI (12-17 dtk), kata kunci 'roda gigi', 'mengunci', 'memanjat': 'Roda gigi di bawah lokomotif mengunci ke setiap anak tangga, jadi kereta memanjat, bukan meluncur, dan tak bisa merosot.' Diperagakan: roda gigi turun dan masuk ke batang tangga (klik, kilat oranye di gigi yang terkunci). Roda gigi berputar pelan dan lokomotif mulai naik lereng dengan mantap. Gigi yang sedang menggigit menyala bergantian. Panah merah ke bawah meredup.",
+   "5 PENUTUP (17-22 dtk), kata kunci 'Ambarawa' dan '1902': 'Di Ambarawa, lokomotif uap B25 buatan tahun 1902 masih memanjat rel bergigi seperti ini menuju Bedono.' Diperagakan: kembali ke dunia rel. Lokomotif mendaki tanjakan berbukit dengan batang gigi terlihat di tengah rel, kamera mundur pelan. Frame akhir: close-up roda gigi berputar, bisa menyambung ke shot roda di hook."
+  ],
+  "fakta": [
+   "Kereta biasa (adhesi) hanya mengandalkan gesekan roda baja dengan rel baja, sehingga tanjakannya terbatas. Batas praktis yang sering disebut sekitar 10%, dan jalur utama jauh lebih landai dari itu.",
+   "Rel gigi memasang batang bergigi di antara dua rel. Roda gigi (pinion) di lokomotif mengunci ke batang itu, sehingga kereta bisa mendaki tanjakan yang jauh lebih curam.",
+   "Sistem Riggenbach memakai batang bergigi yang bentuknya seperti tangga. Indonesia punya dua jalur rel gigi (lebar 1.067 mm) dan keduanya memakai sistem Riggenbach.",
+   "Jalur Ambarawa–Bedono di Jawa Tengah kini dipakai untuk wisata. Jalurnya datar sampai Jambu, lalu mendaki ke Bedono.",
+   "Lokomotif B25 adalah lokomotif uap tangki bersusunan roda 0-4-2 buatan Esslingen, Jerman. B2503 dibuat tahun 1902.",
+   "Kereta gigi Pilatus di Swiss adalah yang paling curam di dunia, kemiringan maksimalnya 48%, dengan sistem Locher yang giginya menyamping."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Rack_railway",
+   "https://internationalsteam.co.uk/ambarawa/locos/B2503.htm",
+   "https://en.wikipedia.org/wiki/Pilatus_Railway"
+  ]
  }
 }
