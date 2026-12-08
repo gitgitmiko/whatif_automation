@@ -17,6 +17,7 @@ import {Deadman} from './mekanisme/Deadman';
 import {BogieBelok} from './mekanisme/BogieBelok';
 import {MejaPutar} from './mekanisme/MejaPutar';
 import {RelGigi} from './mekanisme/RelGigi';
+import {SinyalMekanik} from './mekanisme/SinyalMekanik';
 import kerucutContoh from './mekanisme/kerucut-contoh.json';
 import remContoh from './mekanisme/rem-contoh.json';
 import pantografContoh from './mekanisme/pantograf-contoh.json';
@@ -29,6 +30,7 @@ import deadmanContoh from './mekanisme/deadman-contoh.json';
 import bogieContoh from './mekanisme/bogie-contoh.json';
 import mejaPutarContoh from './mekanisme/meja_putar-contoh.json';
 import relGigiContoh from './mekanisme/rel_gigi-contoh.json';
+import sinyalMekanikContoh from './mekanisme/sinyal_mekanik-contoh.json';
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 
@@ -81,6 +83,8 @@ export const Root: React.FC = () => (
     <Composition id="MejaPutar" component={MejaPutar} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={mejaPutarContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="RelGigi" component={RelGigi} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={relGigiContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="SinyalMekanik" component={SinyalMekanik} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={sinyalMekanikContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
     <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}

@@ -336,5 +336,34 @@
    "https://internationalsteam.co.uk/ambarawa/locos/B2503.htm",
    "https://en.wikipedia.org/wiki/Pilatus_Railway"
   ]
+ },
+ "sinyal_mekanik": {
+  "komposisi": "SinyalMekanik",
+  "topik": "Sinyal mekanik (semafor): tuas di ruang PPKA menarik sepasang kawat yang berjalan di atas katrol di sepanjang rel. Kawat itu memutar lengan sinyal ke posisi serong ke atas (aman) dan menggeser kaca berwarna di depan lampu. Lengan mendatar berarti berhenti. Pemberat dan gravitasi selalu mengembalikan lengan ke posisi mendatar kalau tuas dilepas atau kawat putus.",
+  "rintangan": [
+   "lengan mendatar = kereta wajib berhenti di depan sinyal",
+   "jarak ratusan meter antara tuas dan sinyal",
+   "kawat putus: lengan harus jatuh ke posisi aman-gagal (berhenti), bukan tetap 'aman'"
+  ],
+  "beats": [
+   "1 HOOK: 'Petugas menarik satu tuas besi, dan ratusan meter jauhnya lengan sinyal ini langsung terangkat.' Peragakan: close-up tangan menarik tuas biru ke belakang, lalu kamera melesat menyusuri kawat ke tiang sinyal dan lengan berayun naik. Kata kunci: tuas, ratusan meter, terangkat.",
+   "2 'Tanpa listrik, tuas itu menarik sepasang kawat baja yang berjalan di atas katrol-katrol kecil di sepanjang rel.' Peragakan: panggung gelap, potongan jalur kawat berisi tuas, 3-4 katrol berputar, dan kawat yang menyala oranye saat tertarik. Kata kunci: tanpa listrik, sepasang kawat, katrol.",
+   "3 'Di ujungnya, kawat memutar lengan sinyal: mendatar artinya berhenti, serong ke atas artinya jalur aman.' Peragakan: tiang sinyal dengan lengan berputar dari 0° ke 45° ke atas, diberi label 'BERHENTI' lalu 'AMAN'. Kata kunci: mendatar = berhenti, serong ke atas = aman.",
+   "4 'Lengan itu juga menggeser kaca berwarna di depan lampu, jadi di malam hari masinis melihat merah berubah hijau.' Peragakan: zoom ke bingkai kaca yang ikut berputar bersama lengan, lampu di belakangnya berganti dari merah ke hijau, dan latar meredup jadi malam. Kata kunci: kaca berwarna, malam, merah berubah hijau.",
+   "5 TWIST/LOOP: 'Kalau kawatnya putus, pemberat dan gravitasi langsung menjatuhkan lengan ke posisi berhenti, jadi kegagalan pun tetap aman.' Peragakan: kawat putus di tengah lalu ujungnya melambai, pemberat di bawah tiang turun, lengan jatuh mendatar, dan lampu kembali merah. Kereta yang datang melambat lalu berhenti dengan tenang di depan sinyal. Kata kunci: kawat putus, gravitasi, tetap aman."
+  ],
+  "fakta": [
+   "Sinyal mekanik berbentuk lengan semafor adalah jenis persinyalan tertua di Indonesia. Banyak yang sudah diganti sinyal elektrik karena lalu lintas makin padat.",
+   "Dalam semboyan Indonesia, lengan mendatar berarti berhenti (semboyan 7). Lengan kanan yang serong ke atas berarti aman/berjalan (semboyan 5).",
+   "Lengan sinyal digerakkan dari tuas di stasiun lewat kawat. Di Eropa Kontinental, termasuk sistem yang diwarisi Indonesia, dipakai sepasang kawat. Wikipedia menampilkan foto tuas sinyal di ruang PPKA Stasiun Cianjur yang tersambung ke sinyal lewat sepasang kawat.",
+   "Semafor dirancang aman-gagal (fail-safe). Kalau sambungan putus, gravitasi menjatuhkan lengan ke posisi mendatar (bahaya/berhenti), dan pemberat memastikan kawat kembali ke posisi normal saat tuas dikembalikan.",
+   "Pada semafor tipe naik (upper quadrant), seperti yang dipakai di Indonesia, berat lengan sendiri cenderung menariknya kembali ke posisi berhenti saat terjadi kegagalan.",
+   "Untuk malam hari, bingkai kaca berwarna (spectacle) yang menempel pada lengan ikut bergeser di depan lampu sehingga warna lampu berubah."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Indonesian_railway_signalling",
+   "https://en.wikipedia.org/wiki/Railway_semaphore_signal",
+   "https://peraturan.bpk.go.id/Download/93233/PM_44_TAHUN_2018.compressed_.pdf"
+  ]
  }
 }
