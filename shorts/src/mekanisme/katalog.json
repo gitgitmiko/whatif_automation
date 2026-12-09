@@ -365,5 +365,32 @@
    "https://en.wikipedia.org/wiki/Railway_semaphore_signal",
    "https://peraturan.bpk.go.id/Download/93233/PM_44_TAHUN_2018.compressed_.pdf"
   ]
+ },
+ "pasir_lokomotif": {
+  "komposisi": "PasirLokomotif",
+  "topik": "Sistem pasir (sander) lokomotif: pasir kering disimpan di bak pasir, lalu ditiup udara bertekanan lewat pipa ke titik kontak roda dan rel. Sistem ini dipicu otomatis oleh pendeteksi selip atau oleh tombol masinis. Butiran pasir terlindas dan menambah gesekan, sehingga roda yang selip kembali mencengkeram saat menarik maupun mengerem.",
+  "rintangan": [
+   "rel basah dan licin (lapisan air mengkilap di kepala rel)",
+   "roda selip: berputar kencang tapi kereta tidak maju"
+  ],
+  "beats": [
+   "1 HOOK, kata kunci 'rel basah, selip, menyembur pasir'. Narasi: 'Rel basah membuat roda lokomotif selip dan berputar sia-sia, lalu dari kolongnya menyembur pasir.' Peragaan: close-up roda berputar cepat di rel mengkilap (garis gerak, cipratan air), badan lokomotif diam. Di akhir beat, semburan pasir keluar dari pipa.",
+   "2 MASALAH, kata kunci 'baja di atas baja'. Narasi: 'Baja di atas baja itu licin, apalagi kalau ada lapisan air, jadi cengkeramannya bisa hilang.' Peragaan: panggung gelap, potongan roda dan rel yang diperbesar, titik kontak kecil menyala oranye, lapisan air biru tipis di antaranya, panah gaya mengecil.",
+   "3 BAK PASIR, kata kunci 'bak pasir, udara bertekanan, pipa'. Narasi: 'Karena itu lokomotif membawa bak pasir, dan udara bertekanan meniupkannya lewat pipa tepat ke depan roda.' Peragaan: bak pasir di atas rangka menjadi transparan, butir pasir mengalir turun lewat pipa melengkung, lalu menyembur ke celah antara roda dan rel. Katup kecil menyala hijau.",
+   "4 PEMICU dan CENGKERAMAN, kata kunci 'otomatis, menggigit seperti amplas'. Narasi: 'Begitu sensor mendeteksi roda berputar lebih cepat dari laju kereta, pasir keluar sendiri, dan butirannya yang terlindas menggigit seperti amplas.' Peragaan: indikator selip menyala merah lalu berubah hijau, butir pasir masuk ke bawah roda dan pecah jadi serpihan, titik kontak berubah dari biru licin menjadi oranye kasar, panah gaya membesar.",
+   "5 PENUTUP/LOOP, kata kunci 'segenggam pasir, ratusan ton'. Narasi: 'Roda kembali mencengkeram dan kereta ratusan ton mulai bergerak, berkat segenggam pasir di rel basah.' Peragaan: kembali ke shot dunia, roda melambat ke putaran normal dan kereta mulai maju, jejak pasir tipis tertinggal di rel yang masih mengkilap basah (menyambung ke hook)."
+  ],
+  "fakta": [
+   "Lokomotif membawa bak pasir (sandbox) yang isinya ditaburkan ke rel di depan roda penggerak untuk menambah cengkeraman di rel basah dan tanjakan curam.",
+   "Pada lokomotif modern, pasir ditiup udara bertekanan melalui selang atau pipa yang diarahkan ke titik kontak roda dan rel. Kalau bidikannya meleset, pasir tidak berguna.",
+   "Penaburan pasir bisa dipicu otomatis oleh sistem pendeteksi selip roda, dan masinis juga bisa menekannya secara manual.",
+   "Butir pasir terlindas dan hancur di bawah roda sehingga meningkatkan gesekan, tetapi efeknya singkat, jadi pasir ditaburkan sesuai kebutuhan.",
+   "Pasir juga dipakai saat pengereman di rel licin agar roda tidak tergelincir terkunci."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Sandbox_(locomotive)",
+   "https://eprints.whiterose.ac.uk/110459/1/SandingPt%201%20.pdf",
+   "https://patents.google.com/patent/US3210109A/de"
+  ]
  }
 }
