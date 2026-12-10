@@ -392,5 +392,35 @@
    "https://eprints.whiterose.ac.uk/110459/1/SandingPt%201%20.pdf",
    "https://patents.google.com/patent/US3210109A/de"
   ]
+ },
+ "wesel_pegas": {
+  "komposisi": "WeselPegas",
+  "topik": "Wesel pegas (trailable/sprung points) di jalur simpan pada jalur tunggal. Lidah wesel selalu kembali ke satu posisi normal. Kereta yang datang dari arah belakang wesel mendorong lidah terbuka dengan bibir rodanya. Setelah kereta lewat, pegas dan piston hidrolik yang diberi jeda mengembalikan lidah ke posisi normal.",
+  "rintangan": [
+   "Jangan menyebut wesel pegas dipakai di Indonesia, karena belum terverifikasi. Sebut saja 'di sebagian jalur tunggal di dunia, misalnya Australia'.",
+   "Jangan memperlihatkan atau menyiratkan anjlok atau kecelakaan. Kereta harus melaju mulus dan pelan.",
+   "Kereta dari arah depan wesel (arah facing) selalu masuk ke jalur normal. Jangan sampai terkesan kereta bisa memilih jalur.",
+   "Hindari kata 'menabrak'. Pakai kata 'mendorong' atau 'menyibak'."
+  ],
+  "beats": [
+   "1. HOOK (0–3,5 dtk). Kata: 'Wesel ini mengarah ke jalur yang salah, tapi roda kereta sendiri yang mendorongnya terbuka.' Peragaan: close-up rendah, lidah wesel rapat ke rel kiri dan menutup jalur kanan, roda mendekat dari arah belakang wesel. Kata kunci di layar: SALAH ARAH.",
+   "2. KONTEKS (3,5–8 dtk). Kata: 'Di jalur tunggal, wesel di ujung jalur simpan ini tak punya motor dan tak dijaga petugas.' Peragaan: kamera naik ke tampak atas, terlihat jalur tunggal yang bercabang ke jalur simpan lalu menyatu lagi, ada wesel di tiap ujung. Kata kunci: TANPA MOTOR.",
+   "3. MEKANISME (8–13 dtk). Kata: 'Bibir roda menekan celah di antara rel dan lidah wesel, lalu menyibak lidah baja itu ke samping.' Peragaan: panggung penjelas gelap, satu as roda bergerak lambat, flens (bibir roda) masuk ke celah, lidah wesel bergeser, pegas memanjang, dan lidah menyala oranye saat terdorong. Kata kunci: BIBIR RODA.",
+   "4. PEGAS DAN PISTON (13–18 dtk). Kata: 'Pegas menariknya kembali, tapi piston hidrolik menahannya sesaat supaya lidah tak membanting di antara roda-roda.' Peragaan: beberapa as roda lewat berurutan, lidah tetap terbuka karena piston menyala biru dan batangnya bergerak pelan, lalu setelah as terakhir lidah mengayun pelan kembali sampai menutup dengan 'klik'. Kata kunci: DITAHAN SEBENTAR.",
+   "5. PENUTUP/LOOP (18–22 dtk). Kata: 'Begitu kereta lewat, wesel kembali mengarah ke jalur yang sama, siap dibuka lagi oleh roda berikutnya.' Peragaan: kembali ke dunia rel, ekor kereta menjauh, lidah wesel menutup rapat seperti pada frame pembuka, dan roda kereta berikutnya mulai mendekat untuk loop. Kata kunci: SIAP LAGI."
+  ],
+  "fakta": [
+   "Melewati wesel dari arah belakang (dari sisi tempat dua jalur menyatu) disebut trailing-point movement. Pada wesel yang dirancang untuk itu (trailable), bibir roda memaksa lidah wesel pindah ke posisi yang sesuai tanpa merusaknya.",
+   "Paten-paten awal abad ke-20 menjelaskan bibir roda yang menyelip di antara rel dan lidah wesel, mendorong lidah melawan pegas, lalu pegas langsung mengembalikan lidah setelah roda lewat.",
+   "Di Victoria, Australia, wesel jenis ini memakai 'mechanical switchman', yaitu piston hidrolik dengan jeda yang mengembalikan lidah ke posisi normal sesaat setelah kereta lewat. Setelah itu sistem pemberat dan engkol menguncinya lagi.",
+   "Di jalur simpan yang tidak dijaga di Australia, wesel di kedua ujung biasanya dibiarkan mengarah ke jalur kiri bagi kereta yang datang dari arah depan wesel.",
+   "Wesel jenis ini dipasang di jalur simpan sederhana pada jalur tunggal karena menghemat biaya mesin penggerak wesel yang lengkap.",
+   "Di Victoria, batas kecepatan kereta melewati jalur simpan berwesel jenis ini adalah 40 km/jam."
+  ],
+  "sumber": [
+   "https://www.railgeelong.com/article/trailable-facing-points/",
+   "https://en.wikipedia.org/wiki/Railroad_switch",
+   "https://www.artc.com.au/uploads/TA20-Section-27.pdf"
+  ]
  }
 }
