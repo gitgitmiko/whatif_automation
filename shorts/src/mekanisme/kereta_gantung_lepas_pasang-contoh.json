@@ -1,0 +1,263 @@
+{
+ "voice": "",
+ "length": 79.8,
+ "rintangan": "Kabel tidak boleh berhenti hanya demi satu kabin, karena kabin lain sedang di udara",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "1 HOOK kata kunci terus melaju berhenti pelan Kabel baja melaju",
+   "at": 0.0,
+   "kunci": 7.0,
+   "words": [
+    {
+     "w": "1",
+     "s": 0.0
+    },
+    {
+     "w": "HOOK",
+     "s": 1.4
+    },
+    {
+     "w": "kata",
+     "s": 2.8
+    },
+    {
+     "w": "kunci",
+     "s": 4.2
+    },
+    {
+     "w": "terus",
+     "s": 5.6
+    },
+    {
+     "w": "melaju",
+     "s": 7.0
+    },
+    {
+     "w": "berhenti",
+     "s": 8.4
+    },
+    {
+     "w": "pelan",
+     "s": 9.8
+    },
+    {
+     "w": "Kabel",
+     "s": 11.2
+    },
+    {
+     "w": "baja",
+     "s": 12.6
+    },
+    {
+     "w": "melaju",
+     "s": 14.0
+    }
+   ]
+  },
+  {
+   "text": "2 MASALAHNYA kata kunci satu kabel puluhan kabin Kamera mundur memperlihatkan",
+   "at": 15.9,
+   "kunci": 22.9,
+   "words": [
+    {
+     "w": "2",
+     "s": 15.9
+    },
+    {
+     "w": "MASALAHNYA",
+     "s": 17.3
+    },
+    {
+     "w": "kata",
+     "s": 18.7
+    },
+    {
+     "w": "kunci",
+     "s": 20.1
+    },
+    {
+     "w": "satu",
+     "s": 21.5
+    },
+    {
+     "w": "kabel",
+     "s": 22.9
+    },
+    {
+     "w": "puluhan",
+     "s": 24.3
+    },
+    {
+     "w": "kabin",
+     "s": 25.7
+    },
+    {
+     "w": "Kamera",
+     "s": 27.1
+    },
+    {
+     "w": "mundur",
+     "s": 28.5
+    },
+    {
+     "w": "memperlihatkan",
+     "s": 29.9
+    }
+   ]
+  },
+  {
+   "text": "3 PENJEPIT BERPEGAS kata kunci rahang pegas tanpa listrik Pindah ke",
+   "at": 31.8,
+   "kunci": 38.8,
+   "words": [
+    {
+     "w": "3",
+     "s": 31.8
+    },
+    {
+     "w": "PENJEPIT",
+     "s": 33.2
+    },
+    {
+     "w": "BERPEGAS",
+     "s": 34.6
+    },
+    {
+     "w": "kata",
+     "s": 36.0
+    },
+    {
+     "w": "kunci",
+     "s": 37.4
+    },
+    {
+     "w": "rahang",
+     "s": 38.8
+    },
+    {
+     "w": "pegas",
+     "s": 40.2
+    },
+    {
+     "w": "tanpa",
+     "s": 41.6
+    },
+    {
+     "w": "listrik",
+     "s": 43.0
+    },
+    {
+     "w": "Pindah",
+     "s": 44.4
+    },
+    {
+     "w": "ke",
+     "s": 45.8
+    }
+   ]
+  },
+  {
+   "text": "4 REL PEMANDU DAN BAN kata kunci rel pemandu tuas ditekan",
+   "at": 47.7,
+   "kunci": 54.7,
+   "words": [
+    {
+     "w": "4",
+     "s": 47.7
+    },
+    {
+     "w": "REL",
+     "s": 49.1
+    },
+    {
+     "w": "PEMANDU",
+     "s": 50.5
+    },
+    {
+     "w": "DAN",
+     "s": 51.9
+    },
+    {
+     "w": "BAN",
+     "s": 53.3
+    },
+    {
+     "w": "kata",
+     "s": 54.7
+    },
+    {
+     "w": "kunci",
+     "s": 56.1
+    },
+    {
+     "w": "rel",
+     "s": 57.5
+    },
+    {
+     "w": "pemandu",
+     "s": 58.9
+    },
+    {
+     "w": "tuas",
+     "s": 60.3
+    },
+    {
+     "w": "ditekan",
+     "s": 61.7
+    }
+   ]
+  },
+  {
+   "text": "5 MENJEPIT LAGI DAN PENUTUP kata kunci secepat kabel klik tanpa",
+   "at": 63.6,
+   "kunci": 70.6,
+   "words": [
+    {
+     "w": "5",
+     "s": 63.6
+    },
+    {
+     "w": "MENJEPIT",
+     "s": 65.0
+    },
+    {
+     "w": "LAGI",
+     "s": 66.4
+    },
+    {
+     "w": "DAN",
+     "s": 67.8
+    },
+    {
+     "w": "PENUTUP",
+     "s": 69.2
+    },
+    {
+     "w": "kata",
+     "s": 70.6
+    },
+    {
+     "w": "kunci",
+     "s": 72.0
+    },
+    {
+     "w": "secepat",
+     "s": 73.4
+    },
+    {
+     "w": "kabel",
+     "s": 74.8
+    },
+    {
+     "w": "klik",
+     "s": 76.2
+    },
+    {
+     "w": "tanpa",
+     "s": 77.6
+    }
+   ]
+  }
+ ]
+}

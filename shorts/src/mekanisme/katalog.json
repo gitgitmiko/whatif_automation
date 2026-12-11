@@ -422,5 +422,34 @@
    "https://en.wikipedia.org/wiki/Railroad_switch",
    "https://www.artc.com.au/uploads/TA20-Section-27.pdf"
   ]
+ },
+ "kereta_gantung_lepas_pasang": {
+  "komposisi": "KeretaGantungLepasPasang",
+  "topik": "Kereta gantung dengan penjepit lepas-pasang (detachable grip): kabel baja terus berputar di antara dua stasiun. Setiap kabin menggantung lewat penjepit berpegas kuat yang menjepit kabel. Di pintu masuk stasiun, roda kecil di ujung tuas penjepit naik ke rel pemandu yang menekan tuas melawan pegas, sehingga rahang terbuka dan kabin lepas dari kabel. Deretan ban berputar yang makin lambat memperlambat kabin sampai pelan untuk naik-turun penumpang. Di pintu keluar, ban yang makin cepat mempercepat kabin sampai sama dengan kecepatan kabel, lalu rel pemandu melepaskan tuas dan pegas menutup rahang lagi.",
+  "rintangan": [
+   "Kabel tidak boleh berhenti hanya demi satu kabin, karena kabin lain sedang di udara",
+   "Kabin harus cukup pelan supaya penumpang bisa naik dengan aman",
+   "Saat menjepit lagi, kecepatan kabin harus sudah sama dengan kabel supaya tidak tersentak",
+   "Penjepit harus tetap mengunci di udara walau tanpa listrik dan tanpa petugas"
+  ],
+  "beats": [
+   "1. HOOK (kata kunci: 'terus melaju', 'berhenti pelan'). Kabel baja melaju cepat dan kabin meluncur masuk stasiun. Kabel tetap berlari, tapi kabin melambat dan berhenti di depan penumpang. Narasi: 'Kabel baja ini terus melaju tanpa henti, tapi kabin di atasnya justru berhenti pelan di depan penumpang. Siapa yang melepaskannya?'",
+   "2. MASALAHNYA (kata kunci: 'satu kabel', 'puluhan kabin'). Kamera mundur memperlihatkan satu lingkaran kabel panjang di antara dua stasiun yang membawa banyak kabin sekaligus, ada yang melintas di atas sawah dan kota. Narasi: kalau kabel dihentikan untuk satu kabin, semua kabin lain ikut berhenti di udara. Jadi kabelnya tidak boleh berhenti, dan kabinnyalah yang harus bisa 'melepaskan pegangan'.",
+   "3. PENJEPIT BERPEGAS (kata kunci: 'rahang', 'pegas', 'tanpa listrik'). Pindah ke panggung gelap dengan model besar penjepit: dua rahang yang menggenggam kabel, tumpukan pegas, dan tuas dengan roda kecil di ujungnya. Pegas memendek-memanjang untuk menunjukkan tekanan dan rahang mengencang (menyala hijau). Narasi: yang menggenggam kabel bukan motor, melainkan pegas yang sangat kuat. Di udara tidak ada yang perlu dinyalakan, pegas selalu menekan rahang supaya menutup.",
+   "4. REL PEMANDU DAN BAN (kata kunci: 'rel pemandu', 'tuas ditekan', 'ban berputar'). Masih di panggung: roda kecil tuas naik ke rel pemandu yang miring, tuas tertekan, pegas memendek, dan rahang terbuka (menyala oranye). Kabin lepas dan kabel lewat begitu saja. Lalu deretan ban menyentuh pelat di atas kabin, dan bannya berputar makin lambat satu per satu (tampilkan panah kecepatan dari panjang ke pendek). Narasi: rel di stasiun 'menekan tombolnya'. Ban-ban yang makin lambat mengerem kabin sampai kira-kira selambat orang berjalan.",
+   "5. MENJEPIT LAGI DAN PENUTUP (kata kunci: 'secepat kabel', 'klik', 'tanpa sentuhan'). Di sisi keluar, ban berputar makin cepat, kabin mengejar kabel, dan saat kecepatannya sudah sama, rel pemandu berakhir, tuas naik, dan pegas menutup rahang: KLIK (hijau). Kabin meluncur keluar di atas pantai. Narasi: penjepit menutup lagi tepat saat kabin sudah secepat kabel, jadi penumpang tidak tersentak, dan semua itu terjadi tanpa disentuh petugas. Loop: kabin berikutnya meluncur masuk stasiun seperti shot pembuka."
+  ],
+  "fakta": [
+   "Pada kereta gantung lepas-pasang (detachable), kabel penarik terus bergerak memutar di antara dua stasiun, sedangkan kabin bisa lepas dari kabel di stasiun supaya bergerak pelan untuk naik-turun penumpang.",
+   "Kabin menggantung lewat penjepit (grip) yang ditekan pegas kuat untuk menggenggam kabel, jadi gaya jepitnya berasal dari pegas, bukan dari listrik.",
+   "Di pintu masuk stasiun, roda kecil di ujung tuas penjepit naik ke rel pemandu yang menekan tuas melawan pegas sehingga rahang terbuka. Di pintu keluar, rel itu melepaskan tuas dan pegas menutup rahang lagi.",
+   "Di dalam stasiun, kabin digerakkan oleh deretan ban berputar yang makin lambat untuk mengerem dan makin cepat untuk mempercepat kabin sampai sama dengan kecepatan kabel.",
+   "Kecepatan kabel pada sistem modern berkisar beberapa meter per detik (sering disebut sekitar 5 sampai 6 m/s), sedangkan di stasiun kabin diperlambat sampai kira-kira setengah meter per detik."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Gondola_lift",
+   "https://patents.google.com/patent/US5568771",
+   "https://www.doppelmayr.com/products/detachable-gondola-lift/"
+  ]
  }
 }
