@@ -76,6 +76,65 @@ def lines_from_take(s, p):
     return out
 
 
+ARSIP = Path("/mnt/data/share/Konten Automation Sigit/1. YouTube - Andai Kereta/Uji Coba/Cerita Masinis")
+
+
+def main(rid, script):
+    """One story Short: runs/<rid>/final.mp4 (+ naskah.json, script.json) and a copy with its description in ARSIP."""
+    import json, shutil, subprocess, time
+    from common import GL, RUNS, load, log, save
+    import produce
+    import tts
+    s = check(load(script))
+    d = RUNS / rid
+    pub = d / "public"
+    pub.mkdir(parents=True, exist_ok=True)
+    save(d / "script.draft.json", s)
+    print("STAGE suara", flush=True)
+    tts.GEMINI_VOICE = produce.PELAN_VOICE  # Charon, the voice the user picked, in the fast storyteller style
+    produce.MAX_LEN = 1e9  # the pilot format runs 70-90 s; voice_gemini would otherwise speed a take over 46 s up
+    take = {"title": s["title"], "mode": "fakta", "ending": "loop", "scenes": [{"text": x["text"], "emosi": x.get("emosi", "serius")} for x in s["lines"]]}
+    p = produce.voice_gemini(take, d, pub)
+    naskah = {"voice": "voice.mp3", "length": p["frames"] / p["fps"], "mekanisme": s["mekanisme"], "tokoh": s["tokoh"],
+              "lines": lines_from_take(s, p)}
+    save(d / "naskah.json", naskah)
+    for f in ("Anton-Regular.ttf", "Montserrat.ttf"):
+        shutil.copy(HERE / "public" / f, pub)
+    shutil.copytree(SFX_DIR, pub / "sfx", dirs_exist_ok=True)
+    print("STAGE render", flush=True)
+    t0, raw = time.time(), d / "render.mp4"
+    cmd = ["npx", "remotion", "render", "CeritaKereta", str(raw), f"--props={d / 'naskah.json'}", f"--public-dir={pub}",
+           "--concurrency=3", "--timeout=180000", "--crf=20", "--log=error"]
+    try:
+        subprocess.run(cmd + [f"--gl={GL}"], cwd=HERE, check=True, timeout=7 * 3600)
+    except subprocess.CalledProcessError:
+        if GL == "swangle":
+            raise
+        log(f"render with --gl={GL} failed, again on the CPU (swangle)")
+        subprocess.run(cmd + ["--gl=swangle"], cwd=HERE, check=True, timeout=7 * 3600)
+    log(f"render: {time.time() - t0:.0f} s")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                    "-ar", "48000", "-b:a", "192k", str(d / "final.mp4")], check=True)
+    raw.unlink()
+    shutil.rmtree(pub / "sfx", ignore_errors=True)
+    length = produce.duration(d / "final.mp4")
+    if abs(length - naskah["length"]) > 1:
+        raise RuntimeError(f"render is {length:.1f} s, the take {naskah['length']:.1f} s")
+    lines = naskah["lines"]
+    ends = [round(x["at"] * FPS) for x in lines[1:]] + [round(naskah["length"] * FPS)]
+    bad = produce.frame_check(d / "final.mp4", [{"from": round(x["at"] * FPS), "frames": e - round(x["at"] * FPS)} for x, e in zip(lines, ends)])
+    if bad:
+        raise RuntimeError("render looks empty: " + "; ".join(bad))
+    save(d / "script.json", {"title": s["title"], "yt_title": s["title"], "description": s["description"],
+                             "scenes": [{"text": x["text"]} for x in s["lines"]], "style": "cerita", "mekanisme": s["mekanisme"]})
+    ARSIP.mkdir(parents=True, exist_ok=True)
+    out = ARSIP / f"{rid}.mp4"
+    shutil.copy(d / "final.mp4", out)
+    (ARSIP / f"{rid}-deskripsi.txt").write_text(f"{s['title']}\n\n{s['description']}\n", encoding="utf-8")
+    log("done:", d / "final.mp4", f"{length:.1f} s", "->", out)
+    return out
+
+
 def sample(s, per=2.4):
     """Fake even timings for the composition's defaultProps and stills: per seconds a line, words spread evenly."""
     lines = []
@@ -85,3 +144,10 @@ def sample(s, per=2.4):
         lines.append(_line(x, at, [{"w": w, "s": round(at + k * (per - 0.4) / len(ws), 3)} for k, w in enumerate(ws)]))
     return {"voice": "", "length": round(len(lines) * per, 3), "mekanisme": s["mekanisme"], "tokoh": s["tokoh"],
             "lines": lines}
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if len(a) != 2:
+        sys.exit(__doc__)
+    main(a[0], Path(a[1]))
