@@ -1,0 +1,539 @@
+{
+ "title": "Kenapa Masinis Ini Selalu Pelan Saat Hujan?",
+ "description": "Dua masinis. Yang muda terkenal paling tepat waktu, yang senior selalu pelan tiap hujan sampai dibenci penumpang dan ditegur atasan. Lalu datang sore yang paling deras.\n\nCeritanya fiksi, tapi faktanya nyata:\n- Di rel basah, gesekan antara roda baja dan rel baja turun jauh, jadi roda bisa selip saat menarik atau terkunci dan meluncur saat mengerem.\n- Karena itu masinis mengerem lebih awal dan lebih halus saat hujan.\n- Lokomotif membawa bak pasir: udara bertekanan meniupkan pasir ke titik kontak roda dan rel, butirannya terlindas dan membuat roda mencengkeram lagi.\nTokoh, operator, dan kejadiannya fiksi; adegan dilebih-lebihkan.\n\n#kereta #masinis #faktaunik #animasi #shorts",
+ "mekanisme": "pasir_lokomotif",
+ "tokoh": {
+  "muda": {
+   "seragam": "#1f3f6b",
+   "celana": "#1b1b24",
+   "kulit": "#c68a5a",
+   "rambut": "#1b1714",
+   "topi": "masinis"
+  },
+  "senior": {
+   "seragam": "#26344f",
+   "celana": "#1b1b24",
+   "kulit": "#a8714a",
+   "rambut": "#b9b9b9",
+   "topi": "masinis"
+  },
+  "atasan": {
+   "seragam": "#f1f1ee",
+   "celana": "#2a2a33",
+   "kulit": "#b97f52",
+   "rambut": "#2a2420",
+   "topi": "pet"
+  }
+ },
+ "lines": [
+  {
+   "text": "Masinis ini paling dibenci penumpang.",
+   "shot": {
+    "jenis": "peron",
+    "expr": "marah",
+    "tokoh": "senior"
+   },
+   "cuaca": "cerah",
+   "sfx": "huu",
+   "emosi": "kaget",
+   "kuning": [
+    "dibenci"
+   ]
+  },
+  {
+   "text": "Tiap hujan, keretanya selalu telat.",
+   "shot": {
+    "jenis": "samping",
+    "pelan": true
+   },
+   "cuaca": "gerimis",
+   "sfx": "clock",
+   "emosi": "serius",
+   "kuning": [
+    "hujan",
+    "telat"
+   ]
+  },
+  {
+   "text": "Jadi gini, ada dua masinis.",
+   "shot": {
+    "jenis": "dua_tokoh",
+    "kiri": "muda",
+    "kanan": "senior"
+   },
+   "cuaca": "cerah",
+   "sfx": "whoosh",
+   "emosi": "senang",
+   "kuning": [
+    "dua"
+   ]
+  },
+  {
+   "text": "Satu muda, satu senior.",
+   "shot": {
+    "jenis": "dua_tokoh",
+    "kiri": "muda",
+    "kanan": "senior",
+    "expr_kiri": "senang",
+    "expr_kanan": "datar",
+    "geser": true
+   },
+   "cuaca": "cerah",
+   "sfx": "",
+   "emosi": "senang",
+   "kuning": [
+    "muda",
+    "senior"
+   ]
+  },
+  {
+   "text": "Yang muda terkenal paling tepat waktu.",
+   "shot": {
+    "jenis": "lewat"
+   },
+   "cuaca": "cerah",
+   "sfx": "kereta",
+   "emosi": "kagum",
+   "kuning": [
+    "tepat"
+   ]
+  },
+  {
+   "text": "Masuk stasiun ngebut, ngerem mepet, berhenti pas.",
+   "shot": {
+    "jenis": "masuk_peron",
+    "mode": "pas"
+   },
+   "cuaca": "cerah",
+   "sfx": "rem-decit",
+   "emosi": "senang",
+   "kuning": [
+    "ngebut",
+    "pas"
+   ]
+  },
+  {
+   "text": "Penumpang senang, videonya viral di mana-mana.",
+   "shot": {
+    "jenis": "hp",
+    "mode": "video",
+    "judul": "masinis idaman",
+    "angka": "2,4 jt",
+    "pesan": [
+     {
+      "nama": "",
+      "teks": "mulus banget!"
+     },
+     {
+      "nama": "",
+      "teks": "tepat waktu terus"
+     },
+     {
+      "nama": "",
+      "teks": "pilot kereta idaman"
+     }
+    ]
+   },
+   "cuaca": "cerah",
+   "sfx": "sorak",
+   "emosi": "senang",
+   "kuning": [
+    "viral"
+   ]
+  },
+  {
+   "text": "Kalau yang senior, beda cerita.",
+   "shot": {
+    "jenis": "wajah",
+    "tokoh": "senior",
+    "expr": "datar"
+   },
+   "cuaca": "cerah",
+   "sfx": "whoosh",
+   "emosi": "serius",
+   "kuning": [
+    "senior"
+   ]
+  },
+  {
+   "text": "Begitu gerimis, dia langsung pelan.",
+   "shot": {
+    "jenis": "samping",
+    "pelan": true
+   },
+   "cuaca": "gerimis",
+   "sfx": "",
+   "emosi": "serius",
+   "kuning": [
+    "gerimis",
+    "pelan"
+   ]
+  },
+  {
+   "text": "Ngeremnya dari jauh banget.",
+   "shot": {
+    "jenis": "masuk_peron",
+    "mode": "ngerem_jauh"
+   },
+   "cuaca": "gerimis",
+   "sfx": "metal",
+   "emosi": "serius",
+   "kuning": [
+    "jauh"
+   ]
+  },
+  {
+   "text": "Penumpang telat kerja, grup komplain penuh.",
+   "shot": {
+    "jenis": "hp",
+    "mode": "grup",
+    "judul": "Penumpang Pagi",
+    "pesan": [
+     {
+      "nama": "Rina",
+      "teks": "Telat lagi!! Udah 20 menit 😡"
+     },
+     {
+      "nama": "Pak Joko",
+      "teks": "Saya telat absen gara-gara kereta ini"
+     },
+     {
+      "nama": "Dewi",
+      "teks": "Hujan dikit doang lho, kok merayap"
+     },
+     {
+      "nama": "Bambang",
+      "teks": "Ini masinis apa kura-kura?"
+     }
+    ]
+   },
+   "cuaca": "gerimis",
+   "sfx": "hp-getar",
+   "emosi": "tegang",
+   "kuning": [
+    "komplain"
+   ]
+  },
+  {
+   "text": "Ini masinis apa kura-kura?",
+   "shot": {
+    "jenis": "hp",
+    "mode": "grup",
+    "judul": "Penumpang Pagi",
+    "pesan": [
+     {
+      "nama": "Rina",
+      "teks": "Telat lagi!! Udah 20 menit 😡"
+     },
+     {
+      "nama": "Pak Joko",
+      "teks": "Saya telat absen gara-gara kereta ini"
+     },
+     {
+      "nama": "Dewi",
+      "teks": "Hujan dikit doang lho, kok merayap"
+     },
+     {
+      "nama": "Bambang",
+      "teks": "Ini masinis apa kura-kura?"
+     }
+    ],
+    "sorot": 3
+   },
+   "cuaca": "gerimis",
+   "sfx": "hit",
+   "emosi": "kaget",
+   "kuning": [
+    "kura-kura?"
+   ]
+  },
+  {
+   "text": "Atasannya sampai turun tangan buat negur.",
+   "shot": {
+    "jenis": "dua_tokoh",
+    "kiri": "atasan",
+    "kanan": "senior",
+    "expr_kiri": "marah",
+    "expr_kanan": "datar",
+    "pose_kiri": "menunjuk"
+   },
+   "cuaca": "gerimis",
+   "sfx": "slam",
+   "emosi": "tegang",
+   "kuning": [
+    "negur"
+   ]
+  },
+  {
+   "text": "Tapi dia nggak pernah berubah.",
+   "shot": {
+    "jenis": "wajah",
+    "tokoh": "senior",
+    "expr": "fokus"
+   },
+   "cuaca": "gerimis",
+   "sfx": "",
+   "emosi": "serius",
+   "kuning": [
+    "berubah"
+   ]
+  },
+  {
+   "text": "Malah makin aneh.",
+   "shot": {
+    "jenis": "kolong"
+   },
+   "cuaca": "gerimis",
+   "sfx": "weird",
+   "emosi": "bisik",
+   "kuning": [
+    "aneh"
+   ]
+  },
+  {
+   "text": "Tiap hujan, dari kolong keretanya keluar pasir.",
+   "shot": {
+    "jenis": "roda",
+    "mode": "pasir"
+   },
+   "cuaca": "gerimis",
+   "sfx": "rantai",
+   "emosi": "kagum",
+   "kuning": [
+    "pasir"
+   ]
+  },
+  {
+   "text": "Sampai datang sore paling deras.",
+   "shot": {
+    "jenis": "langit"
+   },
+   "cuaca": "deras",
+   "sfx": "guntur",
+   "emosi": "tegang",
+   "kuning": [
+    "deras"
+   ]
+  },
+  {
+   "text": "Rel basah, jalur turunan, stasiun di ujungnya.",
+   "shot": {
+    "jenis": "rel_rendah"
+   },
+   "cuaca": "deras",
+   "sfx": "riser",
+   "emosi": "tegang",
+   "kuning": [
+    "basah",
+    "turunan"
+   ]
+  },
+  {
+   "text": "Dua kereta mau masuk stasiun yang sama.",
+   "shot": {
+    "jenis": "dua_kereta"
+   },
+   "cuaca": "deras",
+   "sfx": "kereta",
+   "emosi": "tegang",
+   "kuning": [
+    "sama"
+   ]
+  },
+  {
+   "text": "Si muda duluan.",
+   "shot": {
+    "jenis": "kabin",
+    "tokoh": "muda",
+    "expr": "senang"
+   },
+   "cuaca": "deras",
+   "sfx": "whoosh",
+   "emosi": "tegang",
+   "kuning": [
+    "muda"
+   ]
+  },
+  {
+   "text": "Ngebut seperti biasa, ngerem mepet.",
+   "shot": {
+    "jenis": "lewat",
+    "rem": true
+   },
+   "cuaca": "deras",
+   "sfx": "rem-decit",
+   "emosi": "tegang",
+   "kuning": [
+    "ngebut",
+    "mepet"
+   ]
+  },
+  {
+   "text": "Tapi keretanya nggak mau berhenti.",
+   "shot": {
+    "jenis": "kabin",
+    "tokoh": "muda",
+    "expr": "kaget"
+   },
+   "cuaca": "deras",
+   "sfx": "sub-drop",
+   "emosi": "panik",
+   "kuning": [
+    "berhenti"
+   ]
+  },
+  {
+   "text": "Rodanya terkunci, meluncur di atas rel.",
+   "shot": {
+    "jenis": "roda",
+    "mode": "terkunci"
+   },
+   "cuaca": "deras",
+   "sfx": "rem-decit",
+   "emosi": "panik",
+   "kuning": [
+    "terkunci",
+    "meluncur"
+   ]
+  },
+  {
+   "text": "Lewat ujung peron, berhenti jauh di depan.",
+   "shot": {
+    "jenis": "masuk_peron",
+    "mode": "kebablasan"
+   },
+   "cuaca": "deras",
+   "sfx": "hit",
+   "emosi": "panik",
+   "kuning": [
+    "ujung"
+   ]
+  },
+  {
+   "text": "Untung semua selamat.",
+   "shot": {
+    "jenis": "peron",
+    "expr": "lega"
+   },
+   "cuaca": "deras",
+   "sfx": "",
+   "emosi": "lega",
+   "kuning": [
+    "selamat"
+   ]
+  },
+  {
+   "text": "Baja di atas baja itu licin, apalagi kalau basah.",
+   "shot": {
+    "jenis": "set",
+    "beat": 2
+   },
+   "cuaca": "deras",
+   "sfx": "whoosh",
+   "emosi": "serius",
+   "kuning": [
+    "baja",
+    "licin"
+   ]
+  },
+  {
+   "text": "Rodanya kehilangan cengkeraman, kayak sepatu di lantai basah.",
+   "shot": {
+    "jenis": "set",
+    "beat": 2,
+    "dari": 3.0
+   },
+   "cuaca": "deras",
+   "sfx": "drop",
+   "emosi": "serius",
+   "kuning": [
+    "cengkeraman"
+   ]
+  },
+  {
+   "text": "Lalu giliran si senior.",
+   "shot": {
+    "jenis": "kabin",
+    "tokoh": "senior",
+    "expr": "fokus"
+   },
+   "cuaca": "deras",
+   "sfx": "whoosh",
+   "emosi": "tegang",
+   "kuning": [
+    "senior"
+   ]
+  },
+  {
+   "text": "Ngerem dari jauh, pasirnya menyembur.",
+   "shot": {
+    "jenis": "set",
+    "beat": 3
+   },
+   "cuaca": "deras",
+   "sfx": "rantai",
+   "emosi": "kagum",
+   "kuning": [
+    "pasirnya",
+    "menyembur"
+   ]
+  },
+  {
+   "text": "Butiran pasir bikin rel kasar lagi, kayak amplas.",
+   "shot": {
+    "jenis": "set",
+    "beat": 4
+   },
+   "cuaca": "deras",
+   "sfx": "metal",
+   "emosi": "kagum",
+   "kuning": [
+    "kasar",
+    "amplas"
+   ]
+  },
+  {
+   "text": "Keretanya berhenti pas di garis.",
+   "shot": {
+    "jenis": "masuk_peron",
+    "mode": "pas",
+    "garis": true
+   },
+   "cuaca": "deras",
+   "sfx": "correct",
+   "emosi": "lega",
+   "kuning": [
+    "pas"
+   ]
+  },
+  {
+   "text": "Jadi kalau keretanya pelan pas hujan,",
+   "shot": {
+    "jenis": "wajah",
+    "tokoh": "senior",
+    "expr": "lega"
+   },
+   "cuaca": "cerah",
+   "sfx": "",
+   "emosi": "serius",
+   "kuning": [
+    "pelan"
+   ]
+  },
+  {
+   "text": "jangan marah, masinisnya lagi nyari gesekan.",
+   "shot": {
+    "jenis": "wajah",
+    "tokoh": "senior",
+    "expr": "lega",
+    "dekat": true
+   },
+   "cuaca": "cerah",
+   "sfx": "",
+   "emosi": "senang",
+   "kuning": [
+    "gesekan."
+   ]
+  }
+ ]
+}

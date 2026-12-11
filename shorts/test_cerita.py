@@ -1,0 +1,86 @@
+"""Self-checks for the story Shorts (cerita.py, src/cerita). Run: .venv/bin/python shorts/test_cerita.py"""
+import copy, json, re, sys, traceback
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "pipeline"))
+import cerita  # noqa: E402
+
+SAMPLE = json.loads((HERE / "naskah_cerita" / "masinis_pasir.json").read_text())
+
+
+def bad(s):
+    try:
+        cerita.check(s)
+    except ValueError:
+        return True
+    return False
+
+
+def test_sample_script_passes():
+    assert cerita.check(copy.deepcopy(SAMPLE)) == SAMPLE
+    assert len(SAMPLE["lines"]) == 33
+
+
+def test_check_rejects():
+    def edit(f):
+        s = copy.deepcopy(SAMPLE)
+        f(s)
+        return s
+    cases = {
+        "unknown jenis": edit(lambda s: s["lines"][0]["shot"].update(jenis="drone")),
+        "sfx without a file": edit(lambda s: s["lines"][0].update(sfx="tidakada")),
+        "set not registered": edit(lambda s: s.update(mekanisme="wesel")),
+        "empty text": edit(lambda s: s["lines"][1].update(text=" ")),
+        "bad weather": edit(lambda s: s["lines"][2].update(cuaca="salju")),
+        "bad expression": edit(lambda s: s["lines"][0]["shot"].update(expr="nangis")),
+        "phone without messages": edit(lambda s: next(x for x in s["lines"] if x["shot"]["jenis"] == "hp")["shot"].pop("pesan")),
+        "unknown tokoh": edit(lambda s: next(x for x in s["lines"] if x["shot"].get("tokoh"))["shot"].update(tokoh="siapa")),
+        "set beat out of range": edit(lambda s: next(x for x in s["lines"] if x["shot"]["jenis"] == "set")["shot"].update(beat=6)),
+    }
+    for name, s in cases.items():
+        assert bad(s), f"accepted: {name}"
+
+
+def test_jenis_matches_ts():
+    ts = (HERE / "src" / "cerita" / "shots.tsx").read_text()
+    block = ts[ts.index("export const SHOTS"):]
+    block = block[:block.index("\n};")]
+    names = set(re.findall(r"^  ([a-z_]+):", block, re.M))
+    assert names == cerita.JENIS, names ^ cerita.JENIS
+
+
+def test_lines_from_take_monotonic():
+    s = {"lines": [{"text": "satu dua", "shot": {"jenis": "langit"}, "cuaca": "cerah", "sfx": ""},
+                   {"text": "tiga", "shot": {"jenis": "langit"}, "cuaca": "cerah", "sfx": ""},
+                   {"text": "empat lima", "shot": {"jenis": "langit"}, "cuaca": "deras", "sfx": "guntur"}]}
+    p = {"fps": 30, "scenes": [{"from": 0, "words": [{"w": "satu", "s": 0}, {"w": "dua", "s": 10}]},
+                               {"from": 60, "words": [{"w": "tiga", "s": 0}]},
+                               {"from": 50, "words": [{"w": "empat", "s": 0}, {"w": "lima", "s": 9}]}]}
+    out = cerita.lines_from_take(s, p)
+    ats = [x["at"] for x in out]
+    assert all(b >= a + 0.5 for a, b in zip(ats, ats[1:])), ats
+    assert out[0]["words"] == [{"w": "satu", "s": 0.0}, {"w": "dua", "s": 0.333}]
+    assert out[2]["cuaca"] == "deras" and out[2]["sfx"] == "guntur" and out[2]["shot"] == {"jenis": "langit"}
+
+
+def test_sample_timings():
+    n = cerita.sample(SAMPLE)
+    assert n["length"] > n["lines"][-1]["words"][-1]["s"]
+    ends = [x["at"] for x in n["lines"][1:]] + [n["length"]]
+    for x, e in zip(n["lines"], ends):
+        assert all(x["at"] <= w["s"] < e for w in x["words"]), x
+
+
+if __name__ == "__main__":
+    fails = 0
+    for name, f in list(globals().items()):
+        if name.startswith("test_"):
+            try:
+                f()
+                print("ok", name)
+            except Exception as e:  # noqa: BLE001
+                fails += 1
+                print("FAIL", name, repr(e)[:300])
+    sys.exit(1 if fails else 0)
