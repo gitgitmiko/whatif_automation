@@ -30,8 +30,8 @@ export const PersonSheet: React.FC = () => {
           position={[(i % 4) * 1.25 - 1.9, i < 4 ? 5.6 : 3.3, 0]} />
       ))}
       {EXPRS.map((e, i) => (
-        <Person key={e} expr={e} frame={20} hero={{topi: HATS[i], seragam: uniforms[i]}} scale={1.9}
-          position={[(i % 3) * 1.6 - 1.6, i < 3 ? -1.3 : -3.0, 0]} />
+        <Person key={e} expr={e} frame={20} hero={{topi: HATS[i % HATS.length], seragam: uniforms[i % 5]}} scale={1.1}
+          position={[(i % 4) * 1.25 - 1.9, i < 4 ? 0.9 : -1.4, 0]} />
       ))}
     </Stage>
   );

@@ -7,7 +7,7 @@ export type Hero3D = {seragam?: string; celana?: string; kulit?: string; rambut?
   topi?: 'none' | 'masinis' | 'helm' | 'pet' | 'perawat'};
 export const POSES = ['berdiri', 'duduk', 'lari', 'menunjuk', 'panik', 'memegang', 'menoleh', 'menekan', 'memeriksa', 'menghitung',
   'menyetir', 'menelepon', 'mengetik', 'mengangkat', 'melambai', 'berjalan', 'jongkok', 'berbaring', 'sesak', 'menarik'] as const;
-export const EXPRS = ['biasa', 'kaget', 'takut', 'lega', 'fokus'] as const;
+export const EXPRS = ['biasa', 'kaget', 'takut', 'lega', 'fokus', 'marah', 'senang', 'datar'] as const;
 export const HATS = ['none', 'masinis', 'helm', 'pet', 'perawat'] as const;
 
 // Joint angles in radians. Shoulder x < 0 swings the arm forward, z > 0 lifts it out sideways; elbow < 0 bends forward;
@@ -97,17 +97,25 @@ const Leg: React.FC<{side: 1 | -1; hip: number; knee: number; pants: string}> = 
 // Eyes, brows and mouth drawn as flat shapes on the front of the head. Blinks every three seconds or so.
 const Face: React.FC<{expr: string; frame: number}> = ({expr, frame}) => {
   const blink = frame % 93 < 4 ? 0.12 : 1;
-  const eyeY = {kaget: 1.35, takut: 1.2, fokus: 0.55, lega: 0.8}[expr] ?? 1;
+  const eyeY = {kaget: 1.35, takut: 1.2, fokus: 0.55, lega: 0.8, marah: 0.7, datar: 0.45}[expr] ?? 1;
   const pupil = {kaget: 0.55, takut: 0.7}[expr] ?? 1;
   // brow: [height, tilt]; tilt > 0 raises the inner end (worry), < 0 lowers it (focus, anger)
-  const [bh, bt] = ({kaget: [0.15, 0], takut: [0.13, 0.45], fokus: [0.085, -0.4], lega: [0.12, 0.1]} as Record<string, V2>)[expr] ?? [0.11, 0];
+  const [bh, bt] = ({kaget: [0.15, 0], takut: [0.13, 0.45], fokus: [0.085, -0.4], lega: [0.12, 0.1], marah: [0.058, -0.8], senang: [0.14, 0.1], datar: [0.085, 0]} as Record<string, V2>)[expr] ?? [0.11, 0];
   return (
     <group position={[0, 0, 0.215]}>
       {[1, -1].map((s) => (
         <group key={s} position={[s * 0.09, 0.02, 0]}>
-          <mesh scale={[1, eyeY * blink, 0.35]}><sphereGeometry args={[0.055, 14, 10]} /><Mat c="#ffffff" r={0.3} /></mesh>
-          <mesh position={[0, -0.005, 0.02]} scale={[pupil, pupil * eyeY * blink, 0.3]}><sphereGeometry args={[0.03, 12, 8]} /><Mat c="#111" r={0.2} /></mesh>
-          <Box p={[0, bh, 0.01]} s={[0.1, 0.022, 0.02]} rot={[0, 0, s * -bt]} c="#1a1a1a" shadow={false} />
+          {expr === 'senang' ? (
+            // happy: eyes squeezed into upward arcs
+            <mesh position={[0, -0.01, 0.01]}><torusGeometry args={[0.04, 0.012, 6, 16, Math.PI]} /><Mat c="#111" r={0.2} /></mesh>
+          ) : (
+            <>
+              <mesh scale={[1, eyeY * blink, 0.35]}><sphereGeometry args={[0.055, 14, 10]} /><Mat c="#ffffff" r={0.3} /></mesh>
+              <mesh position={[0, -0.005, 0.02]} scale={[pupil, pupil * eyeY * blink, 0.3]}><sphereGeometry args={[0.03, 12, 8]} /><Mat c="#111" r={0.2} /></mesh>
+            </>
+          )}
+          {expr === 'marah' && <mesh position={[s * 0.04, -0.075, -0.005]} scale={[1, 0.6, 0.2]}><sphereGeometry args={[0.04, 12, 8]} /><Mat c="#e86a5a" r={0.6} /></mesh>}
+          <Box p={[0, bh, expr === 'marah' ? 0.03 : 0.01]} s={[0.1, expr === 'marah' ? 0.034 : 0.022, 0.02]} rot={[0, 0, s * -bt]} c="#1a1a1a" shadow={false} />
         </group>
       ))}
       {expr === 'kaget' && <mesh position={[0, -0.12, 0]} scale={[0.75, 1.1, 0.3]}><sphereGeometry args={[0.05, 14, 10]} /><Mat c="#3a1010" /></mesh>}
@@ -115,7 +123,13 @@ const Face: React.FC<{expr: string; frame: number}> = ({expr, frame}) => {
       {expr === 'lega' && (
         <mesh position={[0, -0.09, 0]} rotation={[0, 0, Math.PI]}><torusGeometry args={[0.055, 0.012, 6, 16, Math.PI]} /><Mat c="#3a1010" /></mesh>
       )}
-      {(expr === 'fokus' || !['kaget', 'takut', 'lega'].includes(expr)) && (
+      {expr === 'marah' && <mesh position={[0, -0.135, 0]}><torusGeometry args={[0.045, 0.012, 6, 16, Math.PI]} /><Mat c="#3a1010" /></mesh>}
+      {expr === 'senang' && (
+        // a wide open smile: the lower half of a disc
+        <mesh position={[0, -0.085, 0.005]} scale={[1.2, 1, 1]}><circleGeometry args={[0.06, 20, Math.PI, Math.PI]} /><Mat c="#3a1010" /></mesh>
+      )}
+      {expr === 'datar' && <Box p={[0, -0.11, 0]} s={[0.06, 0.014, 0.02]} c="#3a1010" shadow={false} />}
+      {(expr === 'fokus' || !['kaget', 'takut', 'lega', 'marah', 'senang', 'datar'].includes(expr)) && (
         <Box p={[0, -0.11, 0]} s={[expr === 'fokus' ? 0.07 : 0.09, 0.016, 0.02]} c="#3a1010" shadow={false} />
       )}
     </group>
