@@ -34,7 +34,7 @@ const timeline = (n: Naskah) => {
   // (it appears out of sight, behind the camera), so it does not run through earlier shots; cross: when its front
   // reaches the level crossing, for the gates (none if it never does while it exists)
   const kereta: (Kereta & {cross?: number; dari?: number})[] = [
-    {jalur: 1, len: LEN, front: (t) => 12 * t - 60, cross: 5},                                      // hook: over the crossing at 5 s, then past the camera
+    {jalur: 1, len: LEN, front: (t) => 14 * t - 24, cross: 24 / 14},                                // hook: 38 m out at frame 0, over the crossing at 1.7 s, past the camera at 2.7 s
     {jalur: 2, len: LEN, front: (t) => V * (t - at(1)) + 120, dari: at(1) - 0.1},                   // station: north through it, past the signal at 310
     {jalur: 1, len: LEN, front: (t) => V * (t - at(3)) + 160, dari: at(3) - 0.1},                   // the rice fields
     {jalur: 2, len: LEN, front: (t) => V * (t - key(4)) - 60, cross: key(4) + 60 / V},                // the ending: clears the crossing
@@ -77,7 +77,7 @@ const shotsOf = (tl: TL): {from: number; look: (u: number, t: number) => Shot}[]
   return [
     // 1 hook: low beside track 1 south of the crossing, the train rushing at the camera over the closed crossing
     // (between the tracks: the masts stand outside them, so none blocks the view up the line)
-    {from: 0, look: (u) => ({cam: [-2.4, 1.7 + 0.5 * u, -40 + 4 * u], at: [0.4, 2.4, 10], fov: 48, shadow: 60})},
+    {from: 0, look: (u, t) => ({cam: [-2.4, 1.5 + 0.6 * u, -14 + 1.5 * Math.min(t / 2, 1)], at: [0.4, 2.6 - 0.4 * u, 14], fov: 50, shadow: 50})},
     // 2 platform 2, looking north: the train runs past the camera to the signal at the platform's end, which turns red behind it
     {from: tl.at(1) - 0.1, look: (u) => ({cam: [JALUR2 - 4.0, 3.3, 262 + 14 * u], at: [JALUR2 - 2.0, 3.6, 312], fov: 42, shadow: 60})},
     // 3 the stage: blocks and signals, the model train moving into the next block on the key word

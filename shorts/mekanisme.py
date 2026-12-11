@@ -27,7 +27,7 @@ NONE_LEFT = 3  # exit code: no set to use (none built)
 KATALOG = HERE / "src" / "mekanisme" / "katalog.json"
 MEKANISME = json.loads(KATALOG.read_text())
 
-RULES = """Kamu penulis Shorts kereta api (penonton Indonesia) untuk format "cara kerja": satu mekanisme kereta dijelaskan dalam animasi 3D yang SUDAH JADI, durasi 1-2 menit (dibacakan pelan), lima bagian.
+RULES = """Kamu penulis Shorts kereta api (penonton Indonesia) untuk format "cara kerja": satu mekanisme kereta dijelaskan dalam animasi 3D yang SUDAH JADI, durasi 1-2 menit (dibacakan narator yang hidup, tidak terburu-buru), lima bagian.
 
 Hook (hasil riset 6 detik pertama Shorts 35-79 juta views, WAJIB):
 - Kalimat pertama dimulai dengan AKSI yang sedang terlihat dan taruhannya, bukan keadaan, bukan pertanyaan, bukan perkenalan. Contoh POLA (jangan disalin, tulis kalimatmu sendiri untuk mekanisme ini): "Kereta ini meluncur ke arah truk yang mogok... dan remnya tidak akan sempat." DILARANG membuka dengan "Ada...", "Pernahkah...", "Tahukah kamu", "Apa jadinya".
@@ -36,7 +36,7 @@ Hook (hasil riset 6 detik pertama Shorts 35-79 juta views, WAJIB):
 - Tanpa ajakan komentar/subscribe; bagian 5 menutup tuntas dan nyambung bila video diulang.
 
 Aturan lain:
-- Tepat 5 bagian ("lines"), satu per BEAT di bawah, urutannya sama. Tiap bagian 2-4 kalimat (25-40 kata): jelaskan lebih dalam, angka, perbandingan yang mudah dibayangkan, kenapa dibuat begitu. Total 140-190 kata. Bahasa lisan yang enak dibaca narator dengan tempo pelan, tidak kaku, kalimat tidak terlalu panjang.
+- Tepat 5 bagian ("lines"), satu per BEAT di bawah, urutannya sama. Tiap bagian 2-4 kalimat (30-45 kata): jelaskan lebih dalam, angka, perbandingan yang mudah dibayangkan, kenapa dibuat begitu. Total 160-210 kata. Bahasa lisan yang enak dibaca narator: bercerita, ada kejutan dan pertanyaan yang langsung dijawab, tidak kaku, kalimat tidak terlalu panjang.
 - Tiap bagian punya "kunci": SATU kata yang ADA PERSIS di bagian itu (sebaiknya di kalimat pertamanya), saat gerakan beat itu terjadi.
 - Tiap bagian punya "emosi": salah satu dari panik, tegang, serius, kagum, senang, lega, kaget.
 - Fakta harus benar; pakai fakta yang diberikan, boleh cek web. Skenario hook boleh hipotetis, jangan sebut kecelakaan nyata atau menyalahkan perusahaan/instansi nyata, jangan menakut-nakuti orang naik kereta.
@@ -56,7 +56,7 @@ Balas HANYA JSON:
 CHECK = """Kamu editor Shorts kereta. Kamu menerima naskah format "cara kerja" (5 bagian, satu per beat) beserta beat, fakta dan aturan. Periksa dan PERBAIKI langsung:
 1. Fakta salah atau dilebihkan -> perbaiki (boleh cek web).
 2. Kalimat pertama harus aksi + taruhan yang terlihat (bukan "Ada...", bukan pertanyaan); kalau lemah, tulis ulang lebih tajam.
-3. Tiap "kunci" harus satu kata yang ada persis di bagiannya; tiap bagian harus sesuai beat-nya, 2-4 kalimat; total 140-190 kata (video 1-2 menit dibaca pelan).
+3. Tiap "kunci" harus satu kata yang ada persis di bagiannya; tiap bagian harus sesuai beat-nya, 2-4 kalimat; total 160-210 kata (video 1-2 menit).
 4. Aturan YouTube dan larangan (kecelakaan nyata, menakut-nakuti, CTA) dipatuhi.
 Balas HANYA JSON: {"issues":["apa yang kamu ubah"],"script":{...naskah lengkap dengan skema yang sama...}}"""
 
@@ -86,8 +86,8 @@ def check_script(s, m):
     if len(lines) != 5:
         raise ValueError(f"need 5 lines, got {len(lines)}")
     n = sum(len(words(x["text"])) for x in lines)
-    if not 120 <= n <= 220:  # read slowly (~2 words/s): 1-2 minutes
-        raise ValueError(f"{n} words, want 140-190")
+    if not 140 <= n <= 240:  # read at ~2.1-2.5 words/s: 1-2 minutes
+        raise ValueError(f"{n} words, want 160-210")
     for i, x in enumerate(lines):
         if alnum(x.get("kunci", "").lower()) not in {alnum(w.lower()) for w in words(x["text"])}:
             raise ValueError(f"line {i + 1}: key word {x.get('kunci')!r} not in {x['text']!r}")

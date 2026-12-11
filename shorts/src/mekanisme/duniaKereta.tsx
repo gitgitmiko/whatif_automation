@@ -374,7 +374,7 @@ const Warga: React.FC<{orang: Orang[]; t: number; frame: number}> = ({orang, t, 
     <>
       {orang.map((o, i) => {
         const {p, ry} = posAt(o, t, i), d = see([p[0], p[1] + 0.9, p[2]], 1.2, FAR);
-        if (d < 3) return null;  // off screen, too far, or so close a head would fill the frame
+        if (d < 4.5) return null;  // off screen, too far, or so close a person would fill the frame
         return d < NEAR
           ? <PersonReal key={i} pose={o.pose} frame={frame + i * 17} position={p} rotationY={ry} baju={o.baju} />
           : <PersonLite key={i} b={o.baju} pose={o.pose} frame={frame + i * 17} p={p} ry={ry} />;

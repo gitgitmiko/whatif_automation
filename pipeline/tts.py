@@ -27,11 +27,12 @@ SAY = {"rice cooker": "rais kuker", "magic com": "mejik kom", "magicom": "mejiko
 SR = 24000  # edge-tts and Gemini audio rate
 
 ENV = dict(l.split("=", 1) for l in (ROOT / ".env").read_text().split() if "=" in l) if (ROOT / ".env").exists() else {}
-# The free tier allows 10 requests a day per model, so a story goes in a few long takes, and when a model is out of
-# quota the whole story is read again by the next one (a voice that changes pace halfway would be worse).
+# A story goes in one take; when a model fails the whole story is read again by the next one (a voice that changes
+# pace halfway would be worse). Since 2026-12-11 the account is on the paid tier 1, so the pro model leads: on the same
+# passage it varied its pitch far more than flash (measured: ~19 vs ~11-15 semitones between the 5th and 95th percentile).
 # gemini-2.5 follows a style line in front of the text without reading it out; 3.8 reads every word it is sent, so
 # it gets the short tags only. Measured 2026-11-10 on the same passage: 2.5 67 s, slow and close; 3.8 48 s.
-GEMINI_MODELS = [("gemini-2.5-flash-preview-tts", True), ("gemini-3.8-flash-tts", False)]
+GEMINI_MODELS = [("gemini-2.5-pro-preview-tts", True), ("gemini-2.5-flash-preview-tts", True), ("gemini-3.8-flash-tts", False)]
 GEMINI_VOICE = "Charon"
 GEMINI_STYLE = ("Read aloud in a low, intimate, slow and tense voice, like a late-night horror podcast storyteller, "
                 "whispering the frightening lines:")

@@ -679,9 +679,14 @@ GEMINI_STYLE = ("Read aloud in Indonesian as a gripping, fast-paced YouTube Shor
 GEMINI_HOROR = ("Read aloud in Indonesian as a late-night horror storyteller at the brisk pace of a YouTube Short: low, close and tense, "
                 "dropping to a whisper on the frightening lines; the emotion follows the tag at the start of each line "
                 "(never read the tags). Short pauses between lines.")
-GEMINI_PELAN = ("Read aloud in Indonesian as a calm, clear documentary narrator explaining how a machine works: unhurried, "
-                "relaxed pace, every word easy to follow, natural pauses after each sentence and longer pauses between lines; "
-                "the emotion follows the tag at the start of each line (never read the tags).")
+# The mechanism Shorts (take["pelan"]): unhurried but lively. A calm "documentary" style read flat and too slow
+# (user, 2026-12-11); this one measured the widest pitch range, with the voice Sadachbia, at ~2.1-2.5 words a second.
+GEMINI_PELAN = ("Read aloud in Indonesian as a captivating storyteller on a hugely popular science YouTube channel, telling a curious "
+                "friend something amazing: warm, lively and very expressive, with strong natural intonation. Rise on the surprising "
+                "facts and questions, slow down and drop the voice for the big reveal, lean on the key words, and take a short "
+                "dramatic pause just before each answer. Unhurried, but never monotone: vary pitch, pace and energy from sentence "
+                "to sentence. The emotion follows the tag at the start of each line (never read the tags).")
+PELAN_VOICE = "Sadachbia"
 GEMINI_LOOP = (" The last line is unfinished: keep the voice suspended at the end, as if the sentence goes on.")
 
 
@@ -701,6 +706,8 @@ def voice_gemini(s, d, pub):
     import tts
     if not tts.ENV.get("GEMINI_API_KEY"):
         raise RuntimeError("no GEMINI_API_KEY in .env")
+    if s.get("pelan"):
+        tts.GEMINI_VOICE = PELAN_VOICE
     style = (GEMINI_HOROR if s.get("mode") == "horor" else GEMINI_PELAN if s.get("pelan") else GEMINI_STYLE) + (GEMINI_LOOP if s.get("ending") == "loop" else "") + ":\n"
     lines = "\n".join(f"{EMOSI.get(x.get('emosi'), EMOSI['tegang'])[0]} {x['text']}" for x in s["scenes"])
     tokens = [w for x in s["scenes"] for w in x["text"].split()]
