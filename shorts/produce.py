@@ -33,6 +33,10 @@ SFX = {
     "correct": "benar", "wrong": "salah", "clock": "detak jam, waktu berjalan", "heartbeat": "detak jantung",
     "bell": "lonceng", "gong": "gong", "glass": "kaca pecah", "drop": "jatuh", "metal": "logam", "machine": "mesin",
     "weird": "aneh",
+    # real sounds from earshot (shorts/make_sfx.py)
+    "kereta": "kereta lewat, roda berderak di rel", "klakson": "klakson kereta", "rem-decit": "rem mendecit",
+    "hujan": "hujan deras", "guntur": "petir menggelegar", "sorak": "penonton bersorak", "huu": "orang-orang menyoraki, kecewa",
+    "hp-getar": "HP bergetar, notifikasi", "rantai": "rantai logam bergemerincing",
 }
 TYPES = {"pov", "globe", "icon", "gauge", "bars", "versus", "fly", "rise", "swarm", "timeline", "thermo", "number", "wind", "outro"}
 

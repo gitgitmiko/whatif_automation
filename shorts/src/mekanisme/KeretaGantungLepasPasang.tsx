@@ -626,6 +626,11 @@ export const KeretaGantungLepasPasang: React.FC<Naskah> = (naskah) => {
       <Sequence from={sfx(tl.key(2) - 0.15)}><Audio src={staticFile('sfx/metal.wav')} volume={0.35} /></Sequence>
       <Sequence from={sfx(tl.key(3) - 0.2)}><Audio src={staticFile('sfx/machine.wav')} volume={0.3} /></Sequence>
       <Sequence from={sfx(tl.key(4) - 0.05)}><Audio src={staticFile('sfx/pop.wav')} volume={0.45} /></Sequence>
+      {/* earshot sounds: the station tyres braking the hook's cabin, a quiet whoosh on each shot change, and the
+          trains under the line in shots 2 and 5 (their fronts pass the camera about 3 s after the key word) */}
+      <Sequence from={sfx(tl.te + 0.6)}><Audio src={staticFile('sfx/rem-decit.wav')} volume={0.15} /></Sequence>
+      {[1, 2, 3, 4].map((i) => <Sequence key={i} from={sfx(tl.at(i) - 0.1)}><Audio src={staticFile('sfx/whoosh.wav')} volume={0.15} /></Sequence>)}
+      {[1, 4].map((i) => <Sequence key={`k${i}`} from={sfx(tl.key(i) + 1.5)}><Audio src={staticFile('sfx/kereta.wav')} volume={0.3} /></Sequence>)}
       {lines.map((l) => <Sequence key={l.from} from={l.from} durationInFrames={l.frames}><SoftCaptions words={l.words} /></Sequence>)}
     </AbsoluteFill>
   );
