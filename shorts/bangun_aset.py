@@ -2,7 +2,7 @@
 
 Claude Code works alone in a separate git worktree (never the production folder), allowed only to edit files, render
 stills and typecheck. Then this script checks the result: the catalog entry is complete, only src/mekanisme/ and
-Root.tsx changed and no built set was touched, the typecheck passes, a still from the middle of every line is neither
+Root.tsx changed, no file that existed before (the shared world, the template, the built sets) was edited, the typecheck passes, a still from the middle of every line is neither
 dark nor flat, and Wesel still renders. Pass: committed, merged into main, pushed. Fail: thrown away; the slot then
 uses a built set (mekanisme.py falls back). Outcome in data/aset/<day>.json, stills in data/aset/<day>.jpg.
 """
@@ -21,20 +21,20 @@ FIELDS = ("komposisi", "topik", "rintangan", "beats", "fakta", "sumber")
 
 PROMPT = """You are building ONE new mechanism set for an automated YouTube Shorts channel about how trains work. The set is a Remotion + three.js composition in this repository (you are in a git worktree of it; cwd is shorts/).
 
-Read first: src/mekanisme/README.md (the quality bar), src/mekanisme/dunia.tsx (shared world: rails, train, scenery, Rod, viewsOf/clearOf, captions), and as examples of the expected quality src/mekanisme/Wesel.tsx (hook), src/mekanisme/Pantograf.tsx and src/mekanisme/Sambungan.tsx (structure, stage, shots).
+Read first: src/mekanisme/README.md (the quality bar), src/mekanisme/ContohDunia.tsx (THE TEMPLATE: copy its structure - timeline, trains, shots, light, stage, captions, audio), src/mekanisme/duniaKereta.tsx (the shared railway world the set takes place in: its exports and the layout comments at the top), src/mekanisme/dunia.tsx (Train, Rod, viewsOf, captions), and for the quality of an explainer model and a hook src/mekanisme/Pantograf.tsx and src/mekanisme/Wesel.tsx.
 
 Build the mechanism in this spec (JSON):
 {spec}
 Its key is "{key}". Tomorrow's script idea for it: {idea}
 
 Deliver exactly this, nothing else:
-1. src/mekanisme/{komp}.tsx exporting `{komp}: React.FC<Naskah>`, built like Pantograf.tsx: timeline from the script's line starts and key-word times (kunci) - one beat per line, each beat's motion on its line's kunci; a world (straight line, `Pemandangan` + `Trees` with `views` from `viewsOf`) and a dark explainer stage far away; 5 shots, one per line; each line is narrated slowly for 12-25 s, so every shot keeps moving for its whole length (a slow camera move plus the mechanism cycling again or seen from a second angle within the shot), never a frozen frame; captions with `captionLines` + `SoftCaptions`; audio like the others (voice when naskah.voice is set, horn wav at the start, an sfx on a beat). The hook shot must be close action that grows in the first 1.5 s (see the Wesel/Rem hooks: a flash-forward train rushing at the camera or obstacle). The stage model must be recognisable as the real object (shaped parts, the moving part lit), never plain boxes.
+1. src/mekanisme/{komp}.tsx exporting `{komp}: React.FC<Naskah>`, built like ContohDunia.tsx: timeline from the script's line starts and key-word times (kunci) - one beat per line, each beat's motion on its line's kunci; the world is <DuniaKereta> (import it, never copy or edit it) with the set's trains on path1/path2 handed to its `kereta` prop and the gates to `palangAt` via palangFor, `views` from `viewsOf`; put each shot where the world helps the story - the level crossing (z = 0, road traffic queueing at the gates), the station (z 140-300, two platforms, passengers), the colour-light signals (SINYAL), the overhead line (wires at y 5.5 and 6.8, masts every 50 m outside the tracks: keep cameras clear of them), the rice fields (z below -40), the kampung, the city - and build each train's front so a train is where the shot looks; the mechanism's own moving parts are added as children of DuniaKereta near the track, or on a dark explainer stage far away (x = 5000); the light as in ContohDunia (no Environment); 5 shots, one per line; each line is narrated slowly for 12-25 s, so every shot keeps moving for its whole length (a slow camera move plus the mechanism cycling again or seen from a second angle within the shot), never a frozen frame; captions with `captionLines` + `SoftCaptions`; audio like the others (voice when naskah.voice is set, horn wav at the start, an sfx on a beat). The hook shot must be close action that grows in the first 1.5 s (see the Wesel/Rem hooks: a flash-forward train rushing at the camera or obstacle). The stage model must be recognisable as the real object (shaped parts, the moving part lit), never plain boxes.
 2. Register it in src/Root.tsx exactly like Pantograf: import, then a <Composition id="{komp}" ... defaultProps={{...contoh json as Naskah}} calculateMetadata={{...props.length...}} />. The sample script src/mekanisme/{key}-contoh.json already exists; use it as defaultProps.
 3. Add the entry "{key}" to src/mekanisme/katalog.json with the fields komposisi, topik, rintangan, beats (5), fakta, sumber, taken from the spec. Do not change other entries.
 4. Check your work: run `npx tsc --noEmit -p .`, then render a still from the middle of EVERY line and LOOK at each one (Read the png):
    npx remotion still {komp} out/aset/s<N>.png --props=src/mekanisme/{key}-contoh.json --frame=<N> --gl={gl} --scale=0.3 --timeout=150000 --log=error
    (frames: {frames}). Fix what is wrong (subject too small or cut off in the portrait frame, things blocking the camera, an unreadable model) and render again. Keep it to about 25 renders.
-Do not touch any other file. Do not run git. Finish within {minutes} minutes; a simpler set that reads clearly beats an ambitious broken one."""
+Do not touch any other file - in particular never edit dunia.tsx, duniaKereta.tsx, ContohDunia.tsx or another set: they are shared and a change there fails the build. Do not run git. Finish within {minutes} minutes; a simpler set that reads clearly beats an ambitious broken one."""
 
 
 def sh(cmd, cwd, timeout=600, check=True):
@@ -70,6 +70,10 @@ def validate(wt, key, komp, base, contoh, day):
     bad = [f for f in changed if not (f.startswith("shorts/src/mekanisme/") or f == "shorts/src/Root.tsx" or f == "shorts/node_modules")]
     if bad:
         raise ValueError(f"changed files outside the set: {bad[:5]}")
+    edited = [f for f in sh(["git", "diff", "--name-only", base], wt).stdout.split()
+              if f not in ("shorts/src/mekanisme/katalog.json", "shorts/src/Root.tsx")]
+    if edited:  # the shared world (dunia.tsx, duniaKereta.tsx), the template and the built sets stay as they are
+        raise ValueError(f"edited shared or built files: {edited[:5]}")
     old = json.loads(sh(["git", "show", f"{base}:shorts/src/mekanisme/katalog.json"], wt).stdout)
     new = json.loads((sw / "src" / "mekanisme" / "katalog.json").read_text())
     if any(new.get(k) != v for k, v in old.items()):

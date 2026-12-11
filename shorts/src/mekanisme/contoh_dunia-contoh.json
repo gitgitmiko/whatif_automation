@@ -1,0 +1,259 @@
+{
+ "voice": "",
+ "length": 78.4,
+ "rintangan": null,
+ "seed": 1,
+ "lines": [
+  {
+   "text": "Kereta melaju ke perlintasan palang sudah tertutup dan mobil mengantre menunggu",
+   "at": 0.0,
+   "kunci": 7.0,
+   "words": [
+    {
+     "w": "Kereta",
+     "s": 0.0
+    },
+    {
+     "w": "melaju",
+     "s": 1.4
+    },
+    {
+     "w": "ke",
+     "s": 2.8
+    },
+    {
+     "w": "perlintasan",
+     "s": 4.2
+    },
+    {
+     "w": "palang",
+     "s": 5.6
+    },
+    {
+     "w": "sudah",
+     "s": 7.0
+    },
+    {
+     "w": "tertutup",
+     "s": 8.4
+    },
+    {
+     "w": "dan",
+     "s": 9.8
+    },
+    {
+     "w": "mobil",
+     "s": 11.2
+    },
+    {
+     "w": "mengantre",
+     "s": 12.6
+    },
+    {
+     "w": "menunggu",
+     "s": 14.0
+    }
+   ]
+  },
+  {
+   "text": "Di stasiun kereta lewat dan sinyal di belakangnya langsung berubah merah",
+   "at": 15.9,
+   "kunci": 22.9,
+   "words": [
+    {
+     "w": "Di",
+     "s": 15.9
+    },
+    {
+     "w": "stasiun",
+     "s": 17.3
+    },
+    {
+     "w": "kereta",
+     "s": 18.7
+    },
+    {
+     "w": "lewat",
+     "s": 20.1
+    },
+    {
+     "w": "dan",
+     "s": 21.5
+    },
+    {
+     "w": "sinyal",
+     "s": 22.9
+    },
+    {
+     "w": "di",
+     "s": 24.3
+    },
+    {
+     "w": "belakangnya",
+     "s": 25.7
+    },
+    {
+     "w": "langsung",
+     "s": 27.1
+    },
+    {
+     "w": "berubah",
+     "s": 28.5
+    },
+    {
+     "w": "merah",
+     "s": 29.9
+    }
+   ]
+  },
+  {
+   "text": "Rel dibagi menjadi blok satu blok hanya boleh berisi satu kereta",
+   "at": 31.8,
+   "kunci": 38.8,
+   "words": [
+    {
+     "w": "Rel",
+     "s": 31.8
+    },
+    {
+     "w": "dibagi",
+     "s": 33.2
+    },
+    {
+     "w": "menjadi",
+     "s": 34.6
+    },
+    {
+     "w": "blok",
+     "s": 36.0
+    },
+    {
+     "w": "satu",
+     "s": 37.4
+    },
+    {
+     "w": "blok",
+     "s": 38.8
+    },
+    {
+     "w": "hanya",
+     "s": 40.2
+    },
+    {
+     "w": "boleh",
+     "s": 41.6
+    },
+    {
+     "w": "berisi",
+     "s": 43.0
+    },
+    {
+     "w": "satu",
+     "s": 44.4
+    },
+    {
+     "w": "kereta",
+     "s": 45.8
+    }
+   ]
+  },
+  {
+   "text": "Di tengah sawah kereta terus melaju melewati sinyal yang hijau semua",
+   "at": 47.7,
+   "kunci": 54.7,
+   "words": [
+    {
+     "w": "Di",
+     "s": 47.7
+    },
+    {
+     "w": "tengah",
+     "s": 49.1
+    },
+    {
+     "w": "sawah",
+     "s": 50.5
+    },
+    {
+     "w": "kereta",
+     "s": 51.9
+    },
+    {
+     "w": "terus",
+     "s": 53.3
+    },
+    {
+     "w": "melaju",
+     "s": 54.7
+    },
+    {
+     "w": "melewati",
+     "s": 56.1
+    },
+    {
+     "w": "sinyal",
+     "s": 57.5
+    },
+    {
+     "w": "yang",
+     "s": 58.9
+    },
+    {
+     "w": "hijau",
+     "s": 60.3
+    },
+    {
+     "w": "semua",
+     "s": 61.7
+    }
+   ]
+  },
+  {
+   "text": "Kereta lewat palang terbuka lagi dan antrean kendaraan kembali jalan",
+   "at": 63.6,
+   "kunci": 70.6,
+   "words": [
+    {
+     "w": "Kereta",
+     "s": 63.6
+    },
+    {
+     "w": "lewat",
+     "s": 65.0
+    },
+    {
+     "w": "palang",
+     "s": 66.4
+    },
+    {
+     "w": "terbuka",
+     "s": 67.8
+    },
+    {
+     "w": "lagi",
+     "s": 69.2
+    },
+    {
+     "w": "dan",
+     "s": 70.6
+    },
+    {
+     "w": "antrean",
+     "s": 72.0
+    },
+    {
+     "w": "kendaraan",
+     "s": 73.4
+    },
+    {
+     "w": "kembali",
+     "s": 74.8
+    },
+    {
+     "w": "jalan",
+     "s": 76.2
+    }
+   ]
+  }
+ ]
+}

@@ -6,6 +6,8 @@ import sample from './sample.json';
 import {WESEL_DEFAULT, Wesel} from './mekanisme/Wesel';
 import {Thumb} from './mekanisme/Thumb';
 import {DuniaKeretaTur, TUR_FRAMES} from './mekanisme/DuniaKeretaTur';
+import {ContohDunia} from './mekanisme/ContohDunia';
+import contohDunia from './mekanisme/contoh_dunia-contoh.json';
 import {Kerucut} from './mekanisme/Kerucut';
 import {Rem} from './mekanisme/Rem';
 import {Pantograf} from './mekanisme/Pantograf';
@@ -58,6 +60,9 @@ export const Root: React.FC = () => (
     <Still id="EffectSheet" component={EffectSheet} width={1080} height={1920} />
     <Still id="Watermark" component={Watermark} width={150} height={150} />
     {/* the shared railway world (station, crossing and traffic, fields, sea, kampung, offices): a flyover to check it */}
+    {/* the template every new set in DuniaKereta copies (bangun_aset.py points the nightly agent at it); not a catalog set */}
+    <Composition id="ContohDunia" component={ContohDunia} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={contohDunia as unknown as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="DuniaKeretaTur" component={DuniaKeretaTur} durationInFrames={TUR_FRAMES} fps={30} width={1080} height={1920} />
     <Still id="Thumb" component={Thumb} width={1080} height={1920} defaultProps={{src: '', text: 'TANPA SETIR?!'}} />
     {/* the train channel ("Andai Kereta") */}

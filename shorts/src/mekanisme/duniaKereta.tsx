@@ -89,13 +89,14 @@ const CARC = ['#c2272d', '#e8e8ea', '#20242b', '#7c858f', '#1f4e9c', '#b8b2a6', 
 export type Car = {kind: Kind; dir: 1 | -1; c: string; u: number};
 // gate stop lines, in each lane's own distance (dir 1 drives east: stop west of track 2; dir -1 west: stop east of track 1)
 const STOP = {1: roadS(JALUR2 - 9.5), [-1]: ROAD_LEN - roadS(5.5)} as Record<1 | -1, number>;
+const WARM = 40;  // the traffic has been running this long before frame 0: queues already at closed gates
 export const traffic = (t: number, closed: (t: number) => boolean, n = 28): Car[] => {
   const cars = ([1, -1] as const).flatMap((dir) => Array.from({length: n}, (_, i) => {
     const kind = MIX[(i + (dir > 0 ? 0 : 5)) % MIX.length];
     return {kind, dir, c: CARC[Math.floor(rand(i * 3 + dir * 50) * CARC.length)], u: (i + rand(i + dir * 9) * 0.4) * ROAD_LEN / n, v: VMAX[kind] * 0.8};
   }));
   const dt = 1 / 10;
-  for (let k = 0, T = Math.round(t / dt); k < T; k++) {
+  for (let k = -Math.round(WARM / dt), T = Math.round(t / dt); k < T; k++) {
     const shut = closed(k * dt);
     for (const c of cars) {
       let gap = Infinity;
@@ -249,7 +250,7 @@ export const aspek = (sig: {jalur: 1 | 2; s: number}, kereta: Kereta[], t: numbe
   return occ(line[i], line[i + 1]) ? 0 : occ(line[i + 1], line[i + 2]) ? 1 : 2;  // 0 red, 1 yellow, 2 green
 };
 const LAMP = ['#ff2a1a', '#ffb000', '#19e07a'];
-const Sinyal: React.FC<{x: number; z: number; face: 1 | -1; a: 0 | 1 | 2}> = ({x, z, face, a}) => (
+export const Sinyal: React.FC<{x: number; z: number; face: 1 | -1; a: 0 | 1 | 2}> = ({x, z, face, a}) => (
   <group position={[x, 0, z]} rotation={[0, face > 0 ? 0 : Math.PI, 0]}>
     <Box p={[0, 0.25, 0]} s={[0.7, 0.5, 0.7]} c="#9a958c" />
     <mesh position={[0, 2.8, 0]} castShadow><cylinderGeometry args={[0.1, 0.12, 5.2, 10]} /><meshStandardMaterial color="#d9d9d4" metalness={0.4} roughness={0.5} /></mesh>
@@ -373,7 +374,7 @@ const Warga: React.FC<{orang: Orang[]; t: number; frame: number}> = ({orang, t, 
     <>
       {orang.map((o, i) => {
         const {p, ry} = posAt(o, t, i), d = see([p[0], p[1] + 0.9, p[2]], 1.2, FAR);
-        if (d < 0) return null;
+        if (d < 3) return null;  // off screen, too far, or so close a head would fill the frame
         return d < NEAR
           ? <PersonReal key={i} pose={o.pose} frame={frame + i * 17} position={p} rotationY={ry} baju={o.baju} />
           : <PersonLite key={i} b={o.baju} pose={o.pose} frame={frame + i * 17} p={p} ry={ry} />;

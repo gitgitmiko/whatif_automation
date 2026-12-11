@@ -1,5 +1,7 @@
 # Membangun mekanisme baru (format "cara kerja")
 
+Set baru dibangun di dunia bersama `DuniaKereta` (`duniaKereta.tsx`: stasiun, perlintasan dengan lalu lintas, sinyal, kabel listrik, sawah, kampung, kota, laut) dengan meniru struktur `ContohDunia.tsx`. Jangan mengubah dua file itu dari dalam sebuah set.
+
 Satu mekanisme = satu komposisi di folder ini + satu entri di `MEKANISME` (`shorts/mekanisme.py`). Setiap mekanisme hanya dipakai sekali, jadi kualitasnya harus setara `Wesel.tsx` (18 ribu views, ditonton 113%), bukan sekadar ada.
 
 ## Hook (detik 0-3) — paling menentukan views
