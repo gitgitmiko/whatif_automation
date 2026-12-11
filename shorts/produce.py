@@ -20,7 +20,7 @@ import edge_tts
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from common import FORMAT, RUNS, claude_json, load, log, save  # noqa: E402
+from common import FORMAT, GL, RUNS, claude_json, load, log, save  # noqa: E402
 import kereta  # noqa: E402  (the train channel's prompts and series)
 from peran import asker, catat  # noqa: E402
 
@@ -679,6 +679,9 @@ GEMINI_STYLE = ("Read aloud in Indonesian as a gripping, fast-paced YouTube Shor
 GEMINI_HOROR = ("Read aloud in Indonesian as a late-night horror storyteller at the brisk pace of a YouTube Short: low, close and tense, "
                 "dropping to a whisper on the frightening lines; the emotion follows the tag at the start of each line "
                 "(never read the tags). Short pauses between lines.")
+GEMINI_PELAN = ("Read aloud in Indonesian as a calm, clear documentary narrator explaining how a machine works: unhurried, "
+                "relaxed pace, every word easy to follow, natural pauses after each sentence and longer pauses between lines; "
+                "the emotion follows the tag at the start of each line (never read the tags).")
 GEMINI_LOOP = (" The last line is unfinished: keep the voice suspended at the end, as if the sentence goes on.")
 
 
@@ -698,7 +701,7 @@ def voice_gemini(s, d, pub):
     import tts
     if not tts.ENV.get("GEMINI_API_KEY"):
         raise RuntimeError("no GEMINI_API_KEY in .env")
-    style = (GEMINI_HOROR if s.get("mode") == "horor" else GEMINI_STYLE) + (GEMINI_LOOP if s.get("ending") == "loop" else "") + ":\n"
+    style = (GEMINI_HOROR if s.get("mode") == "horor" else GEMINI_PELAN if s.get("pelan") else GEMINI_STYLE) + (GEMINI_LOOP if s.get("ending") == "loop" else "") + ":\n"
     lines = "\n".join(f"{EMOSI.get(x.get('emosi'), EMOSI['tegang'])[0]} {x['text']}" for x in s["scenes"])
     tokens = [w for x in s["scenes"] for w in x["text"].split()]
     (d / "tts").mkdir(exist_ok=True)
@@ -729,7 +732,7 @@ def finish_take(s, d, pub, f, tokens, spoken, label):
     rev = np.frombuffer(raw, np.int16)[::-1].tobytes()
     b = min(total - max(tts.onset(rev) - 0.03, 0) + TAIL, total)
     shift = a - timed[0]["s"]  # whisper may start the first word late; anchor it on the real onset
-    tempo = min((b - a) / FIT_TO, MAX_TEMPO) if b - a > MAX_LEN else 1.0
+    tempo = min((b - a) / FIT_TO, MAX_TEMPO) if b - a > MAX_LEN and not s.get("pelan") else 1.0
     words = [{"w": w["w"], "s": min(max(w["s"] + shift - a, 0), b - a) / tempo,
               "e": min(max(w["e"] + shift - a, 0), b - a) / tempo} for w in timed]
     if tempo > 1:
@@ -817,7 +820,7 @@ def voice(s, d, pub):
 
 
 def render(d, pub, gl=None):
-    """gl="swangle" for the real-time 3D worlds: the server has no GPU, so WebGL runs in software."""
+    """gl: the WebGL backend for the real-time 3D worlds (common.GL: the GPU when the process may use it, else the CPU)."""
     subprocess.run(["npx", "remotion", "render", "Short", str(d / "final.mp4"), f"--props={d / 'props.json'}",
                     f"--public-dir={pub}", "--concurrency=6", "--crf=20", "--log=error"] + ([f"--gl={gl}"] if gl else []),
                    cwd=HERE, check=True, timeout=1800)
@@ -990,7 +993,7 @@ def main(rid, script_file=None, topic=None, idea=None, style=None, ending=None, 
     voice(s, d, pub)
     print("STAGE render", flush=True)
     t0 = time.time()
-    render(d, pub, "swangle" if real3d else None)
+    render(d, pub, GL if real3d else None)
     shutil.rmtree(pub / "sfx", ignore_errors=True)
     if real3d:
         log(f"render: {time.time() - t0:.0f} s")

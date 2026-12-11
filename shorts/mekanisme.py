@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "pipeline"))
 import produce  # noqa: E402
 from tts import alnum  # noqa: E402
-from common import RUNS, load, log, save  # noqa: E402
+from common import GL, RUNS, load, log, save  # noqa: E402
 
 USED = ROOT / "data" / "mekanisme.jsonl"
 NONE_LEFT = 3  # exit code: no set to use (none built)
@@ -27,20 +27,20 @@ NONE_LEFT = 3  # exit code: no set to use (none built)
 KATALOG = HERE / "src" / "mekanisme" / "katalog.json"
 MEKANISME = json.loads(KATALOG.read_text())
 
-RULES = """Kamu penulis Shorts kereta api (penonton Indonesia) untuk format "cara kerja": satu mekanisme kereta dijelaskan dalam animasi 3D yang SUDAH JADI, 18-24 detik, lima kalimat.
+RULES = """Kamu penulis Shorts kereta api (penonton Indonesia) untuk format "cara kerja": satu mekanisme kereta dijelaskan dalam animasi 3D yang SUDAH JADI, durasi 1-2 menit (dibacakan pelan), lima bagian.
 
 Hook (hasil riset 6 detik pertama Shorts 35-79 juta views, WAJIB):
-- Kalimat 1 dimulai dengan AKSI yang sedang terlihat dan taruhannya, bukan keadaan, bukan pertanyaan, bukan perkenalan. Contoh POLA (jangan disalin, tulis kalimatmu sendiri untuk mekanisme ini): "Kereta ini meluncur ke arah truk yang mogok... dan remnya tidak akan sempat." DILARANG membuka dengan "Ada...", "Pernahkah...", "Tahukah kamu", "Apa jadinya".
+- Kalimat pertama dimulai dengan AKSI yang sedang terlihat dan taruhannya, bukan keadaan, bukan pertanyaan, bukan perkenalan. Contoh POLA (jangan disalin, tulis kalimatmu sendiri untuk mekanisme ini): "Kereta ini meluncur ke arah truk yang mogok... dan remnya tidak akan sempat." DILARANG membuka dengan "Ada...", "Pernahkah...", "Tahukah kamu", "Apa jadinya".
 - Bahaya atau keanehan terasa dalam 1,5 detik pertama.
-- Kalimat 2 langsung memberi kejutan atau kunci rasa penasaran (mis. kereta tidak punya setir).
-- Tanpa ajakan komentar/subscribe; kalimat 5 menutup tuntas dan nyambung bila video diulang.
+- Kalimat kedua langsung memberi kejutan atau kunci rasa penasaran (mis. kereta tidak punya setir).
+- Tanpa ajakan komentar/subscribe; bagian 5 menutup tuntas dan nyambung bila video diulang.
 
 Aturan lain:
-- Tepat 5 kalimat, satu per BEAT di bawah, urutannya sama. Total 45-65 kata. Bahasa lisan yang enak dibaca narator, tidak kaku.
-- Tiap kalimat punya "kunci": SATU kata yang ADA PERSIS di kalimat itu, saat gerakan beat itu terjadi.
-- Tiap kalimat punya "emosi": salah satu dari panik, tegang, serius, kagum, senang, lega, kaget.
+- Tepat 5 bagian ("lines"), satu per BEAT di bawah, urutannya sama. Tiap bagian 2-4 kalimat (25-40 kata): jelaskan lebih dalam, angka, perbandingan yang mudah dibayangkan, kenapa dibuat begitu. Total 140-190 kata. Bahasa lisan yang enak dibaca narator dengan tempo pelan, tidak kaku, kalimat tidak terlalu panjang.
+- Tiap bagian punya "kunci": SATU kata yang ADA PERSIS di bagian itu (sebaiknya di kalimat pertamanya), saat gerakan beat itu terjadi.
+- Tiap bagian punya "emosi": salah satu dari panik, tegang, serius, kagum, senang, lega, kaget.
 - Fakta harus benar; pakai fakta yang diberikan, boleh cek web. Skenario hook boleh hipotetis, jangan sebut kecelakaan nyata atau menyalahkan perusahaan/instansi nyata, jangan menakut-nakuti orang naik kereta.
-- Bila "rintangan_pilihan" tidak kosong: pilih satu sebagai "rintangan" dan sebut di kalimat 1. Bila kosong: "rintangan" = null.
+- Bila "rintangan_pilihan" tidak kosong: pilih satu sebagai "rintangan" dan sebut di kalimat pertama. Bila kosong: "rintangan" = null.
 - Judul YouTube: rasa penasaran, maks 70 karakter, 1 emoji, tanpa clickbait palsu. Deskripsi 2 paragraf: penjelasan, lalu catatan bahwa ini ilustrasi animasi (sebut cara kerja sebenarnya di jalur modern bila relevan).
 - Jangan mengulang judul yang sudah pernah dibuat.
 {YT_POLICY}
@@ -53,10 +53,10 @@ Balas HANYA JSON:
  "rintangan":"...","yt_title":"...","thumb":"...","description":"...","tags":["8-12 tag"],
  "lines":[{"text":"...","kunci":"...","emosi":"..."}, ...5]}"""
 
-CHECK = """Kamu editor Shorts kereta. Kamu menerima naskah format "cara kerja" (5 kalimat, satu per beat) beserta beat, fakta dan aturan. Periksa dan PERBAIKI langsung:
+CHECK = """Kamu editor Shorts kereta. Kamu menerima naskah format "cara kerja" (5 bagian, satu per beat) beserta beat, fakta dan aturan. Periksa dan PERBAIKI langsung:
 1. Fakta salah atau dilebihkan -> perbaiki (boleh cek web).
-2. Kalimat 1 harus aksi + taruhan yang terlihat (bukan "Ada...", bukan pertanyaan); kalau lemah, tulis ulang lebih tajam.
-3. Tiap "kunci" harus satu kata yang ada persis di kalimatnya; tiap kalimat harus sesuai beat-nya; total 45-65 kata.
+2. Kalimat pertama harus aksi + taruhan yang terlihat (bukan "Ada...", bukan pertanyaan); kalau lemah, tulis ulang lebih tajam.
+3. Tiap "kunci" harus satu kata yang ada persis di bagiannya; tiap bagian harus sesuai beat-nya, 2-4 kalimat; total 140-190 kata (video 1-2 menit dibaca pelan).
 4. Aturan YouTube dan larangan (kecelakaan nyata, menakut-nakuti, CTA) dipatuhi.
 Balas HANYA JSON: {"issues":["apa yang kamu ubah"],"script":{...naskah lengkap dengan skema yang sama...}}"""
 
@@ -86,8 +86,8 @@ def check_script(s, m):
     if len(lines) != 5:
         raise ValueError(f"need 5 lines, got {len(lines)}")
     n = sum(len(words(x["text"])) for x in lines)
-    if not 35 <= n <= 75:
-        raise ValueError(f"{n} words, want 45-65")
+    if not 120 <= n <= 220:  # read slowly (~2 words/s): 1-2 minutes
+        raise ValueError(f"{n} words, want 140-190")
     for i, x in enumerate(lines):
         if alnum(x.get("kunci", "").lower()) not in {alnum(w.lower()) for w in words(x["text"])}:
             raise ValueError(f"line {i + 1}: key word {x.get('kunci')!r} not in {x['text']!r}")
@@ -157,7 +157,7 @@ def main(rid, idea=None):
     s = write(key, m, idea)
     save(d / "script.draft.json", s)
     print("STAGE suara", flush=True)
-    take = {"title": s["yt_title"], "mode": "fakta", "ending": "loop",
+    take = {"title": s["yt_title"], "mode": "fakta", "ending": "loop", "pelan": True,
             "scenes": [{"text": x["text"], "emosi": x["emosi"]} for x in s["lines"]]}
     p = produce.voice_gemini(take, d, pub)
     fps = p["fps"]
@@ -178,9 +178,15 @@ def main(rid, idea=None):
     print("STAGE render", flush=True)
     t0 = time.time()
     raw = d / "render.mp4"
-    subprocess.run(["npx", "remotion", "render", m["komposisi"], str(raw), f"--props={d / 'naskah.json'}", f"--public-dir={pub}",
-                    "--gl=swangle", "--concurrency=3", "--timeout=180000", "--crf=20", "--log=error"],
-                   cwd=HERE, check=True, timeout=3 * 3600)
+    cmd = ["npx", "remotion", "render", m["komposisi"], str(raw), f"--props={d / 'naskah.json'}", f"--public-dir={pub}",
+           "--concurrency=3", "--timeout=180000", "--crf=20", "--log=error"]
+    try:
+        subprocess.run(cmd + [f"--gl={GL}"], cwd=HERE, check=True, timeout=7 * 3600)  # on the CPU a 1-2 minute set renders for hours
+    except subprocess.CalledProcessError:
+        if GL == "swangle":
+            raise
+        log(f"render with --gl={GL} failed, again on the CPU (swangle)")
+        subprocess.run(cmd + ["--gl=swangle"], cwd=HERE, check=True, timeout=7 * 3600)
     log(f"render: {time.time() - t0:.0f} s")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
                     "-ar", "48000", "-b:a", "192k", str(d / "final.mp4")], check=True)

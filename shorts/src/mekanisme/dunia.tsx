@@ -308,7 +308,7 @@ const scenery = (seed: number) => {
   return {mountains, clouds, fields, forest, huts, palms, buildings, cars, crossings, poles, posts, bushes, cows, birds};
 };
 
-const Palma: React.FC<{s: number}> = ({s}) => (
+export const Palma: React.FC<{s: number}> = ({s}) => (
   <group scale={s}>
     <mesh position={[0, 2.6, 0]}><cylinderGeometry args={[0.14, 0.22, 5.2, 6]} /><meshStandardMaterial color="#6b5138" roughness={1} /></mesh>
     {[0, 1, 2, 3, 4, 5].map((k) => (
@@ -320,7 +320,7 @@ const Palma: React.FC<{s: number}> = ({s}) => (
 );
 
 // a kampung house: pastel walls on a plinth, a clay-tile hip roof, a door and two windows
-const Rumah: React.FC<{ry: number; c: string}> = ({ry, c}) => (
+export const Rumah: React.FC<{ry: number; c: string}> = ({ry, c}) => (
   <group rotation={[0, ry, 0]}>
     <mesh position={[0, 0.15, 0]} receiveShadow><boxGeometry args={[5, 0.3, 4.6]} /><meshStandardMaterial color="#9a9286" roughness={1} /></mesh>
     <mesh position={[0, 1.6, 0]} castShadow receiveShadow><boxGeometry args={[4.4, 2.6, 4]} /><meshStandardMaterial color={c} roughness={0.95} /></mesh>
@@ -331,7 +331,7 @@ const Rumah: React.FC<{ry: number; c: string}> = ({ry, c}) => (
 );
 
 // a bird in a flock: two wings beating
-const Burung: React.FC<{frame: number; i: number}> = ({frame, i}) => {
+export const Burung: React.FC<{frame: number; i: number}> = ({frame, i}) => {
   const a = Math.sin(frame * 0.45 + i * 1.3) * 0.6;
   return (
     <group>
@@ -340,7 +340,7 @@ const Burung: React.FC<{frame: number; i: number}> = ({frame, i}) => {
   );
 };
 
-const Gubuk: React.FC<{ry: number}> = ({ry}) => (
+export const Gubuk: React.FC<{ry: number}> = ({ry}) => (
   <group rotation={[0, ry, 0]}>
     <mesh position={[0, 1.1, 0]} castShadow><boxGeometry args={[3.4, 2.2, 3]} /><meshStandardMaterial color="#8a6a44" roughness={1} /></mesh>
     <mesh position={[0, 2.9, 0]} castShadow><coneGeometry args={[2.9, 1.6, 4]} /><meshStandardMaterial color="#5d452c" roughness={1} flatShading /></mesh>
@@ -363,7 +363,7 @@ const Perlintasan: React.FC<{zc: number; frame: number}> = ({zc, frame}) => (
 );
 
 // sawah: rows of young rice over standing water, tiled over each field
-const sawahTex = () => {
+export const sawahTex = () => {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 256;
   const g = c.getContext('2d')!;

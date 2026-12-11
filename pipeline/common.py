@@ -4,6 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = ROOT / "runs"
+# WebGL for the 3D renders: the Intel GPU through EGL when this process may open it (user in the render group and the
+# server restarted since), else SwiftShader on the CPU, about 50x slower (2026-12-11: 1620 frames in 105 s vs ~3 h).
+GL = "angle-egl" if os.access("/dev/dri/renderD128", os.R_OK | os.W_OK) else "swangle"
 # From this day (WIB) ideas with a real-time 3D world are researched and rendered in it (shorts/src/worlds).
 STYLE_REMOTION_FROM = "2026-11-29"
 # Which channel this is: "profesi" (POV professions) or "kereta" (Andai Kereta, trains in the 3D world "rel").

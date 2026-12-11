@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
-from common import load, log, save  # noqa: E402
+from common import GL, load, log, save  # noqa: E402
 
 CLAUDE = Path.home() / ".local" / "bin" / "claude"
 OUT = ROOT / "data" / "aset"
@@ -28,11 +28,11 @@ Build the mechanism in this spec (JSON):
 Its key is "{key}". Tomorrow's script idea for it: {idea}
 
 Deliver exactly this, nothing else:
-1. src/mekanisme/{komp}.tsx exporting `{komp}: React.FC<Naskah>`, built like Pantograf.tsx: timeline from the script's line starts and key-word times (kunci) - one beat per line, each beat's motion on its line's kunci; a world (straight line, `Pemandangan` + `Trees` with `views` from `viewsOf`) and a dark explainer stage far away; 5 shots, one per line; captions with `captionLines` + `SoftCaptions`; audio like the others (voice when naskah.voice is set, horn wav at the start, an sfx on a beat). The hook shot must be close action that grows in the first 1.5 s (see the Wesel/Rem hooks: a flash-forward train rushing at the camera or obstacle). The stage model must be recognisable as the real object (shaped parts, the moving part lit), never plain boxes.
+1. src/mekanisme/{komp}.tsx exporting `{komp}: React.FC<Naskah>`, built like Pantograf.tsx: timeline from the script's line starts and key-word times (kunci) - one beat per line, each beat's motion on its line's kunci; a world (straight line, `Pemandangan` + `Trees` with `views` from `viewsOf`) and a dark explainer stage far away; 5 shots, one per line; each line is narrated slowly for 12-25 s, so every shot keeps moving for its whole length (a slow camera move plus the mechanism cycling again or seen from a second angle within the shot), never a frozen frame; captions with `captionLines` + `SoftCaptions`; audio like the others (voice when naskah.voice is set, horn wav at the start, an sfx on a beat). The hook shot must be close action that grows in the first 1.5 s (see the Wesel/Rem hooks: a flash-forward train rushing at the camera or obstacle). The stage model must be recognisable as the real object (shaped parts, the moving part lit), never plain boxes.
 2. Register it in src/Root.tsx exactly like Pantograf: import, then a <Composition id="{komp}" ... defaultProps={{...contoh json as Naskah}} calculateMetadata={{...props.length...}} />. The sample script src/mekanisme/{key}-contoh.json already exists; use it as defaultProps.
 3. Add the entry "{key}" to src/mekanisme/katalog.json with the fields komposisi, topik, rintangan, beats (5), fakta, sumber, taken from the spec. Do not change other entries.
 4. Check your work: run `npx tsc --noEmit -p .`, then render a still from the middle of EVERY line and LOOK at each one (Read the png):
-   npx remotion still {komp} out/aset/s<N>.png --props=src/mekanisme/{key}-contoh.json --frame=<N> --gl=swangle --scale=0.3 --timeout=150000 --log=error
+   npx remotion still {komp} out/aset/s<N>.png --props=src/mekanisme/{key}-contoh.json --frame=<N> --gl={gl} --scale=0.3 --timeout=150000 --log=error
    (frames: {frames}). Fix what is wrong (subject too small or cut off in the portrait frame, things blocking the camera, an unreadable model) and render again. Keep it to about 25 renders.
 Do not touch any other file. Do not run git. Finish within {minutes} minutes; a simpler set that reads clearly beats an ambitious broken one."""
 
@@ -49,7 +49,7 @@ def sample(spec):
         ws = []
         for w in words:
             ws.append({"w": w, "s": round(t, 2)})
-            t += 0.38
+            t += 1.4  # slow narration: a line lasts ~15 s, like the real 1-2 minute takes
         lines.append({"text": " ".join(words), "at": ws[0]["s"], "kunci": ws[len(ws) // 2]["s"], "words": ws})
         t += 0.5
     return {"voice": "", "length": round(t + 0.3, 2), "rintangan": (spec.get("rintangan") or [None])[0], "seed": 1, "lines": lines}
@@ -88,7 +88,7 @@ def validate(wt, key, komp, base, contoh, day):
     for i, (x, e2) in enumerate(zip(contoh["lines"], ends)):
         f = sw / "out" / "aset" / f"cek{i}.png"
         sh(["npx", "remotion", "still", komp, str(f), f"--props=src/mekanisme/{key}-contoh.json", f"--frame={round((x['at'] + e2) / 2 * 30)}",
-            "--gl=swangle", "--scale=0.3", "--timeout=150000", "--log=error"], sw, timeout=600)
+            f"--gl={GL}", "--scale=0.3", "--timeout=150000", "--log=error"], sw, timeout=600)
         g = gray(f)
         if g.size == 0 or g.mean() < 10 or g.std() < 5:
             raise ValueError(f"line {i + 1}: the still is dark or flat")
@@ -96,7 +96,7 @@ def validate(wt, key, komp, base, contoh, day):
     sh(["ffmpeg", "-v", "error", "-y", *sum([["-i", str(f)] for f in stills], []), "-filter_complex", f"hstack={len(stills)}",
         str(OUT / f"{day}.jpg")], sw)
     w = sw / "out" / "aset" / "wesel.png"
-    sh(["npx", "remotion", "still", "Wesel", str(w), "--frame=40", "--gl=swangle", "--scale=0.25", "--timeout=150000", "--log=error"], sw, timeout=600)
+    sh(["npx", "remotion", "still", "Wesel", str(w), "--frame=40", f"--gl={GL}", "--scale=0.25", "--timeout=150000", "--log=error"], sw, timeout=600)
     if gray(w).std() < 5:
         raise ValueError("Wesel no longer renders")
 
@@ -129,7 +129,7 @@ def main(day):
         now = dt.datetime.now()
         stop = now.replace(hour=int(DEADLINE[:2]), minute=int(DEADLINE[3:]), second=0) + dt.timedelta(days=1 if now.hour >= 12 else 0)
         budget = max(min((stop - now).total_seconds() - 25 * 60, 100 * 60), 20 * 60)  # leave time for the checks
-        prompt = PROMPT.format(spec=json.dumps(spec, ensure_ascii=False, indent=1), key=key, komp=komp, frames=frames,
+        prompt = PROMPT.format(gl=GL, spec=json.dumps(spec, ensure_ascii=False, indent=1), key=key, komp=komp, frames=frames,
                                idea=json.dumps({k: new.get(k) for k in ("topic", "angle", "hook")}, ensure_ascii=False), minutes=int(budget / 60) - 5)
         env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_CODE") and k != "CLAUDECODE"}
         log(f"building {key} ({komp}) in {wt}, {budget / 60:.0f} min")

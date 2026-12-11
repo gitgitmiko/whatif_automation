@@ -10,7 +10,7 @@ Satu mekanisme = satu komposisi di folder ini + satu entri di `MEKANISME` (`shor
 ## Kamera
 - Pakai `viewsOf(...)` lalu oper `views` ke `<Trees>` dan `<Pemandangan>`: pohon/ladang/gedung di garis pandang otomatis dibuang. Jangan menaruh objek pemandangan sendiri tanpa `clearOf`.
 - Shot ditahan 3,5-6 detik (satu per kalimat). Layar potret sempit (lebar ~0,56 x tinggi): mundurkan kamera sampai subjek utuh terlihat.
-- Cek still di setiap shot sebelum commit (`npx remotion still <Komposisi> --frame=N --gl=swangle --scale=0.3`).
+- Cek still di setiap shot sebelum commit (`npx remotion still <Komposisi> --frame=N --gl=angle-egl --scale=0.3`; tanpa akses GPU: `--gl=swangle`).
 
 ## Model panggung (penjelasan)
 - Harus terbaca sebagai benda nyata tanpa narasi: bentuk khasnya dimodelkan (contoh: roda `Kerucut` pakai LatheGeometry dengan profil flens dan tapak miring; lidah wesel bergeser sungguhan). Kotak/silinder polos yang diberi warna tidak cukup.

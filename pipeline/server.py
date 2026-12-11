@@ -144,7 +144,7 @@ def mekanisme(rid, d, slot):
     ideas = IDEAS / f"{now():%Y-%m-%d}.json"
     with open(d / "run.log", "w") as f:
         p = subprocess.run([PYTHON, SHORTS / "mekanisme.py", rid] + (["--idea", str(ideas), slot] if ideas.exists() else []),
-                           stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=4 * 3600)
+                           stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=8 * 3600)
     if p.returncode == 0:
         return True
     (d / "run.log").rename(d / "run.mekanisme.log")  # the old format's log starts fresh; this one stays for a look

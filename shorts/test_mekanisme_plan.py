@@ -8,21 +8,22 @@ sys.path.insert(0, str(HERE.parent / "pipeline"))
 import bangun_aset  # noqa: E402
 import ide_mekanisme  # noqa: E402
 
-SPEC = {"komposisi": "PintuKrl", "topik": "t", "rintangan": [], "beats": ["a b c", "d e", "f g h i", "j", "k l"], "fakta": ["x"], "sumber": [], "visual": "v"}
+SPEC = {"komposisi": "KeretaGantung", "topik": "t", "rintangan": [], "beats": ["a b c", "d e", "f g h i", "j", "k l"], "fakta": ["x"], "sumber": [], "visual": "v"}
 
 
-def plan(new="pintu_krl", comp="PintuKrl", reuse=("wesel", "kerucut")):
-    return {"ideas": [{"slot": "slot2", "mekanisme": new, "spec": {**SPEC, "komposisi": comp}},
-                      {"slot": "slot3", "mekanisme": reuse[0]}, {"slot": "slot4", "mekanisme": reuse[1]}]}
+def plan(new="kereta_gantung_uji", comp="KeretaGantungUji", beats=SPEC["beats"]):
+    """A night's plan: one new set (a set is never reused, so there are no reuse slots any more)."""
+    return {"ideas": [{"slot": "slot2", "mekanisme": new, "spec": {**SPEC, "komposisi": comp, "beats": beats}}]}
 
 
 def test_check_accepts_a_good_plan():
     out = ide_mekanisme.check(plan())
-    assert [i["baru"] for i in out["ideas"]] == [True, False, False]
+    assert [(i["slot"], i["baru"]) for i in out["ideas"]] == [("slot2", True)]
 
 
 def test_check_rejects():
-    for bad in (plan(new="wesel"), plan(comp="Wesel"), plan(reuse=("wesel", "wesel")), plan(reuse=("wesel", "nope"))):
+    # a set that is already built, a composition name that is taken, a spec without five beats, a bad key
+    for bad in (plan(new="wesel"), plan(comp="Wesel"), plan(beats=["a", "b"]), plan(new="Bad Key")):
         try:
             ide_mekanisme.check(bad)
         except ValueError:
