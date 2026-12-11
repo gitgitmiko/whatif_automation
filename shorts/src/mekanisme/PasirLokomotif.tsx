@@ -36,7 +36,7 @@ const integ = (rate: (t: number) => number, t: number) => {
   return a;
 };
 
-const timeline = (n: Naskah) => {
+export const timeline = (n: Naskah) => {
   const at = (i: number) => n.lines[i].at, key = (i: number) => n.lines[i].kunci ?? n.lines[i].at + 0.6;
   // the hook's burst of sand lands on the word 'pasir' / 'menyembur' when the script says it, never before 1.3 s
   const w = n.lines[0].words.find((x) => /^(menyembur|pasir)/i.test(x.w));
@@ -369,7 +369,7 @@ const shotAt = (tl: TL, t: number) => {
   return shots[i].look((t - shots[i].from) / (end - shots[i].from), t);
 };
 
-const Scene: React.FC<{frame: number; t: number; tl: TL}> = ({frame, t, tl}) => {
+export const Scene: React.FC<{frame: number; t: number; tl: TL}> = ({frame, t, tl}) => {
   const tex = useMemo(makeTextures, []);
   const beds = useMemo(() => [bedShape(path, S0, S1, G / 2 + 1.0), bedShape(path, S0, S1, G / 2 + 2.0)], []);
   const sleepers = useMemo(sleeperLayout, []), trees = useMemo(treeLayout, []);
