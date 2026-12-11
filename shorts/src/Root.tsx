@@ -7,6 +7,8 @@ import {WESEL_DEFAULT, Wesel} from './mekanisme/Wesel';
 import {Thumb} from './mekanisme/Thumb';
 import {DuniaKeretaTur, TUR_FRAMES} from './mekanisme/DuniaKeretaTur';
 import {ContohDunia} from './mekanisme/ContohDunia';
+import {Cerita, CeritaKereta} from './cerita/CeritaKereta';
+import masinisPasirContoh from './cerita/masinis_pasir-contoh.json';
 import contohDunia from './mekanisme/contoh_dunia-contoh.json';
 import {Kerucut} from './mekanisme/Kerucut';
 import {Rem} from './mekanisme/Rem';
@@ -99,6 +101,8 @@ export const Root: React.FC = () => (
     <Composition id="RelGigi" component={RelGigi} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={relGigiContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="SinyalMekanik" component={SinyalMekanik} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={sinyalMekanikContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="CeritaKereta" component={CeritaKereta} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={masinisPasirContoh as Cerita}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="PasirLokomotif" component={PasirLokomotif} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={pasirLokomotifContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
