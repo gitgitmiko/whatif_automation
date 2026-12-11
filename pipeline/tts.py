@@ -28,11 +28,11 @@ SR = 24000  # edge-tts and Gemini audio rate
 
 ENV = dict(l.split("=", 1) for l in (ROOT / ".env").read_text().split() if "=" in l) if (ROOT / ".env").exists() else {}
 # A story goes in one take; when a model fails the whole story is read again by the next one (a voice that changes
-# pace halfway would be worse). Since 2026-12-11 the account is on the paid tier 1, so the pro model leads: on the same
-# passage it varied its pitch far more than flash (measured: ~19 vs ~11-15 semitones between the 5th and 95th percentile).
+# pace halfway would be worse). The account is on the paid tier 1 since 2026-12-11; of nine narrator samples (flash and
+# pro, five voices) the user chose flash with Charon, so flash leads and pro is the fallback.
 # gemini-2.5 follows a style line in front of the text without reading it out; 3.8 reads every word it is sent, so
 # it gets the short tags only. Measured 2026-11-10 on the same passage: 2.5 67 s, slow and close; 3.8 48 s.
-GEMINI_MODELS = [("gemini-2.5-pro-preview-tts", True), ("gemini-2.5-flash-preview-tts", True), ("gemini-3.8-flash-tts", False)]
+GEMINI_MODELS = [("gemini-2.5-flash-preview-tts", True), ("gemini-2.5-pro-preview-tts", True), ("gemini-3.8-flash-tts", False)]
 GEMINI_VOICE = "Charon"
 GEMINI_STYLE = ("Read aloud in a low, intimate, slow and tense voice, like a late-night horror podcast storyteller, "
                 "whispering the frightening lines:")

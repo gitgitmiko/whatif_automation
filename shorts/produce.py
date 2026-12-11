@@ -680,13 +680,13 @@ GEMINI_HOROR = ("Read aloud in Indonesian as a late-night horror storyteller at 
                 "dropping to a whisper on the frightening lines; the emotion follows the tag at the start of each line "
                 "(never read the tags). Short pauses between lines.")
 # The mechanism Shorts (take["pelan"]): unhurried but lively. A calm "documentary" style read flat and too slow
-# (user, 2026-12-11); this one measured the widest pitch range, with the voice Sadachbia, at ~2.1-2.5 words a second.
+# (user, 2026-12-11). Read by flash with Charon: the user's pick from nine samples (~2.5 words a second).
 GEMINI_PELAN = ("Read aloud in Indonesian as a captivating storyteller on a hugely popular science YouTube channel, telling a curious "
                 "friend something amazing: warm, lively and very expressive, with strong natural intonation. Rise on the surprising "
                 "facts and questions, slow down and drop the voice for the big reveal, lean on the key words, and take a short "
                 "dramatic pause just before each answer. Unhurried, but never monotone: vary pitch, pace and energy from sentence "
                 "to sentence. The emotion follows the tag at the start of each line (never read the tags).")
-PELAN_VOICE = "Sadachbia"
+PELAN_VOICE = "Charon"
 GEMINI_LOOP = (" The last line is unfinished: keep the voice suspended at the end, as if the sentence goes on.")
 
 

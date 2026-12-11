@@ -86,7 +86,7 @@ def check_script(s, m):
     if len(lines) != 5:
         raise ValueError(f"need 5 lines, got {len(lines)}")
     n = sum(len(words(x["text"])) for x in lines)
-    if not 140 <= n <= 240:  # read at ~2.1-2.5 words/s: 1-2 minutes
+    if not 140 <= n <= 240:  # read at ~2.5 words/s: 1-2 minutes
         raise ValueError(f"{n} words, want 160-210")
     for i, x in enumerate(lines):
         if alnum(x.get("kunci", "").lower()) not in {alnum(w.lower()) for w in words(x["text"])}:
