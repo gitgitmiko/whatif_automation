@@ -1,6 +1,6 @@
 {
  "title": "Kenapa Bapak Ini Selalu Berhenti Paling Depan di Perlintasan?",
- "description": "Dua pengendara di perlintasan kereta. Yang satu selalu berhenti begitu palang turun sampai diklakson dan dimaki pengendara yang antre, yang satu selalu nyelip lolos dan videonya viral. Lalu datang sore yang paling deras.\n\nCeritanya fiksi, tapi faktanya nyata:\n- Kereta beratnya ratusan ton dan remnya bekerja lewat sepatu rem yang menekan roda baja di atas rel baja, jadi dari kecepatan tinggi butuh ratusan meter untuk berhenti. Kereta tidak bisa ngerem mendadak.\n- Karena itu palang perlintasan turun saat kereta masih jauh dan belum kelihatan. Di perlintasan otomatis, roda kereta sendiri yang memicunya lewat sirkuit rel.\n- Begitu sinyal berbunyi dan palang mulai turun, pengendara wajib berhenti dan mendahulukan kereta (UU LLAJ No. 22/2009 Pasal 114).\nTokoh dan kejadiannya fiksi.\n\n#kereta #perlintasan #safetyriding #faktaunik #animasi #shorts",
+ "description": "Dua pengendara di perlintasan kereta. Yang satu selalu berhenti begitu palang turun sampai diklakson dan dimaki pengendara yang antre, yang satu selalu nyelip lolos dan videonya viral. Lalu datang sore yang paling deras.\n\nCeritanya fiksi, tapi faktanya nyata:\n- Kereta beratnya ratusan ton. Motor butuh belasan meter untuk berhenti, kereta dari kecepatan tinggi bisa butuh ratusan meter. Kereta tidak bisa ngerem mendadak.\n- Karena itu palang perlintasan turun saat kereta masih jauh dan belum kelihatan.\n- Begitu sinyal berbunyi dan palang mulai turun, pengendara wajib berhenti dan mendahulukan kereta (UU LLAJ No. 22/2009 Pasal 114).\nTokoh dan kejadiannya fiksi.\n\n#kereta #perlintasan #safetyriding #faktaunik #animasi #shorts",
  "mekanisme": "rem",
  "tokoh": {
   "bapak": {
@@ -413,31 +413,44 @@
    ]
   },
   {
-   "text": "Remnya cuma sepatu rem yang menekan roda baja.",
+   "text": "Sekali ngebut, dia nggak bisa ngerem mendadak.",
    "shot": {
-    "jenis": "set",
-    "set": "rem",
-    "beat": 4
-   },
-   "cuaca": "deras",
-   "sfx": "metal",
-   "emosi": "serius",
-   "kuning": [
-    "sepatu"
-   ]
-  },
-  {
-   "text": "Dari seratus kilometer per jam, butuh ratusan meter buat berhenti.",
-   "shot": {
-    "jenis": "lewat",
-    "rem": true
+    "jenis": "masuk_peron",
+    "mode": "kebablasan"
    },
    "cuaca": "deras",
    "sfx": "rem-decit",
    "emosi": "serius",
    "kuning": [
-    "ratusan",
-    "meter"
+    "mendadak."
+   ]
+  },
+  {
+   "text": "Motor cuma butuh belasan meter buat berhenti, kereta bisa ratusan meter.",
+   "shot": {
+    "jenis": "banding",
+    "judul": "Jarak untuk berhenti",
+    "item": [
+     {
+      "ikon": "🏍️",
+      "label": "Motor",
+      "teks": "belasan meter",
+      "panjang": 0.08
+     },
+     {
+      "ikon": "🚆",
+      "label": "Kereta",
+      "teks": "ratusan meter",
+      "panjang": 1
+     }
+    ]
+   },
+   "cuaca": "deras",
+   "sfx": "whoosh",
+   "emosi": "serius",
+   "kuning": [
+    "belasan",
+    "ratusan"
    ]
   },
   {
@@ -452,21 +465,6 @@
    "emosi": "serius",
    "kuning": [
     "jauh."
-   ]
-  },
-  {
-   "text": "Di perlintasan otomatis, roda kereta sendiri yang memicunya.",
-   "shot": {
-    "jenis": "set",
-    "set": "palang_perlintasan",
-    "beat": 3
-   },
-   "cuaca": "deras",
-   "sfx": "machine",
-   "emosi": "kagum",
-   "kuning": [
-    "roda",
-    "memicunya."
    ]
   },
   {

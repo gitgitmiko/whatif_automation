@@ -137,6 +137,8 @@ export const SHOTS: Record<string, (s: ShotIn) => ShotOut> = {
     return {cam: [3.0, 1.3, z - 6], at: [0.3, 0.9, z + 2], fov: 44, palang: 1, motor: [bike],
       orang: [{hero, expr: 'takut', pose: 'menarik', p: [1.4, 0, z], ry: FACE}]};
   },
+  // the world behind a comparison graphic (blurred by the composition, which draws the bars): up the line in the rain
+  banding: (s) => ({cam: [1.3, 1.7, -1.5 + 0.5 * s.u], at: [0, 1.4, 160], fov: 38, palang: 1}),
   // the world behind a phone (the composition blurs it and draws the phone)
   hp: (s) => ({cam: [2.6, 2.5, ZP], at: [6, 2.3, ZP], fov: 44, orang: crowd(s.opsi.mode === 'video' ? 'senang' : 'marah', {...s, opsi: {}})}),
   // a built set's own shot (drawn by SetShot; the camera here is unused)

@@ -8,6 +8,7 @@ import {PROPS} from '../kit3d/props';
 import {Hero3D, Person} from '../kit3d/person';
 import {Sky, Train, viewsOf} from '../mekanisme/dunia';
 import {DuniaKereta, path1, path2, trainLen} from '../mekanisme/duniaKereta';
+import {Banding} from './banding';
 import {Hp} from './hp';
 import {Kabin, Roda} from './panggung';
 import {Rain} from './rain';
@@ -115,7 +116,7 @@ export const CeritaKereta: React.FC<Cerita> = (c) => {
   const {width, height, fps} = useVideoConfig();
   const t = frame / fps, i = lineAt(c, t), l = c.lines[i];
   const F = (s: number) => Math.round(s * fps);
-  const hp = l.shot.jenis === 'hp', tint = LIGHT[l.cuaca].tint;
+  const hp = l.shot.jenis === 'hp' || l.shot.jenis === 'banding', tint = LIGHT[l.cuaca].tint;
   // the rain bed under each run of rainy lines
   const runs: {a: number; b: number}[] = [];
   c.lines.forEach((x, k) => {
@@ -138,6 +139,7 @@ export const CeritaKereta: React.FC<Cerita> = (c) => {
         return (
           <Sequence key={k} from={a} durationInFrames={n}>
             {x.sfx === 'guntur' && <AbsoluteFill style={{background: 'white', opacity: interpolate(frame - a, [0, 2, 5, 7, 12], [0, 0.85, 0.1, 0.6, 0], clamp)}} />}
+            {x.shot.jenis === 'banding' && <Banding judul={x.shot.judul} item={x.shot.item} />}
             {x.shot.jenis === 'hp' && <Hp mode={x.shot.mode} judul={x.shot.judul} angka={x.shot.angka} pesan={x.shot.pesan} sorot={x.shot.sorot} />}
             <Captions words={x.words.map((w) => ({w: w.w, s: F(w.s) - a}))} kuning={x.kuning} frames={n} />
             {x.sfx && x.sfx !== 'hujan' ? <Audio src={staticFile(`sfx/${x.sfx}.wav`)} volume={0.4} />

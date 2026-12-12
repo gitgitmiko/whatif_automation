@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE.parent / "pipeline"))
 
 FPS = 30
 JENIS = {"peron", "dua_tokoh", "wajah", "kabin", "lewat", "masuk_peron", "samping", "rel_rendah", "dua_kereta",
-         "langit", "roda", "kolong", "hp", "set", "perlintasan", "nerobos", "motor_rel"}
+         "langit", "roda", "kolong", "hp", "set", "perlintasan", "nerobos", "motor_rel", "banding"}
 MODES = {"masuk_peron": {"pas", "kebablasan", "ngerem_jauh"}, "roda": {"berputar", "terkunci", "pasir"},
          "hp": {"video", "grup"}, "perlintasan": {"depan", "antre", "rel"}, "nerobos": {"lolos", "nyangkut"},
          "motor_rel": {"mati", "datang", "lompat", "terseret"}}
@@ -54,6 +54,9 @@ def check(s):
         for k in ("tokoh", "kiri", "kanan"):
             if k in sh and sh[k] not in tokoh:
                 raise ValueError(f"{where}: tokoh {sh[k]!r} not in {sorted(tokoh)}")
+        if j == "banding" and not (sh.get("item") and all(isinstance(i.get("panjang"), (int, float)) and 0 < i["panjang"] <= 1
+                                                       and i.get("label") for i in sh["item"])):
+            raise ValueError(f"{where}: a comparison needs item [{{label, teks, panjang 0-1}}]")
         if j == "hp" and not sh.get("pesan"):
             raise ValueError(f"{where}: a phone shot needs pesan")
         if j == "set" and sh.get("beat") not in range(1, 6):

@@ -26,13 +26,14 @@ def test_sample_script_passes():
 
 def test_palang_script_passes():
     assert cerita.check(copy.deepcopy(PALANG)) == PALANG
-    sets = {x["shot"].get("set", PALANG["mekanisme"]) for x in PALANG["lines"] if x["shot"]["jenis"] == "set"}
-    assert sets == {"rem", "palang_perlintasan"}, sets
+    # the explanation stays simple: no set's technical stage, one comparison graphic
+    assert not any(x["shot"]["jenis"] == "set" for x in PALANG["lines"])
+    assert [x["shot"]["jenis"] for x in PALANG["lines"]].count("banding") == 1
 
 
 def test_set_shots_use_only_stage_beats():
     # a built set's world shots are in its own published video: a story may only cut to its explainer stage
-    s = copy.deepcopy(PALANG)
+    s = copy.deepcopy(SAMPLE)
     next(x for x in s["lines"] if x["shot"]["jenis"] == "set")["shot"].update(set="rem", beat=1)
     assert bad(s)
     for x in PALANG["lines"] + SAMPLE["lines"]:
@@ -56,12 +57,22 @@ def test_stage_beats_match_ts():
 
 
 def test_check_rejects_unknown_shot_set():
-    s = copy.deepcopy(PALANG)
+    s = copy.deepcopy(SAMPLE)
     next(x for x in s["lines"] if x["shot"]["jenis"] == "set")["shot"]["set"] = "wesel"
     assert bad(s)
     s = copy.deepcopy(PALANG)
     next(x for x in s["lines"] if x["shot"]["jenis"] == "nerobos")["shot"]["mode"] = "terbang"
     assert bad(s)
+
+
+def test_check_rejects_bad_comparison():
+    for item in (None, [], [{"label": "Motor", "teks": "x"}], [{"label": "Motor", "teks": "x", "panjang": 1.5}]):
+        s = copy.deepcopy(PALANG)
+        sh = next(x for x in s["lines"] if x["shot"]["jenis"] == "banding")["shot"]
+        sh.pop("item")
+        if item is not None:
+            sh["item"] = item
+        assert bad(s), item
 
 
 def test_check_rejects():
