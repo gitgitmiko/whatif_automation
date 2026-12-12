@@ -75,6 +75,48 @@ def test_check_rejects_bad_comparison():
         assert bad(s), item
 
 
+def test_character_line_has_its_own_voice():
+    x = PALANG["lines"][11]
+    assert x["suara"] == "pengantre" and PALANG["tokoh"]["pengantre"]["suara"] not in ("", "Charon")
+    s = copy.deepcopy(PALANG)
+    s["lines"][11]["suara"] = "siapa"
+    assert bad(s)
+    s = copy.deepcopy(PALANG)
+    s["tokoh"]["pengantre"].pop("suara")
+    assert bad(s)
+
+
+def test_gabung_inserts_character_line():
+    # narrator: lines 0, 1, 3 (line 2 is a character's); frames at 30 fps
+    s = {"lines": [{"text": "a b"}, {"text": "c"}, {"text": "d e", "suara": "x"}, {"text": "f"}]}
+    pn = {"fps": 30, "frames": 300, "scenes": [
+        {"from": 0, "words": [{"w": "a", "s": 0}, {"w": "b", "s": 9}]},
+        {"from": 60, "words": [{"w": "c", "s": 0}]},
+        {"from": 150, "words": [{"w": "f", "s": 3}]}]}
+    pc = {2: {"fps": 30, "frames": 45, "scenes": [{"from": 0, "words": [{"w": "d", "s": 0}, {"w": "e", "s": 12}]}]}}
+    p, cuts = cerita.gabung(s, pn, pc)
+    assert cuts == [(5.0, cerita.JEDA, 1.5)]  # at the start of line 3 (150 f), a pause, the 45-frame clip
+    shift = round((2 * cerita.JEDA + 1.5) * 30)
+    assert [x["from"] for x in p["scenes"]] == [0, 60, 150 + round(cerita.JEDA * 30), 150 + shift]
+    assert p["scenes"][2]["words"] == [{"w": "d", "s": 0}, {"w": "e", "s": 12}]
+    assert p["frames"] == 300 + shift
+
+
+def test_perlambat_stretches_times():
+    pn = {"fps": 30, "frames": 300, "scenes": [{"from": 0, "words": [{"w": "a", "s": 0}, {"w": "b", "s": 22}]},
+                                              {"from": 88, "words": [{"w": "c", "s": 0}]}]}
+    out = cerita.perlambat(pn, 0.88)
+    assert out["frames"] == round(300 / 0.88)
+    assert [x["from"] for x in out["scenes"]] == [0, 100]
+    assert out["scenes"][0]["words"][1]["s"] == 25
+
+
+def test_tempo_targets_words_per_second():
+    assert cerita.tempo_untuk(200, 70.0) == round(cerita.TARGET_WPS / (200 / 70), 3)  # a fast take is slowed
+    assert cerita.tempo_untuk(200, 90.0) == 1.0   # already slow enough: left alone
+    assert cerita.tempo_untuk(300, 60.0) == 0.8   # never slower than 0.8x
+
+
 def test_check_rejects():
     def edit(f):
         s = copy.deepcopy(SAMPLE)

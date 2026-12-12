@@ -27,6 +27,15 @@ SETS_PY = {"pasir_lokomotif", "rem", "palang_perlintasan"}  # src/cerita/sets.ts
 STAGE_BEATS = {"pasir_lokomotif": {2, 3, 4}, "rem": {3, 4}, "palang_perlintasan": {2, 3}}
 SFX_DIR = HERE / "public" / "sfx"
 MIN_LINE = 0.5  # seconds: a line whose take times collapse still gets a visible shot
+JEDA = 0.25  # seconds of silence around a character's line spliced into the narration
+# The narration's pace: Gemini's own pace varies take to take (70 s and 84 s for the same script), so each take is
+# slowed to about TARGET_WPS words a second when faster; the user found ~2.9 too fast (2026-12-12).
+TARGET_WPS = 2.4
+
+
+def tempo_untuk(words, seconds):
+    """The speed to play a take at: slower when faster than TARGET_WPS, never below 0.8x, never sped up."""
+    return round(min(1.0, max(0.8, TARGET_WPS / (words / seconds))), 3)
 
 
 def check(s):
@@ -67,6 +76,8 @@ def check(s):
             raise ValueError(f"{where}: beat {sh.get('beat')} of {sh.get('set', s['mekanisme'])} is not on its stage")
         if sh.get("tempat", "peron") not in TEMPAT:
             raise ValueError(f"{where}: tempat {sh.get('tempat')!r} not in {sorted(TEMPAT)}")
+        if x.get("suara") and not (tokoh.get(x["suara"]) or {}).get("suara"):
+            raise ValueError(f"{where}: spoken by {x['suara']!r}, who has no voice (tokoh.<name>.suara)")
         if x.get("sfx") and not (SFX_DIR / f"{x['sfx']}.wav").exists():
             raise ValueError(f"{where}: no public/sfx/{x['sfx']}.wav")
     return s
@@ -90,6 +101,52 @@ def lines_from_take(s, p):
     return out
 
 
+def perlambat(p, f):
+    """A take's timings (frames) when its audio is played at speed f (< 1 = slower)."""
+    st = lambda v: round(v / f)
+    return {**p, "frames": st(p["frames"]),
+            "scenes": [{**x, "from": st(x["from"]), "words": [{**w, "s": st(w["s"])} for w in x["words"]]} for x in p["scenes"]]}
+
+
+def gabung(s, pn, pcs):
+    """The narrator's take (pn: its scenes are the lines without a speaker, in order) and each character line's own
+    take (pcs: line index -> take) -> one scene list for every line, and the cuts for the audio: (t, pause, length),
+    t in the narrator's own time. A character's line goes in just before the narrator's next line."""
+    fps, narr = pn["fps"], iter(pn["scenes"])
+    rows = [("c", i, pcs[i]) if x.get("suara") else ("n", i, next(narr)) for i, x in enumerate(s["lines"])]
+    cuts, scenes, shift = [], [], 0
+    for k, (kind, i, sc) in enumerate(rows):
+        if kind == "n":
+            scenes.append({"from": sc["from"] + shift, "words": sc["words"]})
+            continue
+        nxt = next((r[2]["from"] for r in rows[k + 1:] if r[0] == "n"), pn["frames"])
+        dc = sc["frames"] / fps
+        cuts.append((nxt / fps, JEDA, dc))
+        scenes.append({"from": nxt + shift + round(JEDA * fps), "words": sc["scenes"][0]["words"]})
+        shift += round((2 * JEDA + dc) * fps)
+    return {"fps": fps, "frames": pn["frames"] + shift, "scenes": scenes}, cuts
+
+
+def sambung(narr, clips, cuts, out):
+    """Splice the character clips (mp3 files, in cut order) into the narration (mp3) at the cuts -> out (mp3)."""
+    import subprocess
+    import numpy as np
+    SR = 48000
+    def pcm(f):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+        return np.frombuffer(r, np.int16)
+    a, parts, at = pcm(narr), [], 0
+    for f, (t, jeda, _) in zip(clips, cuts):
+        cut = min(round(t * SR), len(a))
+        gap = np.zeros(round(jeda * SR), np.int16)
+        parts += [a[at:cut], gap, pcm(f), gap]
+        at = cut
+    parts.append(a[at:])
+    raw = np.concatenate(parts).tobytes()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-ar", "48000", "-b:a", "192k", str(out)],
+                   input=raw, check=True)
+
+
 ARSIP = Path("/mnt/data/share/Konten Automation Sigit/1. YouTube - Andai Kereta/Uji Coba/Cerita Masinis")
 
 
@@ -105,10 +162,38 @@ def main(rid, script):
     pub.mkdir(parents=True, exist_ok=True)
     save(d / "script.draft.json", s)
     print("STAGE suara", flush=True)
-    tts.GEMINI_VOICE = produce.PELAN_VOICE  # Charon, the voice the user picked, in the fast storyteller style
-    produce.MAX_LEN = 1e9  # the pilot format runs 70-90 s; voice_gemini would otherwise speed a take over 46 s up
-    take = {"title": s["title"], "mode": "fakta", "ending": "loop", "scenes": [{"text": x["text"], "emosi": x.get("emosi", "serius")} for x in s["lines"]]}
-    p = produce.voice_gemini(take, d, pub)
+    produce.MAX_LEN = 1e9  # the format runs 70-90 s; voice_gemini would otherwise speed a take over 46 s up
+    # the narrator: Charon in the mechanism Shorts' unhurried, lively storyteller style (the user's pick); the lines a
+    # character speaks are left out and read by that character's own voice, then spliced in
+    take = {"title": s["title"], "mode": "fakta", "ending": "loop", "pelan": True,
+            "scenes": [{"text": x["text"], "emosi": x.get("emosi", "serius")} for x in s["lines"] if not x.get("suara")]}
+    pn = produce.voice_gemini(take, d, pub)
+    tempo = tempo_untuk(sum(len(x["text"].split()) for x in take["scenes"]), pn["frames"] / pn["fps"])
+    if tempo < 1:
+        log(f"narration slowed to {tempo}x")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pub / "voice.mp3"), "-af", f"atempo={tempo}", "-ar", "48000", "-b:a", "192k",
+                        str(d / "voice-slow.mp3")], check=True)
+        shutil.move(d / "voice-slow.mp3", pub / "voice.mp3")
+        pn = perlambat(pn, tempo)
+    pcs, clips, style = {}, [], produce.GEMINI_STYLE
+    for i, x in enumerate(s["lines"]):
+        if not x.get("suara"):
+            continue
+        who = s["tokoh"][x["suara"]]
+        dc = d / f"suara-{i}"
+        (dc / "public").mkdir(parents=True, exist_ok=True)
+        tts.GEMINI_VOICE = who["suara"]
+        produce.GEMINI_STYLE = who.get("gaya") or "Say this line in Indonesian in character, as an ordinary person in the scene, never as a narrator"
+        try:
+            pcs[i] = produce.voice_gemini({"title": s["title"], "mode": "fakta", "scenes": [{"text": x["text"], "emosi": x.get("emosi", "kaget")}]},
+                                          dc, dc / "public")
+        finally:
+            produce.GEMINI_STYLE = style
+        clips.append(dc / "public" / "voice.mp3")
+    p, cuts = gabung(s, pn, pcs)
+    if cuts:
+        sambung(pub / "voice.mp3", clips, cuts, d / "voice-all.mp3")
+        shutil.move(d / "voice-all.mp3", pub / "voice.mp3")
     naskah = {"voice": "voice.mp3", "length": p["frames"] / p["fps"], "mekanisme": s["mekanisme"], "tokoh": s["tokoh"],
               "lines": lines_from_take(s, p)}
     save(d / "naskah.json", naskah)

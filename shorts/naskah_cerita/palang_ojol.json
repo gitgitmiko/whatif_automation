@@ -32,7 +32,9 @@
    "kulit": "#c68a5a",
    "rambut": "#111",
    "topi": "helm",
-   "kursi": 3.7
+   "kursi": 3.7,
+   "suara": "Fenrir",
+   "gaya": "Shout this in Indonesian as an impatient young man on his motorbike, stuck in a long queue at a closed railway crossing, yelling angrily at the old rider in front who will not move. Loud, annoyed, colloquial Jakarta street voice, never a narrator"
   }
  },
  "lines": [
@@ -230,7 +232,8 @@
    "emosi": "kaget",
    "kuning": [
     "maju"
-   ]
+   ],
+   "suara": "pengantre"
   },
   {
    "text": "Tapi dia tetap nggak mau maju.",
