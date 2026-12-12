@@ -68,11 +68,35 @@ def tempo_untuk(words, seconds):
     return round(min(1.0, max(0.8, TARGET_WPS / (words / seconds))), 3)
 
 
+HEX = re.compile(r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-fA-F])")
+TOPI = {"none", "masinis", "helm", "pet", "perawat"}
+
+
+def rapikan_tokoh(tokoh):
+    """Characters as Person draws them: a colour written inside a description ("kemeja biru #A9CBEA, ...") becomes the
+    bare hex, a colour with no hex is dropped (Person's default), the hat is one Person has."""
+    out = {}
+    for name, t in (tokoh or {}).items():
+        t = dict(t)
+        for k in ("seragam", "celana", "kulit", "rambut"):
+            if k in t:
+                m = HEX.search(str(t[k]))
+                if m:
+                    t[k] = m.group()
+                else:
+                    t.pop(k)
+        if "topi" in t:
+            t["topi"] = next((h for h in TOPI if str(t["topi"]).strip().lower().startswith(h)), "none")
+        out[name] = t
+    return out
+
+
 def check(s):
     """The script, or ValueError naming the first bad line. Runs before the Gemini call."""
     if s.get("mekanisme") not in SETS_PY:
         raise ValueError(f"mekanisme {s.get('mekanisme')!r} has no entry in src/cerita/sets.tsx")
-    tokoh = s.get("tokoh") or {}
+    s["tokoh"] = rapikan_tokoh(s.get("tokoh"))
+    tokoh = s["tokoh"]
     jenis = jenis_terdaftar()
     if not s.get("lines"):
         raise ValueError("no lines")

@@ -77,6 +77,14 @@ def test_heard_numbers_count_as_words():
     assert tts.huruf(["Lingkar", "perutnya", "96", "senti,", "ya."]) == len(tts.alnum("Lingkarperutnyasembilanpuluhenamsentiya"))
 
 
+def test_tokoh_colours_from_descriptions():
+    import cerita
+    t = cerita.rapikan_tokoh({"kamu": {"seragam": "kemeja biru muda #A9CBEA, tas abu", "celana": "abu tua #3E4248", "topi": "none (rambut pendek)"},
+                              "rina": {"seragam": "#F4F4F2", "kulit": "sawo matang", "topi": "pet"}})
+    assert t["kamu"]["seragam"] == "#A9CBEA" and t["kamu"]["celana"] == "#3E4248" and t["kamu"]["topi"] == "none"
+    assert t["rina"]["seragam"] == "#F4F4F2" and "kulit" not in t["rina"] and t["rina"]["topi"] == "pet"
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in list(globals().items()):
