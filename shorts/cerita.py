@@ -6,6 +6,7 @@ The script names, per sentence, a shot (JENIS, see src/cerita/shots.tsx), the we
 narrator's emotion. check -> one Gemini take (Charon, the fast storyteller style) -> whisper times onto the lines ->
 render -> loudness -> frame check -> a copy in the files share's test folder.
 """
+import re
 import sys
 from pathlib import Path
 
@@ -13,8 +14,37 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "pipeline"))
 
 FPS = 30
-JENIS = {"peron", "dua_tokoh", "wajah", "kabin", "lewat", "masuk_peron", "samping", "rel_rendah", "dua_kereta",
-         "langit", "roda", "kolong", "hp", "set", "perlintasan", "nerobos", "motor_rel", "banding"}
+SHOTS_TS = HERE / "src" / "cerita" / "shots.tsx"
+TAMBAHAN_TS = HERE / "src" / "cerita" / "tambahan" / "index.ts"
+
+
+def _keys(src, name):
+    """The keys of `export const <name> ... = { ... };` in TypeScript source (two-space indented entries)."""
+    i = src.find(f"export const {name}")
+    if i < 0:
+        return set()
+    block = src[i:]
+    return set(re.findall(r"^  ([a-z_0-9]+):", block[:block.find("\n};")], re.M))
+
+
+def jenis_terdaftar():
+    """Every shot the composition knows: the built vocabulary (shots.tsx) and the nightly additions (tambahan/)."""
+    return _keys(SHOTS_TS.read_text(), "SHOTS") | _keys(TAMBAHAN_TS.read_text(), "TAMBAHAN")
+
+
+def pilih_shot(s):
+    """The script as rendered: a line's shot_baru when that shot was built, else its fallback shot."""
+    known = jenis_terdaftar()
+    lines = []
+    for x in s["lines"]:
+        x = dict(x)
+        baru = x.pop("shot_baru", None)
+        if baru and baru.get("jenis") in known:
+            x["shot"] = baru
+        lines.append(x)
+    return {**s, "lines": lines}
+
+
 MODES = {"masuk_peron": {"pas", "kebablasan", "ngerem_jauh"}, "roda": {"berputar", "terkunci", "pasir"},
          "hp": {"video", "grup"}, "perlintasan": {"depan", "antre", "rel"}, "nerobos": {"lolos", "nyangkut"},
          "motor_rel": {"mati", "datang", "lompat", "terseret"}}
@@ -43,6 +73,7 @@ def check(s):
     if s.get("mekanisme") not in SETS_PY:
         raise ValueError(f"mekanisme {s.get('mekanisme')!r} has no entry in src/cerita/sets.tsx")
     tokoh = s.get("tokoh") or {}
+    jenis = jenis_terdaftar()
     if not s.get("lines"):
         raise ValueError("no lines")
     for i, x in enumerate(s["lines"], 1):
@@ -51,7 +82,7 @@ def check(s):
         where = f"line {i} ({x.get('text', '')[:30]!r})"
         if not (x.get("text") or "").strip():
             raise ValueError(f"{where}: empty text")
-        if j not in JENIS:
+        if j not in jenis:
             raise ValueError(f"{where}: unknown shot {j!r}")
         if j in MODES and sh.get("mode", next(iter(sorted(MODES[j])))) not in MODES[j]:
             raise ValueError(f"{where}: mode {sh.get('mode')!r} not in {sorted(MODES[j])}")
@@ -150,13 +181,15 @@ def sambung(narr, clips, cuts, out):
 ARSIP = Path("/mnt/data/share/Konten Automation Sigit/1. YouTube - Andai Kereta/Uji Coba/Cerita Masinis")
 
 
-def main(rid, script):
-    """One story Short: runs/<rid>/final.mp4 (+ naskah.json, script.json) and a copy with its description in ARSIP."""
+def main(rid, script, produksi=False):
+    """One story Short: runs/<rid>/final.mp4 (+ naskah.json, script.json for the upload). A test run (produksi False)
+    also gets a copy with its description in ARSIP; a production run gets a thumbnail and leaves archiving to the
+    hourly copy. script: a path, or the script itself (an evening idea's)."""
     import json, shutil, subprocess, time
     from common import GL, RUNS, load, log, save
     import produce
     import tts
-    s = check(load(script))
+    s = check(pilih_shot(script if isinstance(script, dict) else load(script)))
     d = RUNS / rid
     pub = d / "public"
     pub.mkdir(parents=True, exist_ok=True)
@@ -224,8 +257,14 @@ def main(rid, script):
     bad = produce.frame_check(d / "final.mp4", [{"from": round(x["at"] * FPS), "frames": e - round(x["at"] * FPS)} for x, e in zip(lines, ends)])
     if bad:
         raise RuntimeError("render looks empty: " + "; ".join(bad))
-    save(d / "script.json", {"title": s["title"], "yt_title": s["title"], "description": s["description"],
+    save(d / "script.json", {"title": s["title"], "yt_title": s.get("yt_title") or s["title"], "description": s["description"],
+                             "tags": s.get("tags", []), "sources": s.get("sources", []),
                              "scenes": [{"text": x["text"]} for x in s["lines"]], "style": "cerita", "mekanisme": s["mekanisme"]})
+    if produksi:
+        import mekanisme
+        mekanisme.thumbnail(d, s.get("thumb") or s.get("yt_title") or s["title"])
+        log("done:", d / "final.mp4", f"{length:.1f} s")
+        return d / "final.mp4"
     ARSIP.mkdir(parents=True, exist_ok=True)
     out = ARSIP / f"{rid}.mp4"
     shutil.copy(d / "final.mp4", out)
@@ -247,6 +286,14 @@ def sample(s, per=2.4):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if len(a) != 2:
+    if len(a) == 4 and a[1] == "--idea":  # production: <rid> --idea <ideas file> <slot>
+        from common import load
+        idea = next((i for i in load(a[2]).get("ideas", []) if i.get("slot") == a[3] and i.get("script")), None)
+        if not idea:
+            sys.exit(f"no story idea for {a[3]} in {a[2]}")
+        main(a[0], {**idea["script"], "yt_title": idea.get("yt_title"), "description": idea.get("description", ""),
+                    "tags": idea.get("tags", []), "sources": idea.get("sources", []), "thumb": idea.get("thumb")}, produksi=True)
+    elif len(a) == 2:
+        main(a[0], Path(a[1]))
+    else:
         sys.exit(__doc__)
-    main(a[0], Path(a[1]))

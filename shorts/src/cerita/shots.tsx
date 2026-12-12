@@ -19,23 +19,23 @@ export const RODA: V3 = [6000, 0, 0];   // the wheel-on-a-wet-rail close-up stag
 export const KABIN: V3 = [0, 0, 440];   // the driver's cab, on track 1 north of the station, facing south
 export const GARIS_Z = 150;             // the stop mark on platform 1: a front at s = -150
 
-const FACE = -Math.PI / 2;  // a Person faces +z; this turns them to face -x (from platform 1 towards the track)
-const PENUMPANG: Hero3D[] = [
+export const FACE = -Math.PI / 2;  // a Person faces +z; this turns them to face -x (from platform 1 towards the track)
+export const PENUMPANG: Hero3D[] = [
   {seragam: '#d64545', rambut: '#1b1714', kulit: '#c68a5a', topi: 'none'}, {seragam: '#3a7bd5', rambut: '#2a2018', kulit: '#a8714a', topi: 'none'},
   {seragam: '#f2c14e', rambut: '#111', kulit: '#d29a6a', topi: 'none'}, {seragam: '#4caf7a', rambut: '#3b2a1e', kulit: '#b97f52', topi: 'none'},
   {seragam: '#8e5bd6', rambut: '#151515', kulit: '#c68a5a', topi: 'none'},
 ];
-const ZP = 211;  // where on platform 1 the characters stand
+export const ZP = 211;  // where on platform 1 the characters stand
 // The level crossing (road along x at z = 0, the east gate's arm at x = 3.9 over z 0-4.4): riders wait on their bikes
 // just east of the arm, in front of the queueing cars, facing west (-x). Each character's lane z is its tokoh's `kursi`.
-const XM = 4.9;
-const kursi = (s: ShotIn, nama: string) => ((s.tokoh[nama] as Hero3D & {kursi?: number})?.kursi ?? 2.3);
-const naik = (hero: Hero3D, expr: string, x: number, z: number, pose = 'menyetir'): Motor =>
+export const XM = 4.9;
+export const kursi = (s: ShotIn, nama: string) => ((s.tokoh[nama] as Hero3D & {kursi?: number})?.kursi ?? 2.3);
+export const naik = (hero: Hero3D, expr: string, x: number, z: number, pose = 'menyetir'): Motor =>
   ({p: [x, 0.02, z], ry: Math.PI, rider: {hero, expr, pose, p: [x + 0.15, 0.25, z], ry: FACE}});
-const geram = (expr: string): Motor[] => [6.9, 8.8, 10.7].map((x, i) => naik(PENUMPANG[i + 1], expr, x, 3.7 - (i % 2) * 0.3));
-const lampuKereta = (front: number): V3 => [0, 2.4, -front];
+export const geram = (expr: string): Motor[] => [6.9, 8.8, 10.7].map((x, i) => naik(PENUMPANG[i + 1], expr, x, 3.7 - (i % 2) * 0.3));
+export const lampuKereta = (front: number): V3 => [0, 2.4, -front];
 
-const crowd = (expr: string, s: ShotIn): Orang[] => [
+export const crowd = (expr: string, s: ShotIn): Orang[] => [
   ...PENUMPANG.map((hero, i) => ({hero, expr, pose: i % 2 ? 'menunjuk' : 'berdiri', ry: FACE + (i - 2) * 0.12,
     p: [4.6 + (i % 2) * 0.8, 1, ZP - 1.3 + i * 0.65] as V3})),
   ...(s.opsi.tokoh ? [{hero: s.tokoh[s.opsi.tokoh], expr: 'datar', pose: 'berdiri', ry: FACE, p: [7.2, 1, ZP] as V3}] : []),
@@ -145,7 +145,6 @@ export const SHOTS: Record<string, (s: ShotIn) => ShotOut> = {
   set: () => ({cam: [0, 10, 0], at: [0, 0, 1], fov: 40, set: true}),
 };
 
-export const shotOf = (jenis: string, s: ShotIn): ShotOut => (SHOTS[jenis] ?? SHOTS.langit)(s);
 
 // a face at the crossing: seated on the bike in front of the arm, or (pose given) standing at the roadside
 const wajahPerlintasan = (s: ShotIn): ShotOut => {

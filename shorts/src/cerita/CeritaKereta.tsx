@@ -13,7 +13,8 @@ import {Hp} from './hp';
 import {Kabin, Roda} from './panggung';
 import {Rain} from './rain';
 import {SetShot} from './sets';
-import {GARIS_Z, Opsi, Orang, ShotOut, shotOf} from './shots';
+import {GARIS_Z, Opsi, Orang, SHOTS, ShotIn, ShotOut} from './shots';
+import {TAMBAHAN} from './tambahan';
 
 // A story Short in the pilot format: one shot per sentence (shots.tsx), captions two or three words at a time with one
 // yellow word, rain and a darker sky on the rainy lines, phone screens, and a built set's stage for the mechanism.
@@ -23,6 +24,8 @@ export type Baris = {text: string; at: number; words: {w: string; s: number}[]; 
 export type Cerita = {voice: string; length: number; mekanisme: string; tokoh: Record<string, Hero3D>; lines: Baris[]};
 
 const CARS = 5, LEN = trainLen(CARS);
+const ALL = {...SHOTS, ...TAMBAHAN};
+const shotOf = (jenis: string, s: ShotIn): ShotOut => (ALL[jenis] ?? SHOTS.langit)(s);
 const LIGHT = {
   cerah: {fog: '#d4e2ec', near: 150, far: 1400, hemi: 1.0, amb: 0.9, sun: 3.4, tint: 0},
   gerimis: {fog: '#a7b2bd', near: 60, far: 700, hemi: 0.75, amb: 0.6, sun: 1.6, tint: 0.16},

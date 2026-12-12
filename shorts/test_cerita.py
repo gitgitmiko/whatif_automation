@@ -117,6 +117,20 @@ def test_tempo_targets_words_per_second():
     assert cerita.tempo_untuk(300, 60.0) == 0.8   # never slower than 0.8x
 
 
+def test_jenis_from_code():
+    assert {"banding", "perlintasan", "set"} <= cerita.jenis_terdaftar()
+    assert cerita._keys("export const TAMBAHAN: X = {\n  pintu_krl: (s) => x,\n  persilangan: tampak,\n};", "TAMBAHAN") == {"pintu_krl", "persilangan"}
+
+
+def test_pilih_shot():
+    s = {"lines": [{"text": "a", "shot": {"jenis": "peron"}, "shot_baru": {"jenis": "banding", "item": []}},
+                   {"text": "b", "shot": {"jenis": "langit"}, "shot_baru": {"jenis": "belum_ada"}},
+                   {"text": "c", "shot": {"jenis": "langit"}}]}
+    out = cerita.pilih_shot(s)
+    assert [x["shot"]["jenis"] for x in out["lines"]] == ["banding", "langit", "langit"]
+    assert not any("shot_baru" in x for x in out["lines"]) and "shot_baru" in s["lines"][0]
+
+
 def test_check_rejects():
     def edit(f):
         s = copy.deepcopy(SAMPLE)
@@ -135,14 +149,6 @@ def test_check_rejects():
     }
     for name, s in cases.items():
         assert bad(s), f"accepted: {name}"
-
-
-def test_jenis_matches_ts():
-    ts = (HERE / "src" / "cerita" / "shots.tsx").read_text()
-    block = ts[ts.index("export const SHOTS"):]
-    block = block[:block.index("\n};")]
-    names = set(re.findall(r"^  ([a-z_]+):", block, re.M))
-    assert names == cerita.JENIS, names ^ cerita.JENIS
 
 
 def test_lines_from_take_monotonic():
