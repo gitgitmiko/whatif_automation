@@ -178,23 +178,14 @@ def sambung(narr, clips, cuts, out):
                    input=raw, check=True)
 
 
-ARSIP = Path("/mnt/data/share/Konten Automation Sigit/1. YouTube - Andai Kereta/Uji Coba/Cerita Masinis")
-
-
-def main(rid, script, produksi=False):
-    """One story Short: runs/<rid>/final.mp4 (+ naskah.json, script.json for the upload). A test run (produksi False)
-    also gets a copy with its description in ARSIP; a production run gets a thumbnail and leaves archiving to the
-    hourly copy. script: a path, or the script itself (an evening idea's)."""
-    import json, shutil, subprocess, time
-    from common import GL, RUNS, load, log, save
+def rekam(s, d, pub):
+    """The voice of a script (lines in s["lines"]) -> pub/voice.mp3 and its timings (frames): one Gemini take of the
+    narrator's lines (Charon, the storyteller style, slowed to TARGET_WPS when faster), each character's line in its
+    own voice spliced in before the narrator's next line."""
+    import shutil, subprocess
+    from common import log
     import produce
     import tts
-    s = check(pilih_shot(script if isinstance(script, dict) else load(script)))
-    d = RUNS / rid
-    pub = d / "public"
-    pub.mkdir(parents=True, exist_ok=True)
-    save(d / "script.draft.json", s)
-    print("STAGE suara", flush=True)
     produce.MAX_LEN = 1e9  # the format runs 70-90 s; voice_gemini would otherwise speed a take over 46 s up
     # the narrator: Charon in the mechanism Shorts' unhurried, lively storyteller style (the user's pick); the lines a
     # character speaks are left out and read by that character's own voice, then spliced in
@@ -227,15 +218,14 @@ def main(rid, script, produksi=False):
     if cuts:
         sambung(pub / "voice.mp3", clips, cuts, d / "voice-all.mp3")
         shutil.move(d / "voice-all.mp3", pub / "voice.mp3")
-    naskah = {"voice": "voice.mp3", "length": p["frames"] / p["fps"], "mekanisme": s["mekanisme"], "tokoh": s["tokoh"],
-              "lines": lines_from_take(s, p)}
-    save(d / "naskah.json", naskah)
-    for f in ("Anton-Regular.ttf", "Montserrat.ttf"):
-        shutil.copy(HERE / "public" / f, pub)
-    shutil.copytree(SFX_DIR, pub / "sfx", dirs_exist_ok=True)
-    print("STAGE render", flush=True)
-    t0, raw = time.time(), d / "render.mp4"
-    cmd = ["npx", "remotion", "render", "CeritaKereta", str(raw), f"--props={d / 'naskah.json'}", f"--public-dir={pub}",
+    return p
+
+
+def render(komposisi, d, pub, raw):
+    """Renders d/naskah.json with the composition to raw: the GPU first, the CPU when the GPU render fails."""
+    import subprocess
+    from common import GL, log
+    cmd = ["npx", "remotion", "render", komposisi, str(raw), f"--props={d / 'naskah.json'}", f"--public-dir={pub}",
            "--concurrency=3", "--timeout=180000", "--crf=20", "--log=error"]
     try:
         subprocess.run(cmd + [f"--gl={GL}"], cwd=HERE, check=True, timeout=7 * 3600)
@@ -244,6 +234,35 @@ def main(rid, script, produksi=False):
             raise
         log(f"render with --gl={GL} failed, again on the CPU (swangle)")
         subprocess.run(cmd + ["--gl=swangle"], cwd=HERE, check=True, timeout=7 * 3600)
+
+
+ARSIP = Path("/mnt/data/share/Konten Automation Sigit/1. YouTube - Andai Kereta/Uji Coba/Cerita Masinis")
+
+
+def main(rid, script, produksi=False):
+    """One story Short: runs/<rid>/final.mp4 (+ naskah.json, script.json for the upload). A test run (produksi False)
+    also gets a copy with its description in ARSIP; a production run gets a thumbnail and leaves archiving to the
+    hourly copy. script: a path, or the script itself (an evening idea's)."""
+    import json, shutil, subprocess, time
+    from common import GL, RUNS, load, log, save
+    import produce
+    import tts
+    s = check(pilih_shot(script if isinstance(script, dict) else load(script)))
+    d = RUNS / rid
+    pub = d / "public"
+    pub.mkdir(parents=True, exist_ok=True)
+    save(d / "script.draft.json", s)
+    print("STAGE suara", flush=True)
+    p = rekam(s, d, pub)
+    naskah = {"voice": "voice.mp3", "length": p["frames"] / p["fps"], "mekanisme": s["mekanisme"], "tokoh": s["tokoh"],
+              "lines": lines_from_take(s, p)}
+    save(d / "naskah.json", naskah)
+    for f in ("Anton-Regular.ttf", "Montserrat.ttf"):
+        shutil.copy(HERE / "public" / f, pub)
+    shutil.copytree(SFX_DIR, pub / "sfx", dirs_exist_ok=True)
+    print("STAGE render", flush=True)
+    t0, raw = time.time(), d / "render.mp4"
+    render("CeritaKereta", d, pub, raw)
     log(f"render: {time.time() - t0:.0f} s")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
                     "-ar", "48000", "-b:a", "192k", str(d / "final.mp4")], check=True)

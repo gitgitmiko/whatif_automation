@@ -10,6 +10,7 @@ import {ContohDunia} from './mekanisme/ContohDunia';
 import {Cerita, CeritaKereta} from './cerita/CeritaKereta';
 import masinisPasirContoh from './cerita/masinis_pasir-contoh.json';
 import panjangContoh from './cerita/panjang-contoh.json';
+import {ThumbPanjang, ThumbPanjangProps} from './cerita/ThumbPanjang';
 import contohDunia from './mekanisme/contoh_dunia-contoh.json';
 import {Kerucut} from './mekanisme/Kerucut';
 import {Rem} from './mekanisme/Rem';
@@ -105,6 +106,8 @@ export const Root: React.FC = () => (
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="SinyalMekanik" component={SinyalMekanik} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={sinyalMekanikContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Still id="ThumbPanjang" component={ThumbPanjang} width={1280} height={720}
+      defaultProps={{src: 'thumb-frame.jpg', atas: '100 HARI', bawah: 'TANPA MOTOR?', label: 'kuat nggak?', hari: 100} as ThumbPanjangProps} />
     <Composition id="CeritaPanjang" component={CeritaKereta} durationInFrames={300} fps={30} width={1920} height={1080} defaultProps={panjangContoh as Cerita}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="CeritaKereta" component={CeritaKereta} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={masinisPasirContoh as Cerita}

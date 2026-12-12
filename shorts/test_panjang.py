@@ -54,6 +54,20 @@ def test_check_rejects():
         assert bad(s), f"accepted: {name}"
 
 
+def test_gabung_bab():
+    ps = [{"fps": 30, "frames": 90, "scenes": [{"from": 0, "words": [{"w": "a", "s": 0}]}, {"from": 45, "words": [{"w": "b", "s": 3}]}]},
+          {"fps": 30, "frames": 60, "scenes": [{"from": 0, "words": [{"w": "c", "s": 0}]}]}]
+    p = panjang.gabung_bab(ps, jeda=0.5)
+    assert [x["from"] for x in p["scenes"]] == [0, 45, 105]  # the second chapter starts after 90 frames and a 15-frame pause
+    assert p["frames"] == 90 + 15 + 60 and p["scenes"][1]["words"] == [{"w": "b", "s": 3}]
+
+
+def test_bab_waktu():
+    s = {"bab": [{"judul": "Pembuka", "lines": [{}, {}]}, {"judul": "Hari pertama", "lines": [{}]}, {"judul": "Penutup", "lines": [{}]}]}
+    lines = [{"at": 0.0}, {"at": 4.0}, {"at": 65.4}, {"at": 3725.0}]
+    assert panjang.bab_waktu(s, lines) == ["0:00 Pembuka", "1:05 Hari pertama", "1:02:05 Penutup"]
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in list(globals().items()):

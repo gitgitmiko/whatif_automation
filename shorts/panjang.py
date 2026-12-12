@@ -44,3 +44,113 @@ def check(s):
     stand = [{**x, "shot": {"jenis": "langit"}} if (x.get("shot") or {}).get("jenis") in PANJANG_SHOTS else x for x in lines]
     cerita.check({**s, "lines": [{k: v for k, v in x.items() if k != "bab"} for x in stand]})
     return s
+
+
+JEDA_BAB = 0.7  # seconds of silence between chapters
+ARSIP = Path("/mnt/data/share/Konten Automation Sigit/1. YouTube - Andai Kereta/Uji Coba/Video Panjang")
+
+
+def gabung_bab(ps, jeda=JEDA_BAB):
+    """Each chapter's take timings (frames) -> one timeline, chapters back to back with a pause between them."""
+    fps, scenes, off = ps[0]["fps"], [], 0
+    for k, p in enumerate(ps):
+        scenes += [{**x, "from": x["from"] + off} for x in p["scenes"]]
+        off += p["frames"] + (round(jeda * fps) if k < len(ps) - 1 else 0)
+    return {"fps": fps, "frames": off, "scenes": scenes}
+
+
+def bab_waktu(s, lines):
+    """YouTube chapter lines ("m:ss Title", from 0:00) from the rendered lines' start times."""
+    out, i = [], 0
+    for b in s["bab"]:
+        t = int(lines[i]["at"])
+        h, m, sec = t // 3600, t % 3600 // 60, t % 60
+        out.append((f"{h}:{m:02d}:{sec:02d}" if h else f"{m}:{sec:02d}") + f" {b['judul']}")
+        i += len(b["lines"])
+    return out
+
+
+def sambung_audio(files, durations, jeda, out):
+    """The chapters' voice files back to back, each padded to its timing's length, a pause between them -> out."""
+    import subprocess
+    import numpy as np
+    SR = 48000
+    parts = []
+    for k, (f, dur) in enumerate(zip(files, durations)):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+        a = np.frombuffer(r, np.int16)
+        n = round(dur * SR)
+        parts.append(np.pad(a[:n], (0, max(n - len(a), 0))))
+        if k < len(files) - 1:
+            parts.append(np.zeros(round(jeda * SR), np.int16))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-ar", "48000", "-b:a", "192k", str(out)],
+                   input=np.concatenate(parts).tobytes(), check=True)
+
+
+def main(rid, script):
+    """runs/<rid>/final.mp4 (1920x1080), thumbnail.jpg and upload.txt (title, description with chapters, tags), copied to ARSIP."""
+    import shutil, subprocess, time
+    from common import RUNS, load, log, save
+    import produce
+    s = check(load(script))
+    d = RUNS / rid
+    pub = d / "public"
+    pub.mkdir(parents=True, exist_ok=True)
+    print("STAGE suara", flush=True)
+    ps, files = [], []
+    for k, b in enumerate(s["bab"]):  # one take per chapter (a take has a length limit), characters spliced in
+        dk = d / f"bab-{k:02d}"
+        (dk / "public").mkdir(parents=True, exist_ok=True)
+        p = cerita.rekam({**s, "lines": b["lines"]}, dk, dk / "public")
+        ps.append(p)
+        files.append(dk / "public" / "voice.mp3")
+        log(f"bab {k + 1}/{len(s['bab'])}: {p['frames'] / p['fps']:.1f} s")
+    P = gabung_bab(ps)
+    sambung_audio(files, [p["frames"] / p["fps"] for p in ps], JEDA_BAB, pub / "voice.mp3")
+    lines = cerita.lines_from_take({"lines": baris(s)}, P)
+    naskah = {"voice": "voice.mp3", "length": P["frames"] / P["fps"], "mekanisme": s["mekanisme"], "tokoh": s["tokoh"], "lines": lines,
+              "lebar": True, "musik": "musik/latar.mp3"}
+    save(d / "naskah.json", naskah)
+    for f in ("Anton-Regular.ttf", "Montserrat.ttf"):
+        shutil.copy(HERE / "public" / f, pub)
+    shutil.copytree(cerita.SFX_DIR, pub / "sfx", dirs_exist_ok=True)
+    shutil.copytree(HERE / "public" / "musik", pub / "musik", dirs_exist_ok=True)
+    print("STAGE render", flush=True)
+    t0, raw = time.time(), d / "render.mp4"
+    cerita.render("CeritaPanjang", d, pub, raw)
+    log(f"render: {time.time() - t0:.0f} s")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                    "-ar", "48000", "-b:a", "192k", str(d / "final.mp4")], check=True)
+    raw.unlink()
+    length = produce.duration(d / "final.mp4")
+    if abs(length - naskah["length"]) > 1.5:
+        raise RuntimeError(f"render is {length:.1f} s, the take {naskah['length']:.1f} s")
+    ends = [round(x["at"] * 30) for x in lines[1:]] + [round(naskah["length"] * 30)]
+    bad = produce.frame_check(d / "final.mp4", [{"from": round(x["at"] * 30), "frames": e - round(x["at"] * 30)} for x, e in zip(lines, ends)])
+    if bad:
+        raise RuntimeError("render looks empty: " + "; ".join(bad[:5]))
+    # thumbnail: a frame of the first walk/ride shot with the main character, under the script's thumbnail words
+    pick = next((x for x in lines if x["shot"]["jenis"] in ("trotoar", "gerbong", "wajah", "rumah")), lines[0])
+    t = pick["at"] + 1.0
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(d / "final.mp4"), "-frames:v", "1", str(pub / "thumb-frame.jpg")], check=True)
+    th = s.get("thumb") or {}
+    import json
+    props = {"src": "thumb-frame.jpg", "atas": th.get("atas", ""), "bawah": th.get("bawah", ""), "label": th.get("label", ""), "hari": th.get("hari", 100)}
+    subprocess.run(["npx", "remotion", "still", "ThumbPanjang", str(d / "thumbnail.jpg"), f"--props={json.dumps(props, ensure_ascii=False)}",
+                    f"--public-dir={pub}", "--jpeg-quality=90", "--log=error"], cwd=HERE, check=True, timeout=600)
+    teks = (f"{s['yt_title']}\n\n{s['description']}\n\nBab:\n" + "\n".join(bab_waktu(s, lines)) +
+            (("\n\nSumber:\n" + "\n".join(f"- {u}" for u in s.get("sources", [])[:6])) if s.get("sources") else "") +
+            "\n\nTag: " + ", ".join(s.get("tags", [])) + "\n")
+    (d / "upload.txt").write_text(teks, encoding="utf-8")
+    shutil.rmtree(pub / "sfx", ignore_errors=True)
+    ARSIP.mkdir(parents=True, exist_ok=True)
+    for f, name in (("final.mp4", f"{rid}.mp4"), ("thumbnail.jpg", f"{rid}-thumbnail.jpg"), ("upload.txt", f"{rid}-judul-deskripsi.txt")):
+        shutil.copy(d / f, ARSIP / name)
+    log("done:", d / "final.mp4", f"{length / 60:.1f} menit", "->", ARSIP)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if len(a) != 2:
+        sys.exit(__doc__)
+    main(a[0], Path(a[1]))
