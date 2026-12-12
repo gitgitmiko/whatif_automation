@@ -1,5 +1,6 @@
 import {V3, brake} from '../kit3d/core';
 import {Hero3D} from '../kit3d/person';
+import {GERBONG, Payung, RUANG} from './ruang';
 
 // The shot vocabulary of a story (cerita.py JENIS mirrors these keys). Each takes where the line is (u 0-1 through it,
 // tl seconds into it, T its length) and the script's options, and says for this frame: the camera (always moving),
@@ -12,7 +13,8 @@ export type Orang = {hero: Hero3D; expr: string; pose: string; p: V3; ry: number
 // a motorbike (front towards +x unless turned), its rider seated on it; rusak = knocked over
 export type Motor = {p: V3; ry: number; rider?: Orang; rusak?: boolean};
 export type ShotOut = {cam: V3; at: V3; fov: number; kereta?: {jalur: 1 | 2; front: number}[]; orang?: Orang[];
-  stage?: 'roda' | 'kabin'; mode?: string; shake?: number; garis?: boolean; set?: boolean;
+  stage?: 'roda' | 'kabin' | 'gerbong' | 'ruang'; mode?: string; shake?: number; garis?: boolean; set?: boolean;
+  ruang?: string; malam?: boolean; datar?: boolean;  // datar: a flat board (kalender, kartu, angka), no 3D
   palang?: number; motor?: Motor[]; lampu?: V3;
   benda?: React.ReactNode};  // benda: any extra three.js objects a shot draws in the world (nightly shots use it)
 
@@ -140,6 +142,25 @@ export const SHOTS: Record<string, (s: ShotIn) => ShotOut> = {
   },
   // the world behind a comparison graphic (blurred by the composition, which draws the bars): up the line in the rain
   banding: (s) => ({cam: [1.3, 1.7, -1.5 + 0.5 * s.u], at: [0, 1.4, 160], fov: 38, palang: 1}),
+  // inside a KRL car rolling through the suburbs (padat: sepi | sedang | penuh); tokoh stands holding a pole, facing us
+  gerbong: (s) => ({cam: [GERBONG[0] - 8.8 + 1.0 * s.u, 3.05, 0.55], at: [GERBONG[0] + 4, 2.35, -0.2], fov: 54, stage: 'gerbong', mode: s.opsi.padat ?? 'sedang',
+    shake: 0.008, orang: s.opsi.tokoh ? [{hero: s.tokoh[s.opsi.tokoh], expr: s.opsi.expr ?? 'biasa', pose: 'memegang', p: [GERBONG[0] - 5.2, 1.25, 0.25], ry: FACE}] : []}),
+  // a simple home (jam malam: night outside the window); tokoh with an expression and a pose
+  rumah: (s) => ruang(s, 'rumah'),
+  // an ordinary office with desks and monitors; teman: a second character at the next desk
+  kantor_biasa: (s) => ruang(s, 'kantor_biasa'),
+  // a doctor's room: tokoh is the doctor at the desk, pasien faces them
+  klinik: (s) => ruang(s, 'klinik'),
+  // walking along the pavement past the shophouses towards the station; payung: under an umbrella (rain)
+  trotoar: (s) => {
+    const x = 46 - 1.3 * s.tl, z = 3.5, hero = s.tokoh[s.opsi.tokoh];  // the asphalt's edge (the road is 8 m wide)
+    return {cam: [x - 3.2 + 0.4 * s.u, 1.6, 6.6], at: [x, 1.3, z], fov: 42, orang: hero ? [{hero, expr: s.opsi.expr ?? 'biasa', pose: 'berjalan', p: [x, 0.02, z], ry: FACE}] : [],
+      benda: s.opsi.payung ? <group position={[x - 0.15, 1.75, z]}><Payung /></group> : undefined};
+  },
+  // flat boards (papan.tsx), drawn by the composition instead of the 3D world
+  kalender: () => ({cam: [0, 10, 0], at: [0, 0, 1], fov: 40, datar: true}),
+  kartu: () => ({cam: [0, 10, 0], at: [0, 0, 1], fov: 40, datar: true}),
+  angka: () => ({cam: [0, 10, 0], at: [0, 0, 1], fov: 40, datar: true}),
   // the world behind a phone (the composition blurs it and draws the phone)
   hp: (s) => ({cam: [2.6, 2.5, ZP], at: [6, 2.3, ZP], fov: 44, orang: crowd(s.opsi.mode === 'video' ? 'senang' : 'marah', {...s, opsi: {}})}),
   // a built set's own shot (drawn by SetShot; the camera here is unused)
@@ -163,4 +184,14 @@ const duaPerlintasan = (s: ShotIn): ShotOut => {
   if (o.geser) { const z = s.u < 0.5 ? zl : zr; return {cam: [XM - 1.9, 1.5, z], at: [XM, 1.35, z], fov: 28, palang: 1, motor}; }
   const mid = (zl + zr) / 2;
   return {cam: [XM - 5.2 + 0.5 * s.u, 1.55, mid], at: [XM, 1.45, mid], fov: 34, palang: 1, motor};
+};
+
+// a room on its own stage: the main character in front, facing us, a slow push in; kantor_biasa may seat a colleague,
+// klinik puts a patient across the desk
+const ruang = (s: ShotIn, jenis: string): ShotOut => {
+  const o = s.opsi, hero = s.tokoh[o.tokoh], X = RUANG[0];
+  const orang: Orang[] = hero ? [{hero, expr: o.expr ?? 'biasa', pose: o.pose ?? 'berdiri', p: [X - 0.9, 0, jenis === 'klinik' ? -0.9 : -0.4], ry: jenis === 'klinik' ? 0.35 : 0.15}] : [];
+  if (o.teman && s.tokoh[o.teman]) orang.push({hero: s.tokoh[o.teman], expr: o.expr_teman ?? 'senang', pose: 'berdiri', p: [X + 1.1, 0, -0.6], ry: -0.4});
+  if (o.pasien && s.tokoh[o.pasien]) orang.push({hero: s.tokoh[o.pasien], expr: o.expr_pasien ?? 'biasa', pose: 'berdiri', p: [X + 0.7, 0, -0.2], ry: -1.2});
+  return {cam: [X - 0.2 - 0.3 * s.u, 1.6, 3.7 - 0.5 * s.u], at: [X - 0.3, 1.25, -1], fov: 44, stage: 'ruang', ruang: jenis, malam: o.jam === 'malam', orang};
 };

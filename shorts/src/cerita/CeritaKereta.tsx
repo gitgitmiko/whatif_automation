@@ -11,6 +11,8 @@ import {DuniaKereta, path1, path2, trainLen} from '../mekanisme/duniaKereta';
 import {Banding} from './banding';
 import {Hp} from './hp';
 import {Kabin, Roda} from './panggung';
+import {Angka, Kalender, Kartu} from './papan';
+import {Gerbong, Ruang} from './ruang';
 import {Rain} from './rain';
 import {SetShot} from './sets';
 import {GARIS_Z, Opsi, Orang, SHOTS, ShotIn, ShotOut} from './shots';
@@ -21,7 +23,8 @@ import {TAMBAHAN} from './tambahan';
 // Props come from cerita.py (the take's timings) or cerita.sample (even timings for stills).
 export type Baris = {text: string; at: number; words: {w: string; s: number}[]; shot: Opsi & {jenis: string};
   cuaca: 'cerah' | 'gerimis' | 'deras'; sfx?: string; kuning?: string[]};
-export type Cerita = {voice: string; length: number; mekanisme: string; tokoh: Record<string, Hero3D>; lines: Baris[]};
+// lebar: the long-form 16:9 cut (captions at the bottom, crossfades between shots, a music bed `musik` under the voice)
+export type Cerita = {voice: string; length: number; mekanisme: string; tokoh: Record<string, Hero3D>; lines: Baris[]; lebar?: boolean; musik?: string};
 
 const CARS = 5, LEN = trainLen(CARS);
 const ALL = {...SHOTS, ...TAMBAHAN};
@@ -67,7 +70,11 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
       <directionalLight position={[f[0] - 60, 70, f[2] + 45]} target-position={f} intensity={L.sun} color="#fff1dc" castShadow
         shadow-mapSize={[2048, 2048]} shadow-camera-left={-S} shadow-camera-right={S} shadow-camera-top={S} shadow-camera-bottom={-S}
         shadow-camera-far={600} shadow-camera-bias={-0.0002} shadow-normalBias={0.02} />
-      {s.stage === 'roda' ? <Roda mode={s.mode ?? 'berputar'} frame={Math.round(s.tl * 30)} /> : (
+      {s.stage === 'gerbong' && <Gerbong frame={frame} padat={s.mode} />}
+      {s.stage === 'ruang' && <Ruang jenis={s.ruang ?? 'rumah'} malam={s.malam} />}
+      {(s.stage === 'gerbong' || s.stage === 'ruang') && (s.orang ?? []).map((o: Orang, i) =>
+        <Person key={i} hero={o.hero} pose={o.pose} expr={o.expr} frame={frame + i * 11} position={o.p} rotationY={o.ry} scale={o.scale} />)}
+      {s.stage === 'gerbong' || s.stage === 'ruang' ? null : s.stage === 'roda' ? <Roda mode={s.mode ?? 'berputar'} frame={Math.round(s.tl * 30)} /> : (
         <DuniaKereta frame={frame} t={t} kereta={kereta} views={views} palangAt={() => s.palang ?? 0}>
           {kereta.map((k, i) => <Train key={i} path={k.jalur === 1 ? path1 : path2} front={k.front()} frame={frame} cars={CARS} />)}
           {s.stage === 'kabin' && <Kabin frame={frame} />}
@@ -86,7 +93,7 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
           )}
         </DuniaKereta>
       )}
-      {l.cuaca !== 'cerah' && s.stage !== 'kabin' && <Rain at={s.cam} frame={frame} heavy={l.cuaca === 'deras'} />}
+      {l.cuaca !== 'cerah' && s.stage !== 'kabin' && s.stage !== 'gerbong' && s.stage !== 'ruang' && <Rain at={s.cam} frame={frame} heavy={l.cuaca === 'deras'} />}
     </>
   );
 };
@@ -94,7 +101,7 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
 // ------------------------------------------------------------------ captions: 2-3 words, one of them yellow
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9-]/g, '');
 const sizes = (n: number): number[] => (n <= 3 ? [n] : n === 4 ? [2, 2] : [3, ...sizes(n - 3)]);
-const Captions: React.FC<{words: {w: string; s: number}[]; kuning?: string[]; frames: number}> = ({words, kuning = [], frames}) => {
+const Captions: React.FC<{words: {w: string; s: number}[]; kuning?: string[]; frames: number; lebar?: boolean}> = ({words, kuning = [], frames, lebar}) => {
   const frame = useCurrentFrame();
   const groups: {w: string; s: number}[][] = [];
   let k = 0;
@@ -106,21 +113,43 @@ const Captions: React.FC<{words: {w: string; s: number}[]; kuning?: string[]; fr
   const yellow = hit >= 0 ? hit : g.reduce((b, w, i) => (norm(w.w).length > norm(g[b].w).length ? i : b), 0);
   const pop = interpolate(frame - g[0].s, [0, 4], [0.86, 1], clamp);
   return (
-    <div style={{position: 'absolute', top: 820, width: '100%', textAlign: 'center', padding: '0 70px', boxSizing: 'border-box'}}>
-      <span style={{display: 'inline-block', transform: `scale(${pop})`, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 82,
-        lineHeight: 1.15, WebkitTextStroke: '12px #111', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.45)'}}>
+    <div style={{position: 'absolute', top: lebar ? 925 : 820, width: '100%', textAlign: 'center', padding: '0 70px', boxSizing: 'border-box'}}>
+      <span style={{display: 'inline-block', transform: `scale(${pop})`, fontFamily: 'Montserrat', fontWeight: 900, fontSize: lebar ? 52 : 82,
+        lineHeight: 1.15, WebkitTextStroke: lebar ? '8px #111' : '12px #111', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.45)'}}>
         {g.map((w, i) => <span key={i} style={{color: i === yellow ? '#ffd21f' : '#ffffff'}}>{(i ? ' ' : '') + w.w.replace(/[,;:]$/, '')}</span>)}
       </span>
     </div>
   );
 };
 
+// The picture of the line playing at time t: a built set's stage, a flat board, or the 3D scene (blurred behind a phone
+// or a comparison graphic), with the rainy-weather tint.
+const Gambar: React.FC<{c: Cerita; t: number; frame: number}> = ({c, t, frame}) => {
+  const {width, height} = useVideoConfig();
+  const i = lineAt(c, t), l = c.lines[i], sh = l.shot, tint = LIGHT[l.cuaca].tint;
+  const blur = sh.jenis === 'hp' || sh.jenis === 'banding';
+  if (sh.jenis === 'set') return <SetShot set={sh.set ?? c.mekanisme} beat={sh.beat} dari={sh.dari} u={t - l.at} />;
+  if (sh.jenis === 'kalender') return <Kalender hari={sh.hari} sub={sh.sub} />;
+  if (sh.jenis === 'kartu') return <Kartu judul={sh.judul} poin={sh.poin ?? []} kesimpulan={sh.kesimpulan} />;
+  if (sh.jenis === 'angka') return <Angka nilai={sh.nilai} label={sh.label} naik={sh.naik} />;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{filter: blur ? 'blur(10px) brightness(0.7)' : undefined}}>
+        <ThreeCanvas width={width} height={height} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 45, position: [0, 20, 10]}}>
+          <Scene c={c} frame={frame} t={t} />
+        </ThreeCanvas>
+      </AbsoluteFill>
+      {tint > 0 && <AbsoluteFill style={{background: `rgba(18,26,38,${tint})`}} />}
+    </AbsoluteFill>
+  );
+};
+const FADE = 9;  // frames of crossfade between shots in the long-form cut
+
 export const CeritaKereta: React.FC<Cerita> = (c) => {
   const frame = useCurrentFrame();
-  const {width, height, fps} = useVideoConfig();
+  const {fps} = useVideoConfig();
   const t = frame / fps, i = lineAt(c, t), l = c.lines[i];
   const F = (s: number) => Math.round(s * fps);
-  const hp = l.shot.jenis === 'hp' || l.shot.jenis === 'banding', tint = LIGHT[l.cuaca].tint;
   // the rain bed under each run of rainy lines
   const runs: {a: number; b: number}[] = [];
   c.lines.forEach((x, k) => {
@@ -130,14 +159,13 @@ export const CeritaKereta: React.FC<Cerita> = (c) => {
   });
   return (
     <AbsoluteFill style={{background: '#7d8794'}}>
-      {l.shot.jenis === 'set' ? <SetShot set={l.shot.set ?? c.mekanisme} beat={l.shot.beat} dari={l.shot.dari} u={t - l.at} /> : (
-        <AbsoluteFill style={{filter: hp ? 'blur(10px) brightness(0.7)' : undefined}}>
-          <ThreeCanvas width={width} height={height} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 45, position: [0, 20, 10]}}>
-            <Scene c={c} frame={frame} t={t} />
-          </ThreeCanvas>
+      <Gambar c={c} t={t} frame={frame} />
+      {/* long form: the previous shot, held at its last moment, fades out over the new one */}
+      {c.lebar && i > 0 && frame - F(l.at) < FADE && (
+        <AbsoluteFill style={{opacity: 1 - (frame - F(l.at)) / FADE}}>
+          <Gambar c={c} t={l.at - 0.04} frame={F(l.at) - 1} />
         </AbsoluteFill>
       )}
-      {tint > 0 && l.shot.jenis !== 'set' && <AbsoluteFill style={{background: `rgba(18,26,38,${tint})`}} />}
       {c.lines.map((x, k) => {
         const a = F(x.at), n = Math.max(F(endOf(c, k)) - a, 1);
         return (
@@ -145,7 +173,7 @@ export const CeritaKereta: React.FC<Cerita> = (c) => {
             {x.sfx === 'guntur' && <AbsoluteFill style={{background: 'white', opacity: interpolate(frame - a, [0, 2, 5, 7, 12], [0, 0.85, 0.1, 0.6, 0], clamp)}} />}
             {x.shot.jenis === 'banding' && <Banding judul={x.shot.judul} item={x.shot.item} />}
             {x.shot.jenis === 'hp' && <Hp mode={x.shot.mode} judul={x.shot.judul} angka={x.shot.angka} pesan={x.shot.pesan} sorot={x.shot.sorot} />}
-            <Captions words={x.words.map((w) => ({w: w.w, s: F(w.s) - a}))} kuning={x.kuning} frames={n} />
+            <Captions words={x.words.map((w) => ({w: w.w, s: F(w.s) - a}))} kuning={x.kuning} frames={n} lebar={c.lebar} />
             {x.sfx && x.sfx !== 'hujan' ? <Audio src={staticFile(`sfx/${x.sfx}.wav`)} volume={0.4} />
               : k > 0 && <Audio src={staticFile('sfx/whoosh.wav')} volume={0.15} />}
           </Sequence>
@@ -157,6 +185,7 @@ export const CeritaKereta: React.FC<Cerita> = (c) => {
         </Sequence>
       ))}
       {c.voice && <Audio src={staticFile(c.voice)} />}
+      {c.musik && <Audio src={staticFile(c.musik)} volume={0.07} loop />}
     </AbsoluteFill>
   );
 };
