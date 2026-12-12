@@ -1,0 +1,170 @@
+"""The night's new story shots (after bangun_aset.py, done by 00:40). python3 shorts/bangun_shot.py <day>
+
+When tomorrow's story idea (slot4 in data/ideas/<day>.json) asks for new shots (shot_baru), Claude Code builds each one
+as a new file in shorts/src/cerita/tambahan/ and registers it in tambahan/index.ts, alone in a git worktree. This
+script then checks the work: only those files changed (no earlier shot or set edited), the typecheck passes, a still
+from the middle of every line of tomorrow's script (with the new shots) is neither dark nor flat, and the approved
+crossing story still renders. Pass: committed, merged into main, pushed. Fail: thrown away; the story is made with
+its fallback shots. Outcome in data/aset/<day>-cerita.json, stills in data/aset/<day>-cerita.jpg.
+"""
+import datetime as dt
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "pipeline"))
+from bangun_aset import CLAUDE, OUT, gray, sh  # noqa: E402
+from common import GL, load, log, save  # noqa: E402
+
+DEADLINE = "00:40"  # the 01:00 production reads main
+TAMBAHAN = "shorts/src/cerita/tambahan/"
+INDEX = TAMBAHAN + "index.ts"
+
+PROMPT = """You are adding {n} new shot(s) to a Remotion + three.js story template for an automated YouTube Shorts channel about trains (you are in a git worktree; cwd is shorts/).
+
+Read first: src/cerita/shots.tsx (THE shot vocabulary: ShotIn/ShotOut, the helpers it exports - naik, kursi, crowd, geram, lampuKereta, FACE, XM, ZP, PENUMPANG - and how each shot places the camera, trains, people and bikes in the world), src/cerita/CeritaKereta.tsx (how a ShotOut is drawn: DuniaKereta world, trains on path1/path2, Person characters with pose/expr, motors, a headlight, `benda` = any extra three.js objects you return, rain on rainy lines), src/mekanisme/duniaKereta.tsx (the world's fixed layout: platform 1 x 1.75-9 top y 1, station z 140-300, level crossing z 0 with the gate arm at x 3.9, rice fields z < -40), src/kit3d/person.tsx (POSES, EXPRS) and src/kit3d/props.tsx (PROPS).
+
+Build these shots (JSON; opsi = the options the story passes):
+{specs}
+
+Tomorrow's story uses them on these lines (text and options):
+{uses}
+
+Deliver exactly this, nothing else:
+1. For each shot a NEW file src/cerita/tambahan/<nama>.tsx exporting `export const <nama> = (s: ShotIn): ShotOut => ...` (import types and helpers from '../shots'; extra objects go in `benda`, built from three.js primitives and kit3d pieces, never images). The camera keeps moving for the whole line (s.u 0-1, s.tl seconds, s.T length); people are recognisable, faces readable at phone size, nothing important hidden behind the caption band at 43% of the height.
+2. Register each in src/cerita/tambahan/index.ts: an import and a line `  <nama>: <nama>,` inside TAMBAHAN (two-space indent).
+3. Check: `npx tsc --noEmit`, then stills of each line that uses a new shot:
+   npx remotion still CeritaKereta out/shot/l<i>.png --props=../data/shot-contoh.json --frame=<f> --gl={gl} --scale=0.3 --timeout=150000 --log=error
+   with the frames {frames}. Look at them and fix what reads badly.
+Never edit any other file (shots.tsx, CeritaKereta.tsx, sets, earlier tambahan files). You have about {minutes} minutes."""
+
+
+def salah(changed, edited):
+    """The paths the agent must not have touched: anything outside tambahan/ (its node_modules link aside), or an
+    earlier file there other than the index."""
+    out = [f for f in changed if not (f.startswith(TAMBAHAN) or f == "shorts/node_modules")]
+    return out + [f for f in edited if f.startswith(TAMBAHAN) and f != INDEX and f not in out]
+
+
+def validate(wt, idea, contoh, day, base):
+    sw = wt / "shorts"
+    changed = sh(["git", "diff", "--name-only", base], wt).stdout.split() + sh(["git", "ls-files", "--others", "--exclude-standard"], wt).stdout.split()
+    edited = sh(["git", "diff", "--name-only", base], wt).stdout.split()
+    bad = salah(changed, edited)
+    if bad:
+        raise ValueError(f"changed files it may not: {bad[:5]}")
+    import cerita
+    cerita.TAMBAHAN_TS = sw / "src" / "cerita" / "tambahan" / "index.ts"
+    missing = {b["nama"] for b in idea["shot_baru"]} - cerita.jenis_terdaftar()
+    if missing:
+        raise ValueError(f"not registered: {sorted(missing)}")
+    p = sh(["npx", "tsc", "--noEmit", "-p", "."], sw, timeout=600, check=False)
+    if p.returncode:
+        raise ValueError("typecheck: " + (p.stdout + p.stderr)[:300])
+    stills = []
+    ends = [x["at"] for x in contoh["lines"][1:]] + [contoh["length"]]
+    for i, (x, e) in enumerate(zip(contoh["lines"], ends)):
+        f = sw / "out" / "shot" / f"cek{i}.png"
+        sh(["npx", "remotion", "still", "CeritaKereta", str(f), f"--props={wt / 'data' / 'shot-contoh.json'}",
+            f"--frame={round((x['at'] + e) / 2 * 30)}", f"--gl={GL}", "--scale=0.3", "--timeout=150000", "--log=error"], sw, timeout=600)
+        g = gray(f)
+        if g.size == 0 or g.mean() < 10 or g.std() < 5:
+            raise ValueError(f"line {i + 1} ({x['shot']['jenis']}): the still is dark or flat")
+        stills.append(f)
+    OUT.mkdir(parents=True, exist_ok=True)
+    rows = [stills[k:k + 11] for k in range(0, len(stills), 11)]
+    for r, row in enumerate(rows):
+        sh(["ffmpeg", "-v", "error", "-y", *sum([["-i", str(f)] for f in row], []), "-filter_complex",
+            f"hstack={len(row)}" if len(row) > 1 else "null", str(sw / "out" / "shot" / f"row{r}.png")], sw)
+    if len(rows) > 1:
+        widths = [len(r) for r in rows]
+        sh(["ffmpeg", "-v", "error", "-y", *sum([["-i", str(sw / "out" / "shot" / f"row{r}.png")] for r in range(len(rows))], []),
+            "-filter_complex", "".join(f"[{r}]pad={max(widths) * 324}:ih[p{r}];" for r in range(len(rows)))
+            + "".join(f"[p{r}]" for r in range(len(rows))) + f"vstack={len(rows)}", str(OUT / f"{day}-cerita.jpg")], sw)
+    else:
+        shutil.copy(sw / "out" / "shot" / "row0.png", OUT / f"{day}-cerita.jpg")
+    w = sw / "out" / "shot" / "lama.png"
+    sh(["npx", "remotion", "still", "CeritaKereta", str(w), "--frame=500", f"--gl={GL}", "--scale=0.25", "--timeout=150000", "--log=error"], sw, timeout=600)
+    if gray(w).std() < 5:
+        raise ValueError("the approved story no longer renders")
+
+
+def main(day):
+    marker = OUT / f"{day}-cerita.json"
+    if marker.exists():
+        log("already built:", load(marker))
+        return
+    OUT.mkdir(parents=True, exist_ok=True)
+    ideas = ROOT / "data" / "ideas" / f"{day}.json"
+    idea = next((i for i in load(ideas).get("ideas", []) if i.get("format") == "cerita"), None) if ideas.exists() else None
+    if not idea or not idea.get("shot_baru"):
+        save(marker, {"status": "tidak perlu"})
+        return
+    names = [b["nama"] for b in idea["shot_baru"]]
+    base = sh(["git", "rev-parse", "HEAD"], ROOT).stdout.strip()
+    wt, branch = ROOT.parent / f"whatif-shot-{day}", f"shot/{day}"
+    if wt.exists():
+        sh(["git", "worktree", "remove", "--force", str(wt)], ROOT, check=False)
+    sh(["git", "worktree", "add", "-B", branch, str(wt), base], ROOT)
+    started = time.time()
+    try:
+        (wt / "shorts" / "node_modules").symlink_to(ROOT / "shorts" / "node_modules")
+        import cerita
+        # tomorrow's script as rendered once the new shots exist, with even timings, for the agent's stills and the checks
+        contoh = cerita.sample({**idea["script"], "lines": [{**x, "shot": x.get("shot_baru") or x["shot"]} for x in idea["script"]["lines"]]})
+        (wt / "data").mkdir(exist_ok=True)
+        save(wt / "data" / "shot-contoh.json", contoh)
+        uses = [{"baris": i, "text": x["text"], "shot_baru": x["shot_baru"]} for i, x in enumerate(idea["script"]["lines"]) if x.get("shot_baru")]
+        frames = ", ".join(f"l{u['baris']}: {round(u['baris'] * 72 + 40)}" for u in uses)
+        now = dt.datetime.now()
+        stop = now.replace(hour=int(DEADLINE[:2]), minute=int(DEADLINE[3:]), second=0) + dt.timedelta(days=1 if now.hour >= 12 else 0)
+        budget = max(min((stop - now).total_seconds() - 20 * 60, 90 * 60), 15 * 60)
+        prompt = PROMPT.format(n=len(names), specs=json.dumps(idea["shot_baru"], ensure_ascii=False, indent=1),
+                               uses=json.dumps(uses, ensure_ascii=False, indent=1), frames=frames, gl=GL, minutes=int(budget / 60) - 5)
+        env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_CODE") and k != "CLAUDECODE"}
+        log(f"building story shots {names} in {wt}, {budget / 60:.0f} min")
+        with open(OUT / f"{day}-cerita.log", "w") as fh:
+            subprocess.run([str(CLAUDE), "-p", "--model", "opus", "--permission-mode", "acceptEdits", "--no-session-persistence",
+                            "--strict-mcp-config", "--setting-sources", "", "--output-format", "text",
+                            "--allowedTools", "Read", "Write", "Edit", "Glob", "Grep", "Bash(npx tsc:*)", "Bash(npx remotion still:*)",
+                            "Bash(ls:*)", "Bash(mkdir:*)"],
+                           input=prompt, cwd=wt / "shorts", stdout=fh, stderr=subprocess.STDOUT, text=True, env=env, timeout=budget)
+        validate(wt, idea, contoh, day, base)
+        sh(["git", "add", "-A", TAMBAHAN], wt)
+        sh(["git", "commit", "-q", "-m", f"Story shots {', '.join(names)}, built by the nightly shot builder for {day}\n\n"
+            f"{idea.get('yt_title', '')}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"], wt)
+        head = sh(["git", "rev-parse", "HEAD"], ROOT).stdout.strip()
+        if head != base:  # main moved (the mechanism set was merged meanwhile): replay on top of it
+            sh(["git", "rebase", head], wt)
+        sh(["git", "merge", "--ff-only", branch], ROOT)
+        for k in range(4):
+            if sh(["git", "push", "origin", "HEAD"], ROOT, check=False).returncode == 0:
+                break
+            time.sleep(5 * (k + 1))
+        save(marker, {"status": "ok", "shot": names, "menit": round((time.time() - started) / 60)})
+        log(f"built story shots {names}: merged and pushed")
+    except Exception as e:  # noqa: BLE001 - any failure: tomorrow's story uses its fallback shots
+        keep = OUT / f"{day}-cerita-gagal"
+        if (wt / TAMBAHAN).exists():
+            shutil.copytree(wt / TAMBAHAN, keep, dirs_exist_ok=True)
+        save(marker, {"status": "gagal", "shot": names, "alasan": str(e)[:500], "menit": round((time.time() - started) / 60)})
+        log(f"story shots {names} failed: {e}")
+        try:
+            from peran import catat
+            catat("whatif", "shot-gagal", f"shot cerita {names} gagal dibangun ({str(e)[:150]}); video cerita pakai shot cadangan")
+        except Exception:  # noqa: BLE001
+            pass
+    finally:
+        sh(["git", "worktree", "remove", "--force", str(wt)], ROOT, check=False)
+        sh(["git", "branch", "-D", branch], ROOT, check=False)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

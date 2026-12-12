@@ -7,6 +7,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "pipeline"))
 import cerita  # noqa: E402
 import ide_cerita  # noqa: E402
+import bangun_shot  # noqa: E402
 
 SAMPLE = json.loads((HERE / "naskah_cerita" / "masinis_pasir.json").read_text())
 PALANG = json.loads((HERE / "naskah_cerita" / "palang_ojol.json").read_text())
@@ -161,6 +162,15 @@ def test_ide_cek_rejects():
     o = ide(); o["script"]["lines"][4]["shot"] = {"jenis": "set", "set": "rem", "beat": 4}; assert no(o)  # a technical stage
     assert no(ide(), riwayat=["Nerobos palang perlintasan"])                                  # a repeated topic
     assert no(ide(yt_title=""))                                                                 # no title
+
+
+def test_bangun_shot_salah():
+    ok = ["shorts/src/cerita/tambahan/lewat_peron.tsx", "shorts/src/cerita/tambahan/index.ts", "shorts/node_modules"]
+    assert bangun_shot.salah(ok, edited=["shorts/src/cerita/tambahan/index.ts"]) == []
+    assert bangun_shot.salah(ok + ["shorts/src/cerita/shots.tsx"], edited=[]) == ["shorts/src/cerita/shots.tsx"]
+    assert bangun_shot.salah(["shorts/src/mekanisme/Rem.tsx"], edited=["shorts/src/mekanisme/Rem.tsx"]) == ["shorts/src/mekanisme/Rem.tsx"]
+    # an earlier night's shot file is never edited
+    assert bangun_shot.salah([], edited=["shorts/src/cerita/tambahan/payung.tsx"]) == ["shorts/src/cerita/tambahan/payung.tsx"]
 
 
 def test_check_rejects():

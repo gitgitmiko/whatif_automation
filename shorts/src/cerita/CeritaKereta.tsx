@@ -77,6 +77,7 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
           {(s.motor ?? []).map((m, i) => (
             <group key={`m${i}`} position={m.p} rotation={[m.rusak ? Math.PI / 2 : 0, m.ry, 0]}><PROPS.motor frame={frame} /></group>
           ))}
+          {s.benda}
           {s.lampu && (
             <group position={s.lampu}>
               <mesh><sphereGeometry args={[0.35, 12, 10]} /><meshBasicMaterial color="#fff6d8" toneMapped={false} fog={false} /></mesh>
