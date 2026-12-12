@@ -190,14 +190,36 @@ def batches(scenes):
     return out + [cur] if cur else out
 
 
+SATUAN = ["", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas"]
+
+
+def terbilang(n):
+    """An integer in Indonesian words (96 -> "sembilan puluh enam")."""
+    if n < 12:
+        return SATUAN[n] or "nol"
+    if n < 20:
+        return f"{SATUAN[n - 10]} belas"
+    for unit, word, se in ((1_000_000_000, "miliar", None), (1_000_000, "juta", None), (1000, "ribu", "seribu"), (100, "ratus", "seratus"), (10, "puluh", None)):
+        if n >= unit:
+            q, r = divmod(n, unit)
+            head = se if q == 1 and se else f"{terbilang(q)} {word}"
+            return head + (f" {terbilang(r)}" if r else "")
+    return ""
+
+
+def huruf(words):
+    """How many letters a list of heard words has, numbers counted as their spoken words (whisper writes "96")."""
+    return len(alnum("".join(re.sub(r"\d+", lambda m: terbilang(int(m.group())), w) for w in words)))
+
+
 def take(text, written, f, tries=3):
     """A Gemini take of text whose words match the script: a take that reads out cues or drops lines is redone."""
-    want = len(alnum("".join(written)))
+    want = huruf(written)  # numbers in the script count as spoken words too
     for n in range(tries):
         if not f.exists():
             gemini(text, f)
         spoken = heard(f)
-        got = len(alnum("".join(t for t, _, _ in spoken)))
+        got = huruf([t for t, _, _ in spoken])
         if spoken and 0.8 * want <= got <= 1.2 * want:
             return spoken
         log(f"{f.name}: heard {got} letters for {want} in the script; take {n + 1} redone")

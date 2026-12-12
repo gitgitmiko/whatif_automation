@@ -1,0 +1,4316 @@
+{
+ "title": "Motor Dikandangin 100 Hari, Yang Berubah Justru Bukan Timbangan",
+ "yt_title": "Motor Dikandangin 100 Hari, Yang Berubah Justru Bukan Timbangan",
+ "thumb": {
+  "atas": "100 HARI",
+  "bawah": "MOTOR DIKANDANGIN",
+  "label": "CERITA KRL"
+ },
+ "description": "Hasil cek kesehatan kantor bikin kamu mengandangkan motor selama 100 hari. Ke kantor cuma naik KRL dan jalan kaki. Betis protes, hujan turun, teman kantor meledek, dan di hari ke-60 ada satu hal aneh: timbangan hampir tidak bergerak, tapi ikat pinggang maju dua lubang. Ini cerita fiksi edukatif. Angka-angkanya diambil dari penelitian dan data resmi yang bisa kamu cek sendiri.\n\nFakta di video ini:\n• WHO menyarankan orang dewasa melakukan aktivitas fisik intensitas sedang 150–300 menit per minggu.\n• Data ponsel pintar dari 111 negara (studi Nature 2017) mencatat rata-rata orang Indonesia sekitar 3.513 langkah per hari, salah satu yang terendah. Ini data pengguna aplikasi, belum tentu mewakili semua orang.\n• Meta-analisis 15 kohort (Lancet Public Health 2022) menemukan risiko kematian makin rendah seiring jumlah langkah, lalu mendatar di sekitar 8.000–10.000 langkah untuk usia di bawah 60 tahun. Ini studi pengamatan, jadi belum membuktikan sebab-akibat.\n• Angka 10.000 langkah awalnya berasal dari kampanye pemasaran di Jepang, bukan dari hasil penelitian.\n• Tinjauan penelitian (Obesity Reviews 2016) menemukan olahraga aerobik bisa mengurangi lemak di dalam perut meski berat badan hampir tidak turun.\n• Batas lingkar perut yang dipakai Kemenkes: 90 cm untuk pria dan 80 cm untuk wanita.\n• Tarif KRL Jabodetabek: Rp3.000 untuk 25 km pertama, lalu Rp1.000 untuk setiap 10 km berikutnya.\n\nKalau motormu dikandangin seminggu, bagian mana dari perjalananmu yang paling berat? Tulis di kolom komentar ya.\n\n#AndaiKereta #KRL #JalanKaki #HidupSehat #CeritaEdukasi #TantanganSehat",
+ "tags": [
+  "andai kereta",
+  "100 hari tanpa motor",
+  "naik krl",
+  "jalan kaki",
+  "jalan kaki tiap hari",
+  "langkah per hari",
+  "10000 langkah",
+  "lingkar perut",
+  "lemak perut",
+  "obesitas sentral",
+  "commuter",
+  "pekerja kantoran",
+  "hidup sehat",
+  "cerita edukasi",
+  "tantangan 100 hari",
+  "transportasi umum",
+  "kesehatan jantung"
+ ],
+ "sources": [
+  "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+  "https://pubmed.ncbi.nlm.nih.gov/35247352/",
+  "https://pubmed.ncbi.nlm.nih.gov/28693034/",
+  "https://www.thejakartapost.com/life/2017/07/15/stanford-study-reveals-indonesians-laziest-walkers-in-the-world",
+  "https://pubmed.ncbi.nlm.nih.gov/27125413/",
+  "https://health.detik.com/berita-detikhealth/d-8166431/ckg-ungkap-banyak-warga-62-obesitas-sentral-bisa-berujung-stroke-sakit-jantung",
+  "https://ekonomi.bisnis.com/read/20260106/98/1942136/lengkap-tarif-transjakarta-krl-mrt-hingga-lrt-awal-2026"
+ ],
+ "misteri": "Hari ke-60, timbangan cuma turun 1,5 kilo, hampir tidak bergerak. Tapi ikat pinggangmu sudah maju dua lubang. Bagaimana perut bisa mengecil kalau berat badan hampir tetap? Jawabannya: jalan kaki rutin bisa mengurangi lemak di dalam perut (lemak viseral) walau berat badan hampir tidak turun. Di saat yang sama otot betis dan paha sedikit bertambah, dan kadar air tubuh naik-turun tiap hari. Jadi timbangan hanya menunjukkan total berat badan, sedangkan meteran pinggang menunjukkan di mana lemaknya berkurang. Ini bukan sulap: perubahannya kecil, dan perbedaan tiap orang besar.",
+ "janji": [
+  "betis yang protes tiap naik tangga peron",
+  "orang-orang yang sayang kamu tapi justru paling rajin menggoda",
+  "satu angka yang ternyata lebih jujur daripada timbangan"
+ ],
+ "mekanisme": "rem",
+ "tokoh": {
+  "kamu": {
+   "peran": "pekerja kantoran 34 tahun di pinggiran kota, tokoh utama; rumah 1,8 km dari stasiun, kantor 1,2 km dari stasiun tujuan",
+   "seragam": "kemeja kantor lengan panjang biru muda #A9CBEA, tas ransel abu-abu, sepatu kets hitam",
+   "celana": "celana bahan abu tua #3E4248 dengan ikat pinggang cokelat",
+   "kulit": "#C68A5E",
+   "rambut": "#1E1A17",
+   "topi": "none",
+   "suara": "Puck",
+   "gaya": "relatable everyman, wry self-deprecating humor, gets breathless and grumpy early on, quietly proud and warm by the end"
+  },
+  "dr. Rina": {
+   "peran": "dokter klinik kantor yang memeriksa hasil cek kesehatan dan menantang kamu; nanti menjelaskan misteri",
+   "seragam": "jas dokter putih #F4F4F2 di atas blus hijau sage #9DB59A, stetoskop di leher",
+   "celana": "celana kain krem #D9CBB0",
+   "kulit": "#B97F55",
+   "rambut": "#2A211C",
+   "topi": "none",
+   "suara": "Kore",
+   "gaya": "calm, clear and kind doctor, a little teasing, never preachy, explains with simple everyday comparisons"
+  },
+  "Mas Bayu": {
+   "peran": "teman satu divisi yang paling sering meledek (\"jalan kaki kayak orang nyasar\"), di akhir ikut turun satu stasiun lebih awal",
+   "seragam": "kemeja batik motif parang modern merah bata #A2472F",
+   "celana": "chino hitam #1F1F22",
+   "kulit": "#A8704A",
+   "rambut": "#141210",
+   "topi": "none",
+   "suara": "Fenrir",
+   "gaya": "loud playful office joker, teasing but affectionate, later sheepish and competitive about step counts"
+  },
+  "Bu Ratna": {
+   "peran": "tetangga sebelah rumah yang tiap pagi menawarkan tebengan motor dan membawakan kue",
+   "seragam": "daster bermotif bunga kuning #E7C24A dengan kerudung cokelat susu #B48A63",
+   "celana": "none (daster panjang)",
+   "kulit": "#B5794F",
+   "rambut": "#1C1815",
+   "topi": "none",
+   "suara": "Leda",
+   "gaya": "warm motherly neighbor, chatty and persuasive, worries out loud, gentle comic guilt-tripping"
+  },
+  "Pak Udin": {
+   "peran": "penjual gorengan di depan stasiun, godaan tiap sore; di akhir menambah dagangan jagung dan kacang rebus",
+   "seragam": "kaos oblong putih kusam #E8E2D6 dan celemek kotak-kotak biru #3F6FA8",
+   "celana": "celana kain cokelat tua #5A4632",
+   "kulit": "#8E5A38",
+   "rambut": "#7E7A75",
+   "topi": "pet",
+   "suara": "Orus",
+   "gaya": "friendly street vendor, jovial and sly salesman, booming laugh, becomes genuinely curious and supportive"
+  }
+ },
+ "bab": [
+  {
+   "judul": "Pembuka: Cuplikan 100 Hari",
+   "hari": null,
+   "lines": [
+    {
+     "text": "Hari ketiga.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 3,
+      "sub": "tangga peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "clock",
+     "emosi": "serius",
+     "kuning": [
+      "ketiga"
+     ]
+    },
+    {
+     "text": "Betismu protes di tiap anak tangga peron.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "kaget",
+      "tempat": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "hit",
+     "emosi": "kaget",
+     "kuning": [
+      "Betismu"
+     ]
+    },
+    {
+     "text": "Kamu naik pelan-pelan, miring kayak kepiting.",
+     "shot": {
+      "jenis": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "senang",
+     "kuning": [
+      "kepiting"
+     ]
+    },
+    {
+     "text": "Hari ketujuh.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 7,
+      "sub": "hujan pertama"
+     },
+     "cuaca": "deras",
+     "sfx": "guntur",
+     "emosi": "tegang",
+     "kuning": [
+      "ketujuh"
+     ]
+    },
+    {
+     "text": "Pagi itu hujan deras, dan sepatumu bunyi kecipak-kecipuk tiap melangkah.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "payung": true
+     },
+     "cuaca": "deras",
+     "sfx": "splash",
+     "emosi": "sedih",
+     "kuning": [
+      "kecipak-kecipuk"
+     ]
+    },
+    {
+     "text": "Hari ke-21.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 21,
+      "sub": "godaan"
+     },
+     "cuaca": "gerimis",
+     "sfx": "clock",
+     "emosi": "tegang",
+     "kuning": [
+      "ke-21"
+     ]
+    },
+    {
+     "text": "Bareng aja, searah kok!",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "Bu Ratna",
+      "expr": "senang"
+     },
+     "cuaca": "gerimis",
+     "sfx": "pop",
+     "emosi": "senang",
+     "kuning": [
+      "searah"
+     ],
+     "suara": "Bu Ratna"
+    },
+    {
+     "text": "Tebengan Bu Ratna hampir saja kamu terima.",
+     "shot": {
+      "jenis": "dua_tokoh",
+      "kiri": "kamu",
+      "kanan": "Bu Ratna",
+      "expr_kiri": "datar",
+      "expr_kanan": "senang",
+      "geser": true
+     },
+     "cuaca": "gerimis",
+     "sfx": "heartbeat",
+     "emosi": "tegang",
+     "kuning": [
+      "hampir"
+     ]
+    },
+    {
+     "text": "Hari ke-60.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 60,
+      "sub": "timbangan"
+     },
+     "cuaca": "cerah",
+     "sfx": "clock",
+     "emosi": "serius",
+     "kuning": [
+      "ke-60"
+     ]
+    },
+    {
+     "text": "Dua bulan jalan kaki, timbangan cuma turun satu setengah kilo.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "-1,5",
+      "label": "kg dalam 60 hari",
+      "naik": false
+     },
+     "cuaca": "cerah",
+     "sfx": "wrong",
+     "emosi": "sedih",
+     "kuning": [
+      "timbangan"
+     ]
+    },
+    {
+     "text": "Tapi ikat pinggangmu maju dua lubang.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "kaget",
+      "pose": "memegang",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "sparkle",
+     "emosi": "kaget",
+     "kuning": [
+      "dua"
+     ]
+    },
+    {
+     "text": "Kok bisa?",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "kaget"
+     },
+     "cuaca": "cerah",
+     "sfx": "question",
+     "emosi": "kaget",
+     "kuning": [
+      "bisa"
+     ]
+    },
+    {
+     "text": "Ini cerita tentang betis yang protes tiap naik tangga peron.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "sedang",
+      "tokoh": "kamu",
+      "expr": "lega"
+     },
+     "cuaca": "cerah",
+     "sfx": "kereta",
+     "emosi": "serius",
+     "kuning": [
+      "betis"
+     ]
+    },
+    {
+     "text": "Tentang orang-orang yang sayang kamu, tapi paling rajin menggoda.",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "duduk",
+      "teman": "Mas Bayu"
+     },
+     "cuaca": "cerah",
+     "sfx": "huu",
+     "emosi": "senang",
+     "kuning": [
+      "menggoda"
+     ]
+    },
+    {
+     "text": "Dan tentang satu angka yang lebih jujur daripada timbangan.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "SATU ANGKA",
+      "poin": [
+       "bukan berat badan",
+       "lebih jujur dari timbangan"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "riser",
+     "emosi": "kagum",
+     "kuning": [
+      "jujur"
+     ]
+    },
+    {
+     "text": "Coba bayangin, motor dikandangin seratus hari.",
+     "shot": {
+      "jenis": "samping",
+      "pelan": false
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "kagum",
+     "kuning": [
+      "seratus"
+     ]
+    },
+    {
+     "text": "Tokoh utamanya, kamu.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "tempat": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "gong",
+     "emosi": "serius",
+     "kuning": [
+      "kamu"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Pemicu: Lembar Hasil dan Tagihan",
+   "hari": 0,
+   "lines": [
+    {
+     "text": "Hari nol. Semuanya dimulai dari selembar kertas.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 0,
+      "sub": "cek kesehatan kantor"
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "serius",
+     "kuning": [
+      "kertas"
+     ]
+    },
+    {
+     "text": "Cek kesehatan tahunan di klinik kantor.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "biasa"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "klinik"
+     ]
+    },
+    {
+     "text": "Lingkar perutnya sembilan puluh enam senti, ya.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "senti"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Sembilan puluh enam sentimeter.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "96",
+      "label": "cm lingkar perut",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "sub-drop",
+     "emosi": "kaget",
+     "kuning": [
+      "sentimeter"
+     ]
+    },
+    {
+     "text": "Batas yang dipakai Kemenkes untuk pria itu 90 senti.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "LINGKAR PERUT",
+      "poin": [
+       "Pria: maksimal 90 cm",
+       "Wanita: maksimal 80 cm",
+       "Lewat batas = obesitas sentral"
+      ],
+      "kesimpulan": "JADI? Kamu lewat 6 cm"
+     },
+     "cuaca": "cerah",
+     "sfx": "pop-up",
+     "emosi": "serius",
+     "kuning": [
+      "batas"
+     ]
+    },
+    {
+     "text": "Lewat dari itu, namanya obesitas sentral.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "OBESITAS SENTRAL",
+      "poin": [
+       "Lemak menumpuk di perut",
+       "Diukur dengan meteran, sejajar pusar"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "obesitas"
+     ]
+    },
+    {
+     "text": "Tensinya juga agak tinggi.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "heartbeat",
+     "emosi": "tegang",
+     "kuning": [
+      "tinggi"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Sehari biasanya jalan berapa langkah?",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "question",
+     "emosi": "serius",
+     "kuning": [
+      "langkah"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Kamu buka ponsel. Rata-ratanya cuma dua ribu sembilan ratus.",
+     "shot": {
+      "jenis": "hp",
+      "mode": "video",
+      "judul": "Rata-rata langkah harian",
+      "angka": "2.900",
+      "sorot": "2.900",
+      "pesan": [
+       {
+        "nama": "",
+        "teks": "2.900"
+       }
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "wrong",
+     "emosi": "kaget",
+     "kuning": [
+      "ribu"
+     ]
+    },
+    {
+     "text": "Ya gimana, Dok. Motor nganter sampai depan pintu.",
+     "shot": {
+      "jenis": "dua_tokoh",
+      "tempat": "peron",
+      "kiri": "kamu",
+      "kanan": "dr. Rina",
+      "expr_kiri": "datar",
+      "expr_kanan": "senang",
+      "geser": true
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "senang",
+     "kuning": [
+      "Motor"
+     ],
+     "suara": "kamu"
+    },
+    {
+     "text": "Sorenya, motormu batuk-batuk di jalan pulang.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "kaget",
+      "pose": "menarik"
+     },
+     "cuaca": "gerimis",
+     "sfx": "machine",
+     "emosi": "kaget",
+     "kuning": [
+      "batuk-batuk"
+     ]
+    },
+    {
+     "text": "Lalu ban belakang kempis. Kamu dorong sampai bengkel.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "marah",
+      "pose": "menarik"
+     },
+     "cuaca": "gerimis",
+     "sfx": "drop",
+     "emosi": "sedih",
+     "kuning": [
+      "bengkel"
+     ]
+    },
+    {
+     "text": "Servis plus ban baru. Dompet ikut kempis.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "Rp350.000",
+      "label": "servis + ban baru",
+      "naik": true
+     },
+     "cuaca": "gerimis",
+     "sfx": "glass",
+     "emosi": "sedih",
+     "kuning": [
+      "Dompet"
+     ]
+    },
+    {
+     "text": "Malamnya, kamu menatap dua kertas di meja.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "duduk",
+      "jam": "malam"
+     },
+     "cuaca": "gerimis",
+     "sfx": "clock",
+     "emosi": "serius",
+     "kuning": [
+      "kertas"
+     ]
+    },
+    {
+     "text": "Kamu iseng mengirim pesan ke dr. Rina.",
+     "shot": {
+      "jenis": "hp",
+      "mode": "grup",
+      "judul": "dr. Rina",
+      "pesan": [
+       {
+        "nama": "kamu",
+        "teks": "Dok, motor saya mogok. Pertanda ya?"
+       },
+       {
+        "nama": "dr. Rina",
+        "teks": "Rumahmu dekat stasiun, kan? Coba motornya istirahat dulu."
+       }
+      ],
+      "sorot": "istirahat"
+     },
+     "cuaca": "gerimis",
+     "sfx": "hp-getar",
+     "emosi": "penasaran",
+     "kuning": [
+      "pesan"
+     ]
+    },
+    {
+     "text": "Rumahmu dekat stasiun, kan? Coba motornya istirahat dulu.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "kaget",
+      "pose": "memegang",
+      "jam": "malam"
+     },
+     "cuaca": "gerimis",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "istirahat"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Seminggu, Dok?",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "biasa",
+      "pose": "mengetik",
+      "jam": "malam"
+     },
+     "cuaca": "gerimis",
+     "sfx": "",
+     "emosi": "senang",
+     "kuning": [
+      "Seminggu"
+     ],
+     "suara": "kamu"
+    },
+    {
+     "text": "Seminggu mah liburan. Kamu yang tentukan.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "gerimis",
+     "sfx": "pop",
+     "emosi": "senang",
+     "kuning": [
+      "liburan"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Kamu lihat angka perutmu. Lalu nota bengkel.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "pose": "memeriksa",
+      "jam": "malam"
+     },
+     "cuaca": "gerimis",
+     "sfx": "heartbeat",
+     "emosi": "tegang",
+     "kuning": [
+      "nota"
+     ]
+    },
+    {
+     "text": "Seratus hari!",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "100",
+      "label": "hari tanpa motor",
+      "naik": false
+     },
+     "cuaca": "gerimis",
+     "sfx": "gong",
+     "emosi": "senang",
+     "kuning": [
+      "Seratus"
+     ],
+     "suara": "kamu"
+    },
+    {
+     "text": "Motor masuk garasi. Kuncinya kamu taruh di laci paling bawah.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "lega",
+      "pose": "jongkok",
+      "jam": "malam"
+     },
+     "cuaca": "gerimis",
+     "sfx": "metal",
+     "emosi": "lega",
+     "kuning": [
+      "laci"
+     ]
+    },
+    {
+     "text": "Kamu belum tahu, besok pagi betismu sudah mulai menagih.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "senang",
+      "pose": "berjalan"
+     },
+     "cuaca": "cerah",
+     "sfx": "riser",
+     "emosi": "tegang",
+     "kuning": [
+      "betismu"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Hari Pertama: Menghitung Rute",
+   "hari": 1,
+   "lines": [
+    {
+     "text": "Hari pertama.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 1,
+      "sub": "tanpa motor"
+     },
+     "cuaca": "cerah",
+     "sfx": "bell",
+     "emosi": "serius",
+     "kuning": [
+      "pertama"
+     ]
+    },
+    {
+     "text": "Jam lima pagi, kamu buka peta di ponsel dan menghitung rute.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "pose": "menghitung",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "menghitung"
+     ]
+    },
+    {
+     "text": "Rumah ke stasiun 1,8 kilometer. Naik KRL. Lalu 1,2 kilometer lagi ke kantor.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "RUTE BARU",
+      "poin": [
+       "Rumah → stasiun: 1,8 km",
+       "Naik KRL",
+       "Stasiun → kantor: 1,2 km"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "pop-up",
+     "emosi": "serius",
+     "kuning": [
+      "KRL"
+     ]
+    },
+    {
+     "text": "Pulang-pergi, kira-kira enam kilometer jalan kaki.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "±6",
+      "label": "km pulang-pergi",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "pop",
+     "emosi": "kaget",
+     "kuning": [
+      "enam"
+     ]
+    },
+    {
+     "text": "Itu sekitar delapan ribu langkah tambahan sehari.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "±8.000",
+      "label": "langkah tambahan",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "riser",
+     "emosi": "kaget",
+     "kuning": [
+      "langkah"
+     ]
+    },
+    {
+     "text": "Delapan ribu. Dari orang yang biasanya cuma dua ribu sembilan ratus.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "kaget"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "kaget",
+     "kuning": [
+      "biasanya"
+     ]
+    },
+    {
+     "text": "Kamu berangkat dua puluh lima menit lebih awal.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "pose": "berjalan"
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "serius",
+     "kuning": [
+      "awal"
+     ]
+    },
+    {
+     "text": "Udara masih dingin. Warung-warung baru membuka pintu besinya.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "biasa",
+      "pose": "berjalan"
+     },
+     "cuaca": "cerah",
+     "sfx": "metal",
+     "emosi": "senang",
+     "kuning": [
+      "dingin"
+     ]
+    },
+    {
+     "text": "Kartu ditempel. Bip. Gerbang tiket terbuka.",
+     "shot": {
+      "jenis": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "pop",
+     "emosi": "senang",
+     "kuning": [
+      "Bip"
+     ]
+    },
+    {
+     "text": "Peron masih remang, lampunya kuning pucat.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "tempat": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "bisik",
+     "kuning": [
+      "remang"
+     ]
+    },
+    {
+     "text": "Tarifnya cuma tiga ribu rupiah untuk dua puluh lima kilometer pertama.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "Rp3.000",
+      "label": "25 km pertama",
+      "naik": false
+     },
+     "cuaca": "cerah",
+     "sfx": "correct",
+     "emosi": "kagum",
+     "kuning": [
+      "tiga"
+     ]
+    },
+    {
+     "text": "Tiga ribu? Segelas kopi aja lebih mahal!",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "kaget",
+      "tempat": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "kaget",
+     "kuning": [
+      "kopi"
+     ],
+     "suara": "kamu"
+    },
+    {
+     "text": "Kereta datang, kamu dapat tempat berdiri di dekat pintu.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "sedang",
+      "tokoh": "kamu",
+      "expr": "lega"
+     },
+     "cuaca": "cerah",
+     "sfx": "kereta",
+     "emosi": "lega",
+     "kuning": [
+      "pintu"
+     ]
+    },
+    {
+     "text": "Turun, jalan lagi satu koma dua kilometer. Matahari mulai naik.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "pose": "berjalan"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "Matahari"
+     ]
+    },
+    {
+     "text": "Sampai kantor, punggung kemejamu basah keringat.",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "duduk",
+      "teman": "Mas Bayu"
+     },
+     "cuaca": "cerah",
+     "sfx": "drop",
+     "emosi": "sedih",
+     "kuning": [
+      "keringat"
+     ]
+    },
+    {
+     "text": "Wih, berangkat kerja apa habis ikut lomba maraton?",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "Mas Bayu",
+      "expr": "senang",
+      "pose": "menunjuk",
+      "teman": "kamu"
+     },
+     "cuaca": "cerah",
+     "sfx": "huu",
+     "emosi": "senang",
+     "kuning": [
+      "maraton"
+     ],
+     "suara": "Mas Bayu"
+    },
+    {
+     "text": "Kamu cuma bisa nyengir, masih ngos-ngosan.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "lega"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "senang",
+     "kuning": [
+      "nyengir"
+     ]
+    },
+    {
+     "text": "Dan ini baru hari pertama.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "duduk",
+      "jam": "malam"
+     },
+     "cuaca": "cerah",
+     "sfx": "clock",
+     "emosi": "tegang",
+     "kuning": [
+      "pertama"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Hari Ketiga: Betis yang Protes",
+   "hari": 3,
+   "lines": [
+    {
+     "text": "Hari ketiga.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 3,
+      "sub": "betis protes"
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "serius",
+     "kuning": [
+      "ketiga"
+     ]
+    },
+    {
+     "text": "Alarm bunyi, kamu bangun, dan kakimu langsung protes.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "kaget",
+      "pose": "duduk",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "clock",
+     "emosi": "kaget",
+     "kuning": [
+      "protes"
+     ]
+    },
+    {
+     "text": "Betismu kaku, kayak habis dipinjam orang semalaman.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "memegang",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "senang",
+     "kuning": [
+      "kaku"
+     ]
+    },
+    {
+     "text": "Jalan ke stasiun masih bisa ditahan.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "berjalan"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "stasiun"
+     ]
+    },
+    {
+     "text": "Masalahnya cuma satu: tangga peron.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "tempat": "peron",
+      "expr": "takut"
+     },
+     "cuaca": "cerah",
+     "sfx": "sub-drop",
+     "emosi": "tegang",
+     "kuning": [
+      "tangga"
+     ]
+    },
+    {
+     "text": "Tiap anak tangga rasanya kayak tanjakan.",
+     "shot": {
+      "jenis": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "heartbeat",
+     "emosi": "tegang",
+     "kuning": [
+      "tanjakan"
+     ]
+    },
+    {
+     "text": "Kamu naik pelan-pelan, badan miring, satu kaki dulu.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "pose": "berjalan"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "miring"
+     ]
+    },
+    {
+     "text": "Persis kepiting.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "tempat": "peron",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "senang",
+     "kuning": [
+      "kepiting"
+     ]
+    },
+    {
+     "text": "Dua ibu-ibu di bangku peron menonton sambil menahan senyum.",
+     "shot": {
+      "jenis": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "pop",
+     "emosi": "senang",
+     "kuning": [
+      "ibu-ibu"
+     ]
+    },
+    {
+     "text": "Tenang, ini wajar.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "PEGAL TELAT",
+      "poin": [
+       "Otot kaget gerakan baru",
+       "Biasanya tidak berbahaya"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "pop-up",
+     "emosi": "lega",
+     "kuning": [
+      "wajar"
+     ]
+    },
+    {
+     "text": "Pegal begini biasanya muncul sehari setelah gerakan yang tidak biasa.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "PEGAL TELAT",
+      "poin": [
+       "Muncul ±1 hari kemudian",
+       "Akibat gerakan yang tidak biasa"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "sehari"
+     ]
+    },
+    {
+     "text": "Paling terasa di hari kedua atau ketiga.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "1–3",
+      "label": "hari pegal paling terasa",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "correct",
+     "emosi": "serius",
+     "kuning": [
+      "ketiga"
+     ]
+    },
+    {
+     "text": "Lalu reda sendiri dalam beberapa hari, apalagi kalau kamu tetap bergerak ringan.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "lega",
+      "pose": "berjalan"
+     },
+     "cuaca": "cerah",
+     "sfx": "sparkle",
+     "emosi": "lega",
+     "kuning": [
+      "reda"
+     ]
+    },
+    {
+     "text": "Tapi kalau nyerinya tajam, bengkak, atau bikin pincang, itu lain cerita.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "BEDA CERITA",
+      "poin": [
+       "Nyeri tajam",
+       "Bengkak",
+       "Sampai pincang"
+      ],
+      "kesimpulan": "JADI? Istirahat dan periksakan"
+     },
+     "cuaca": "cerah",
+     "sfx": "wrong",
+     "emosi": "serius",
+     "kuning": [
+      "tajam"
+     ]
+    },
+    {
+     "text": "Istirahat dulu, lalu periksakan ke dokter.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "biasa"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "periksakan"
+     ]
+    },
+    {
+     "text": "Di kereta, kamu berdiri sambil menyusun strategi.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "sedang",
+      "tokoh": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "kereta",
+     "emosi": "serius",
+     "kuning": [
+      "strategi"
+     ]
+    },
+    {
+     "text": "Malamnya, kamu ganti kaus kaki yang lebih tebal.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "pose": "duduk",
+      "jam": "malam"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "tebal"
+     ]
+    },
+    {
+     "text": "Besoknya, langkahmu sengaja dibikin lebih pendek.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "biasa",
+      "pose": "berjalan"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "pendek"
+     ]
+    },
+    {
+     "text": "Lebih lambat sedikit, tapi betismu nggak lagi menjerit.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "tempat": "peron",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "correct",
+     "emosi": "lega",
+     "kuning": [
+      "menjerit"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Hari Ketujuh: Hujan Pertama",
+   "hari": 7,
+   "lines": [
+    {
+     "text": "Hari ketujuh.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 7,
+      "sub": "hujan pertama"
+     },
+     "cuaca": "deras",
+     "sfx": "guntur",
+     "emosi": "serius",
+     "kuning": [
+      "ketujuh"
+     ]
+    },
+    {
+     "text": "Jam enam pagi, hujan turun deras sekali.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "kaget",
+      "pose": "menoleh",
+      "jam": "pagi"
+     },
+     "cuaca": "deras",
+     "sfx": "hujan",
+     "emosi": "kaget",
+     "kuning": [
+      "deras"
+     ]
+    },
+    {
+     "text": "Bau tanah basah masuk lewat jendela.",
+     "shot": {
+      "jenis": "langit"
+     },
+     "cuaca": "deras",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "tanah"
+     ]
+    },
+    {
+     "text": "Kamu sempat melirik kunci motor di meja.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "memegang",
+      "jam": "pagi"
+     },
+     "cuaca": "deras",
+     "sfx": "question",
+     "emosi": "bisik",
+     "kuning": [
+      "motor"
+     ]
+    },
+    {
+     "text": "Tapi kamu sudah punya strategi.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "pose": "berdiri",
+      "jam": "pagi"
+     },
+     "cuaca": "deras",
+     "sfx": "whoosh",
+     "emosi": "serius",
+     "kuning": [
+      "strategi"
+     ]
+    },
+    {
+     "text": "Tiga bekal hujan, sudah disiapkan sejak semalam.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "BEKAL HUJAN",
+      "poin": [
+       "Jas hujan ponco",
+       "Sepatu cadangan di kantong plastik",
+       "Kaus kaki kering di laci kantor"
+      ],
+      "kesimpulan": "JADI? Basah boleh, kaki dingin jangan."
+     },
+     "cuaca": "deras",
+     "sfx": "pop-up",
+     "emosi": "senang",
+     "kuning": [
+      "bekal"
+     ]
+    },
+    {
+     "text": "Di mulut gang, genangan sudah setinggi mata kaki.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "kaget",
+      "payung": true
+     },
+     "cuaca": "deras",
+     "sfx": "splash",
+     "emosi": "kaget",
+     "kuning": [
+      "genangan"
+     ]
+    },
+    {
+     "text": "Kecipak, kecipuk, tiap langkah ada bunyinya.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "payung": true
+     },
+     "cuaca": "deras",
+     "sfx": "splash",
+     "emosi": "senang",
+     "kuning": [
+      "Kecipak"
+     ]
+    },
+    {
+     "text": "Di peron, semua orang sama basahnya.",
+     "shot": {
+      "jenis": "peron"
+     },
+     "cuaca": "deras",
+     "sfx": "hujan",
+     "emosi": "senang",
+     "kuning": [
+      "basahnya"
+     ]
+    },
+    {
+     "text": "Kereta datang, lampunya memantul di rel yang basah.",
+     "shot": {
+      "jenis": "masuk_peron",
+      "pas": true
+     },
+     "cuaca": "deras",
+     "sfx": "kereta",
+     "emosi": "tegang",
+     "kuning": [
+      "Kereta"
+     ]
+    },
+    {
+     "text": "Gerbongnya penuh, lembap, bau payung basah.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "penuh",
+      "tokoh": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "deras",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "penuh"
+     ]
+    },
+    {
+     "text": "Kamu berdiri berimpitan, dan kacamatamu langsung berembun.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "penuh",
+      "tokoh": "kamu",
+      "expr": "kaget"
+     },
+     "cuaca": "deras",
+     "sfx": "boing",
+     "emosi": "kaget",
+     "kuning": [
+      "berembun"
+     ]
+    },
+    {
+     "text": "Dunia di luar jendela jadi buram.",
+     "shot": {
+      "jenis": "samping",
+      "pelan": false
+     },
+     "cuaca": "deras",
+     "sfx": "hujan",
+     "emosi": "bisik",
+     "kuning": [
+      "buram"
+     ]
+    },
+    {
+     "text": "Lalu kamu menyadari sesuatu.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "penuh",
+      "tokoh": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "deras",
+     "sfx": "sparkle",
+     "emosi": "bisik",
+     "kuning": [
+      "menyadari"
+     ]
+    },
+    {
+     "text": "Dulu, naik motor pun kamu tetap basah.",
+     "shot": {
+      "jenis": "banding",
+      "judul": "PAGI HUJAN",
+      "item": [
+       {
+        "ikon": "motor",
+        "label": "Motor",
+        "teks": "tetap basah, mata ke spion",
+        "panjang": 0.9
+       },
+       {
+        "ikon": "kereta",
+        "label": "KRL",
+        "teks": "tetap basah, boleh melamun",
+        "panjang": 0.9
+       }
+      ]
+     },
+     "cuaca": "deras",
+     "sfx": "drop",
+     "emosi": "serius",
+     "kuning": [
+      "basah"
+     ]
+    },
+    {
+     "text": "Bedanya, dulu matamu harus terus mengawasi spion.",
+     "shot": {
+      "jenis": "rel_rendah"
+     },
+     "cuaca": "deras",
+     "sfx": "klakson",
+     "emosi": "tegang",
+     "kuning": [
+      "spion"
+     ]
+    },
+    {
+     "text": "Sekarang, kamu boleh melamun sampai stasiun tujuan.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "penuh",
+      "tokoh": "kamu",
+      "expr": "lega"
+     },
+     "cuaca": "gerimis",
+     "sfx": "",
+     "emosi": "lega",
+     "kuning": [
+      "melamun"
+     ]
+    },
+    {
+     "text": "Sampai kantor, kamu langsung ganti kaus kaki kering.",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "kamu",
+      "expr": "lega",
+      "pose": "duduk",
+      "teman": "Mas Bayu"
+     },
+     "cuaca": "gerimis",
+     "sfx": "correct",
+     "emosi": "lega",
+     "kuning": [
+      "kering"
+     ]
+    },
+    {
+     "text": "Wah, pejalan kaki kita selamat dari banjir!",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "Mas Bayu",
+      "expr": "senang",
+      "pose": "menunjuk"
+     },
+     "cuaca": "gerimis",
+     "sfx": "huu",
+     "emosi": "senang",
+     "kuning": [
+      "selamat"
+     ],
+     "suara": "Mas Bayu"
+    },
+    {
+     "text": "Kamu cuma nyengir, kakimu hangat.",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "kamu",
+      "expr": "senang",
+      "pose": "mengetik",
+      "teman": "Mas Bayu"
+     },
+     "cuaca": "gerimis",
+     "sfx": "pop",
+     "emosi": "senang",
+     "kuning": [
+      "hangat"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Hari ke-14 sampai ke-21: Godaan dari Orang Tersayang",
+   "hari": 21,
+   "lines": [
+    {
+     "text": "Hari keempat belas.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 14,
+      "sub": "godaan mulai datang"
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "serius",
+     "kuning": [
+      "keempat"
+     ]
+    },
+    {
+     "text": "Ternyata rintangan terberat bukan hujan.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "hujan"
+     ]
+    },
+    {
+     "text": "Tapi orang-orang yang sayang sama kamu.",
+     "shot": {
+      "jenis": "dua_tokoh",
+      "kiri": "Bu Ratna",
+      "kanan": "Mas Bayu",
+      "expr_kiri": "senang",
+      "expr_kanan": "senang",
+      "geser": true
+     },
+     "cuaca": "cerah",
+     "sfx": "question",
+     "emosi": "kaget",
+     "kuning": [
+      "sayang"
+     ]
+    },
+    {
+     "text": "Tiap pagi, Bu Ratna sudah nunggu di depan pagar.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "Bu Ratna",
+      "expr": "senang",
+      "pose": "melambai",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "senang",
+     "kuning": [
+      "pagar"
+     ]
+    },
+    {
+     "text": "Bareng aja, searah kok!",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "Bu Ratna",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "klakson",
+     "emosi": "senang",
+     "kuning": [
+      "searah"
+     ],
+     "suara": "Bu Ratna"
+    },
+    {
+     "text": "Tangannya menyodorkan kue lapis, wangi pandan.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "Bu Ratna",
+      "expr": "senang",
+      "pose": "memegang",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "sparkle",
+     "emosi": "senang",
+     "kuning": [
+      "lapis"
+     ]
+    },
+    {
+     "text": "Kamu ambil kuenya, tapi tolak tebengannya.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "pop",
+     "emosi": "senang",
+     "kuning": [
+      "tebengannya"
+     ]
+    },
+    {
+     "text": "Aduh, nanti betisnya makin pegal, lho!",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "Bu Ratna",
+      "expr": "kaget"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "kaget",
+     "kuning": [
+      "pegal"
+     ],
+     "suara": "Bu Ratna"
+    },
+    {
+     "text": "Di kantor, Mas Bayu bikin grup obrolan baru.",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "Mas Bayu",
+      "expr": "senang",
+      "pose": "mengetik"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "senang",
+     "kuning": [
+      "grup"
+     ]
+    },
+    {
+     "text": "Namanya: Pejalan Nyasar.",
+     "shot": {
+      "jenis": "hp",
+      "mode": "grup",
+      "judul": "Pejalan Nyasar",
+      "pesan": [
+       {
+        "nama": "Mas Bayu",
+        "teks": "Selamat datang, atlet jalan santai!"
+       }
+      ],
+      "sorot": "Pejalan Nyasar"
+     },
+     "cuaca": "cerah",
+     "sfx": "hp-getar",
+     "emosi": "kaget",
+     "kuning": [
+      "Nyasar"
+     ]
+    },
+    {
+     "text": "Pagi, peserta lomba jalan santai! Hadiahnya kipas angin!",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "duduk",
+      "teman": "Mas Bayu"
+     },
+     "cuaca": "cerah",
+     "sfx": "huu",
+     "emosi": "senang",
+     "kuning": [
+      "lomba"
+     ],
+     "suara": "Mas Bayu"
+    },
+    {
+     "text": "Di KRL, ponselmu getar terus. Satu kantor kirim stiker kura-kura.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "sedang",
+      "tokoh": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "hp-getar",
+     "emosi": "senang",
+     "kuning": [
+      "kura-kura"
+     ]
+    },
+    {
+     "text": "Sore harinya, giliran Pak Udin di depan stasiun.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "Pak Udin",
+      "expr": "senang",
+      "pose": "melambai"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "senang",
+     "kuning": [
+      "Udin"
+     ]
+    },
+    {
+     "text": "Bakwan anget, Mas! Buat bensin kaki!",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "Pak Udin",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "pop-up",
+     "emosi": "senang",
+     "kuning": [
+      "bensin"
+     ],
+     "suara": "Pak Udin"
+    },
+    {
+     "text": "Wangi daun bawangnya bikin langkahmu melambat.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "menoleh"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "bisik",
+     "kuning": [
+      "melambat"
+     ]
+    },
+    {
+     "text": "Hari kedua puluh satu.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 21,
+      "sub": "capek dan gerimis"
+     },
+     "cuaca": "gerimis",
+     "sfx": "clock",
+     "emosi": "serius",
+     "kuning": [
+      "kedua"
+     ]
+    },
+    {
+     "text": "Badanmu capek, langit gerimis dari siang.",
+     "shot": {
+      "jenis": "langit"
+     },
+     "cuaca": "gerimis",
+     "sfx": "hujan",
+     "emosi": "sedih",
+     "kuning": [
+      "capek"
+     ]
+    },
+    {
+     "text": "Motor Bu Ratna berhenti pas di sebelahmu.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "kaget",
+      "payung": true
+     },
+     "cuaca": "gerimis",
+     "sfx": "klakson",
+     "emosi": "kaget",
+     "kuning": [
+      "berhenti"
+     ]
+    },
+    {
+     "text": "Ayo, naik! Gerimis gini, nanti masuk angin!",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "Bu Ratna",
+      "expr": "biasa"
+     },
+     "cuaca": "gerimis",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "naik"
+     ],
+     "suara": "Bu Ratna"
+    },
+    {
+     "text": "Tanganmu sudah memegang jok motornya.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "gerimis",
+     "sfx": "heartbeat",
+     "emosi": "tegang",
+     "kuning": [
+      "jok"
+     ]
+    },
+    {
+     "text": "Empuk. Kering. Menggoda.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "gerimis",
+     "sfx": "heartbeat",
+     "emosi": "bisik",
+     "kuning": [
+      "Menggoda"
+     ]
+    },
+    {
+     "text": "Masih tujuh puluh sembilan hari lagi.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "79",
+      "label": "hari lagi",
+      "naik": false
+     },
+     "cuaca": "gerimis",
+     "sfx": "sub-drop",
+     "emosi": "tegang",
+     "kuning": [
+      "sembilan"
+     ]
+    },
+    {
+     "text": "Pelan-pelan, kamu lepaskan lagi pegangannya.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "payung": true
+     },
+     "cuaca": "gerimis",
+     "sfx": "drop",
+     "emosi": "serius",
+     "kuning": [
+      "lepaskan"
+     ]
+    },
+    {
+     "text": "Makasih, Bu. Saya jalan aja.",
+     "shot": {
+      "jenis": "dua_tokoh",
+      "kiri": "kamu",
+      "kanan": "Bu Ratna",
+      "expr_kiri": "lega",
+      "expr_kanan": "kaget"
+     },
+     "cuaca": "gerimis",
+     "sfx": "",
+     "emosi": "lega",
+     "kuning": [
+      "jalan"
+     ],
+     "suara": "kamu"
+    },
+    {
+     "text": "Kamu pulang sambil menggerutu sepanjang trotoar.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "marah",
+      "payung": true
+     },
+     "cuaca": "gerimis",
+     "sfx": "hujan",
+     "emosi": "sedih",
+     "kuning": [
+      "menggerutu"
+     ]
+    },
+    {
+     "text": "Menggerutu, tapi tetap jalan.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "lega",
+      "pose": "berjalan",
+      "payung": true
+     },
+     "cuaca": "gerimis",
+     "sfx": "correct",
+     "emosi": "lega",
+     "kuning": [
+      "tetap"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Hari ke-30: Berapa Langkah Sebenarnya?",
+   "hari": 30,
+   "lines": [
+    {
+     "text": "Hari ketiga puluh.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 30,
+      "sub": "sebulan tanpa motor"
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "serius",
+     "kuning": [
+      "puluh"
+     ]
+    },
+    {
+     "text": "Malam itu, kamu selonjoran sambil buka ponsel.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "duduk",
+      "jam": "malam"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "ponsel"
+     ]
+    },
+    {
+     "text": "Rata-rata langkahmu sebulan ini: sekitar sepuluh ribu sehari.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "10.000",
+      "label": "langkah sehari",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "correct",
+     "emosi": "kagum",
+     "kuning": [
+      "sepuluh"
+     ]
+    },
+    {
+     "text": "Dulu? Cuma dua ribu sembilan ratus.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "2.900",
+      "label": "langkah sehari (dulu)",
+      "naik": false
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "kaget",
+     "kuning": [
+      "Dulu"
+     ]
+    },
+    {
+     "text": "Kamu jadi penasaran. Orang lain berapa, sih?",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "question",
+     "emosi": "serius",
+     "kuning": [
+      "penasaran"
+     ]
+    },
+    {
+     "text": "Tahun 2017, sebuah studi di jurnal Nature membaca data langkah dari ponsel ratusan ribu orang.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "STUDI 2017",
+      "poin": [
+       "Data langkah dari ponsel",
+       "Ratusan ribu orang",
+       "Lebih dari 100 negara"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "pop-up",
+     "emosi": "serius",
+     "kuning": [
+      "ponsel"
+     ]
+    },
+    {
+     "text": "Rata-rata orang Indonesia: tiga ribu lima ratus tiga belas langkah.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "3.513",
+      "label": "langkah sehari, rata-rata Indonesia",
+      "naik": false
+     },
+     "cuaca": "cerah",
+     "sfx": "drop",
+     "emosi": "kaget",
+     "kuning": [
+      "Indonesia"
+     ]
+    },
+    {
+     "text": "Salah satu yang paling rendah di dunia.",
+     "shot": {
+      "jenis": "peron",
+      "expr": "kaget"
+     },
+     "cuaca": "cerah",
+     "sfx": "sub-drop",
+     "emosi": "kaget",
+     "kuning": [
+      "rendah"
+     ]
+    },
+    {
+     "text": "Tapi ingat, datanya cuma dari pengguna aplikasi penghitung langkah.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "TAPI INGAT",
+      "poin": [
+       "Hanya pengguna aplikasi",
+       "Bukan seluruh penduduk"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "aplikasi"
+     ]
+    },
+    {
+     "text": "Terus, kenapa targetnya selalu sepuluh ribu?",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "biasa"
+     },
+     "cuaca": "cerah",
+     "sfx": "question",
+     "emosi": "serius",
+     "kuning": [
+      "kenapa"
+     ]
+    },
+    {
+     "text": "Angka itu lahir dari kampanye pemasaran alat penghitung langkah di Jepang, tahun 1960-an.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "ASAL 10.000",
+      "poin": [
+       "Jepang, 1960-an",
+       "Kampanye pemasaran",
+       "Angka bulat, gampang diingat"
+      ],
+      "kesimpulan": "JADI? Bukan hasil penelitian"
+     },
+     "cuaca": "cerah",
+     "sfx": "gong",
+     "emosi": "kaget",
+     "kuning": [
+      "pemasaran"
+     ]
+    },
+    {
+     "text": "Grup kantor langsung ramai.",
+     "shot": {
+      "jenis": "hp",
+      "mode": "grup",
+      "judul": "Pejalan Nyasar",
+      "pesan": [
+       {
+        "nama": "Mas Bayu",
+        "teks": "Sepuluh ribu langkah? Aku sepuluh ribu scroll!"
+       }
+      ],
+      "sorot": "Mas Bayu"
+     },
+     "cuaca": "cerah",
+     "sfx": "hp-getar",
+     "emosi": "senang",
+     "kuning": [
+      "ramai"
+     ]
+    },
+    {
+     "text": "Sepuluh ribu langkah? Aku sepuluh ribu scroll!",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "Mas Bayu",
+      "expr": "senang",
+      "pose": "mengetik"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "senang",
+     "kuning": [
+      "scroll"
+     ],
+     "suara": "Mas Bayu"
+    },
+    {
+     "text": "Lalu, berapa yang sebenarnya bermanfaat?",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "bermanfaat"
+     ]
+    },
+    {
+     "text": "Meta-analisis tahun 2022 menggabungkan lima belas kelompok penelitian.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "META-ANALISIS 2022",
+      "poin": [
+       "15 kelompok penelitian",
+       "Puluhan ribu orang dewasa"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "pop-up",
+     "emosi": "serius",
+     "kuning": [
+      "2022"
+     ]
+    },
+    {
+     "text": "Untuk usia di bawah enam puluh, manfaatnya mulai mendatar di sekitar delapan sampai sepuluh ribu langkah.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "8.000–10.000",
+      "label": "langkah, manfaat mulai mendatar",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "correct",
+     "emosi": "kagum",
+     "kuning": [
+      "mendatar"
+     ]
+    },
+    {
+     "text": "Tapi itu studi pengamatan.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "pengamatan"
+     ]
+    },
+    {
+     "text": "Belum membuktikan langkahnya yang jadi penyebab.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "BATAS BUKTI",
+      "poin": [
+       "Studi pengamatan",
+       "Belum membuktikan sebab-akibat"
+      ],
+      "kesimpulan": "Bisa jadi yang rajin jalan memang sudah lebih sehat"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "penyebab"
+     ]
+    },
+    {
+     "text": "WHO menyarankan 150 sampai 300 menit aktivitas sedang per minggu.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "150–300",
+      "label": "menit aktivitas sedang per minggu",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "bell",
+     "emosi": "serius",
+     "kuning": [
+      "menit"
+     ]
+    },
+    {
+     "text": "Perjalananmu ke kantor? Sekitar tujuh puluh menit jalan kaki sehari.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "sedang",
+      "tokoh": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "kereta",
+     "emosi": "senang",
+     "kuning": [
+      "tujuh"
+     ]
+    },
+    {
+     "text": "Lima hari kerja, batas itu sudah terlewati.",
+     "shot": {
+      "jenis": "samping"
+     },
+     "cuaca": "cerah",
+     "sfx": "sparkle",
+     "emosi": "lega",
+     "kuning": [
+      "terlewati"
+     ]
+    },
+    {
+     "text": "Tanpa pusat kebugaran. Cuma sepatu kets dan KRL.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "senang",
+     "kuning": [
+      "kets"
+     ]
+    },
+    {
+     "text": "Kamu senyum kecil, lalu menaruh ponsel.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "lega",
+      "pose": "berbaring",
+      "jam": "malam"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "lega",
+     "kuning": [
+      "senyum"
+     ]
+    },
+    {
+     "text": "Besok, jalan lagi.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "pop",
+     "emosi": "senang",
+     "kuning": [
+      "jalan"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Hari ke-45: Bosan Itu Juga Rintangan",
+   "hari": 45,
+   "lines": [
+    {
+     "text": "Hari ke-45.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 45,
+      "sub": "musuh baru: bosan"
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "serius",
+     "kuning": [
+      "ke-45"
+     ]
+    },
+    {
+     "text": "Betismu sudah tidak protes lagi.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "biasa"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "lega",
+     "kuning": [
+      "Betismu"
+     ]
+    },
+    {
+     "text": "Tapi muncul musuh baru yang lebih licik.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "tempat": "peron",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "sub-drop",
+     "emosi": "tegang",
+     "kuning": [
+      "licik"
+     ]
+    },
+    {
+     "text": "Namanya: bosan.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "duduk",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "gong",
+     "emosi": "serius",
+     "kuning": [
+      "bosan"
+     ]
+    },
+    {
+     "text": "Gang yang sama, toko yang sama, tiang listrik yang sama, tiap pagi.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "clock",
+     "emosi": "serius",
+     "kuning": [
+      "sama"
+     ]
+    },
+    {
+     "text": "Kamu mulai melirik kunci motor di gantungan.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "menoleh",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "question",
+     "emosi": "bisik",
+     "kuning": [
+      "motor"
+     ]
+    },
+    {
+     "text": "Jadi pagi itu, kamu belok ke jalan tikus yang belum pernah kamu lewati.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "tegang",
+     "kuning": [
+      "belok"
+     ]
+    },
+    {
+     "text": "Gangnya sempit, teduh, dinaungi pohon mangga.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "sparkle",
+     "emosi": "kagum",
+     "kuning": [
+      "mangga"
+     ]
+    },
+    {
+     "text": "Di satu pagar, seekor kucing oranye tidur melingkar.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "pop",
+     "emosi": "senang",
+     "kuning": [
+      "oranye"
+     ]
+    },
+    {
+     "text": "Besoknya, dia tidur di situ lagi.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "biasa"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "senang",
+     "kuning": [
+      "lagi"
+     ]
+    },
+    {
+     "text": "Kamu mulai menyapanya tiap pagi, seperti rekan kerja.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "senang",
+     "kuning": [
+      "menyapanya"
+     ]
+    },
+    {
+     "text": "Di stasiun, kamu juga mulai hafal ritme kereta.",
+     "shot": {
+      "jenis": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "kereta",
+     "emosi": "serius",
+     "kuning": [
+      "ritme"
+     ]
+    },
+    {
+     "text": "Gerbong ujung biasanya lebih lega.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "sedang",
+      "tokoh": "kamu",
+      "expr": "lega"
+     },
+     "cuaca": "cerah",
+     "sfx": "correct",
+     "emosi": "lega",
+     "kuning": [
+      "lega"
+     ]
+    },
+    {
+     "text": "Pintu ketiga berhenti pas di depan tangga.",
+     "shot": {
+      "jenis": "masuk_peron",
+      "pas": true
+     },
+     "cuaca": "cerah",
+     "sfx": "rem-decit",
+     "emosi": "kagum",
+     "kuning": [
+      "tangga"
+     ]
+    },
+    {
+     "text": "Hal kecil begini bikin rute yang membosankan terasa seperti permainan.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "sepi",
+      "tokoh": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "pop-up",
+     "emosi": "senang",
+     "kuning": [
+      "permainan"
+     ]
+    },
+    {
+     "text": "Dan bosan itu, pelan-pelan, kalah.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "tempat": "peron",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "sparkle",
+     "emosi": "lega",
+     "kuning": [
+      "kalah"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Hari ke-60: Timbangan Diam, Ikat Pinggang Maju",
+   "hari": 60,
+   "lines": [
+    {
+     "text": "Hari ke-60, pagi-pagi, kamu naik timbangan.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 60,
+      "sub": "naik timbangan"
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "serius",
+     "kuning": [
+      "timbangan"
+     ]
+    },
+    {
+     "text": "Dua bulan jalan kaki, kamu yakin angkanya bakal anjlok.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "senang",
+      "pose": "berdiri",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "riser",
+     "emosi": "senang",
+     "kuning": [
+      "anjlok"
+     ]
+    },
+    {
+     "text": "Angkanya berkedip, lalu berhenti.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "pose": "memeriksa",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "clock",
+     "emosi": "tegang",
+     "kuning": [
+      "berhenti"
+     ]
+    },
+    {
+     "text": "Cuma turun satu koma lima kilo.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "-1,5",
+      "label": "kg dalam 60 hari",
+      "naik": false
+     },
+     "cuaca": "cerah",
+     "sfx": "wrong",
+     "emosi": "sedih",
+     "kuning": [
+      "kilo"
+     ]
+    },
+    {
+     "text": "Kamu turun, lalu naik lagi, siapa tahu timbangannya salah.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "jongkok",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "kaget",
+     "kuning": [
+      "salah"
+     ]
+    },
+    {
+     "text": "Angkanya tetap sama.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "drop",
+     "emosi": "sedih",
+     "kuning": [
+      "sama"
+     ]
+    },
+    {
+     "text": "Di kantor, kamu keceplosan cerita ke Mas Bayu.",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "duduk",
+      "teman": "Mas Bayu"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "keceplosan"
+     ]
+    },
+    {
+     "text": "Dua bulan jalan kaki, cuma segitu?",
+     "shot": {
+      "jenis": "dua_tokoh",
+      "kiri": "kamu",
+      "kanan": "Mas Bayu",
+      "expr_kiri": "datar",
+      "expr_kanan": "senang",
+      "geser": true
+     },
+     "cuaca": "cerah",
+     "sfx": "huu",
+     "emosi": "senang",
+     "kuning": [
+      "segitu"
+     ],
+     "suara": "Mas Bayu"
+    },
+    {
+     "text": "Mending motornya dikeluarin lagi, tuh.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "Mas Bayu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "senang",
+     "kuning": [
+      "motornya"
+     ],
+     "suara": "Mas Bayu"
+    },
+    {
+     "text": "Lima menit kemudian, grup obrolan ramai.",
+     "shot": {
+      "jenis": "hp",
+      "mode": "grup",
+      "judul": "Pejalan Nyasar",
+      "pesan": [
+       {
+        "nama": "Mas Bayu",
+        "teks": "Info: 60 hari jalan kaki = turun 1,5 kilo"
+       },
+       {
+        "nama": "Mas Bayu",
+        "teks": "Tepuk tangan buat pejalan nyasar kita!"
+       }
+      ],
+      "sorot": "1,5 kilo"
+     },
+     "cuaca": "cerah",
+     "sfx": "hp-getar",
+     "emosi": "senang",
+     "kuning": [
+      "ramai"
+     ]
+    },
+    {
+     "text": "Kamu cuma bisa nyengir kecut.",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "mengetik",
+      "teman": "Mas Bayu"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "sedih",
+     "kuning": [
+      "kecut"
+     ]
+    },
+    {
+     "text": "Tapi besok paginya, ada yang aneh.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "biasa",
+      "pose": "berdiri",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "weird",
+     "emosi": "bisik",
+     "kuning": [
+      "aneh"
+     ]
+    },
+    {
+     "text": "Biasanya gesper ikat pinggangmu masuk lubang ketiga.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "pose": "memegang",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "ketiga"
+     ]
+    },
+    {
+     "text": "Pagi ini, celanamu malah melorot.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "kaget"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "kaget",
+     "kuning": [
+      "melorot"
+     ]
+    },
+    {
+     "text": "Kamu tarik lagi, dan gespernya masuk lubang kelima.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "+2",
+      "label": "lubang ikat pinggang",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "pop",
+     "emosi": "kagum",
+     "kuning": [
+      "kelima"
+     ]
+    },
+    {
+     "text": "Berat hampir diam, tapi perut mengecil?",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "KOK BISA?",
+      "poin": [
+       "Timbangan: cuma turun 1,5 kg",
+       "Ikat pinggang: maju 2 lubang"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "question",
+     "emosi": "serius",
+     "kuning": [
+      "mengecil"
+     ]
+    },
+    {
+     "text": "Sepanjang jalan ke stasiun, kamu terus memegangi ikat pinggang.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "payung": false
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "memegangi"
+     ]
+    },
+    {
+     "text": "Di gerbong, kamu cuma memikirkan satu hal.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "sedang",
+      "tokoh": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "kereta",
+     "emosi": "serius",
+     "kuning": [
+      "gerbong"
+     ]
+    },
+    {
+     "text": "Siang ini, kamu harus tanya dr. Rina.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "riser",
+     "emosi": "tegang",
+     "kuning": [
+      "tanya"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Jawaban Misteri: Meteran Lebih Jujur",
+   "hari": 61,
+   "lines": [
+    {
+     "text": "Hari ke-61. Jam istirahat siang.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 61,
+      "sub": "jawaban misteri"
+     },
+     "cuaca": "cerah",
+     "sfx": "clock",
+     "emosi": "serius",
+     "kuning": [
+      "siang"
+     ]
+    },
+    {
+     "text": "Kamu duduk di ruang klinik kantor, tangan masih memegangi ikat pinggang.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "biasa"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "tegang",
+     "kuning": [
+      "klinik"
+     ]
+    },
+    {
+     "text": "Timbangan cuma turun satu setengah kilo, tapi celananya longgar, ya?",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "question",
+     "emosi": "senang",
+     "kuning": [
+      "longgar"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Kamu mengangguk, setengah malu.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "bisik",
+     "kuning": [
+      "malu"
+     ]
+    },
+    {
+     "text": "dr. Rina mengambil meteran jahit, lalu melingkarkannya sejajar pusar.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "tegang",
+     "kuning": [
+      "meteran"
+     ]
+    },
+    {
+     "text": "Sembilan puluh dua sentimeter.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "92",
+      "label": "cm lingkar perut",
+      "naik": false
+     },
+     "cuaca": "cerah",
+     "sfx": "correct",
+     "emosi": "kaget",
+     "kuning": [
+      "dua"
+     ]
+    },
+    {
+     "text": "Dua bulan lalu, angkanya sembilan puluh enam.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "96",
+      "label": "cm, hari ke-0",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "pop",
+     "emosi": "serius",
+     "kuning": [
+      "enam"
+     ]
+    },
+    {
+     "text": "Empat senti hilang, padahal timbangan hampir diam.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "sparkle",
+     "emosi": "kagum",
+     "kuning": [
+      "Empat"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Timbangan itu menghitung semuanya.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "TIMBANGAN MENGHITUNG SEMUA",
+      "poin": [
+       "lemak",
+       "otot",
+       "air & sarapan"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "pop-up",
+     "emosi": "serius",
+     "kuning": [
+      "semuanya"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Lemak, otot, air, bahkan nasi uduk tadi pagi.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "senang",
+     "kuning": [
+      "uduk"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Habis minum segelas air pun, angkanya bisa naik.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "biasa"
+     },
+     "cuaca": "cerah",
+     "sfx": "splash",
+     "emosi": "serius",
+     "kuning": [
+      "air"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Kalau meteran, dia cuma peduli satu hal: lemaknya berkurang di mana.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "meteran"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Ada lemak yang menumpuk di sekitar organ di dalam perut. Namanya lemak viseral.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "LEMAK VISERAL",
+      "poin": [
+       "di dalam perut",
+       "di sekitar organ"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "pop-up",
+     "emosi": "serius",
+     "kuning": [
+      "viseral"
+     ]
+    },
+    {
+     "text": "Sebuah tinjauan penelitian tahun 2016 menemukan, olahraga aerobik bisa mengurangi lemak ini...",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "TINJAUAN 2016",
+      "poin": [
+       "olahraga aerobik",
+       "lemak viseral berkurang"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "riser",
+     "emosi": "kagum",
+     "kuning": [
+      "aerobik"
+     ]
+    },
+    {
+     "text": "...walaupun berat badannya hampir tidak turun.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "TINJAUAN 2016",
+      "poin": [
+       "olahraga aerobik",
+       "lemak viseral berkurang",
+       "berat hampir tetap"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "correct",
+     "emosi": "kaget",
+     "kuning": [
+      "hampir"
+     ]
+    },
+    {
+     "text": "Sementara itu, otot betis dan pahamu bertambah sedikit.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "otot"
+     ]
+    },
+    {
+     "text": "Lemak berkurang, otot bertambah, totalnya nyaris sama.",
+     "shot": {
+      "jenis": "banding",
+      "judul": "Kenapa timbangan diam",
+      "item": [
+       {
+        "ikon": "lemak",
+        "label": "Lemak perut",
+        "teks": "berkurang",
+        "panjang": 0.4
+       },
+       {
+        "ikon": "otot",
+        "label": "Otot kaki",
+        "teks": "bertambah sedikit",
+        "panjang": 0.6
+       },
+       {
+        "ikon": "timbangan",
+        "label": "Total berat",
+        "teks": "turun 1,5 kg",
+        "panjang": 0.9
+       }
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "drop",
+     "emosi": "kagum",
+     "kuning": [
+      "sama"
+     ]
+    },
+    {
+     "text": "Jadi aku berhasil besar, Dok?",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "sorak",
+     "emosi": "senang",
+     "kuning": [
+      "berhasil"
+     ],
+     "suara": "kamu"
+    },
+    {
+     "text": "Eits, pelan-pelan dulu.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "wrong",
+     "emosi": "serius",
+     "kuning": [
+      "pelan-pelan"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Tiap orang berbeda, makan tetap berpengaruh, dan jalan kaki bukan obat ajaib.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "JUJUR SAJA",
+      "poin": [
+       "tiap orang beda",
+       "makan tetap berpengaruh",
+       "bukan obat ajaib"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "gong",
+     "emosi": "serius",
+     "kuning": [
+      "ajaib"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Bakwan Pak Udin juga ikut dihitung, lho.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "senang",
+     "kuning": [
+      "Bakwan"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Batas lingkar perut pria itu sembilan puluh. Kamu masih di atasnya.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "90",
+      "label": "cm, batas pria",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "hit",
+     "emosi": "serius",
+     "kuning": [
+      "Batas"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Mulai sekarang, pantau lingkar perut, jangan cuma timbangan.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "bell",
+     "emosi": "serius",
+     "kuning": [
+      "perut"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Kamu keluar dari klinik, menepuk ikat pinggang, dan senyum sendiri.",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "kamu",
+      "expr": "senang",
+      "pose": "berjalan"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "lega",
+     "kuning": [
+      "senyum"
+     ]
+    },
+    {
+     "text": "Ternyata ada satu angka yang lebih jujur daripada timbangan.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "92",
+      "label": "cm, lebih jujur",
+      "naik": false
+     },
+     "cuaca": "cerah",
+     "sfx": "sparkle",
+     "emosi": "kagum",
+     "kuning": [
+      "jujur"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Hari ke-75 sampai ke-90: Perubahan di Sekitarmu",
+   "hari": 90,
+   "lines": [
+    {
+     "text": "Hari ketujuh puluh lima.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 75,
+      "sub": "ada yang ikut-ikutan"
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "serius",
+     "kuning": [
+      "lima"
+     ]
+    },
+    {
+     "text": "Pagi itu, ada kemeja batik merah bata jalan di depanmu.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "Mas Bayu",
+      "expr": "fokus",
+      "pose": "berjalan"
+     },
+     "cuaca": "cerah",
+     "sfx": "question",
+     "emosi": "kaget",
+     "kuning": [
+      "batik"
+     ]
+    },
+    {
+     "text": "Mas Bayu. Jalan kaki. Keringetan.",
+     "shot": {
+      "jenis": "dua_tokoh",
+      "kiri": "kamu",
+      "kanan": "Mas Bayu",
+      "expr_kiri": "kaget",
+      "expr_kanan": "kaget",
+      "geser": true
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "kaget",
+     "kuning": [
+      "Keringetan"
+     ]
+    },
+    {
+     "text": "Ssst. Aku cuma nyasar, kok.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "Mas Bayu",
+      "expr": "lega",
+      "pose": "menoleh"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "bisik",
+     "kuning": [
+      "nyasar"
+     ],
+     "suara": "Mas Bayu"
+    },
+    {
+     "text": "Ternyata, diam-diam dia turun satu stasiun lebih awal.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "sedang",
+      "tokoh": "Mas Bayu",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "kereta",
+     "emosi": "senang",
+     "kuning": [
+      "diam-diam"
+     ]
+    },
+    {
+     "text": "Seminggu kemudian, nama grup obrolan kantor berubah.",
+     "shot": {
+      "jenis": "hp",
+      "mode": "grup",
+      "judul": "Pejalan Sejati",
+      "pesan": [
+       {
+        "nama": "Mas Bayu",
+        "teks": "Ganti nama ya. Kita bukan nyasar lagi."
+       },
+       {
+        "nama": "Mas Bayu",
+        "teks": "Hari ini 12.400 langkah. Siapa berani?"
+       }
+      ],
+      "sorot": "Pejalan Sejati"
+     },
+     "cuaca": "cerah",
+     "sfx": "hp-getar",
+     "emosi": "senang",
+     "kuning": [
+      "berubah"
+     ]
+    },
+    {
+     "text": "Dari Pejalan Nyasar, jadi Pejalan Sejati.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "senang",
+      "tempat": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "pop",
+     "emosi": "senang",
+     "kuning": [
+      "Sejati"
+     ]
+    },
+    {
+     "text": "Dua belas ribu empat ratus langkah, dipamerin tiap malam.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "12.400",
+      "label": "langkah",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "correct",
+     "emosi": "kagum",
+     "kuning": [
+      "dipamerin"
+     ]
+    },
+    {
+     "text": "Yang dulu paling rajin meledek, sekarang paling rajin pamer.",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "Mas Bayu",
+      "expr": "senang",
+      "pose": "menunjuk",
+      "teman": "kamu"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "senang",
+     "kuning": [
+      "pamer"
+     ]
+    },
+    {
+     "text": "Sore harinya, gerobak Pak Udin juga ikut berubah.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "Pak Udin",
+      "expr": "senang",
+      "pose": "melambai"
+     },
+     "cuaca": "gerimis",
+     "sfx": "",
+     "emosi": "kagum",
+     "kuning": [
+      "gerobak"
+     ]
+    },
+    {
+     "text": "Di sebelah bakwan, sekarang ada jagung dan kacang rebus.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "DAGANGAN BARU",
+      "poin": [
+       "Jagung rebus",
+       "Kacang rebus",
+       "Bakwan tetap ada"
+      ]
+     },
+     "cuaca": "gerimis",
+     "sfx": "pop-up",
+     "emosi": "senang",
+     "kuning": [
+      "jagung"
+     ]
+    },
+    {
+     "text": "Banyak yang nanya, gara-gara kamu!",
+     "shot": {
+      "jenis": "dua_tokoh",
+      "kiri": "Pak Udin",
+      "kanan": "kamu",
+      "expr_kiri": "senang",
+      "expr_kanan": "kaget",
+      "tempat": "peron"
+     },
+     "cuaca": "gerimis",
+     "sfx": "sorak",
+     "emosi": "senang",
+     "kuning": [
+      "nanya"
+     ],
+     "suara": "Pak Udin"
+    },
+    {
+     "text": "Kamu cuma bisa ketawa, lalu beli satu jagung.",
+     "shot": {
+      "jenis": "peron",
+      "tokoh": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "gerimis",
+     "sfx": "",
+     "emosi": "lega",
+     "kuning": [
+      "ketawa"
+     ]
+    },
+    {
+     "text": "Hari kesembilan puluh.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 90,
+      "sub": "tanpa tebengan"
+     },
+     "cuaca": "cerah",
+     "sfx": "clock",
+     "emosi": "serius",
+     "kuning": [
+      "sembilan"
+     ]
+    },
+    {
+     "text": "Bu Ratna sudah lama berhenti nawarin tebengan.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "Bu Ratna",
+      "expr": "senang",
+      "pose": "berdiri",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "senang",
+     "kuning": [
+      "berhenti"
+     ]
+    },
+    {
+     "text": "Sekalian lewat pasar, kan? Titip cabai sama tempe aja.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "Bu Ratna",
+      "expr": "senang",
+      "pose": "memegang",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "senang",
+     "kuning": [
+      "Titip"
+     ],
+     "suara": "Bu Ratna"
+    },
+    {
+     "text": "Kamu pulang menenteng kantong plastik, langkahnya tetap ringan.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "senang",
+      "pose": "memegang"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "lega",
+     "kuning": [
+      "ringan"
+     ]
+    },
+    {
+     "text": "Kamu nggak pernah ngajak siapa-siapa.",
+     "shot": {
+      "jenis": "samping",
+      "pelan": false
+     },
+     "cuaca": "cerah",
+     "sfx": "kereta",
+     "emosi": "serius",
+     "kuning": [
+      "ngajak"
+     ]
+    },
+    {
+     "text": "Tapi orang-orang di sekitarmu ikut bergerak.",
+     "shot": {
+      "jenis": "langit"
+     },
+     "cuaca": "cerah",
+     "sfx": "gong",
+     "emosi": "kagum",
+     "kuning": [
+      "bergerak"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Hari ke-100: Hasil yang Jujur",
+   "hari": 100,
+   "lines": [
+    {
+     "text": "Hari ke-100.",
+     "shot": {
+      "jenis": "kalender",
+      "hari": 100,
+      "sub": "cek ulang"
+     },
+     "cuaca": "cerah",
+     "sfx": "gong",
+     "emosi": "serius",
+     "kuning": [
+      "ke-100"
+     ]
+    },
+    {
+     "text": "Kamu duduk lagi di ruang periksa yang sama.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "biasa"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "sama"
+     ]
+    },
+    {
+     "text": "Kursi yang sama, lembar hasil yang sama, cuma perutnya yang beda.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "duduk",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "boing",
+     "emosi": "senang",
+     "kuning": [
+      "perutnya"
+     ]
+    },
+    {
+     "text": "dr. Rina melingkarkan meteran jahit di perutmu, sejajar pusar.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "clock",
+     "emosi": "tegang",
+     "kuning": [
+      "meteran"
+     ]
+    },
+    {
+     "text": "Kamu menahan napas, bukan biar kecil, tapi karena tegang.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "takut",
+      "tempat": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "heartbeat",
+     "emosi": "tegang",
+     "kuning": [
+      "tegang"
+     ]
+    },
+    {
+     "text": "Sembilan puluh satu senti.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "91",
+      "label": "cm lingkar perut",
+      "naik": false
+     },
+     "cuaca": "cerah",
+     "sfx": "pop",
+     "emosi": "kaget",
+     "kuning": [
+      "senti"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Masih sedikit di atas batas sembilan puluh, ya.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "datar"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "batas"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Berat badanmu turun tiga kilo.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "-3",
+      "label": "kg dalam 100 hari",
+      "naik": false
+     },
+     "cuaca": "cerah",
+     "sfx": "correct",
+     "emosi": "lega",
+     "kuning": [
+      "tiga"
+     ]
+    },
+    {
+     "text": "Tekanan darah sedikit membaik, tapi tetap perlu dipantau.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "biasa"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "dipantau"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Kamu menunggu kalimat 'luar biasa'.",
+     "shot": {
+      "jenis": "dua_tokoh",
+      "kiri": "kamu",
+      "kanan": "dr. Rina",
+      "expr_kiri": "senang",
+      "expr_kanan": "datar",
+      "geser": true
+     },
+     "cuaca": "cerah",
+     "sfx": "question",
+     "emosi": "senang",
+     "kuning": [
+      "luar"
+     ]
+    },
+    {
+     "text": "Kalimat itu nggak pernah datang.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "tempat": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "wrong",
+     "emosi": "sedih",
+     "kuning": [
+      "nggak"
+     ]
+    },
+    {
+     "text": "Bukan sulap, tapi arahnya benar.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "HASIL 100 HARI",
+      "poin": [
+       "Lingkar perut 96 → 91 cm",
+       "Berat turun 3 kg",
+       "Tensi sedikit membaik"
+      ],
+      "kesimpulan": "JADI? BUKAN SULAP, TAPI ARAHNYA BENAR"
+     },
+     "cuaca": "cerah",
+     "sfx": "sparkle",
+     "emosi": "lega",
+     "kuning": [
+      "arahnya"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Sorenya langit mendung, dan ponco sudah siap di tas.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "senang",
+      "payung": false
+     },
+     "cuaca": "gerimis",
+     "sfx": "hujan",
+     "emosi": "senang",
+     "kuning": [
+      "ponco"
+     ]
+    },
+    {
+     "text": "Dulu hujan itu alasan, sekarang cuma urusan baju.",
+     "shot": {
+      "jenis": "langit"
+     },
+     "cuaca": "gerimis",
+     "sfx": "guntur",
+     "emosi": "senang",
+     "kuning": [
+      "alasan"
+     ]
+    },
+    {
+     "text": "Tangga peron yang dulu kamu daki kayak kepiting...",
+     "shot": {
+      "jenis": "peron"
+     },
+     "cuaca": "gerimis",
+     "sfx": "whoosh",
+     "emosi": "senang",
+     "kuning": [
+      "kepiting"
+     ]
+    },
+    {
+     "text": "...sekarang kamu naiki dua anak tangga sekaligus.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "senang",
+      "payung": false
+     },
+     "cuaca": "gerimis",
+     "sfx": "pop",
+     "emosi": "senang",
+     "kuning": [
+      "sekaligus"
+     ]
+    },
+    {
+     "text": "KRL masuk, berhenti pas di depanmu.",
+     "shot": {
+      "jenis": "masuk_peron",
+      "pas": true
+     },
+     "cuaca": "gerimis",
+     "sfx": "kereta",
+     "emosi": "lega",
+     "kuning": [
+      "pas"
+     ]
+    },
+    {
+     "text": "Ponselmu bergetar di dalam gerbong.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "sedang",
+      "tokoh": "kamu",
+      "expr": "biasa"
+     },
+     "cuaca": "gerimis",
+     "sfx": "hp-getar",
+     "emosi": "senang",
+     "kuning": [
+      "bergetar"
+     ]
+    },
+    {
+     "text": "Mas Bayu pamer lagi: dua belas ribu langkah, katanya mau ngalahin kamu.",
+     "shot": {
+      "jenis": "hp",
+      "mode": "grup",
+      "judul": "Pejalan Sejati",
+      "pesan": [
+       {
+        "nama": "Mas Bayu",
+        "teks": "12.400 langkah hari ini. Besok kukalahin kamu!"
+       },
+       {
+        "nama": "Pak Udin",
+        "teks": "Jagung rebus nunggu di depan stasiun 🌽"
+       }
+      ],
+      "sorot": "12.400"
+     },
+     "cuaca": "gerimis",
+     "sfx": "pop-up",
+     "emosi": "senang",
+     "kuning": [
+      "pamer"
+     ]
+    },
+    {
+     "text": "Orang-orang yang dulu menggoda, sekarang ikut jalan.",
+     "shot": {
+      "jenis": "dua_tokoh",
+      "kiri": "Mas Bayu",
+      "kanan": "Pak Udin",
+      "expr_kiri": "senang",
+      "expr_kanan": "senang",
+      "tempat": "peron",
+      "geser": true
+     },
+     "cuaca": "gerimis",
+     "sfx": "sorak",
+     "emosi": "senang",
+     "kuning": [
+      "menggoda"
+     ]
+    },
+    {
+     "text": "Dan satu angka itu terbukti lebih jujur daripada timbangan.",
+     "shot": {
+      "jenis": "banding",
+      "judul": "YANG BERUBAH DALAM 100 HARI",
+      "item": [
+       {
+        "ikon": "⚖️",
+        "label": "Timbangan",
+        "teks": "turun 3 kg",
+        "panjang": 0.3
+       },
+       {
+        "ikon": "📏",
+        "label": "Lingkar perut",
+        "teks": "turun 5 cm",
+        "panjang": 0.6
+       }
+      ]
+     },
+     "cuaca": "gerimis",
+     "sfx": "riser",
+     "emosi": "kagum",
+     "kuning": [
+      "jujur"
+     ]
+    },
+    {
+     "text": "Malamnya, kamu berdiri di depan garasi.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "datar",
+      "pose": "berdiri",
+      "jam": "malam"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "garasi"
+     ]
+    },
+    {
+     "text": "Motormu diam, joknya berdebu tipis.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "biasa",
+      "pose": "jongkok",
+      "jam": "malam"
+     },
+     "cuaca": "cerah",
+     "sfx": "drop",
+     "emosi": "bisik",
+     "kuning": [
+      "berdebu"
+     ]
+    },
+    {
+     "text": "Kamu nggak menjualnya, cuma bikin aturan baru: motor keluar kalau bawa barang berat.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "ATURAN BARU",
+      "poin": [
+       "Motor keluar kalau benar-benar perlu",
+       "Selebihnya: kaki dan KRL"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "bell",
+     "emosi": "serius",
+     "kuning": [
+      "aturan"
+     ]
+    },
+    {
+     "text": "Selebihnya? Kaki duluan.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "senang",
+      "tempat": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "sparkle",
+     "emosi": "senang",
+     "kuning": [
+      "Kaki"
+     ],
+     "suara": "kamu"
+    }
+   ]
+  },
+  {
+   "judul": "Penutup: Tips Kecil untuk Besok Pagi",
+   "hari": null,
+   "lines": [
+    {
+     "text": "Tantangan seratus hari nggak harus dimulai dengan seratus hari.",
+     "shot": {
+      "jenis": "gerbong",
+      "padat": "sedang",
+      "tokoh": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "kereta",
+     "emosi": "senang",
+     "kuning": [
+      "seratus"
+     ]
+    },
+    {
+     "text": "Cukup tiga kebiasaan kecil buat besok pagi.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "TIGA TIPS KECIL",
+      "poin": [
+       "Turun lebih awal",
+       "Simpan cadangan di kantor",
+       "Ukur lingkar perut"
+      ]
+     },
+     "cuaca": "cerah",
+     "sfx": "pop-up",
+     "emosi": "serius",
+     "kuning": [
+      "tiga"
+     ]
+    },
+    {
+     "text": "Pertama, turun satu stasiun atau satu halte lebih awal.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "fokus"
+     },
+     "cuaca": "cerah",
+     "sfx": "whoosh",
+     "emosi": "serius",
+     "kuning": [
+      "turun"
+     ]
+    },
+    {
+     "text": "Nggak usah tiap hari, dua kali seminggu dulu.",
+     "shot": {
+      "jenis": "angka",
+      "nilai": "2x",
+      "label": "seminggu",
+      "naik": true
+     },
+     "cuaca": "cerah",
+     "sfx": "correct",
+     "emosi": "senang",
+     "kuning": [
+      "dua"
+     ]
+    },
+    {
+     "text": "Kedua, simpan kaus kaki dan sepatu cadangan di laci kantor.",
+     "shot": {
+      "jenis": "kantor_biasa",
+      "tokoh": "kamu",
+      "expr": "senang",
+      "pose": "memegang",
+      "teman": "Mas Bayu"
+     },
+     "cuaca": "cerah",
+     "sfx": "pop",
+     "emosi": "senang",
+     "kuning": [
+      "cadangan"
+     ]
+    },
+    {
+     "text": "Jadi hujan pagi nggak bikin kamu balik ke jok motor.",
+     "shot": {
+      "jenis": "trotoar",
+      "tokoh": "kamu",
+      "expr": "lega",
+      "payung": true
+     },
+     "cuaca": "gerimis",
+     "sfx": "hujan",
+     "emosi": "lega",
+     "kuning": [
+      "hujan"
+     ]
+    },
+    {
+     "text": "Ketiga, ukur lingkar perut sebulan sekali.",
+     "shot": {
+      "jenis": "rumah",
+      "tokoh": "kamu",
+      "expr": "fokus",
+      "pose": "memeriksa",
+      "jam": "pagi"
+     },
+     "cuaca": "cerah",
+     "sfx": "clock",
+     "emosi": "serius",
+     "kuning": [
+      "lingkar"
+     ]
+    },
+    {
+     "text": "Pakai meteran jahit, lingkarkan sejajar pusar, dan jangan sambil menahan napas.",
+     "shot": {
+      "jenis": "kartu",
+      "judul": "CARA UKUR",
+      "poin": [
+       "Meteran jahit",
+       "Sejajar pusar",
+       "Napas biasa"
+      ],
+      "kesimpulan": "JADI? Pantau tiap bulan"
+     },
+     "cuaca": "cerah",
+     "sfx": "pop-up",
+     "emosi": "serius",
+     "kuning": [
+      "meteran"
+     ]
+    },
+    {
+     "text": "Ingat, ini kebiasaan kecil, bukan obat ajaib.",
+     "shot": {
+      "jenis": "klinik",
+      "tokoh": "dr. Rina",
+      "pasien": "kamu",
+      "expr": "senang"
+     },
+     "cuaca": "cerah",
+     "sfx": "",
+     "emosi": "serius",
+     "kuning": [
+      "kebiasaan"
+     ],
+     "suara": "dr. Rina"
+    },
+    {
+     "text": "Sekarang giliran kamu.",
+     "shot": {
+      "jenis": "wajah",
+      "tokoh": "kamu",
+      "expr": "senang",
+      "tempat": "peron"
+     },
+     "cuaca": "cerah",
+     "sfx": "riser",
+     "emosi": "senang",
+     "kuning": [
+      "giliran"
+     ]
+    },
+    {
+     "text": "Berapa jarak rumahmu ke stasiun atau halte terdekat?",
+     "shot": {
+      "jenis": "hp",
+      "mode": "grup",
+      "judul": "Pejalan Sejati",
+      "pesan": [
+       {
+        "nama": "Mas Bayu",
+        "teks": "Rumahku 1,5 km dari stasiun!"
+       },
+       {
+        "nama": "Pak Udin",
+        "teks": "Kalau kamu berapa?"
+       }
+      ],
+      "sorot": "berapa"
+     },
+     "cuaca": "cerah",
+     "sfx": "question",
+     "emosi": "senang",
+     "kuning": [
+      "jarak"
+     ]
+    },
+    {
+     "text": "Tulis di kolom komentar, siapa tahu cuma sepuluh menit jalan kaki.",
+     "shot": {
+      "jenis": "dua_tokoh",
+      "kiri": "Mas Bayu",
+      "kanan": "Pak Udin",
+      "expr_kiri": "senang",
+      "expr_kanan": "senang",
+      "tempat": "peron",
+      "geser": true
+     },
+     "cuaca": "cerah",
+     "sfx": "hp-getar",
+     "emosi": "senang",
+     "kuning": [
+      "komentar"
+     ]
+    },
+    {
+     "text": "Motor boleh istirahat, kaki yang jalan duluan.",
+     "shot": {
+      "jenis": "masuk_peron",
+      "pas": true
+     },
+     "cuaca": "cerah",
+     "sfx": "kereta",
+     "emosi": "lega",
+     "kuning": [
+      "kaki"
+     ]
+    },
+    {
+     "text": "Sampai jumpa di Andai Kereta berikutnya.",
+     "shot": {
+      "jenis": "langit"
+     },
+     "cuaca": "cerah",
+     "sfx": "bell",
+     "emosi": "senang",
+     "kuning": [
+      "Kereta"
+     ]
+    }
+   ]
+  }
+ ],
+ "catatan_cek": "Fakta utama sudah dicek dan benar. Batas lingkar perut pria versi Kemenkes 90 cm. Tarif KRL Rp3.000 untuk 25 km pertama. Studi Nature 2017 mencatat Indonesia rata-rata 3.513 langkah dan termasuk yang paling rendah. Angka 10.000 langkah berasal dari pemasaran alat penghitung langkah di Jepang tahun 1960-an. Meta-analisis 2022 memakai 15 kohort, dan untuk usia di bawah 60 manfaatnya mendatar di 8.000–10.000 langkah. Saran WHO 150–300 menit per minggu. Tinjauan 2016 juga benar: olahraga aerobik bisa mengurangi lemak viseral walau berat badan hampir tidak turun. Pegal otot memang memuncak di hari ke-2 atau ke-3. Hitungan 6 km ≈ 8.000 langkah ≈ 70 menit juga wajar. Ada tiga perbaikan. (1) Hook dan baris 239 bilang tangga peron dinaiki, tapi baris 63 bilang 'turun', jadi disamakan. (2) Pengukuran di hari ke-61 terjadi dua bulan setelah hari nol, bukan seratus hari. (3) 'Aturan baru' di baris 248 belum dijelaskan isinya, jadi aturannya ditambahkan. Pengganti baris 248 ini masih usulan, silakan ganti sesuai cerita. Saran opsional: 'tiga bekal hujan' di baris 81 tidak pernah disebut isinya, jadi bisa disebutkan, misalnya ponco dan kaus kaki cadangan. Semua tokoh fiktif dan tidak ada merek. Kemenkes dan WHO hanya dikutip sebagai rujukan, tidak dirugikan. Tidak ada pelanggaran aturan YouTube."
+}

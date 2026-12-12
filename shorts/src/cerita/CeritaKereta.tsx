@@ -24,7 +24,7 @@ import {TAMBAHAN} from './tambahan';
 export type Baris = {text: string; at: number; words: {w: string; s: number}[]; shot: Opsi & {jenis: string};
   cuaca: 'cerah' | 'gerimis' | 'deras'; sfx?: string; kuning?: string[]};
 // lebar: the long-form 16:9 cut (captions at the bottom, crossfades between shots, a music bed `musik` under the voice)
-export type Cerita = {voice: string; length: number; mekanisme: string; tokoh: Record<string, Hero3D>; lines: Baris[]; lebar?: boolean; musik?: string};
+export type Cerita = {voice: string; length: number; mekanisme: string; tokoh: Record<string, Hero3D>; lines: Baris[]; lebar?: boolean; musik?: string; tanpaTeks?: boolean};  // tanpaTeks: no captions (thumbnail frames)
 
 const CARS = 5, LEN = trainLen(CARS);
 const ALL = {...SHOTS, ...TAMBAHAN};
@@ -173,7 +173,7 @@ export const CeritaKereta: React.FC<Cerita> = (c) => {
             {x.sfx === 'guntur' && <AbsoluteFill style={{background: 'white', opacity: interpolate(frame - a, [0, 2, 5, 7, 12], [0, 0.85, 0.1, 0.6, 0], clamp)}} />}
             {x.shot.jenis === 'banding' && <Banding judul={x.shot.judul} item={x.shot.item} />}
             {x.shot.jenis === 'hp' && <Hp mode={x.shot.mode} judul={x.shot.judul} angka={x.shot.angka} pesan={x.shot.pesan} sorot={x.shot.sorot} />}
-            <Captions words={x.words.map((w) => ({w: w.w, s: F(w.s) - a}))} kuning={x.kuning} frames={n} lebar={c.lebar} />
+            {!c.tanpaTeks && <Captions words={x.words.map((w) => ({w: w.w, s: F(w.s) - a}))} kuning={x.kuning} frames={n} lebar={c.lebar} />}
             {x.sfx && x.sfx !== 'hujan' ? <Audio src={staticFile(`sfx/${x.sfx}.wav`)} volume={0.4} />
               : k > 0 && <Audio src={staticFile('sfx/whoosh.wav')} volume={0.15} />}
           </Sequence>

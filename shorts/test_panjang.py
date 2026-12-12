@@ -68,6 +68,15 @@ def test_bab_waktu():
     assert panjang.bab_waktu(s, lines) == ["0:00 Pembuka", "1:05 Hari pertama", "1:02:05 Penutup"]
 
 
+def test_heard_numbers_count_as_words():
+    import tts
+    assert tts.terbilang(96) == "sembilan puluh enam"
+    assert tts.terbilang(11) == "sebelas" and tts.terbilang(100) == "seratus" and tts.terbilang(1500) == "seribu lima ratus"
+    assert tts.terbilang(3513) == "tiga ribu lima ratus tiga belas"
+    # whisper writes spoken numbers as digits: they count as the words the script has
+    assert tts.huruf(["Lingkar", "perutnya", "96", "senti,", "ya."]) == len(tts.alnum("Lingkarperutnyasembilanpuluhenamsentiya"))
+
+
 if __name__ == "__main__":
     fails = 0
     for name, f in list(globals().items()):

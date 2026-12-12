@@ -87,6 +87,23 @@ def sambung_audio(files, durations, jeda, out):
                    input=np.concatenate(parts).tobytes(), check=True)
 
 
+def thumb_frame(d, pub, naskah):
+    """pub/thumb-frame.jpg: the main character's most expressive close-up (else a walk or ride), rendered without captions."""
+    import json, subprocess
+    from common import GL
+    lines = naskah["lines"]
+    def score(x):
+        sh = x["shot"]
+        return (sh["jenis"] == "wajah" and sh.get("tokoh") == "kamu") * 2 + (sh.get("expr") in ("kaget", "takut", "senang", "panik")) * 3 + \
+            (sh["jenis"] in ("trotoar", "gerbong")) * 1
+    pick = max(lines, key=score)
+    d, pub = d.resolve(), pub.resolve()  # remotion runs in shorts/: relative paths would point elsewhere
+    props = d / "thumb-props.json"
+    props.write_text(json.dumps({**naskah, "tanpaTeks": True}, ensure_ascii=False))
+    subprocess.run(["npx", "remotion", "still", "CeritaPanjang", str(pub / "thumb-frame.jpg"), f"--props={props}", f"--public-dir={pub}",
+                    f"--frame={round((pick['at'] + 1.2) * 30)}", f"--gl={GL}", "--jpeg-quality=92", "--log=error"], cwd=HERE, check=True, timeout=900)
+
+
 def main(rid, script):
     """runs/<rid>/final.mp4 (1920x1080), thumbnail.jpg and upload.txt (title, description with chapters, tags), copied to ARSIP."""
     import shutil, subprocess, time
@@ -130,9 +147,7 @@ def main(rid, script):
     if bad:
         raise RuntimeError("render looks empty: " + "; ".join(bad[:5]))
     # thumbnail: a frame of the first walk/ride shot with the main character, under the script's thumbnail words
-    pick = next((x for x in lines if x["shot"]["jenis"] in ("trotoar", "gerbong", "wajah", "rumah")), lines[0])
-    t = pick["at"] + 1.0
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(d / "final.mp4"), "-frames:v", "1", str(pub / "thumb-frame.jpg")], check=True)
+    thumb_frame(d, pub, naskah)
     th = s.get("thumb") or {}
     import json
     props = {"src": "thumb-frame.jpg", "atas": th.get("atas", ""), "bawah": th.get("bawah", ""), "label": th.get("label", ""), "hari": th.get("hari", 100)}

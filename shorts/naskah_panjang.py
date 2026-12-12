@@ -7,6 +7,7 @@ their day and beats), 2 each chapter's lines in the story format (one shot per l
 text that returns corrections per line. The result passes panjang.check and is written for the user to approve.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -55,7 +56,7 @@ def menu():
 EXPR = {"biasa", "kaget", "takut", "lega", "fokus", "marah", "senang", "datar"}
 
 
-def rapikan(lines):
+def rapikan(lines, tokoh=None):
     """Small values the writer invents (an expression or sfx we do not have, a weather word) are set to a safe one."""
     sfx = {p.stem for p in cerita.SFX_DIR.glob("*.wav")}
     for x in lines:
@@ -67,6 +68,10 @@ def rapikan(lines):
             x["sfx"] = ""
         if x.get("cuaca") not in ("cerah", "gerimis", "deras"):
             x["cuaca"] = "cerah"
+        if x.get("suara") and not ((tokoh or {}).get(x["suara"]) or {}).get("suara"):  # "narator" or a voiceless character
+            x.pop("suara")
+        if sh.get("jenis") == "hp" and not sh.get("pesan"):  # a phone screen used for an app: its figure as the one message
+            sh["pesan"] = [{"nama": "", "teks": str(sh.get("angka") or x["text"])}]
     return lines
 
 
@@ -96,7 +101,7 @@ def chapter(o, k, prev, opus, masalah=None):
     user = {"kerangka": {x: o[x] for x in ("yt_title", "misteri", "janji", "tokoh", "bab")}, "bab_ini": b, "kalimat_terakhir_bab_sebelumnya": prev}
     if masalah:
         user["masalah_jawaban_sebelumnya"] = masalah
-    return rapikan(opus(system, json.dumps(user, ensure_ascii=False))["lines"])
+    return rapikan(opus(system, json.dumps(user, ensure_ascii=False))["lines"], o["tokoh"])
 
 
 CEK = ("Kamu pemeriksa fakta dan editor naskah video YouTube edukasi. Di bawah teks naskah bernomor. Periksa fakta (cek web bila ragu: "
@@ -111,20 +116,29 @@ def main(topic, out):
     o = load(ofile) if ofile.exists() else outline(topic, opus)
     save(ofile, o)
     log(f"outline: {o['yt_title']} | {len(o['bab'])} bab")
-    bab, prev = [], []
+    bfile = Path(str(out) + ".bab.json")  # chapters already written, kept across a rerun
+    done = load(bfile) if bfile.exists() else []
+    bab, prev = done[:], (done[-1]["lines"][-4:] and [x["text"] for x in done[-1]["lines"][-4:]]) if done else []
     for k, b in enumerate(o["bab"]):
+        if k < len(done):
+            continue
         masalah = None
-        for attempt in (1, 2):
-            lines = chapter(o, k, prev, opus, masalah)
+        for attempt in (1, 2, 3):
+            lines = chapter(o, k, prev, opus, masalah) if attempt < 3 else lines
             try:
                 panjang.check({"bab": [{"judul": b["judul"], "lines": lines}], "tokoh": o["tokoh"], "mekanisme": "rem"})
                 break
             except ValueError as e:
                 log(f"bab {k + 1} rejected ({attempt}): {e}")
                 masalah = str(e)
-                if attempt == 2:
+                m = re.match(r"line (\d+)", masalah)
+                if attempt == 2 and m:  # last resort: the offending line gets a safe shot (the main character's face)
+                    lines[int(m.group(1)) - 1]["shot"] = {"jenis": "wajah", "tokoh": "kamu", "expr": "biasa"}
+                    lines[int(m.group(1)) - 1].pop("suara", None)
+                elif attempt >= 2:
                     raise
         bab.append({"judul": b["judul"], "hari": b.get("hari"), "lines": lines})
+        save(bfile, bab)
         prev = [x["text"] for x in lines[-4:]]
         log(f"bab {k + 1}: {b['judul']} | {len(lines)} kalimat, {sum(len(x['text'].split()) for x in lines)} kata")
     s = {"title": o["yt_title"], "yt_title": o["yt_title"], "thumb": o["thumb"], "description": o["description"], "tags": o.get("tags", []),
