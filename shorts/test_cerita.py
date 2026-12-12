@@ -6,6 +6,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "pipeline"))
 import cerita  # noqa: E402
+import ide_cerita  # noqa: E402
 
 SAMPLE = json.loads((HERE / "naskah_cerita" / "masinis_pasir.json").read_text())
 PALANG = json.loads((HERE / "naskah_cerita" / "palang_ojol.json").read_text())
@@ -129,6 +130,37 @@ def test_pilih_shot():
     out = cerita.pilih_shot(s)
     assert [x["shot"]["jenis"] for x in out["lines"]] == ["banding", "langit", "langit"]
     assert not any("shot_baru" in x for x in out["lines"]) and "shot_baru" in s["lines"][0]
+
+
+def ide(**kw):
+    script = copy.deepcopy(PALANG)
+    script["lines"][2]["shot_baru"] = {"jenis": "palang_dekat", "x": 1}
+    out = {"topik": "nerobos palang perlintasan", "yt_title": "Kenapa Bapak Ini Selalu Berhenti Paling Depan?", "thumb": "JANGAN NEROBOS",
+           "description": "d", "tags": ["kereta"], "shot_baru": [{"nama": "palang_dekat", "deskripsi": "lengan palang turun dari dekat", "opsi": {"x": "angka"}}],
+           "script": script}
+    out.update(kw)
+    return out
+
+
+def test_ide_cek_accepts_sample():
+    out = ide_cerita.cek(ide(), riwayat=["pintu KRL ditahan"])
+    assert out["shot_baru"][0]["nama"] == "palang_dekat"
+
+
+def test_ide_cek_rejects():
+    def no(out, riwayat=()):
+        try:
+            ide_cerita.cek(out, riwayat=riwayat)
+        except ValueError:
+            return True
+        return False
+    assert no(ide(shot_baru=[{"nama": "perlintasan", "deskripsi": "x", "opsi": {}}]))          # an existing shot name
+    assert no(ide(shot_baru=[{"nama": f"baru_{i}", "deskripsi": "x", "opsi": {}} for i in range(3)]))  # more than two
+    assert no(ide(shot_baru=[{"nama": "Palang Dekat", "deskripsi": "x", "opsi": {}}]))         # not snake_case
+    o = ide(); o["script"]["lines"][3]["shot_baru"] = {"jenis": "tidak_ada"}; assert no(o)     # a line uses an unlisted one
+    o = ide(); o["script"]["lines"][4]["shot"] = {"jenis": "set", "set": "rem", "beat": 4}; assert no(o)  # a technical stage
+    assert no(ide(), riwayat=["Nerobos palang perlintasan"])                                  # a repeated topic
+    assert no(ide(yt_title=""))                                                                 # no title
 
 
 def test_check_rejects():

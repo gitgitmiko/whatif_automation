@@ -1,0 +1,138 @@
+"""Tomorrow's story Short (slot4, upload 18:00), written at 19:00 after the mechanism idea. python3 shorts/ide_cerita.py <day>
+
+Opus writes a whole story script in the CeritaKereta format (the pilot format: an ordinary person everyone hates for
+something they do around trains turns out to be right), a second Opus pass checks facts and rules, and the result is
+added to data/ideas/<day>.json as the slot4 idea (the mechanism ideas stay). Every line has a shot that is already
+built; a scene the built shots cannot show may get one of at most two new shots (shot_baru), which the night builder
+(bangun_shot.py) tries to make; if it fails the line keeps its fallback shot. Topics never repeat (data/cerita.jsonl).
+"""
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "pipeline"))
+import cerita  # noqa: E402
+from common import load, log, save  # noqa: E402
+
+SLOT = "slot4"
+RIWAYAT = ROOT / "data" / "cerita.jsonl"
+CONTOH = HERE / "naskah_cerita" / "palang_ojol.json"
+NAMA = re.compile(r"^[a-z][a-z0-9_]{2,30}$")
+# Gemini voices for characters (the narrator is Charon): name -> what it sounds like
+SUARA = {"Fenrir": "pria muda, bersemangat/emosian", "Puck": "pria, ceria", "Orus": "pria dewasa, tegas", "Achird": "pria, ramah",
+         "Enceladus": "pria, berbisik/lembut", "Kore": "wanita dewasa, tegas", "Leda": "wanita muda", "Aoede": "wanita, santai",
+         "Zephyr": "wanita, cerah", "Sulafat": "wanita, hangat"}
+
+SYS = """Kamu penulis naskah YouTube Shorts channel kereta api Indonesia, format CERITA (meniru Short viral 3,9 juta views): dua orang biasa, satu dibenci/diejek karena kebiasaannya di sekitar kereta, satu lagi dipuji; lalu datang ujian, dan yang dibenci ternyata BENAR. Penjelasan faktanya sederhana, bisa dimengerti anak SMP, tanpa istilah teknis.
+
+Tulis SATU cerita untuk besok. Aturan:
+- Kejadian sehari-hari yang dialami orang biasa Indonesia di sekitar kereta (penumpang, pengendara di perlintasan, warga dekat rel, calon penumpang di stasiun), BUKAN masinis/petugas yang bebas memilih cara kerja. Fakta inti harus NYATA dan bisa dicek; ceritanya fiksi.
+- Pola kalimat: 1 hook "X ini paling dibenci ..." (tokoh + konflik di kalimat pertama), 2-3 "jadi gini, ada dua ...", bukti si dibenci "salah" (diomeli, dimaki, viral), si dipuji, ujian yang dramatis tapi TANPA korban luka/jiwa ("untung semua selamat"), penjelasan sederhana 3-4 kalimat (boleh satu grafik banding), pembalikan, punchline yang menyambung ke hook (loop). 28-34 kalimat pendek, total 170-220 kata, bahasa obrolan.
+- Dialog tokoh: 0-3 kalimat diucapkan tokoh, ditandai "suara": <nama tokoh>; tokoh itu wajib punya "suara" (salah satu: {SUARA}) dan "gaya" (arahan akting bahasa Inggris, satu kalimat). Narator selalu Charon.
+- Dilarang: nama operator/merek nyata (KAI, KCI, Whoosh...), nama orang nyata, korban, darah, adegan menakutkan, ajakan berbahaya. {YT_POLICY}
+- Topik BERBEDA dari yang sudah pernah dibuat: {RIWAYAT}
+
+Setiap kalimat WAJIB punya "shot" dari daftar shot yang SUDAH ADA di bawah (pakai opsi persis seperti dijelaskan). Kalau suatu adegan penting tidak bisa ditunjukkan shot yang ada, kamu boleh minta paling banyak 2 shot baru: tulis di "shot_baru" (nama snake_case baru, deskripsi visual konkret 2-4 kalimat untuk animator 3D: lokasi di dunia kereta, kamera, siapa/apa yang bergerak, dan opsi yang ia terima) lalu di kalimat itu tambahkan "shot_baru": {{"jenis": <nama>, ...opsi}} DI SAMPING "shot" cadangan. Shot "set" (panggung mekanisme teknis) DILARANG.
+
+DAFTAR SHOT YANG ADA (nama: kegunaan dan opsinya):
+{SHOTS}
+
+Opsi shot: tokoh (nama tokoh); expr (biasa, kaget, takut, lega, fokus, marah, senang, datar); wajah & dua_tokoh: tempat (peron | perlintasan); dua_tokoh: kiri, kanan, expr_kiri, expr_kanan, pose_kiri, geser (true); wajah: dekat (true), di perlintasan pose (mis. "berdiri") bila tokoh tidak naik motor, x (posisi lebih belakang di antrean, mis. 6.9); peron/perlintasan: expr = ekspresi orang-orang di sekitar; perlintasan: mode depan|antre|rel, jauh (true: lampu kereta di kejauhan); nerobos: mode lolos|nyangkut, atas/dekat (true); motor_rel: mode mati|datang|lompat|terseret; masuk_peron: mode pas|kebablasan|ngerem_jauh, garis (true); lewat: rem (true); samping: pelan (true); roda: mode berputar|terkunci|pasir; kabin: tokoh, expr; hp: mode video|grup, judul, angka, pesan [{{"nama","teks"}}], sorot (indeks); banding: judul, item [{{"ikon","label","teks","panjang" 0-1}}].
+Field per kalimat: text, shot, (shot_baru), cuaca (cerah|gerimis|deras), sfx (satu dari: {SFX}; atau ""), emosi (salah satu: tegang, panik, kaget, serius, kagum, senang, lega, sedih, bisik, takut), kuning (1-2 kata dari kalimat itu yang paling penting, ditulis persis termasuk tanda baca), (suara).
+"tokoh": nama -> {{seragam, celana, kulit, rambut: warna hex; topi: none|masinis|helm|pet|perawat; kursi: posisi z di jalur antre perlintasan 1.2-3.8 bila naik motor; suara/gaya bila berdialog}}. "mekanisme": "rem" (wajib ada, tidak dipakai).
+
+CONTOH naskah yang sudah disetujui (bentuknya, bukan topiknya):
+{CONTOH}
+
+Balas HANYA satu objek JSON:
+{{"topik": "...", "yt_title": "judul YouTube <=70 huruf, tanya/penasaran, boleh 1 emoji", "thumb": "2-4 KATA BESAR", "description": "ringkasan cerita 2 kalimat, lalu 'Ceritanya fiksi, tapi faktanya nyata:' dan 2-3 poin fakta, lalu 'Tokoh dan kejadiannya fiksi.', lalu 4-6 hashtag", "tags": ["..."], "sources": ["url sumber fakta"], "shot_baru": [], "script": {{"title": "...", "description": "...", "mekanisme": "rem", "tokoh": {{...}}, "lines": [...]}}}}"""
+
+CEK_SYS = """Kamu editor dan pemeriksa fakta naskah YouTube Shorts kereta api. Periksa naskah cerita JSON di bawah: (1) fakta kereta di dalamnya benar (cek di web bila ragu) dan penjelasannya sederhana; (2) tidak ada nama operator/merek/orang nyata, korban, atau pelanggaran: {YT_POLICY}; (3) ceritanya masuk akal (orang biasa, bukan petugas yang bebas memilih cara kerja), hook di kalimat 1, punchline menyambung ke hook; (4) tiap kalimat punya shot yang ada dan opsinya sesuai adegan. Perbaiki seperlunya dan kembalikan JSON LENGKAP dengan bentuk yang sama persis (semua field)."""
+
+
+def shot_menu():
+    """Each built shot with the comment lines above it in shots.tsx (what it shows, its options)."""
+    src = cerita.SHOTS_TS.read_text()
+    block = src[src.index("export const SHOTS"):]
+    block = block[:block.index("\n};")]
+    out, notes = [], []
+    for line in block.splitlines()[1:]:
+        m = re.match(r"^  // (.*)", line)
+        if m:
+            notes.append(m.group(1))
+            continue
+        k = re.match(r"^  ([a-z_0-9]+):", line)
+        if k:
+            if k.group(1) != "set":
+                out.append(f"- {k.group(1)}: {' '.join(notes)}")
+            notes = []
+    extra = sorted(cerita._keys(cerita.TAMBAHAN_TS.read_text(), "TAMBAHAN"))
+    return "\n".join(out + [f"- {k}: (shot tambahan, lihat src/cerita/tambahan/{k}.tsx)" for k in extra])
+
+
+def riwayat():
+    return [json.loads(l)["topik"] for l in RIWAYAT.read_text().splitlines() if l.strip()] if RIWAYAT.exists() else []
+
+
+def cek(out, riwayat=()):
+    """The idea, or ValueError with the first problem."""
+    if not (out.get("yt_title") or "").strip() or not out.get("script"):
+        raise ValueError("no yt_title or script")
+    norm = lambda t: re.sub(r"\W+", " ", t.lower()).strip()
+    if norm(out.get("topik", "")) in {norm(t) for t in riwayat}:
+        raise ValueError(f"topic already made: {out.get('topik')!r}")
+    baru = out.get("shot_baru") or []
+    known = cerita.jenis_terdaftar()
+    if len(baru) > 2:
+        raise ValueError("at most two new shots")
+    for b in baru:
+        if not NAMA.match(b.get("nama", "")) or b["nama"] in known or not (b.get("deskripsi") or "").strip():
+            raise ValueError(f"bad new shot {b.get('nama')!r} (snake_case, new, with a description)")
+    names = {b["nama"] for b in baru}
+    for i, x in enumerate(out["script"]["lines"], 1):
+        if x.get("shot_baru") and x["shot_baru"].get("jenis") not in names:
+            raise ValueError(f"line {i}: shot_baru {x['shot_baru'].get('jenis')!r} is not in shot_baru")
+        if (x.get("shot") or {}).get("jenis") == "set":
+            raise ValueError(f"line {i}: no technical set stages in a story")
+    cerita.check({**out["script"], "lines": [{k: v for k, v in x.items() if k != "shot_baru"} for x in out["script"]["lines"]]})
+    return out
+
+
+def main(day):
+    import produce
+    rw = riwayat()
+    contoh = json.loads(CONTOH.read_text())
+    system = (SYS.replace("{SUARA}", ", ".join(f"{k} ({v})" for k, v in SUARA.items()))
+              .replace("{YT_POLICY}", produce.YT_POLICY).replace("{RIWAYAT}", json.dumps(rw, ensure_ascii=False) or "[]")
+              .replace("{SHOTS}", shot_menu()).replace("{SFX}", ", ".join(sorted(p.stem for p in cerita.SFX_DIR.glob("*.wav"))))
+              .replace("{CONTOH}", json.dumps(contoh, ensure_ascii=False)).replace("{{", "{").replace("}}", "}"))
+    brief = {"besok": day, "topik_yang_sudah_ada": rw}
+    out = produce.opus(system, json.dumps(brief, ensure_ascii=False))
+    for attempt in (1, 2):
+        try:
+            out = cek(out, rw)
+            out = cek(produce.opus(CEK_SYS.replace("{YT_POLICY}", produce.YT_POLICY), json.dumps(out, ensure_ascii=False)), rw)
+            break
+        except ValueError as e:
+            log(f"story idea rejected ({attempt}):", e)
+            if attempt == 2:
+                raise
+            out = produce.opus(system, json.dumps({**brief, "jawaban_sebelumnya": out, "masalah": str(e)}, ensure_ascii=False))
+    f = ROOT / "data" / "ideas" / f"{day}.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    ideas = load(f) if f.exists() else {"ideas": []}
+    ideas["ideas"] = [i for i in ideas.get("ideas", []) if i.get("slot") != SLOT] + [{"slot": SLOT, "format": "cerita", **out}]
+    save(f, ideas)
+    with open(RIWAYAT, "a") as fh:
+        fh.write(json.dumps({"day": day, "topik": out["topik"], "title": out["yt_title"], "at": dt.datetime.now().isoformat()},
+                            ensure_ascii=False) + "\n")
+    log(f"{SLOT}: cerita | {out['yt_title']} | shot baru: {[b['nama'] for b in out.get('shot_baru', [])]}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
