@@ -128,7 +128,7 @@ def main(day):
         budget = max(min((stop - now).total_seconds() - 20 * 60, 90 * 60), 15 * 60)
         prompt = PROMPT.format(n=len(names), specs=json.dumps(idea["shot_baru"], ensure_ascii=False, indent=1),
                                uses=json.dumps(uses, ensure_ascii=False, indent=1), frames=frames, gl=GL, minutes=int(budget / 60) - 5)
-        env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_CODE") and k != "CLAUDECODE"}
+        env = {k: v for k, v in os.environ.items() if not (k.startswith("CLAUDE_CODE") and k != "CLAUDE_CODE_OAUTH_TOKEN") and k != "CLAUDECODE"}  # the long-lived token (setup-token) is kept
         log(f"building story shots {names} in {wt}, {budget / 60:.0f} min")
         with open(OUT / f"{day}-cerita.log", "w") as fh:
             subprocess.run([str(CLAUDE), "-p", "--model", "opus", "--permission-mode", "acceptEdits", "--no-session-persistence",

@@ -136,7 +136,7 @@ def main(day):
         prompt = PROMPT.format(gl=GL, spec=json.dumps(spec, ensure_ascii=False, indent=1), key=key, komp=komp, frames=frames,
                                sfx=", ".join(p.stem for p in sorted((HERE / "public" / "sfx").glob("*.wav"))),
                                idea=json.dumps({k: new.get(k) for k in ("topic", "angle", "hook")}, ensure_ascii=False), minutes=int(budget / 60) - 5)
-        env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_CODE") and k != "CLAUDECODE"}
+        env = {k: v for k, v in os.environ.items() if not (k.startswith("CLAUDE_CODE") and k != "CLAUDE_CODE_OAUTH_TOKEN") and k != "CLAUDECODE"}  # the long-lived token (setup-token) is kept
         log(f"building {key} ({komp}) in {wt}, {budget / 60:.0f} min")
         with open(OUT / f"{day}.log", "w") as fh:
             subprocess.run([str(CLAUDE), "-p", "--model", "opus", "--permission-mode", "acceptEdits", "--no-session-persistence",

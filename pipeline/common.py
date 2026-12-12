@@ -38,7 +38,7 @@ def claude(model, system, user, web=False, timeout=1500, retries=2):
             "--system-prompt", system]
     if web:
         args += ["--allowedTools", tools]
-    env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE_CODE") and k != "CLAUDECODE"}
+    env = {k: v for k, v in os.environ.items() if not (k.startswith("CLAUDE_CODE") and k != "CLAUDE_CODE_OAUTH_TOKEN") and k != "CLAUDECODE"}  # the long-lived token (setup-token) is kept
     err = None
     for attempt in range(retries + 1):
         try:
