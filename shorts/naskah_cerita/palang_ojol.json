@@ -1,6 +1,6 @@
 {
  "title": "Kenapa Bapak Ini Selalu Berhenti Paling Depan di Perlintasan?",
- "description": "Dua pengendara di perlintasan kereta. Yang satu selalu berhenti begitu palang turun sampai diklakson dan dimaki, yang satu selalu nyelip lolos dan videonya viral. Lalu datang sore yang paling deras.\n\nCeritanya fiksi, tapi faktanya nyata:\n- Kereta beratnya ratusan ton dan remnya bekerja lewat sepatu rem yang menekan roda baja di atas rel baja, jadi dari kecepatan tinggi butuh ratusan meter untuk berhenti. Kereta tidak bisa ngerem mendadak.\n- Karena itu palang perlintasan turun saat kereta masih jauh dan belum kelihatan. Di perlintasan otomatis, roda kereta sendiri yang memicunya lewat sirkuit rel.\n- Begitu sinyal berbunyi dan palang mulai turun, pengendara wajib berhenti dan mendahulukan kereta (UU LLAJ No. 22/2009 Pasal 114).\nTokoh dan kejadiannya fiksi.\n\n#kereta #perlintasan #safetyriding #faktaunik #animasi #shorts",
+ "description": "Dua pengendara di perlintasan kereta. Yang satu selalu berhenti begitu palang turun sampai diklakson dan dimaki pengendara yang antre, yang satu selalu nyelip lolos dan videonya viral. Lalu datang sore yang paling deras.\n\nCeritanya fiksi, tapi faktanya nyata:\n- Kereta beratnya ratusan ton dan remnya bekerja lewat sepatu rem yang menekan roda baja di atas rel baja, jadi dari kecepatan tinggi butuh ratusan meter untuk berhenti. Kereta tidak bisa ngerem mendadak.\n- Karena itu palang perlintasan turun saat kereta masih jauh dan belum kelihatan. Di perlintasan otomatis, roda kereta sendiri yang memicunya lewat sirkuit rel.\n- Begitu sinyal berbunyi dan palang mulai turun, pengendara wajib berhenti dan mendahulukan kereta (UU LLAJ No. 22/2009 Pasal 114).\nTokoh dan kejadiannya fiksi.\n\n#kereta #perlintasan #safetyriding #faktaunik #animasi #shorts",
  "mekanisme": "rem",
  "tokoh": {
   "bapak": {
@@ -25,6 +25,14 @@
    "kulit": "#b97f52",
    "rambut": "#1b1714",
    "topi": "masinis"
+  },
+  "pengantre": {
+   "seragam": "#3a7bd5",
+   "celana": "#1b1b24",
+   "kulit": "#c68a5a",
+   "rambut": "#111",
+   "topi": "helm",
+   "kursi": 3.7
   }
  },
  "lines": [
@@ -194,65 +202,31 @@
    ]
   },
   {
-   "text": "Grup warga sampai rame.",
+   "text": "Semua yang antre ikut kesal.",
    "shot": {
-    "jenis": "hp",
-    "mode": "grup",
-    "judul": "Warga RW 05",
-    "pesan": [
-     {
-      "nama": "Bu RT",
-      "teks": "Itu bapak ojol yang kemarin lagi ya 😤"
-     },
-     {
-      "nama": "Dimas",
-      "teks": "Antre panjang gara-gara dia doang"
-     },
-     {
-      "nama": "Rani",
-      "teks": "Keretanya aja belum kelihatan lho"
-     },
-     {
-      "nama": "Pak Udin",
-      "teks": "Pak, keretanya masih jauh, maju aja!"
-     }
-    ]
+    "jenis": "perlintasan",
+    "mode": "depan",
+    "tokoh": "bapak",
+    "expr": "marah"
    },
    "cuaca": "cerah",
-   "sfx": "hp-getar",
+   "sfx": "huu",
    "emosi": "tegang",
    "kuning": [
-    "rame."
+    "kesal."
    ]
   },
   {
    "text": "Pak, keretanya masih jauh, maju aja!",
    "shot": {
-    "jenis": "hp",
-    "mode": "grup",
-    "judul": "Warga RW 05",
-    "pesan": [
-     {
-      "nama": "Bu RT",
-      "teks": "Itu bapak ojol yang kemarin lagi ya 😤"
-     },
-     {
-      "nama": "Dimas",
-      "teks": "Antre panjang gara-gara dia doang"
-     },
-     {
-      "nama": "Rani",
-      "teks": "Keretanya aja belum kelihatan lho"
-     },
-     {
-      "nama": "Pak Udin",
-      "teks": "Pak, keretanya masih jauh, maju aja!"
-     }
-    ],
-    "sorot": 3
+    "jenis": "wajah",
+    "tempat": "perlintasan",
+    "tokoh": "pengantre",
+    "expr": "marah",
+    "x": 6.9
    },
    "cuaca": "cerah",
-   "sfx": "hit",
+   "sfx": "klakson-mobil",
    "emosi": "kaget",
    "kuning": [
     "maju"
@@ -429,9 +403,7 @@
   {
    "text": "Kereta itu beratnya ratusan ton.",
    "shot": {
-    "jenis": "set",
-    "set": "rem",
-    "beat": 1
+    "jenis": "lewat"
    },
    "cuaca": "deras",
    "sfx": "kereta",
@@ -471,9 +443,9 @@
   {
    "text": "Makanya palang turun saat kereta masih jauh.",
    "shot": {
-    "jenis": "set",
-    "set": "palang_perlintasan",
-    "beat": 1
+    "jenis": "perlintasan",
+    "mode": "rel",
+    "jauh": true
    },
    "cuaca": "deras",
    "sfx": "bell",

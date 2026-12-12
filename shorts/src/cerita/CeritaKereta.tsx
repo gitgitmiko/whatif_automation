@@ -75,7 +75,7 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
           ))}
           {s.lampu && (
             <group position={s.lampu}>
-              <mesh><sphereGeometry args={[0.35, 12, 10]} /><meshBasicMaterial color="#fff6d8" toneMapped={false} /></mesh>
+              <mesh><sphereGeometry args={[0.35, 12, 10]} /><meshBasicMaterial color="#fff6d8" toneMapped={false} fog={false} /></mesh>
               <pointLight intensity={400} distance={70} color="#fff2c8" />
             </group>
           )}

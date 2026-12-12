@@ -22,6 +22,9 @@ TEMPAT = {"peron", "perlintasan"}
 CUACA = {"cerah", "gerimis", "deras"}
 EXPRS = {"biasa", "kaget", "takut", "lega", "fokus", "marah", "senang", "datar"}  # kit3d/person.tsx EXPRS
 SETS_PY = {"pasir_lokomotif", "rem", "palang_perlintasan"}  # src/cerita/sets.tsx SETS
+# the beats of each set that are on its explainer stage (sets.tsx `panggung`): a story may cut only to those, through
+# its own camera; the set's world shots are in the set's own published video
+STAGE_BEATS = {"pasir_lokomotif": {2, 3, 4}, "rem": {3, 4}, "palang_perlintasan": {2, 3}}
 SFX_DIR = HERE / "public" / "sfx"
 MIN_LINE = 0.5  # seconds: a line whose take times collapse still gets a visible shot
 
@@ -57,6 +60,8 @@ def check(s):
             raise ValueError(f"{where}: set beat {sh.get('beat')!r} not 1-5")
         if j == "set" and sh.get("set", s["mekanisme"]) not in SETS_PY:
             raise ValueError(f"{where}: set {sh.get('set')!r} has no entry in src/cerita/sets.tsx")
+        if j == "set" and sh.get("beat") not in STAGE_BEATS[sh.get("set", s["mekanisme"])]:
+            raise ValueError(f"{where}: beat {sh.get('beat')} of {sh.get('set', s['mekanisme'])} is not on its stage")
         if sh.get("tempat", "peron") not in TEMPAT:
             raise ValueError(f"{where}: tempat {sh.get('tempat')!r} not in {sorted(TEMPAT)}")
         if x.get("sfx") and not (SFX_DIR / f"{x['sfx']}.wav").exists():

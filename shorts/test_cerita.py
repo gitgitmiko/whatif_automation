@@ -30,6 +30,31 @@ def test_palang_script_passes():
     assert sets == {"rem", "palang_perlintasan"}, sets
 
 
+def test_set_shots_use_only_stage_beats():
+    # a built set's world shots are in its own published video: a story may only cut to its explainer stage
+    s = copy.deepcopy(PALANG)
+    next(x for x in s["lines"] if x["shot"]["jenis"] == "set")["shot"].update(set="rem", beat=1)
+    assert bad(s)
+    for x in PALANG["lines"] + SAMPLE["lines"]:
+        sh = x["shot"]
+        if sh["jenis"] == "set":
+            assert sh["beat"] in cerita.STAGE_BEATS[sh.get("set", "pasir_lokomotif")], sh
+
+
+def test_palang_has_no_group_chat():
+    assert not any(x["shot"]["jenis"] == "hp" and x["shot"].get("mode") == "grup" for x in PALANG["lines"])
+    assert PALANG["lines"][11]["text"] == "Pak, keretanya masih jauh, maju aja!"
+    assert PALANG["lines"][11]["shot"]["tokoh"] == "pengantre"
+
+
+def test_stage_beats_match_ts():
+    ts = (HERE / "src" / "cerita" / "sets.tsx").read_text()
+    for name, beats in cerita.STAGE_BEATS.items():
+        block = ts[ts.index(f"  {name}: {{"):]
+        block = block[:block.index("\n")]
+        assert sorted(int(b) for b in re.findall(r"(\d): \{at:", block)) == sorted(beats), (name, block)
+
+
 def test_check_rejects_unknown_shot_set():
     s = copy.deepcopy(PALANG)
     next(x for x in s["lines"] if x["shot"]["jenis"] == "set")["shot"]["set"] = "wesel"

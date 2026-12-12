@@ -98,7 +98,12 @@ export const SHOTS: Record<string, (s: ShotIn) => ShotOut> = {
     const m = s.opsi.mode ?? 'antre', tk = s.opsi.tokoh;
     const motor = m === 'rel' ? [] : [...(tk ? [naik(s.tokoh[tk], s.opsi.expr_tokoh ?? 'datar', XM, kursi(s, tk))] : []), ...geram(s.opsi.expr ?? 'biasa')];
     if (m === 'depan') return {cam: [1.6, 1.5, 0.9 + 0.3 * s.u], at: [5.5, 1.35, 2.2], fov: 44, palang: 1, motor};
-    if (m === 'rel') return {cam: [1.3, 1.7, -1.5], at: [0, 1.4, 160], fov: 38, palang: 1, motor};
+    if (m === 'rel') {
+      // jauh: a train far up the line, its headlight already on
+      const f = -170 + 10 * s.tl;
+      return {cam: [1.3, 1.7, -1.5], at: [0, 1.4, 160], fov: 38, palang: 1, motor,
+        ...(s.opsi.jauh ? {kereta: [{jalur: 1 as const, front: f}], lampu: lampuKereta(f)} : {})};
+    }
     return {cam: [17 - 2 * s.u, 2.6, 4.0], at: [1.5, 1.4, 1.8], fov: 36, palang: 1, motor};
   },
   // a rider ducks under the arm and across the tracks: lolos = through, nyangkut = the front wheel stops in the rail
@@ -145,9 +150,9 @@ const wajahPerlintasan = (s: ShotIn): ShotOut => {
   const tk = s.opsi.tokoh, fov = s.opsi.dekat ? 24 : 32;
   if (s.opsi.pose) return {cam: [4.8 + 0.2 * s.u, 1.5, 4.9], at: [6.5, 1.4, 4.6], fov, palang: 1,
     orang: [{hero: s.tokoh[tk], expr: s.opsi.expr ?? 'biasa', pose: s.opsi.pose, p: [6.5, 0, 4.6], ry: FACE}]};
-  const z = kursi(s, tk);
-  return {cam: [XM - 1.7 + 0.3 * s.u, 1.5, z + 0.35 - 0.3 * s.u], at: [XM, 1.38, z], fov, palang: 1,
-    motor: [naik(s.tokoh[tk], s.opsi.expr ?? 'biasa', XM, z), ...geram('biasa')]};
+  const z = kursi(s, tk), x = s.opsi.x ?? XM;  // x: a rider further back in the queue
+  return {cam: [x - 1.7 + 0.3 * s.u, 1.5, z + 0.35 - 0.3 * s.u], at: [x, 1.38, z], fov, palang: 1,
+    motor: [naik(s.tokoh[tk], s.opsi.expr ?? 'biasa', x, z), ...geram('biasa').filter((m) => Math.hypot(m.p[0] - x, m.p[2] - z) > 1)]};
 };
 // two riders side by side at the crossing; geser: from the left one to the right one
 const duaPerlintasan = (s: ShotIn): ShotOut => {
