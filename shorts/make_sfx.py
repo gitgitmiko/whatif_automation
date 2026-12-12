@@ -22,6 +22,7 @@ BANK = {
     "huu": ("make", "crowd/boo", ""),
     "hp-getar": ("make", "phone/vibrate", ""),
     "rantai": ("make", "chain/rattle", ""),
+    "klakson-mobil": ("make", "car_horn/honk", ""),
     # shortcut: earshot has no train brake, so car tyres pitched up stand in; swap for a CC0 recording if it sounds wrong
     "rem-decit": ("make", "tyres/screech", "asetrate=48000*1.25,aresample=48000,"),
 }

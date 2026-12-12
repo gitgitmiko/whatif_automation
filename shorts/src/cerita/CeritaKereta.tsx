@@ -4,6 +4,7 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Box, clamp} from '../kit3d/core';
+import {PROPS} from '../kit3d/props';
 import {Hero3D, Person} from '../kit3d/person';
 import {Sky, Train, viewsOf} from '../mekanisme/dunia';
 import {DuniaKereta, path1, path2, trainLen} from '../mekanisme/duniaKereta';
@@ -11,7 +12,7 @@ import {Hp} from './hp';
 import {Kabin, Roda} from './panggung';
 import {Rain} from './rain';
 import {SetShot} from './sets';
-import {GARIS_Z, Opsi, ShotOut, shotOf} from './shots';
+import {GARIS_Z, Opsi, Orang, ShotOut, shotOf} from './shots';
 
 // A story Short in the pilot format: one shot per sentence (shots.tsx), captions two or three words at a time with one
 // yellow word, rain and a darker sky on the rainy lines, phone screens, and a built set's stage for the mechanism.
@@ -63,11 +64,21 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
         shadow-mapSize={[2048, 2048]} shadow-camera-left={-S} shadow-camera-right={S} shadow-camera-top={S} shadow-camera-bottom={-S}
         shadow-camera-far={600} shadow-camera-bias={-0.0002} shadow-normalBias={0.02} />
       {s.stage === 'roda' ? <Roda mode={s.mode ?? 'berputar'} frame={Math.round(s.tl * 30)} /> : (
-        <DuniaKereta frame={frame} t={t} kereta={kereta} views={views}>
+        <DuniaKereta frame={frame} t={t} kereta={kereta} views={views} palangAt={() => s.palang ?? 0}>
           {kereta.map((k, i) => <Train key={i} path={k.jalur === 1 ? path1 : path2} front={k.front()} frame={frame} cars={CARS} />)}
           {s.stage === 'kabin' && <Kabin frame={frame} />}
           {s.garis && <Box p={[3.2, 1.01, GARIS_Z]} s={[2.6, 0.02, 0.3]} c="#ffd21f" e="#ffd21f" ei={0.4} shadow={false} />}
-          {(s.orang ?? []).map((o, i) => <Person key={i} hero={o.hero} pose={o.pose} expr={o.expr} frame={frame + i * 11} position={o.p} rotationY={o.ry} scale={o.scale} />)}
+          {[...(s.orang ?? []), ...(s.motor ?? []).flatMap((m) => (m.rider ? [m.rider] : []))].map((o: Orang, i) =>
+            <Person key={i} hero={o.hero} pose={o.pose} expr={o.expr} frame={frame + i * 11} position={o.p} rotationY={o.ry} scale={o.scale} />)}
+          {(s.motor ?? []).map((m, i) => (
+            <group key={`m${i}`} position={m.p} rotation={[m.rusak ? Math.PI / 2 : 0, m.ry, 0]}><PROPS.motor frame={frame} /></group>
+          ))}
+          {s.lampu && (
+            <group position={s.lampu}>
+              <mesh><sphereGeometry args={[0.35, 12, 10]} /><meshBasicMaterial color="#fff6d8" toneMapped={false} /></mesh>
+              <pointLight intensity={400} distance={70} color="#fff2c8" />
+            </group>
+          )}
         </DuniaKereta>
       )}
       {l.cuaca !== 'cerah' && s.stage !== 'kabin' && <Rain at={s.cam} frame={frame} heavy={l.cuaca === 'deras'} />}
@@ -114,7 +125,7 @@ export const CeritaKereta: React.FC<Cerita> = (c) => {
   });
   return (
     <AbsoluteFill style={{background: '#7d8794'}}>
-      {l.shot.jenis === 'set' ? <SetShot set={c.mekanisme} beat={l.shot.beat} dari={l.shot.dari} u={t - l.at} /> : (
+      {l.shot.jenis === 'set' ? <SetShot set={l.shot.set ?? c.mekanisme} beat={l.shot.beat} dari={l.shot.dari} u={t - l.at} /> : (
         <AbsoluteFill style={{filter: hp ? 'blur(10px) brightness(0.7)' : undefined}}>
           <ThreeCanvas width={width} height={height} shadows gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 45, position: [0, 20, 10]}}>
             <Scene c={c} frame={frame} t={t} />

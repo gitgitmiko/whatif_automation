@@ -27,7 +27,7 @@ const ROAD_W = 8;
 const LOOP = 0.8;                                // the closing cut back to the hook's flashing lamps (s)
 
 const ramp = (t: number, a: number, d: number) => smooth(Math.min(Math.max((t - a) / d, 0), 1));
-const timeline = (n: Naskah) => {
+export const timeline = (n: Naskah) => {
   const at = (i: number) => n.lines[i].at, key = (i: number) => n.lines[i].kunci ?? n.lines[i].at + 0.6;
   const up = key(4) + 0.5;                       // the last coach is clear: the barrier rises
   return {at, key, length: n.length, seed: n.seed ?? 0,
@@ -343,7 +343,7 @@ const shotAt = (tl: TL, t: number) => {
   return shots[i].look((t - shots[i].from) / (end - shots[i].from), t);
 };
 
-const Scene: React.FC<{frame: number; t: number; tl: TL}> = ({frame, t, tl}) => {
+export const Scene: React.FC<{frame: number; t: number; tl: TL}> = ({frame, t, tl}) => {
   const tex = useMemo(makeTextures, []);
   const beds = useMemo(() => [bedShape(path, S0, S1, G / 2 + 1.0), bedShape(path, S0, S1, G / 2 + 2.0)], []);
   const sleepers = useMemo(sleeperLayout, []), trees = useMemo(treeLayout, []);

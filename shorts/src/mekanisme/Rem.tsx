@@ -23,7 +23,7 @@ const V0 = 12;          // drawn approach speed (m/s); the braking is compressed
 const STAGE: V3 = [3000, 0, 0];
 
 const ramp = (t: number, a: number, d: number) => smooth(Math.min(Math.max((t - a) / d, 0), 1));
-const timeline = (n: Naskah) => {
+export const timeline = (n: Naskah) => {
   const at = (i: number) => n.lines[i].at, key = (i: number) => n.lines[i].kunci ?? n.lines[i].at + 0.6;
   const BRAKE = key(1) - 0.2;                      // the brake order reaches the pipe
   const STOP = key(4);                             // the last line's key word: the train is standing
@@ -177,7 +177,7 @@ const shotAt = (tl: TL, t: number) => {
   return shots[i].look((t - shots[i].from) / (end - shots[i].from), t);
 };
 
-const Scene: React.FC<{frame: number; t: number; tl: TL; rintangan?: string}> = ({frame, t, tl, rintangan}) => {
+export const Scene: React.FC<{frame: number; t: number; tl: TL; rintangan?: string}> = ({frame, t, tl, rintangan}) => {
   const tex = useMemo(makeTextures, []);
   const beds = useMemo(() => [bedShape(path, S0, S1, G / 2 + 1.0), bedShape(path, S0, S1, G / 2 + 2.0)], []);
   const sleepers = useMemo(sleeperLayout, []), trees = useMemo(treeLayout, []);

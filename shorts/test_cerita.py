@@ -8,6 +8,7 @@ sys.path.insert(0, str(HERE.parent / "pipeline"))
 import cerita  # noqa: E402
 
 SAMPLE = json.loads((HERE / "naskah_cerita" / "masinis_pasir.json").read_text())
+PALANG = json.loads((HERE / "naskah_cerita" / "palang_ojol.json").read_text())
 
 
 def bad(s):
@@ -21,6 +22,21 @@ def bad(s):
 def test_sample_script_passes():
     assert cerita.check(copy.deepcopy(SAMPLE)) == SAMPLE
     assert len(SAMPLE["lines"]) == 33
+
+
+def test_palang_script_passes():
+    assert cerita.check(copy.deepcopy(PALANG)) == PALANG
+    sets = {x["shot"].get("set", PALANG["mekanisme"]) for x in PALANG["lines"] if x["shot"]["jenis"] == "set"}
+    assert sets == {"rem", "palang_perlintasan"}, sets
+
+
+def test_check_rejects_unknown_shot_set():
+    s = copy.deepcopy(PALANG)
+    next(x for x in s["lines"] if x["shot"]["jenis"] == "set")["shot"]["set"] = "wesel"
+    assert bad(s)
+    s = copy.deepcopy(PALANG)
+    next(x for x in s["lines"] if x["shot"]["jenis"] == "nerobos")["shot"]["mode"] = "terbang"
+    assert bad(s)
 
 
 def test_check_rejects():

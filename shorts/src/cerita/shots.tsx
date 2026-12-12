@@ -9,8 +9,11 @@ import {Hero3D} from '../kit3d/person';
 export type Opsi = Record<string, any>;
 export type ShotIn = {u: number; tl: number; T: number; opsi: Opsi; tokoh: Record<string, Hero3D>};
 export type Orang = {hero: Hero3D; expr: string; pose: string; p: V3; ry: number; scale?: number};
+// a motorbike (front towards +x unless turned), its rider seated on it; rusak = knocked over
+export type Motor = {p: V3; ry: number; rider?: Orang; rusak?: boolean};
 export type ShotOut = {cam: V3; at: V3; fov: number; kereta?: {jalur: 1 | 2; front: number}[]; orang?: Orang[];
-  stage?: 'roda' | 'kabin'; mode?: string; shake?: number; garis?: boolean; set?: boolean};
+  stage?: 'roda' | 'kabin'; mode?: string; shake?: number; garis?: boolean; set?: boolean;
+  palang?: number; motor?: Motor[]; lampu?: V3};
 
 export const RODA: V3 = [6000, 0, 0];   // the wheel-on-a-wet-rail close-up stage, far from the world
 export const KABIN: V3 = [0, 0, 440];   // the driver's cab, on track 1 north of the station, facing south
@@ -23,6 +26,14 @@ const PENUMPANG: Hero3D[] = [
   {seragam: '#8e5bd6', rambut: '#151515', kulit: '#c68a5a', topi: 'none'},
 ];
 const ZP = 211;  // where on platform 1 the characters stand
+// The level crossing (road along x at z = 0, the east gate's arm at x = 3.9 over z 0-4.4): riders wait on their bikes
+// just east of the arm, in front of the queueing cars, facing west (-x). Each character's lane z is its tokoh's `kursi`.
+const XM = 4.9;
+const kursi = (s: ShotIn, nama: string) => ((s.tokoh[nama] as Hero3D & {kursi?: number})?.kursi ?? 2.3);
+const naik = (hero: Hero3D, expr: string, x: number, z: number, pose = 'menyetir'): Motor =>
+  ({p: [x, 0.02, z], ry: Math.PI, rider: {hero, expr, pose, p: [x + 0.15, 0.25, z], ry: FACE}});
+const geram = (expr: string): Motor[] => [6.9, 8.8, 10.7].map((x, i) => naik(PENUMPANG[i + 1], expr, x, 3.7 - (i % 2) * 0.3));
+const lampuKereta = (front: number): V3 => [0, 2.4, -front];
 
 const crowd = (expr: string, s: ShotIn): Orang[] => [
   ...PENUMPANG.map((hero, i) => ({hero, expr, pose: i % 2 ? 'menunjuk' : 'berdiri', ry: FACE + (i - 2) * 0.12,
@@ -35,6 +46,7 @@ export const SHOTS: Record<string, (s: ShotIn) => ShotOut> = {
   peron: (s) => ({cam: [-1.6 + 0.8 * s.u, 2.6, ZP + 0.4 - 0.8 * s.u], at: [5.5, 1.75, ZP], fov: 40, orang: crowd(s.opsi.expr ?? 'biasa', s)}),
   // two named characters side by side; geser: the camera slides from the left one to the right one
   dua_tokoh: (s) => {
+    if (s.opsi.tempat === 'perlintasan') return duaPerlintasan(s);
     const o = s.opsi, zl = ZP - 0.45, zr = ZP + 0.45;
     const orang: Orang[] = [
       {hero: s.tokoh[o.kiri], expr: o.expr_kiri ?? 'biasa', pose: o.pose_kiri ?? 'berdiri', p: [5, 1, zl], ry: FACE + 0.25},
@@ -45,7 +57,7 @@ export const SHOTS: Record<string, (s: ShotIn) => ShotOut> = {
       : {cam: [-1.8 + 0.6 * s.u, 2.5, ZP], at: [5, 1.85, ZP], fov: 34, orang};
   },
   // one face, close; dekat: closer still
-  wajah: (s) => ({cam: [2.5 + 0.3 * s.u, 2.5, ZP + 0.4 - 0.3 * s.u], at: [5, 2.3, ZP], fov: s.opsi.dekat ? 24 : 32,
+  wajah: (s) => s.opsi.tempat === 'perlintasan' ? wajahPerlintasan(s) : ({cam: [2.5 + 0.3 * s.u, 2.5, ZP + 0.4 - 0.3 * s.u], at: [5, 2.3, ZP], fov: s.opsi.dekat ? 24 : 32,
     orang: [{hero: s.tokoh[s.opsi.tokoh], expr: s.opsi.expr ?? 'biasa', pose: 'berdiri', p: [5, 1, ZP], ry: FACE}]}),
   // the driver at the controls, seen from beside the windscreen; a shock shakes the camera
   kabin: (s) => ({cam: [KABIN[0] + 1.05, 3.35 - 0.05 * s.u, KABIN[2] - 1.0 + 0.15 * s.u], at: [KABIN[0] - 0.35, 2.9, KABIN[2] + 0.3], fov: 50,
@@ -80,6 +92,46 @@ export const SHOTS: Record<string, (s: ShotIn) => ShotOut> = {
     stage: 'roda', mode: s.opsi.mode ?? 'berputar'}),
   // under the locomotive: the bogie, the sandbox and something blowing out (unexplained yet)
   kolong: (s) => ({cam: [RODA[0] + 3.4 - 0.4 * s.u, 0.4, RODA[2] + 3.2], at: [RODA[0], 0.75, RODA[2] - 0.6], fov: 44, stage: 'roda', mode: 'pasir'}),
+  // the level crossing with the gates down: depan = from between the tracks at the waiting riders' faces (the angry
+  // ones behind), antre = from behind the queue towards the gate and the tracks, rel = up the empty line from the road
+  perlintasan: (s) => {
+    const m = s.opsi.mode ?? 'antre', tk = s.opsi.tokoh;
+    const motor = m === 'rel' ? [] : [...(tk ? [naik(s.tokoh[tk], s.opsi.expr_tokoh ?? 'datar', XM, kursi(s, tk))] : []), ...geram(s.opsi.expr ?? 'biasa')];
+    if (m === 'depan') return {cam: [1.6, 1.5, 0.9 + 0.3 * s.u], at: [5.5, 1.35, 2.2], fov: 44, palang: 1, motor};
+    if (m === 'rel') return {cam: [1.3, 1.7, -1.5], at: [0, 1.4, 160], fov: 38, palang: 1, motor};
+    return {cam: [17 - 2 * s.u, 2.6, 4.0], at: [1.5, 1.4, 1.8], fov: 36, palang: 1, motor};
+  },
+  // a rider ducks under the arm and across the tracks: lolos = through, nyangkut = the front wheel stops in the rail
+  // gap of track 1 (x = 0.3); atas = seen from above, dekat = low at the wheel
+  nerobos: (s) => {
+    const tk = s.opsi.tokoh, z = kursi(s, tk), stuck = s.opsi.mode === 'nyangkut';
+    const k = Math.min(s.tl / 1.2, 1), x = stuck ? XM - 4.6 * k * (2 - k) : XM - 8 * s.tl;
+    const motor = [naik(s.tokoh[tk], stuck && k >= 1 ? 'kaget' : 'senang', x, z)];
+    if (s.opsi.dekat) return {cam: [2.4, 0.6, z - 3.6], at: [0.4, 0.5, z], fov: 46, palang: 1, motor};
+    if (s.opsi.atas) return {cam: [10, 9, 12], at: [x, 0.5, z], fov: 50, palang: 1, motor};
+    return {cam: [1.5 + 0.3 * s.u, 1.5, z + 7], at: [x, 1.0, z], fov: 42, palang: 1, motor};
+  },
+  // the bike stuck on track 1 and what follows: mati = the rider tugging at it; datang = a train's light far up the line;
+  // lompat = the rider running clear as the train bears down; terseret = after: the train stopped beyond the crossing,
+  // the bike knocked over in front of it, the rider safe at the roadside
+  motor_rel: (s) => {
+    const z = kursi(s, s.opsi.tokoh ?? 'anak'), hero = s.tokoh[s.opsi.tokoh ?? 'anak'], m = s.opsi.mode ?? 'mati';
+    const bike: Motor = {p: [0.3, 0.02, z], ry: Math.PI};
+    if (m === 'datang') {
+      const f = -230 + 15 * s.tl;
+      return {cam: [2.4, 1.2, z - 7], at: [0.2, 1.6, z + 40], fov: 40, palang: 1, motor: [bike], kereta: [{jalur: 1, front: f}], lampu: lampuKereta(f),
+        orang: [{hero, expr: 'kaget', pose: 'panik', p: [1.6, 0, z + 0.8], ry: 0}]};
+    }
+    if (m === 'lompat') {
+      const f = -48 + 12 * s.tl;
+      return {cam: [9, 3.2, z - 9], at: [0.5, 1.6, z + 10], fov: 50, palang: 1, motor: [bike], kereta: [{jalur: 1, front: f}], lampu: lampuKereta(f),
+        orang: [{hero, expr: 'takut', pose: 'lari', p: [1.6 + 3 * s.tl, 0, z], ry: Math.PI / 2}]};
+    }
+    if (m === 'terseret') return {cam: [4, 1.8, -64], at: [0.4, 0.8, -54], fov: 50, palang: 1, kereta: [{jalur: 1, front: 52}],
+      motor: [{p: [0.5, 0.02, -55.5], ry: 0.6, rusak: true}], orang: [{hero, expr: 'takut', pose: 'panik', p: [6.5, 0, 4.0], ry: FACE}]};
+    return {cam: [3.0, 1.3, z - 6], at: [0.3, 0.9, z + 2], fov: 44, palang: 1, motor: [bike],
+      orang: [{hero, expr: 'takut', pose: 'menarik', p: [1.4, 0, z], ry: FACE}]};
+  },
   // the world behind a phone (the composition blurs it and draws the phone)
   hp: (s) => ({cam: [2.6, 2.5, ZP], at: [6, 2.3, ZP], fov: 44, orang: crowd(s.opsi.mode === 'video' ? 'senang' : 'marah', {...s, opsi: {}})}),
   // a built set's own shot (drawn by SetShot; the camera here is unused)
@@ -87,3 +139,21 @@ export const SHOTS: Record<string, (s: ShotIn) => ShotOut> = {
 };
 
 export const shotOf = (jenis: string, s: ShotIn): ShotOut => (SHOTS[jenis] ?? SHOTS.langit)(s);
+
+// a face at the crossing: seated on the bike in front of the arm, or (pose given) standing at the roadside
+const wajahPerlintasan = (s: ShotIn): ShotOut => {
+  const tk = s.opsi.tokoh, fov = s.opsi.dekat ? 24 : 32;
+  if (s.opsi.pose) return {cam: [4.8 + 0.2 * s.u, 1.5, 4.9], at: [6.5, 1.4, 4.6], fov, palang: 1,
+    orang: [{hero: s.tokoh[tk], expr: s.opsi.expr ?? 'biasa', pose: s.opsi.pose, p: [6.5, 0, 4.6], ry: FACE}]};
+  const z = kursi(s, tk);
+  return {cam: [XM - 1.7 + 0.3 * s.u, 1.5, z + 0.35 - 0.3 * s.u], at: [XM, 1.38, z], fov, palang: 1,
+    motor: [naik(s.tokoh[tk], s.opsi.expr ?? 'biasa', XM, z), ...geram('biasa')]};
+};
+// two riders side by side at the crossing; geser: from the left one to the right one
+const duaPerlintasan = (s: ShotIn): ShotOut => {
+  const o = s.opsi, zl = kursi(s, o.kiri), zr = kursi(s, o.kanan);
+  const motor = [naik(s.tokoh[o.kiri], o.expr_kiri ?? 'biasa', XM, zl), naik(s.tokoh[o.kanan], o.expr_kanan ?? 'biasa', XM, zr)];
+  if (o.geser) { const z = s.u < 0.5 ? zl : zr; return {cam: [XM - 1.9, 1.5, z], at: [XM, 1.35, z], fov: 28, palang: 1, motor}; }
+  const mid = (zl + zr) / 2;
+  return {cam: [XM - 5.2 + 0.5 * s.u, 1.55, mid], at: [XM, 1.45, mid], fov: 34, palang: 1, motor};
+};

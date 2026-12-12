@@ -36,7 +36,7 @@ SFX = {
     # real sounds from earshot (shorts/make_sfx.py)
     "kereta": "kereta lewat, roda berderak di rel", "klakson": "klakson kereta", "rem-decit": "rem mendecit",
     "hujan": "hujan deras", "guntur": "petir menggelegar", "sorak": "penonton bersorak", "huu": "orang-orang menyoraki, kecewa",
-    "hp-getar": "HP bergetar, notifikasi", "rantai": "rantai logam bergemerincing",
+    "hp-getar": "HP bergetar, notifikasi", "rantai": "rantai logam bergemerincing", "klakson-mobil": "klakson mobil/motor, diklakson",
 }
 TYPES = {"pov", "globe", "icon", "gauge", "bars", "versus", "fly", "rise", "swarm", "timeline", "thermo", "number", "wind", "outro"}
 

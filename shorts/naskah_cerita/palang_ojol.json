@@ -1,0 +1,562 @@
+{
+ "title": "Kenapa Bapak Ini Selalu Berhenti Paling Depan di Perlintasan?",
+ "description": "Dua pengendara di perlintasan kereta. Yang satu selalu berhenti begitu palang turun sampai diklakson dan dimaki, yang satu selalu nyelip lolos dan videonya viral. Lalu datang sore yang paling deras.\n\nCeritanya fiksi, tapi faktanya nyata:\n- Kereta beratnya ratusan ton dan remnya bekerja lewat sepatu rem yang menekan roda baja di atas rel baja, jadi dari kecepatan tinggi butuh ratusan meter untuk berhenti. Kereta tidak bisa ngerem mendadak.\n- Karena itu palang perlintasan turun saat kereta masih jauh dan belum kelihatan. Di perlintasan otomatis, roda kereta sendiri yang memicunya lewat sirkuit rel.\n- Begitu sinyal berbunyi dan palang mulai turun, pengendara wajib berhenti dan mendahulukan kereta (UU LLAJ No. 22/2009 Pasal 114).\nTokoh dan kejadiannya fiksi.\n\n#kereta #perlintasan #safetyriding #faktaunik #animasi #shorts",
+ "mekanisme": "rem",
+ "tokoh": {
+  "bapak": {
+   "seragam": "#1f8a4c",
+   "celana": "#2a2a33",
+   "kulit": "#a8714a",
+   "rambut": "#2a2420",
+   "topi": "helm",
+   "kursi": 1.4
+  },
+  "anak": {
+   "seragam": "#c0392b",
+   "celana": "#1b1b24",
+   "kulit": "#c68a5a",
+   "rambut": "#111",
+   "topi": "helm",
+   "kursi": 2.6
+  },
+  "masinis": {
+   "seragam": "#1f3f6b",
+   "celana": "#1b1b24",
+   "kulit": "#b97f52",
+   "rambut": "#1b1714",
+   "topi": "masinis"
+  }
+ },
+ "lines": [
+  {
+   "text": "Bapak ini paling dibenci di perlintasan.",
+   "shot": {
+    "jenis": "perlintasan",
+    "mode": "depan",
+    "tokoh": "bapak",
+    "expr": "marah"
+   },
+   "cuaca": "cerah",
+   "sfx": "klakson-mobil",
+   "emosi": "kaget",
+   "kuning": [
+    "dibenci"
+   ]
+  },
+  {
+   "text": "Tiap palang turun, dia selalu berhenti paling depan.",
+   "shot": {
+    "jenis": "perlintasan",
+    "mode": "antre",
+    "tokoh": "bapak"
+   },
+   "cuaca": "cerah",
+   "sfx": "bell",
+   "emosi": "serius",
+   "kuning": [
+    "paling",
+    "depan."
+   ]
+  },
+  {
+   "text": "Padahal keretanya belum kelihatan sama sekali.",
+   "shot": {
+    "jenis": "perlintasan",
+    "mode": "rel"
+   },
+   "cuaca": "cerah",
+   "sfx": "",
+   "emosi": "serius",
+   "kuning": [
+    "belum"
+   ]
+  },
+  {
+   "text": "Jadi gini, tiap sore ada dua pengendara di sini.",
+   "shot": {
+    "jenis": "dua_tokoh",
+    "tempat": "perlintasan",
+    "kiri": "bapak",
+    "kanan": "anak"
+   },
+   "cuaca": "cerah",
+   "sfx": "whoosh",
+   "emosi": "senang",
+   "kuning": [
+    "dua"
+   ]
+  },
+  {
+   "text": "Si bapak ojol, dan anak muda yang selalu buru-buru.",
+   "shot": {
+    "jenis": "dua_tokoh",
+    "tempat": "perlintasan",
+    "kiri": "bapak",
+    "kanan": "anak",
+    "expr_kiri": "datar",
+    "expr_kanan": "senang",
+    "geser": true
+   },
+   "cuaca": "cerah",
+   "sfx": "",
+   "emosi": "senang",
+   "kuning": [
+    "ojol,",
+    "buru-buru."
+   ]
+  },
+  {
+   "text": "Begitu lampu merah berkedip, si anak muda tancap gas.",
+   "shot": {
+    "jenis": "nerobos",
+    "mode": "lolos",
+    "tokoh": "anak"
+   },
+   "cuaca": "cerah",
+   "sfx": "whoosh",
+   "emosi": "tegang",
+   "kuning": [
+    "tancap"
+   ]
+  },
+  {
+   "text": "Nyelip di bawah palang, lolos, kereta belum datang.",
+   "shot": {
+    "jenis": "nerobos",
+    "mode": "lolos",
+    "tokoh": "anak",
+    "atas": true
+   },
+   "cuaca": "cerah",
+   "sfx": "",
+   "emosi": "senang",
+   "kuning": [
+    "lolos,"
+   ]
+  },
+  {
+   "text": "Videonya viral, katanya paling anti telat.",
+   "shot": {
+    "jenis": "hp",
+    "mode": "video",
+    "judul": "anti telat 🏍️",
+    "angka": "1,2 jt",
+    "pesan": [
+     {
+      "nama": "",
+      "teks": "jago banget 🔥"
+     },
+     {
+      "nama": "",
+      "teks": "skill dewa"
+     },
+     {
+      "nama": "",
+      "teks": "anti telat club"
+     }
+    ]
+   },
+   "cuaca": "cerah",
+   "sfx": "sorak",
+   "emosi": "senang",
+   "kuning": [
+    "viral,"
+   ]
+  },
+  {
+   "text": "Kalau si bapak, diam saja di depan palang.",
+   "shot": {
+    "jenis": "wajah",
+    "tempat": "perlintasan",
+    "tokoh": "bapak",
+    "expr": "datar"
+   },
+   "cuaca": "cerah",
+   "sfx": "whoosh",
+   "emosi": "serius",
+   "kuning": [
+    "diam"
+   ]
+  },
+  {
+   "text": "Diklakson dari belakang, dimaki-maki.",
+   "shot": {
+    "jenis": "perlintasan",
+    "mode": "antre",
+    "tokoh": "bapak",
+    "expr": "marah"
+   },
+   "cuaca": "cerah",
+   "sfx": "klakson-mobil",
+   "emosi": "tegang",
+   "kuning": [
+    "diklakson"
+   ]
+  },
+  {
+   "text": "Grup warga sampai rame.",
+   "shot": {
+    "jenis": "hp",
+    "mode": "grup",
+    "judul": "Warga RW 05",
+    "pesan": [
+     {
+      "nama": "Bu RT",
+      "teks": "Itu bapak ojol yang kemarin lagi ya 😤"
+     },
+     {
+      "nama": "Dimas",
+      "teks": "Antre panjang gara-gara dia doang"
+     },
+     {
+      "nama": "Rani",
+      "teks": "Keretanya aja belum kelihatan lho"
+     },
+     {
+      "nama": "Pak Udin",
+      "teks": "Pak, keretanya masih jauh, maju aja!"
+     }
+    ]
+   },
+   "cuaca": "cerah",
+   "sfx": "hp-getar",
+   "emosi": "tegang",
+   "kuning": [
+    "rame."
+   ]
+  },
+  {
+   "text": "Pak, keretanya masih jauh, maju aja!",
+   "shot": {
+    "jenis": "hp",
+    "mode": "grup",
+    "judul": "Warga RW 05",
+    "pesan": [
+     {
+      "nama": "Bu RT",
+      "teks": "Itu bapak ojol yang kemarin lagi ya 😤"
+     },
+     {
+      "nama": "Dimas",
+      "teks": "Antre panjang gara-gara dia doang"
+     },
+     {
+      "nama": "Rani",
+      "teks": "Keretanya aja belum kelihatan lho"
+     },
+     {
+      "nama": "Pak Udin",
+      "teks": "Pak, keretanya masih jauh, maju aja!"
+     }
+    ],
+    "sorot": 3
+   },
+   "cuaca": "cerah",
+   "sfx": "hit",
+   "emosi": "kaget",
+   "kuning": [
+    "maju"
+   ]
+  },
+  {
+   "text": "Tapi dia tetap nggak mau maju.",
+   "shot": {
+    "jenis": "wajah",
+    "tempat": "perlintasan",
+    "tokoh": "bapak",
+    "expr": "fokus"
+   },
+   "cuaca": "cerah",
+   "sfx": "",
+   "emosi": "serius",
+   "kuning": [
+    "nggak"
+   ]
+  },
+  {
+   "text": "Sampai suatu sore, hujan deras.",
+   "shot": {
+    "jenis": "langit"
+   },
+   "cuaca": "deras",
+   "sfx": "guntur",
+   "emosi": "tegang",
+   "kuning": [
+    "deras."
+   ]
+  },
+  {
+   "text": "Palang turun, lampu berkedip, kereta belum kelihatan.",
+   "shot": {
+    "jenis": "perlintasan",
+    "mode": "antre",
+    "tokoh": "bapak"
+   },
+   "cuaca": "deras",
+   "sfx": "bell",
+   "emosi": "tegang",
+   "kuning": [
+    "berkedip,"
+   ]
+  },
+  {
+   "text": "Si anak muda tancap gas lagi.",
+   "shot": {
+    "jenis": "nerobos",
+    "mode": "nyangkut",
+    "tokoh": "anak"
+   },
+   "cuaca": "deras",
+   "sfx": "whoosh",
+   "emosi": "tegang",
+   "kuning": [
+    "lagi."
+   ]
+  },
+  {
+   "text": "Tapi roda motornya nyangkut di celah rel.",
+   "shot": {
+    "jenis": "nerobos",
+    "mode": "nyangkut",
+    "tokoh": "anak",
+    "dekat": true
+   },
+   "cuaca": "deras",
+   "sfx": "rantai",
+   "emosi": "kaget",
+   "kuning": [
+    "nyangkut"
+   ]
+  },
+  {
+   "text": "Motornya mati, tepat di tengah rel.",
+   "shot": {
+    "jenis": "motor_rel",
+    "mode": "mati",
+    "tokoh": "anak"
+   },
+   "cuaca": "deras",
+   "sfx": "sub-drop",
+   "emosi": "panik",
+   "kuning": [
+    "mati,"
+   ]
+  },
+  {
+   "text": "Dari jauh, lampu kereta mulai kelihatan.",
+   "shot": {
+    "jenis": "motor_rel",
+    "mode": "datang",
+    "tokoh": "anak"
+   },
+   "cuaca": "deras",
+   "sfx": "klakson",
+   "emosi": "panik",
+   "kuning": [
+    "lampu"
+   ]
+  },
+  {
+   "text": "Masinis langsung ngerem darurat.",
+   "shot": {
+    "jenis": "kabin",
+    "tokoh": "masinis",
+    "expr": "kaget"
+   },
+   "cuaca": "deras",
+   "sfx": "rem-decit",
+   "emosi": "panik",
+   "kuning": [
+    "darurat."
+   ]
+  },
+  {
+   "text": "Rodanya berdecit, tapi keretanya terus meluncur.",
+   "shot": {
+    "jenis": "roda",
+    "mode": "terkunci"
+   },
+   "cuaca": "deras",
+   "sfx": "rem-decit",
+   "emosi": "panik",
+   "kuning": [
+    "meluncur."
+   ]
+  },
+  {
+   "text": "Anak muda itu lompat, motornya ditinggal.",
+   "shot": {
+    "jenis": "motor_rel",
+    "mode": "lompat",
+    "tokoh": "anak"
+   },
+   "cuaca": "deras",
+   "sfx": "sub-drop",
+   "emosi": "panik",
+   "kuning": [
+    "lompat,"
+   ]
+  },
+  {
+   "text": "Motornya terseret puluhan meter.",
+   "shot": {
+    "jenis": "motor_rel",
+    "mode": "terseret"
+   },
+   "cuaca": "deras",
+   "sfx": "hit",
+   "emosi": "kaget",
+   "kuning": [
+    "terseret"
+   ]
+  },
+  {
+   "text": "Untung dia selamat.",
+   "shot": {
+    "jenis": "wajah",
+    "tempat": "perlintasan",
+    "tokoh": "anak",
+    "expr": "takut",
+    "pose": "berdiri"
+   },
+   "cuaca": "deras",
+   "sfx": "",
+   "emosi": "lega",
+   "kuning": [
+    "selamat."
+   ]
+  },
+  {
+   "text": "Kereta itu beratnya ratusan ton.",
+   "shot": {
+    "jenis": "set",
+    "set": "rem",
+    "beat": 1
+   },
+   "cuaca": "deras",
+   "sfx": "kereta",
+   "emosi": "serius",
+   "kuning": [
+    "ratusan"
+   ]
+  },
+  {
+   "text": "Remnya cuma sepatu rem yang menekan roda baja.",
+   "shot": {
+    "jenis": "set",
+    "set": "rem",
+    "beat": 4
+   },
+   "cuaca": "deras",
+   "sfx": "metal",
+   "emosi": "serius",
+   "kuning": [
+    "sepatu"
+   ]
+  },
+  {
+   "text": "Dari seratus kilometer per jam, butuh ratusan meter buat berhenti.",
+   "shot": {
+    "jenis": "lewat",
+    "rem": true
+   },
+   "cuaca": "deras",
+   "sfx": "rem-decit",
+   "emosi": "serius",
+   "kuning": [
+    "ratusan",
+    "meter"
+   ]
+  },
+  {
+   "text": "Makanya palang turun saat kereta masih jauh.",
+   "shot": {
+    "jenis": "set",
+    "set": "palang_perlintasan",
+    "beat": 1
+   },
+   "cuaca": "deras",
+   "sfx": "bell",
+   "emosi": "serius",
+   "kuning": [
+    "jauh."
+   ]
+  },
+  {
+   "text": "Di perlintasan otomatis, roda kereta sendiri yang memicunya.",
+   "shot": {
+    "jenis": "set",
+    "set": "palang_perlintasan",
+    "beat": 3
+   },
+   "cuaca": "deras",
+   "sfx": "machine",
+   "emosi": "kagum",
+   "kuning": [
+    "roda",
+    "memicunya."
+   ]
+  },
+  {
+   "text": "Dan si bapak?",
+   "shot": {
+    "jenis": "wajah",
+    "tempat": "perlintasan",
+    "tokoh": "bapak",
+    "expr": "datar"
+   },
+   "cuaca": "cerah",
+   "sfx": "whoosh",
+   "emosi": "serius",
+   "kuning": [
+    "bapak?"
+   ]
+  },
+  {
+   "text": "Cuma rugi dua menit.",
+   "shot": {
+    "jenis": "wajah",
+    "tempat": "perlintasan",
+    "tokoh": "bapak",
+    "expr": "lega"
+   },
+   "cuaca": "cerah",
+   "sfx": "",
+   "emosi": "senang",
+   "kuning": [
+    "dua",
+    "menit."
+   ]
+  },
+  {
+   "text": "Jadi kalau palang turun tapi keretanya belum kelihatan,",
+   "shot": {
+    "jenis": "perlintasan",
+    "mode": "rel"
+   },
+   "cuaca": "cerah",
+   "sfx": "",
+   "emosi": "serius",
+   "kuning": [
+    "belum"
+   ]
+  },
+  {
+   "text": "jangan nerobos, keretanya nggak bisa ngerem mendadak.",
+   "shot": {
+    "jenis": "wajah",
+    "tempat": "perlintasan",
+    "tokoh": "bapak",
+    "expr": "lega",
+    "dekat": true
+   },
+   "cuaca": "cerah",
+   "sfx": "",
+   "emosi": "serius",
+   "kuning": [
+    "nerobos,",
+    "mendadak."
+   ]
+  }
+ ]
+}

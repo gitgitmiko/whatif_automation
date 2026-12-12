@@ -14,12 +14,14 @@ sys.path.insert(0, str(HERE.parent / "pipeline"))
 
 FPS = 30
 JENIS = {"peron", "dua_tokoh", "wajah", "kabin", "lewat", "masuk_peron", "samping", "rel_rendah", "dua_kereta",
-         "langit", "roda", "kolong", "hp", "set"}
+         "langit", "roda", "kolong", "hp", "set", "perlintasan", "nerobos", "motor_rel"}
 MODES = {"masuk_peron": {"pas", "kebablasan", "ngerem_jauh"}, "roda": {"berputar", "terkunci", "pasir"},
-         "hp": {"video", "grup"}}
+         "hp": {"video", "grup"}, "perlintasan": {"depan", "antre", "rel"}, "nerobos": {"lolos", "nyangkut"},
+         "motor_rel": {"mati", "datang", "lompat", "terseret"}}
+TEMPAT = {"peron", "perlintasan"}
 CUACA = {"cerah", "gerimis", "deras"}
 EXPRS = {"biasa", "kaget", "takut", "lega", "fokus", "marah", "senang", "datar"}  # kit3d/person.tsx EXPRS
-SETS_PY = {"pasir_lokomotif"}  # src/cerita/sets.tsx SETS
+SETS_PY = {"pasir_lokomotif", "rem", "palang_perlintasan"}  # src/cerita/sets.tsx SETS
 SFX_DIR = HERE / "public" / "sfx"
 MIN_LINE = 0.5  # seconds: a line whose take times collapse still gets a visible shot
 
@@ -53,6 +55,10 @@ def check(s):
             raise ValueError(f"{where}: a phone shot needs pesan")
         if j == "set" and sh.get("beat") not in range(1, 6):
             raise ValueError(f"{where}: set beat {sh.get('beat')!r} not 1-5")
+        if j == "set" and sh.get("set", s["mekanisme"]) not in SETS_PY:
+            raise ValueError(f"{where}: set {sh.get('set')!r} has no entry in src/cerita/sets.tsx")
+        if sh.get("tempat", "peron") not in TEMPAT:
+            raise ValueError(f"{where}: tempat {sh.get('tempat')!r} not in {sorted(TEMPAT)}")
         if x.get("sfx") and not (SFX_DIR / f"{x['sfx']}.wav").exists():
             raise ValueError(f"{where}: no public/sfx/{x['sfx']}.wav")
     return s
