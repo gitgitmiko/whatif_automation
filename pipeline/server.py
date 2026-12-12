@@ -36,7 +36,9 @@ WIB = dt.timezone(dt.timedelta(hours=7))
 # so productions are 1.5 h apart. n8n still calls 10:00 and 20:00: those slots are gone, so it gets 404 and skips.
 # shortcut: 1 Short a day (slot2, 12:00) while only one new mechanism set is built per night; add slot3/slot4 back
 # ("02:30", "15:00") / ("04:00", "18:00") once more sets are built a night.
-SLOTS = {"slot2": ("01:00", "12:00")}
+# 2026-12-12: slot4 is the story format (shorts/cerita.py, written at 19:00 by shorts/ide_cerita.py, new shots built
+# at night by shorts/bangun_shot.py); produced after the mechanism Short so the GPU is free.
+SLOTS = {"slot2": ("01:00", "12:00"), "slot4": ("03:00", "18:00")}
 # Reserve stock: a few extra Shorts a day, kept for slots whose production fails (Claude/Flow down). /api/ready falls
 # back to them, the newest first.
 RESERVE_SLOT, RESERVE_TARGET, RESERVE_PER_DAY, RESERVE_WINDOW = "cadangan", 15, 2, ("08:30", "18:30")
@@ -135,7 +137,8 @@ def attempts(idea, today, research_script):
 # unused mechanism the slot is skipped (status 'dilewati', no reserve either: the user wants no repeats); when it
 # fails, the run fails and the scheduler retries it. The kereta channel makes no old-format Shorts at all.
 # Every scheduled slot runs the format (the user wants one format on the channel); the reserve stock keeps the old one.
-MEKANISME_SLOTS = tuple(SLOTS)
+MEKANISME_SLOTS = ("slot2",)
+CERITA_SLOTS = ("slot4",)
 
 
 def mekanisme(rid, d, slot):
@@ -155,6 +158,26 @@ def mekanisme(rid, d, slot):
     return False
 
 
+def cerita(rid, d, slot):
+    """True when shorts/cerita.py made this run's final.mp4 and script.json from the evening's story idea."""
+    ideas = IDEAS / f"{now():%Y-%m-%d}.json"
+    have = lambda: ideas.exists() and any(i.get("slot") == slot and i.get("script") for i in load(ideas).get("ideas", []))
+    if not have():  # the evening writer failed (its retry would need the whole research again): write it now
+        log(rid, f"no story idea for {slot}: writing one now")
+        with open(d / "ide.log", "w") as f:
+            subprocess.run([PYTHON, SHORTS / "ide_cerita.py", f"{now():%Y-%m-%d}"], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=2 * 3600)
+        if not have():
+            return False
+    with open(d / "run.log", "w") as f:
+        p = subprocess.run([PYTHON, SHORTS / "cerita.py", rid, "--idea", str(ideas), slot],
+                           stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=3 * 3600)
+    if p.returncode == 0:
+        return True
+    log(rid, "cerita format failed")
+    catat("whatif", "cerita-gagal", f"{rid}: format cerita gagal (lihat run.log)")
+    return False
+
+
 def produce(slot):
     rid = f"{now():%Y%m%d}-{slot}-{secrets.token_hex(2)}"
     d = RUNS / rid
@@ -165,6 +188,14 @@ def produce(slot):
     state["busy"] = rid
     banked, used_script = None, False
     try:
+        if FORMAT == "kereta" and slot in CERITA_SLOTS:
+            if not cerita(rid, d, slot):
+                raise RuntimeError("format cerita gagal, lihat run.log")
+            s = load(d / "script.json")
+            update(rid, topic=s["title"], title=s["yt_title"])
+            mark_rendered(rid, d, s)
+            log(rid, "rendered (cerita)", s["yt_title"])
+            return
         made = FORMAT == "kereta" and slot in MEKANISME_SLOTS and mekanisme(rid, d, slot)
         if made is None:
             update(rid, status="dilewati", stage=None, finished_at=now().isoformat(), error="semua set mekanisme sudah dipakai")
@@ -250,6 +281,11 @@ def research():
             f.flush()
             script = "ide_mekanisme.py" if FORMAT == "kereta" else "ideas.py"
             r = subprocess.run([PYTHON, SHORTS / script, day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=3 * 3600)
+            if FORMAT == "kereta" and r.returncode == 0:  # tomorrow's story joins the mechanism ideas; its failure keeps them
+                f.write(f"--- cerita\n")
+                f.flush()
+                c = subprocess.run([PYTHON, SHORTS / "ide_cerita.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=2 * 3600)
+                log("story idea:", "ready" if c.returncode == 0 else f"failed ({c.returncode}), see data/ideas.log")
         log("ideas:", "ready" if r.returncode == 0 else f"failed ({r.returncode}), see data/ideas.log")
     except Exception as e:  # noqa: BLE001 - the scheduler retries
         log("ideas failed:", e)
@@ -274,6 +310,9 @@ def aset():
             f.write(f"\n=== {now().isoformat()} (untuk {day})\n")
             f.flush()
             subprocess.run([PYTHON, SHORTS / "bangun_aset.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=3 * 3600)
+            f.write("--- shot cerita\n")
+            f.flush()
+            subprocess.run([PYTHON, SHORTS / "bangun_shot.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=2 * 3600)
         log("aset:", load(ASET / f"{day}.json") if (ASET / f"{day}.json").exists() else "no outcome, see data/aset.log")
     except Exception as e:  # noqa: BLE001 - tomorrow's slot falls back to a built set
         log("aset failed:", e)
