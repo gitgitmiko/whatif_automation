@@ -451,5 +451,34 @@
    "https://patents.google.com/patent/US5568771",
    "https://www.doppelmayr.com/products/detachable-gondola-lift/"
   ]
+ },
+ "bandul_pemberat_laa": {
+  "komposisi": "BandulPemberatLaa",
+  "topik": "Penegang otomatis (auto-tensioning) kawat listrik aliran atas: di ujung setiap bentang kawat, kawat dililitkan ke katrol berlipat di tiang angker, lalu digantungi tumpukan cakram beton atau besi. Saat panas, kawat memanjang dan pemberat turun. Saat dingin, kawat memendek dan pemberat terangkat. Karena gaya berat selalu sama, tegangan kawat tetap hampir konstan. Kawat tidak melendut di siang hari, tidak terlalu tegang di malam hari, dan pantograf tetap menempel mulus.",
+  "rintangan": [
+   "Panas siang memanjangkan kawat. Tanpa penegang, kawat melendut di antara tiang dan pantograf kehilangan kontak sehingga muncul percikan.",
+   "Dingin malam memendekkan kawat. Tanpa penegang, kawat makin tegang dan tiang ikut tertarik.",
+   "Gesekan pantograf membuat kawat bergetar seperti senar. Kawat yang kendur bergoyang lebih parah."
+  ],
+  "beats": [
+   "BEAT 1 HOOK (lokasi: rel ganda di samping sawah, matahari terik). Narator: 'Siang terik, tumpukan beton di tiang listrik rel ini turun sendiri, padahal tak ada satu tangan pun yang menyentuhnya.' Diperagakan: kamera close-up tumpukan cakram beton yang bergeser turun pelan di tiang, roda katrol di atasnya berputar, lalu KRL melintas di belakangnya. Kata kunci: TURUN SENDIRI.",
+   "BEAT 2 MASALAH (lokasi: rel di kota, lalu panggung gelap). Narator: 'Kawat tembaga di atas rel ini panjangnya bisa lebih dari satu kilometer. Kalau kena panas, kawatnya memanjang. Kalau kawat memanjang tapi kedua ujungnya diikat mati, kawat akan melendut.' Diperagakan: versi 'tanpa pemberat' dengan kedua ujung kawat dibaut ke tiang. Termometer naik, kawat melengkung turun di antara tiang, pantograf KRL lepas dari kawat, dan muncul kilat kecil berwarna biru (tidak dramatis). Kata kunci: MEMANJANG, MELENDUT.",
+   "BEAT 3 MEKANISME (panggung gelap). Narator: 'Jadi ujung kawat tidak diikat mati. Kawatnya dililitkan ke roda katrol, lalu digantungi tumpukan pemberat. Pemberat inilah yang terus menarik kawat dengan gaya yang sama, siang dan malam.' Diperagakan: model besar tiang angker. Kawat masuk ke katrol berlipat, lalu tali turun ke tumpukan cakram beton yang meluncur di batang pemandu. Panah gaya ke bawah menyala kuning. Kata kunci: KATROL, PEMBERAT, TARIKAN TETAP.",
+   "BEAT 4 SIANG vs MALAM (panggung, lalu kampung saat senja dan malam). Narator: 'Siang hari kawat memanjang, pemberat pun turun. Malam hari kawat memendek, pemberat terangkat lagi. Katrol berlipat membuat pemberat bergerak lebih jauh daripada ujung kawatnya, jadi tarikannya tetap kuat dan kawat selalu lurus.' Diperagakan: langit berganti dari matahari ke bulan dalam timelapse. Pemberat turun-naik dan katrol berputar bolak-balik. Penggaris di samping kawat menunjukkan ujung kawat bergeser sedikit, sedangkan pemberat bergeser lebih jauh. Garis kawat tetap lurus sepanjang waktu. Kata kunci: SIANG TURUN, MALAM NAIK.",
+   "BEAT 5 PENUTUP (lokasi: stasiun dua peron, lalu pantai). Narator: 'Jadi tiap kali KRL-mu meluncur mulus, ada tumpukan beton di ujung kawat yang diam-diam naik-turun menjaganya. Tanpa motor dan tanpa listrik, cuma memakai gravitasi.' Diperagakan: KRL berangkat dari stasiun dan pantograf meluncur rata di kawat lurus. Kamera mundur ke tiang angker dengan pemberat yang bergerak pelan, lalu kembali ke close-up pemberat untuk loop ke hook. Kata kunci: CUMA GRAVITASI."
+  ],
+  "fakta": [
+   "Kawat listrik aliran atas pada kereta umumnya ditegangkan secara otomatis dengan pemberat (atau kadang dengan penegang hidrolik/pegas). Sistem ini disebut auto-tensioning atau constant tension, sehingga tegangannya hampir tidak bergantung pada suhu.",
+   "Tegangan kawat biasanya sekitar 9 sampai 20 kN per kawat. Pemberat meluncur pada batang atau pipa yang terpasang di tiang.",
+   "Pemberat bergerak naik-turun mengikuti pemuaian dan penyusutan kawat. Besar gerakannya sebanding dengan jarak antar-angker, dan inilah yang membatasi panjang satu bentang tegang. Di Inggris, untuk peralatan 25 kV, panjang maksimumnya sekitar 1.970 m.",
+   "Banyak sistem memakai katrol berlipat (block and tackle) atau satu roda penegang besar, sehingga pemberat yang lebih ringan bisa menghasilkan tarikan yang lebih besar, dengan imbalan pemberat bergerak lebih jauh daripada ujung kawat.",
+   "Kawat dibuat tegang karena gesekan pantograf membuat kawat bergetar. Gelombang getar di kawat harus merambat lebih cepat daripada kereta, dan tegangan juga mengurangi lendutan akibat gravitasi.",
+   "Di tengah bentang ada titik angker tengah (midpoint anchor) supaya seluruh kawat tidak bergeser sepanjang rel ketika pemberat dipasang di kedua ujung."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Overhead_line",
+   "https://railway-news.com/download/balance-weight-system-for-all-your-railway-needs/",
+   "https://www.railwaygazette.com/news/gas-tensioner-supports-jr-central-wires/30040.article"
+  ]
  }
 }

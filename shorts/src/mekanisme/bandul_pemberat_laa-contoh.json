@@ -1,0 +1,263 @@
+{
+ "voice": "",
+ "length": 79.8,
+ "rintangan": "Panas siang memanjangkan kawat. Tanpa penegang, kawat melendut di antara tiang dan pantograf kehilangan kontak sehingga muncul percikan.",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "BEAT 1 HOOK lokasi rel ganda di samping sawah matahari terik",
+   "at": 0.0,
+   "kunci": 7.0,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 1.4
+    },
+    {
+     "w": "HOOK",
+     "s": 2.8
+    },
+    {
+     "w": "lokasi",
+     "s": 4.2
+    },
+    {
+     "w": "rel",
+     "s": 5.6
+    },
+    {
+     "w": "ganda",
+     "s": 7.0
+    },
+    {
+     "w": "di",
+     "s": 8.4
+    },
+    {
+     "w": "samping",
+     "s": 9.8
+    },
+    {
+     "w": "sawah",
+     "s": 11.2
+    },
+    {
+     "w": "matahari",
+     "s": 12.6
+    },
+    {
+     "w": "terik",
+     "s": 14.0
+    }
+   ]
+  },
+  {
+   "text": "BEAT 2 MASALAH lokasi rel di kota lalu panggung gelap Narator",
+   "at": 15.9,
+   "kunci": 22.9,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 15.9
+    },
+    {
+     "w": "2",
+     "s": 17.3
+    },
+    {
+     "w": "MASALAH",
+     "s": 18.7
+    },
+    {
+     "w": "lokasi",
+     "s": 20.1
+    },
+    {
+     "w": "rel",
+     "s": 21.5
+    },
+    {
+     "w": "di",
+     "s": 22.9
+    },
+    {
+     "w": "kota",
+     "s": 24.3
+    },
+    {
+     "w": "lalu",
+     "s": 25.7
+    },
+    {
+     "w": "panggung",
+     "s": 27.1
+    },
+    {
+     "w": "gelap",
+     "s": 28.5
+    },
+    {
+     "w": "Narator",
+     "s": 29.9
+    }
+   ]
+  },
+  {
+   "text": "BEAT 3 MEKANISME panggung gelap Narator Jadi ujung kawat tidak diikat",
+   "at": 31.8,
+   "kunci": 38.8,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 31.8
+    },
+    {
+     "w": "3",
+     "s": 33.2
+    },
+    {
+     "w": "MEKANISME",
+     "s": 34.6
+    },
+    {
+     "w": "panggung",
+     "s": 36.0
+    },
+    {
+     "w": "gelap",
+     "s": 37.4
+    },
+    {
+     "w": "Narator",
+     "s": 38.8
+    },
+    {
+     "w": "Jadi",
+     "s": 40.2
+    },
+    {
+     "w": "ujung",
+     "s": 41.6
+    },
+    {
+     "w": "kawat",
+     "s": 43.0
+    },
+    {
+     "w": "tidak",
+     "s": 44.4
+    },
+    {
+     "w": "diikat",
+     "s": 45.8
+    }
+   ]
+  },
+  {
+   "text": "BEAT 4 SIANG vs MALAM panggung lalu kampung saat senja dan",
+   "at": 47.7,
+   "kunci": 54.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 47.7
+    },
+    {
+     "w": "4",
+     "s": 49.1
+    },
+    {
+     "w": "SIANG",
+     "s": 50.5
+    },
+    {
+     "w": "vs",
+     "s": 51.9
+    },
+    {
+     "w": "MALAM",
+     "s": 53.3
+    },
+    {
+     "w": "panggung",
+     "s": 54.7
+    },
+    {
+     "w": "lalu",
+     "s": 56.1
+    },
+    {
+     "w": "kampung",
+     "s": 57.5
+    },
+    {
+     "w": "saat",
+     "s": 58.9
+    },
+    {
+     "w": "senja",
+     "s": 60.3
+    },
+    {
+     "w": "dan",
+     "s": 61.7
+    }
+   ]
+  },
+  {
+   "text": "BEAT 5 PENUTUP lokasi stasiun dua peron lalu pantai Narator Jadi",
+   "at": 63.6,
+   "kunci": 70.6,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 63.6
+    },
+    {
+     "w": "5",
+     "s": 65.0
+    },
+    {
+     "w": "PENUTUP",
+     "s": 66.4
+    },
+    {
+     "w": "lokasi",
+     "s": 67.8
+    },
+    {
+     "w": "stasiun",
+     "s": 69.2
+    },
+    {
+     "w": "dua",
+     "s": 70.6
+    },
+    {
+     "w": "peron",
+     "s": 72.0
+    },
+    {
+     "w": "lalu",
+     "s": 73.4
+    },
+    {
+     "w": "pantai",
+     "s": 74.8
+    },
+    {
+     "w": "Narator",
+     "s": 76.2
+    },
+    {
+     "w": "Jadi",
+     "s": 77.6
+    }
+   ]
+  }
+ ]
+}

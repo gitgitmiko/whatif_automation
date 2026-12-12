@@ -42,6 +42,8 @@ import {WeselPegas} from './mekanisme/WeselPegas';
 import weselPegasContoh from './mekanisme/wesel_pegas-contoh.json';
 import {KeretaGantungLepasPasang} from './mekanisme/KeretaGantungLepasPasang';
 import keretaGantungLepasPasangContoh from './mekanisme/kereta_gantung_lepas_pasang-contoh.json';
+import {BandulPemberatLaa} from './mekanisme/BandulPemberatLaa';
+import bandulPemberatLaaContoh from './mekanisme/bandul_pemberat_laa-contoh.json';
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 
@@ -109,6 +111,8 @@ export const Root: React.FC = () => (
     <Composition id="WeselPegas" component={WeselPegas} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={weselPegasContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="KeretaGantungLepasPasang" component={KeretaGantungLepasPasang} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={keretaGantungLepasPasangContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="BandulPemberatLaa" component={BandulPemberatLaa} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={bandulPemberatLaaContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
     <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}
