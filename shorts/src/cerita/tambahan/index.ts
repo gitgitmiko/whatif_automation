@@ -1,10 +1,14 @@
 import type {ShotIn, ShotOut} from '../shots';
 import {lewat_peron} from './lewat_peron';
 import {kereta_kedua} from './kereta_kedua';
+import {seberang_macet} from './seberang_macet';
+import {terjebak_di_rel} from './terjebak_di_rel';
 
 // Shots added night by night for tomorrow's story (shorts/bangun_shot.py): one file per shot in this folder, each
 // registered here under its name. Existing entries and files are never edited. cerita.py reads these names.
 export const TAMBAHAN: Record<string, (s: ShotIn) => ShotOut> = {
   lewat_peron: lewat_peron,
   kereta_kedua: kereta_kedua,
+  seberang_macet: seberang_macet,
+  terjebak_di_rel: terjebak_di_rel,
 };
