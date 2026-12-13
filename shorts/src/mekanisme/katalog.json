@@ -480,5 +480,34 @@
    "https://railway-news.com/download/balance-weight-system-for-all-your-railway-needs/",
    "https://www.railwaygazette.com/news/gas-tensioner-supports-jr-central-wires/30040.article"
   ]
+ },
+ "klip_penambat_rel": {
+  "komposisi": "KlipPenambatRel",
+  "topik": "Penambat rel elastis (klip pegas tipe E/DE) di bantalan beton: klip baja pegas diselipkan ke bahu besi yang tertanam di bantalan. Saat dipasang, klip dibengkokkan sehingga ujungnya terus menekan kaki rel dengan gaya sekitar 1 ton per klip. Di bawah rel ada bantalan karet yang meredam getaran. Karena berupa pegas, klip ikut melentur saat rel bergetar atau sedikit terangkat di depan roda, lalu kembali menjepit. Klip ini juga menjaga lebar sepur 1.067 mm.",
+  "rintangan": [
+   "Rel di depan roda cenderung sedikit terangkat seperti gelombang saat roda lewat",
+   "Getaran jutaan kali bisa membuat pengikat kaku seperti paku menjadi longgar",
+   "Rel cenderung merayap memanjang dan dua rel bisa melebar keluar dari lebar sepur"
+  ],
+  "beats": [
+   "BEAT 1 (hook, sawah): Kereta melaju mendekat. Kamera menyapu rendah di sepanjang kaki rel, deretan bantalan beton lewat cepat, dan tidak terlihat paku atau baut. Narasi: 'Kereta ratusan ton melaju ke rel ini, padahal relnya tidak dipaku satu pun.' Kata kunci: tidak dipaku, ratusan ton.",
+   "BEAT 2 (panggung gelap, perakitan): Bantalan beton muncul, lalu bahu besi tertanam di beton, lalu bantalan karet tipis, lalu rel turun ke atasnya. Palu memukul klip melengkung sehingga klip menyelip masuk ke lubang bahu. Ujung klip menaiki kaki rel lalu menekannya. Narasi: 'Rel ini cuma dijepit klip baja melengkung. Klipnya dipukul masuk, bukan dibaut.' Kata kunci: klip, bahu besi, dipukul masuk.",
+   "BEAT 3 (panggung, rahasia pegas): Tampilan tembus pandang memperlihatkan bentuk klip sebelum dipasang (bayangan transparan) dan sesudah dipasang (melengkung lebih tajam). Panah oranye menekan ke bawah, dengan label '±1 ton per klip'. Lalu tampak empat klip per bantalan menyala satu per satu. Narasi: 'Saat dipasang, klip sengaja dibengkokkan. Seperti jepitan jemuran, ia terus menekan. Tiap klip menekan kira-kira satu ton, dan satu bantalan punya empat klip.' Kata kunci: dibengkokkan, satu ton, empat klip.",
+   "BEAT 4 (panggung lalu kampung, kereta lewat): Roda besar menggelinding di atas rel. Di bawah roda rel melendut sedikit (dilebih-lebihkan), sedangkan di depan roda rel sedikit terangkat. Klip melentur dan menyala kuning, lalu kembali ke bentuknya dan menyala hijau. Bantalan karet memipih sesaat. Perbandingan singkat: paku kaku digoyang berulang-ulang dan perlahan naik keluar (diberi tanda silang merah). Narasi: 'Saat roda lewat, rel bergetar dan sedikit terangkat di depan roda. Paku lama-lama bisa goyah. Pegas justru ikut melentur, lalu menjepit lagi.' Kata kunci: melentur, menjepit lagi.",
+   "BEAT 5 (stasiun lalu kota, penutup): Garis ukur menyala di antara dua rel dengan label '1.067 mm'. Kamera naik dan memperlihatkan deretan bantalan yang berulang, dengan label 'bantalan tiap ±60 cm'. Klip-klip menyala berurutan sejauh mata memandang sementara kereta lewat di stasiun dua peron. Narasi: 'Ribuan klip kecil ini juga menahan rel supaya tidak merayap dan jaraknya tetap 1.067 milimeter. Lain kali di peron, coba lihat ke bawah rel.' Bisa looping kembali ke kereta yang melaju. Kata kunci: ribuan klip, 1.067 milimeter, lihat ke bawah."
+  ],
+  "fakta": [
+   "Di bantalan beton, rel diikat dengan penambat elastis tipe 'e' (misalnya E-Clip atau DE-Clip). Paku ulir dipakai pada bantalan kayu.",
+   "Klip penambat terbuat dari baja pegas. Gaya jepitnya berasal dari klip yang dilenturkan saat dipasang. Gaya tekan ujungnya biasanya sekitar 9–12 kN per klip, kira-kira 1 ton.",
+   "Penelitian Politeknik Perkeretaapian Indonesia menyebut kebutuhan kuat jepit untuk rel baru sekitar 900–1.300 kgf. Rata-rata hasil uji: E-Clip 870 kg, DE-Clip 1.038 kg.",
+   "Gaya tekan klip mencegah rel terangkat saat roda lewat dan menahan gaya tarik akibat suhu dingin.",
+   "Sistem penambat beserta bantalan menjaga lebar sepur. Lebar sepur di Indonesia 1.067 mm, dan bantalan dipasang dengan jarak sekitar 60 cm.",
+   "Klip E dipasang dengan cara didorong atau dipukul masuk ke bahu besi yang tertanam di bantalan beton, tanpa baut."
+  ],
+  "sumber": [
+   "https://www.pandrol.com/wp-content/uploads/2021/09/e-Clip-Technical-Sheet-EN.pdf",
+   "https://railwaynews.net/wiki/the-iron-grip-rail-fastening-systems-the-pandrol-clip",
+   "https://snti.ft.ugm.ac.id/wp-content/uploads/sites/25/2024/08/SNTI2023_A-08_Lalu-Rahman-Wiradarma_2023_Fix.pdf"
+  ]
  }
 }
