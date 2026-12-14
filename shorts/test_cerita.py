@@ -135,8 +135,10 @@ def test_pilih_shot():
 
 def ide(**kw):
     script = copy.deepcopy(PALANG)
+    script["lines"][0]["text"] = "Gerbong ini selalu sepi, padahal kereta lainnya penuh."
     script["lines"][2]["shot_baru"] = {"jenis": "palang_dekat", "x": 1}
     out = {"topik": "nerobos palang perlintasan", "yt_title": "Kenapa Bapak Ini Selalu Berhenti Paling Depan?", "thumb": "JANGAN NEROBOS",
+           "tempat": "gerbong", "tokoh_utama": "pelajar", "pola": "misteri",
            "description": "d", "tags": ["kereta"], "shot_baru": [{"nama": "palang_dekat", "deskripsi": "lengan palang turun dari dekat", "opsi": {"x": "angka"}}],
            "script": script}
     out.update(kw)
@@ -144,7 +146,7 @@ def ide(**kw):
 
 
 def test_ide_cek_accepts_sample():
-    out = ide_cerita.cek(ide(), riwayat=["pintu KRL ditahan"])
+    out = ide_cerita.cek(ide(), riwayat=[{"topik": "pintu KRL ditahan"}])
     assert out["shot_baru"][0]["nama"] == "palang_dekat"
 
 
@@ -160,7 +162,7 @@ def test_ide_cek_rejects():
     assert no(ide(shot_baru=[{"nama": "Palang Dekat", "deskripsi": "x", "opsi": {}}]))         # not snake_case
     o = ide(); o["script"]["lines"][3]["shot_baru"] = {"jenis": "tidak_ada"}; assert no(o)     # a line uses an unlisted one
     o = ide(); o["script"]["lines"][4]["shot"] = {"jenis": "set", "set": "rem", "beat": 4}; assert no(o)  # a technical stage
-    assert no(ide(), riwayat=["Nerobos palang perlintasan"])                                  # a repeated topic
+    assert no(ide(), riwayat=[{"topik": "Nerobos palang perlintasan"}])                       # a repeated topic
     assert no(ide(yt_title=""))                                                                 # no title
 
 
@@ -171,6 +173,29 @@ def test_bangun_shot_salah():
     assert bangun_shot.salah(["shorts/src/mekanisme/Rem.tsx"], edited=["shorts/src/mekanisme/Rem.tsx"]) == ["shorts/src/mekanisme/Rem.tsx"]
     # an earlier night's shot file is never edited
     assert bangun_shot.salah([], edited=["shorts/src/cerita/tambahan/payung.tsx"]) == ["shorts/src/cerita/tambahan/payung.tsx"]
+
+
+def test_ide_variety():
+    lalu = [{"topik": "a", "title": "Kenapa Ibu Ini Nggak Mau Jalan?", "pembuka": "Ibu ini paling dibenci di perlintasan.", "tempat": "perlintasan", "tokoh_utama": "ibu", "pola": "dibenci"},
+            {"topik": "b", "title": "Kenapa Ibu Ini Selalu Jauh?", "pembuka": "Ibu ini paling dibenci di peron.", "tempat": "peron", "tokoh_utama": "ibu", "pola": "dibenci"}]
+    def no(**kw):
+        try:
+            ide_cerita.cek(ide(**kw), riwayat=lalu)
+        except ValueError:
+            return True
+        return False
+    base = dict(tempat="gerbong", tokoh_utama="pelajar", pola="misteri", yt_title="Kenapa Gerbong Paling Depan Selalu Sepi?")
+    assert not no(**base)
+    assert no(**{**base, "tempat": "perlintasan"})                      # the same place as the last story
+    assert no(**{**base, "tokoh_utama": "ibu"})                         # the same kind of main character
+    assert no(**{**base, "yt_title": "Kenapa Ibu Ini Selalu Diam?"})    # the same title opening
+    assert no(**{**base, "pola": "dibenci"})                            # the pattern of the last two
+    o = ide(**base); o["script"]["lines"][0]["text"] = "Pelajar ini paling dibenci di gerbong."
+    try:
+        ide_cerita.cek(o, riwayat=lalu); assert False, "same opening formula accepted"
+    except ValueError:
+        pass
+    assert ide_cerita.pola_berikut(lalu) != "dibenci"
 
 
 def test_check_rejects():
