@@ -21,7 +21,14 @@ import {TAMBAHAN} from './tambahan';
 // Props come from cerita.py (the take's timings) or cerita.sample (even timings for stills).
 export type Baris = {text: string; at: number; words: {w: string; s: number}[]; shot: Opsi & {jenis: string};
   cuaca: 'cerah' | 'gerimis' | 'deras'; sfx?: string; kuning?: string[]};
-export type Cerita = {voice: string; length: number; mekanisme: string; tokoh: Record<string, Hero3D>; lines: Baris[]};
+// waktu: the story's time of day, a light wash over the picture (each story another one, so days do not look alike)
+export type Cerita = {voice: string; length: number; mekanisme: string; tokoh: Record<string, Hero3D>; lines: Baris[];
+  waktu?: 'pagi' | 'siang' | 'sore' | 'malam'};
+const WAKTU: Record<string, {c: string; blend: 'multiply' | 'soft-light'}> = {
+  pagi: {c: 'rgba(255,214,170,0.22)', blend: 'soft-light'},
+  sore: {c: 'rgba(255,150,70,0.30)', blend: 'multiply'},
+  malam: {c: 'rgba(25,40,95,0.55)', blend: 'multiply'},
+};
 
 const CARS = 5, LEN = trainLen(CARS);
 const ALL = {...SHOTS, ...TAMBAHAN};
@@ -138,6 +145,7 @@ export const CeritaKereta: React.FC<Cerita> = (c) => {
         </AbsoluteFill>
       )}
       {tint > 0 && l.shot.jenis !== 'set' && <AbsoluteFill style={{background: `rgba(18,26,38,${tint})`}} />}
+      {c.waktu && WAKTU[c.waktu] && l.shot.jenis !== 'set' && <AbsoluteFill style={{background: WAKTU[c.waktu].c, mixBlendMode: WAKTU[c.waktu].blend}} />}
       {c.lines.map((x, k) => {
         const a = F(x.at), n = Math.max(F(endOf(c, k)) - a, 1);
         return (

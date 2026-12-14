@@ -28,6 +28,7 @@ SUARA = {"Fenrir": "pria muda, bersemangat/emosian", "Puck": "pria, ceria", "Oru
          "Enceladus": "pria, berbisik/lembut", "Kore": "wanita dewasa, tegas", "Leda": "wanita muda", "Aoede": "wanita, santai",
          "Zephyr": "wanita, cerah", "Sulafat": "wanita, hangat"}
 
+WAKTU = ["pagi", "siang", "sore", "malam"]
 TEMPAT = ["peron", "perlintasan", "gerbong", "stasiun", "rumah_dekat_rel", "jalan", "kantor", "lainnya"]
 POLA = {
     "dibenci": "orang yang dibenci/diejek karena kebiasaannya di sekitar kereta, lalu ujian membuktikan dia BENAR",
@@ -40,6 +41,17 @@ CONTOH_FORMAT = [{"text": "kalimat pendek", "shot": {"jenis": "wajah", "tokoh": 
                  {"text": "kalimat yang diucapkan tokoh", "shot": {"jenis": "peron", "expr": "marah"}, "cuaca": "cerah", "sfx": "", "emosi": "tegang", "suara": "nama"}]
 norm = lambda t: re.sub(r"\W+", " ", str(t).lower()).strip()
 awal = lambda t, n=3: " ".join(norm(t).split()[:n])
+
+
+def efektif(script):
+    """The shots the video will show if tonight's new shots are built."""
+    return [(x.get("shot_baru") or x["shot"])["jenis"] for x in script["lines"]]
+
+
+def tiga_teratas(script):
+    """The three most used shot kinds of a script (with its new shots)."""
+    from collections import Counter
+    return {k for k, _ in Counter(efektif(script)).most_common(3)}
 
 
 def pola_berikut(rw):
@@ -59,7 +71,7 @@ Tulis SATU cerita untuk besok. Aturan:
 - Dilarang: nama operator/merek nyata (KAI, KCI, Whoosh...), nama orang nyata, korban, darah, adegan menakutkan, ajakan berbahaya. {YT_POLICY}
 - Topik BERBEDA dari yang sudah pernah dibuat: {RIWAYAT}
 
-Setiap kalimat WAJIB punya "shot" dari daftar shot yang SUDAH ADA di bawah (pakai opsi persis seperti dijelaskan). Kalau suatu adegan penting tidak bisa ditunjukkan shot yang ada, kamu boleh minta paling banyak 2 shot baru: tulis di "shot_baru" (nama snake_case baru, deskripsi visual konkret 2-4 kalimat untuk animator 3D: lokasi di dunia kereta, kamera, siapa/apa yang bergerak, dan opsi yang ia terima) lalu di kalimat itu tambahkan "shot_baru": {{"jenis": <nama>, ...opsi}} DI SAMPING "shot" cadangan. Shot "set" (panggung mekanisme teknis) DILARANG.
+ANIMASI HARUS BARU TIAP HARI: setiap cerita WAJIB meminta 2-3 adegan baru khas cerita ini (lokasi/benda/aksi yang belum ada di daftar), dipakai di minimal 4 kalimat penting; close-up wajah paling banyak 30% kalimat; tentukan "waktu" cerita (pagi|siang|sore|malam, beda dari video kemarin: {WAKTU_LARANG}) di dalam "script". Setiap kalimat WAJIB punya "shot" dari daftar shot yang SUDAH ADA di bawah (pakai opsi persis seperti dijelaskan) sebagai cadangan. Adegan baru (2-3) ditulis begini: tulis di "shot_baru" (nama snake_case baru, deskripsi visual konkret 2-4 kalimat untuk animator 3D: lokasi di dunia kereta, kamera, siapa/apa yang bergerak, dan opsi yang ia terima) lalu di kalimat itu tambahkan "shot_baru": {{"jenis": <nama>, ...opsi}} DI SAMPING "shot" cadangan. Shot "set" (panggung mekanisme teknis) DILARANG.
 
 DAFTAR SHOT YANG ADA (nama: kegunaan dan opsinya):
 {SHOTS}
@@ -71,7 +83,7 @@ Field per kalimat: text, shot, (shot_baru), cuaca (cerah|gerimis|deras), sfx (sa
 Bentuk JSON per kalimat (CONTOH FORMAT saja, jangan tiru isinya): {CONTOH}
 
 Balas HANYA satu objek JSON:
-{{"topik": "...", "tempat": "lokasi utama, satu dari: {TEMPAT}", "tokoh_utama": "jenis tokoh utama dalam 1-2 kata (mis. pelajar, kurir, nenek, satpam)", "pola": "{POLA_NAMA}", "yt_title": "judul YouTube <=70 huruf, tanya/penasaran, boleh 1 emoji", "thumb": "2-4 KATA BESAR", "description": "ringkasan cerita 2 kalimat, lalu 'Ceritanya fiksi, tapi faktanya nyata:' dan 2-3 poin fakta, lalu 'Tokoh dan kejadiannya fiksi.', lalu 4-6 hashtag", "tags": ["..."], "sources": ["url sumber fakta"], "shot_baru": [], "script": {{"title": "...", "description": "...", "mekanisme": "rem", "tokoh": {{...}}, "lines": [...]}}}}"""
+{{"topik": "...", "tempat": "lokasi utama, satu dari: {TEMPAT}", "tokoh_utama": "jenis tokoh utama dalam 1-2 kata (mis. pelajar, kurir, nenek, satpam)", "pola": "{POLA_NAMA}", "yt_title": "judul YouTube <=70 huruf, tanya/penasaran, boleh 1 emoji", "thumb": "2-4 KATA BESAR", "description": "ringkasan cerita 2 kalimat, lalu 'Ceritanya fiksi, tapi faktanya nyata:' dan 2-3 poin fakta, lalu 'Tokoh dan kejadiannya fiksi.', lalu 4-6 hashtag", "tags": ["..."], "sources": ["url sumber fakta"], "shot_baru": [], "script": {{"title": "...", "description": "...", "mekanisme": "rem", "waktu": "pagi|siang|sore|malam", "tokoh": {{...}}, "lines": [...]}}}}"""
 
 CEK_TEMPAT = ["peron", "perlintasan", "gerbong", "stasiun", "rumah_dekat_rel", "jalan", "kantor", "lainnya"]
 POLA = {
@@ -145,8 +157,20 @@ def cek(out, riwayat=()):
         raise ValueError("the opening line starts like a recent one")
     baru = out.get("shot_baru") or []
     known = cerita.jenis_terdaftar()
-    if len(baru) > 2:
-        raise ValueError("at most two new shots")
+    if not 2 <= len(baru) <= 3:
+        raise ValueError("every story asks for 2-3 new scenes (shot_baru) of its own, so its animation is new")
+    if sum(1 for x in out["script"]["lines"] if x.get("shot_baru")) < 4:
+        raise ValueError("the new scenes must carry at least 4 lines (shot_baru on those lines)")
+    shots = efektif(out["script"])
+    if shots.count("wajah") > 0.3 * len(shots):
+        raise ValueError("too many face close-ups (over 30 % of the lines); show places and action instead")
+    waktu = out["script"].get("waktu")
+    if waktu not in WAKTU:
+        raise ValueError(f"script.waktu must be one of {WAKTU}")
+    if rw and waktu == rw[-1].get("waktu"):
+        raise ValueError(f"time of day {waktu!r} like yesterday's story")
+    if rw and rw[-1].get("shots") and tiga_teratas(out["script"]) == {k for k, _ in sorted(rw[-1]["shots"].items(), key=lambda kv: -kv[1])[:3]}:
+        raise ValueError("the three main shot kinds are yesterday's again; tell it with other shots")
     for b in baru:
         if not NAMA.match(b.get("nama", "")) or b["nama"] in known or not (b.get("deskripsi") or "").strip():
             raise ValueError(f"bad new shot {b.get('nama')!r} (snake_case, new, with a description)")
@@ -170,6 +194,7 @@ def main(day):
               .replace("{POLA}", f"{pola}: {POLA[pola]}").replace("{POLA_NAMA}", pola).replace("{TEMPAT}", ", ".join(TEMPAT))
               .replace("{TERAKHIR}", json.dumps(terakhir, ensure_ascii=False))
               .replace("{TOKOH_LARANG}", ", ".join(sorted({str(r.get("tokoh_utama")) for r in rw[-2:]})) or "-")
+              .replace("{WAKTU_LARANG}", str(rw[-1].get("waktu") or "-") if rw else "-")
               .replace("{TEMPAT_LARANG}", ", ".join(sorted({str(r.get("tempat")) for r in rw[-2:]})) or "-")
               .replace("{SHOTS}", shot_menu()).replace("{SFX}", ", ".join(sorted(p.stem for p in cerita.SFX_DIR.glob("*.wav"))))
               .replace("{CONTOH}", json.dumps(CONTOH_FORMAT, ensure_ascii=False)).replace("{{", "{").replace("}}", "}"))
@@ -192,7 +217,8 @@ def main(day):
     save(f, ideas)
     with open(RIWAYAT, "a") as fh:
         fh.write(json.dumps({"day": day, "topik": out["topik"], "title": out["yt_title"], "pembuka": out["script"]["lines"][0]["text"],
-                             "tempat": out["tempat"], "tokoh_utama": out["tokoh_utama"], "pola": out.get("pola"), "at": dt.datetime.now().isoformat()},
+                             "tempat": out["tempat"], "tokoh_utama": out["tokoh_utama"], "pola": out.get("pola"), "waktu": out["script"].get("waktu"),
+                             "shots": dict(__import__("collections").Counter(efektif(out["script"]))), "at": dt.datetime.now().isoformat()},
                             ensure_ascii=False) + "\n")
     log(f"{SLOT}: cerita | {out['yt_title']} | shot baru: {[b['nama'] for b in out.get('shot_baru', [])]}")
 

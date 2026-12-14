@@ -136,10 +136,13 @@ def test_pilih_shot():
 def ide(**kw):
     script = copy.deepcopy(PALANG)
     script["lines"][0]["text"] = "Gerbong ini selalu sepi, padahal kereta lainnya penuh."
-    script["lines"][2]["shot_baru"] = {"jenis": "palang_dekat", "x": 1}
+    for i in (2, 5, 9, 14):
+        script["lines"][i]["shot_baru"] = {"jenis": "palang_dekat" if i < 9 else "warung_rel", "x": 1}
+    script["waktu"] = "sore"
     out = {"topik": "nerobos palang perlintasan", "yt_title": "Kenapa Bapak Ini Selalu Berhenti Paling Depan?", "thumb": "JANGAN NEROBOS",
            "tempat": "gerbong", "tokoh_utama": "pelajar", "pola": "misteri",
-           "description": "d", "tags": ["kereta"], "shot_baru": [{"nama": "palang_dekat", "deskripsi": "lengan palang turun dari dekat", "opsi": {"x": "angka"}}],
+           "description": "d", "tags": ["kereta"], "shot_baru": [{"nama": "palang_dekat", "deskripsi": "lengan palang turun dari dekat", "opsi": {"x": "angka"}},
+                         {"nama": "warung_rel", "deskripsi": "warung kopi di pinggir rel, kereta lewat di belakang", "opsi": {}}],
            "script": script}
     out.update(kw)
     return out
@@ -158,7 +161,7 @@ def test_ide_cek_rejects():
             return True
         return False
     assert no(ide(shot_baru=[{"nama": "perlintasan", "deskripsi": "x", "opsi": {}}]))          # an existing shot name
-    assert no(ide(shot_baru=[{"nama": f"baru_{i}", "deskripsi": "x", "opsi": {}} for i in range(3)]))  # more than two
+    assert no(ide(shot_baru=[{"nama": f"baru_{i}", "deskripsi": "x", "opsi": {}} for i in range(4)]))  # more than three
     assert no(ide(shot_baru=[{"nama": "Palang Dekat", "deskripsi": "x", "opsi": {}}]))         # not snake_case
     o = ide(); o["script"]["lines"][3]["shot_baru"] = {"jenis": "tidak_ada"}; assert no(o)     # a line uses an unlisted one
     o = ide(); o["script"]["lines"][4]["shot"] = {"jenis": "set", "set": "rem", "beat": 4}; assert no(o)  # a technical stage
@@ -173,6 +176,29 @@ def test_bangun_shot_salah():
     assert bangun_shot.salah(["shorts/src/mekanisme/Rem.tsx"], edited=["shorts/src/mekanisme/Rem.tsx"]) == ["shorts/src/mekanisme/Rem.tsx"]
     # an earlier night's shot file is never edited
     assert bangun_shot.salah([], edited=["shorts/src/cerita/tambahan/payung.tsx"]) == ["shorts/src/cerita/tambahan/payung.tsx"]
+
+
+def test_ide_new_animation_each_day():
+    def no(out, rw=()):
+        try:
+            ide_cerita.cek(out, riwayat=rw)
+        except ValueError:
+            return True
+        return False
+    assert no(ide(shot_baru=[]))                                          # no new scene at all
+    o = ide()
+    for x in o["script"]["lines"]:
+        x.pop("shot_baru", None)
+    o["script"]["lines"][2]["shot_baru"] = {"jenis": "palang_dekat"}
+    assert no(o)                                                           # new scenes on fewer than four lines
+    o = ide()
+    for x in o["script"]["lines"][:14]:
+        x["shot"] = {"jenis": "wajah", "tokoh": "bapak", "expr": "biasa"}
+    assert no(o)                                                           # close-ups above 30 %
+    lalu = [{"topik": "z", "tempat": "peron", "tokoh_utama": "ibu", "pola": "dibenci", "waktu": "sore", "shots": {}}]
+    assert no(ide(), lalu)                                                 # the same time of day as yesterday
+    top = ide_cerita.tiga_teratas(ide()["script"])
+    assert no(ide(), [{**lalu[0], "waktu": "pagi", "shots": {k: 9 for k in top}}])  # yesterday's three main shots again
 
 
 def test_ide_variety():

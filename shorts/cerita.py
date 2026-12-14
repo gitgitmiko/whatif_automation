@@ -76,6 +76,8 @@ def check(s):
     jenis = jenis_terdaftar()
     if not s.get("lines"):
         raise ValueError("no lines")
+    if s.get("waktu") not in (None, "pagi", "siang", "sore", "malam"):
+        raise ValueError(f"waktu {s.get('waktu')!r}")
     for i, x in enumerate(s["lines"], 1):
         sh = x.get("shot") or {}
         j = sh.get("jenis")
@@ -228,7 +230,7 @@ def main(rid, script, produksi=False):
         sambung(pub / "voice.mp3", clips, cuts, d / "voice-all.mp3")
         shutil.move(d / "voice-all.mp3", pub / "voice.mp3")
     naskah = {"voice": "voice.mp3", "length": p["frames"] / p["fps"], "mekanisme": s["mekanisme"], "tokoh": s["tokoh"],
-              "lines": lines_from_take(s, p)}
+              "lines": lines_from_take(s, p), **({"waktu": s["waktu"]} if s.get("waktu") else {})}
     save(d / "naskah.json", naskah)
     for f in ("Anton-Regular.ttf", "Montserrat.ttf"):
         shutil.copy(HERE / "public" / f, pub)
