@@ -224,6 +224,25 @@ def test_ide_variety():
     assert ide_cerita.pola_berikut(lalu) != "dibenci"
 
 
+def test_ide_prompts_are_the_writer_and_the_checker():
+    assert ide_cerita.SYS.startswith("Kamu penulis naskah") and "{POLA}" in ide_cerita.SYS and "{TERAKHIR}" in ide_cerita.SYS
+    assert ide_cerita.CEK_SYS.startswith("Kamu editor dan pemeriksa fakta")
+    src = (HERE / "ide_cerita.py").read_text()
+    for name in ("SYS", "CEK_SYS", "POLA", "TEMPAT", "WAKTU", "CONTOH_FORMAT"):
+        assert len(re.findall(rf"^{name} = ", src, re.M)) == 1, f"{name} defined more than once"
+
+
+def test_ide_rapikan_small_slips():
+    o = ide()
+    o["script"]["lines"][6]["shot"] = {"jenis": "hp", "mode": "video", "judul": "viral"}         # no messages
+    o["script"]["lines"][3]["shot"] = {"jenis": "wajah", "tokoh": "bapak", "expr": "meringis"}   # an expression we lack
+    o["script"]["lines"][4]["suara"] = "narator"                                                # a voiceless speaker
+    o["script"]["lines"][5]["sfx"] = "dentuman_besar"                                           # an sfx we lack
+    out = ide_cerita.cek(ide_cerita.rapikan(o), riwayat=[])
+    assert out["script"]["lines"][6]["shot"]["pesan"] and out["script"]["lines"][3]["shot"]["expr"] == "biasa"
+    assert "suara" not in out["script"]["lines"][4] and out["script"]["lines"][5]["sfx"] == ""
+
+
 def test_check_rejects():
     def edit(f):
         s = copy.deepcopy(SAMPLE)

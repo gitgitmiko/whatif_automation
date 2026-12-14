@@ -60,7 +60,7 @@ def pola_berikut(rw):
     return next((k for k in POLA if k not in dipakai), "misteri")
 
 
-SYS = """Kamu penulis naskah YouTube Shorts channel kereta api Indonesia, format CERITA (meniru Short viral 3,9 juta views): dua orang biasa, satu dibenci/diejek karena kebiasaannya di sekitar kereta, satu lagi dipuji; lalu datang ujian, dan yang dibenci ternyata BENAR. Penjelasan faktanya sederhana, bisa dimengerti anak SMP, tanpa istilah teknis.
+SYS = """Kamu penulis naskah YouTube Shorts channel kereta api Indonesia, format CERITA pendek (gaya Short viral 3,9 juta views): orang biasa di sekitar kereta, satu kejadian yang bikin penasaran atau tegang, lalu fakta nyata yang menjelaskannya. Penjelasan faktanya sederhana, bisa dimengerti anak SMP, tanpa istilah teknis. Bentuk ceritanya mengikuti POLA hari ini di bawah.
 
 Tulis SATU cerita untuk besok. Aturan:
 - Kejadian sehari-hari yang dialami orang biasa Indonesia di sekitar kereta (penumpang, pengendara di perlintasan, warga dekat rel, calon penumpang di stasiun), BUKAN masinis/petugas yang bebas memilih cara kerja. Fakta inti harus NYATA dan bisa dicek; ceritanya fiksi.
@@ -85,27 +85,7 @@ Bentuk JSON per kalimat (CONTOH FORMAT saja, jangan tiru isinya): {CONTOH}
 Balas HANYA satu objek JSON:
 {{"topik": "...", "tempat": "lokasi utama, satu dari: {TEMPAT}", "tokoh_utama": "jenis tokoh utama dalam 1-2 kata (mis. pelajar, kurir, nenek, satpam)", "pola": "{POLA_NAMA}", "yt_title": "judul YouTube <=70 huruf, tanya/penasaran, boleh 1 emoji", "thumb": "2-4 KATA BESAR", "description": "ringkasan cerita 2 kalimat, lalu 'Ceritanya fiksi, tapi faktanya nyata:' dan 2-3 poin fakta, lalu 'Tokoh dan kejadiannya fiksi.', lalu 4-6 hashtag", "tags": ["..."], "sources": ["url sumber fakta"], "shot_baru": [], "script": {{"title": "...", "description": "...", "mekanisme": "rem", "waktu": "pagi|siang|sore|malam", "tokoh": {{...}}, "lines": [...]}}}}"""
 
-CEK_TEMPAT = ["peron", "perlintasan", "gerbong", "stasiun", "rumah_dekat_rel", "jalan", "kantor", "lainnya"]
-POLA = {
-    "dibenci": "orang yang dibenci/diejek karena kebiasaannya di sekitar kereta, lalu ujian membuktikan dia BENAR",
-    "misteri": "sesuatu yang aneh dan bikin penasaran (barang, bunyi, kebiasaan petugas, angka), tokoh mencari jawabannya, jawabannya mekanisme/fakta nyata",
-    "salah_kaprah": "anggapan yang dipercaya banyak orang, tokoh ikut percaya, lalu kejadian membuktikan anggapan itu salah dan fakta sebenarnya",
-    "hitung_mundur": "cerita berjalan dalam hitungan detik/menit menuju satu momen genting (jam di layar), tiap kalimat makin dekat, penjelasan di tengah",
-    "sudut_pandang": "'kamu' sebagai orang biasa dalam satu peran (penumpang pertama kali, anak yang rumahnya dekat rel, penjual di stasiun), mengalami satu hari yang tak terduga",
-}
-CONTOH_FORMAT = [{"text": "kalimat pendek", "shot": {"jenis": "wajah", "tokoh": "nama", "expr": "kaget"}, "cuaca": "cerah", "sfx": "", "emosi": "kaget", "kuning": ["kata"]},
-                 {"text": "kalimat yang diucapkan tokoh", "shot": {"jenis": "peron", "expr": "marah"}, "cuaca": "cerah", "sfx": "", "emosi": "tegang", "suara": "nama"}]
-norm = lambda t: re.sub(r"\W+", " ", str(t).lower()).strip()
-awal = lambda t, n=3: " ".join(norm(t).split()[:n])
-
-
-def pola_berikut(rw):
-    """Tomorrow's pattern: the first in POLA's order not used by the last two stories."""
-    dipakai = [r.get("pola") for r in rw[-2:]]
-    return next((k for k in POLA if k not in dipakai), "misteri")
-
-
-SYS = """Kamu editor dan pemeriksa fakta naskah YouTube Shorts kereta api. Periksa naskah cerita JSON di bawah: (1) fakta kereta di dalamnya benar (cek di web bila ragu) dan penjelasannya sederhana; (2) tidak ada nama operator/merek/orang nyata, korban, atau pelanggaran: {YT_POLICY}; (3) ceritanya masuk akal (orang biasa, bukan petugas yang bebas memilih cara kerja), hook di kalimat 1, punchline menyambung ke hook; (4) tiap kalimat punya shot yang ada dan opsinya sesuai adegan. Perbaiki seperlunya dan kembalikan JSON LENGKAP dengan bentuk yang sama persis (semua field)."""
+CEK_SYS = """Kamu editor dan pemeriksa fakta naskah YouTube Shorts kereta api. Periksa naskah cerita JSON di bawah: (1) fakta kereta di dalamnya benar (cek di web bila ragu) dan penjelasannya sederhana; (2) tidak ada nama operator/merek/orang nyata, korban, atau pelanggaran: {YT_POLICY}; (3) ceritanya masuk akal (orang biasa, bukan petugas yang bebas memilih cara kerja), hook di kalimat 1, punchline menyambung ke hook; (4) tiap kalimat punya shot yang ada dan opsinya sesuai adegan. Perbaiki seperlunya dan kembalikan JSON LENGKAP dengan bentuk yang sama persis (semua field)."""
 
 
 def shot_menu():
@@ -131,6 +111,33 @@ def shot_menu():
 def riwayat():
     """Stories made so far, oldest first (topik, title, pembuka, tempat, tokoh_utama, pola)."""
     return [json.loads(l) for l in RIWAYAT.read_text().splitlines() if l.strip()] if RIWAYAT.exists() else []
+
+
+def rapikan(out):
+    """Small slips the writer makes are set right instead of failing the night: a phone shot with no messages gets
+    its line as the one message, an expression Person lacks becomes biasa, a speaker with no voice is dropped (the
+    narrator reads it), an sfx we lack is cleared. Bigger problems are left for cek."""
+    if not isinstance(out, dict) or not isinstance(out.get("script"), dict):
+        return out
+    tokoh = cerita.rapikan_tokoh(out["script"].get("tokoh")) if hasattr(cerita, "rapikan_tokoh") else out["script"].get("tokoh") or {}
+    sfx = {f.stem for f in cerita.SFX_DIR.glob("*.wav")}
+    for b in out.get("shot_baru") or []:  # the new scene's name under another key, or not snake_case
+        b["nama"] = re.sub(r"\W+", "_", str(b.get("nama") or b.get("jenis") or b.get("name") or "")).strip("_").lower()
+        b.setdefault("deskripsi", b.get("description") or b.get("visual") or "")
+    for x in out["script"].get("lines") or []:
+        for sh in (x.get("shot") or {}, x.get("shot_baru") or {}):
+            if sh.get("jenis") == "hp" and not sh.get("pesan"):
+                sh["pesan"] = [{"nama": "", "teks": str(sh.get("angka") or x.get("text", ""))}]
+            if sh.get("tempat") and sh["tempat"] not in cerita.TEMPAT:  # wajah/dua_tokoh only know peron and perlintasan
+                sh.pop("tempat")
+            for k in ("expr", "expr_kiri", "expr_kanan"):
+                if k in sh and sh[k] not in cerita.EXPRS:
+                    sh[k] = "biasa"
+        if x.get("suara") and not (tokoh.get(x["suara"]) or {}).get("suara"):
+            x.pop("suara")
+        if x.get("sfx") and x["sfx"] not in sfx:
+            x["sfx"] = ""
+    return out
 
 
 def cek(out, riwayat=()):
@@ -200,14 +207,14 @@ def main(day):
               .replace("{CONTOH}", json.dumps(CONTOH_FORMAT, ensure_ascii=False)).replace("{{", "{").replace("}}", "}"))
     brief = {"besok": day, "pola": pola, "video_terakhir": terakhir}
     out = produce.opus(system, json.dumps(brief, ensure_ascii=False))
-    for attempt in (1, 2):
+    for attempt in (1, 2, 3):
         try:
-            out = cek(out, rw)
-            out = cek(produce.opus(CEK_SYS.replace("{YT_POLICY}", produce.YT_POLICY), json.dumps(out, ensure_ascii=False)), rw)
+            out = cek(rapikan(out), rw)
+            out = cek(rapikan(produce.opus(CEK_SYS.replace("{YT_POLICY}", produce.YT_POLICY), json.dumps(out, ensure_ascii=False))), rw)
             break
         except ValueError as e:
             log(f"story idea rejected ({attempt}):", e)
-            if attempt == 2:
+            if attempt == 3:
                 raise
             out = produce.opus(system, json.dumps({**brief, "jawaban_sebelumnya": out, "masalah": str(e)}, ensure_ascii=False))
     f = ROOT / "data" / "ideas" / f"{day}.json"
