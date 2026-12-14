@@ -1,0 +1,263 @@
+{
+ "voice": "",
+ "length": 79.8,
+ "rintangan": "celah atau alur di depan ujung jarum, tempat rel benar-benar terputus",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "BEAT 1 HOOK ucapkan Roda kereta ini menggelinding lurus ke arah",
+   "at": 0.0,
+   "kunci": 7.0,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 1.4
+    },
+    {
+     "w": "HOOK",
+     "s": 2.8
+    },
+    {
+     "w": "ucapkan",
+     "s": 4.2
+    },
+    {
+     "w": "Roda",
+     "s": 5.6
+    },
+    {
+     "w": "kereta",
+     "s": 7.0
+    },
+    {
+     "w": "ini",
+     "s": 8.4
+    },
+    {
+     "w": "menggelinding",
+     "s": 9.8
+    },
+    {
+     "w": "lurus",
+     "s": 11.2
+    },
+    {
+     "w": "ke",
+     "s": 12.6
+    },
+    {
+     "w": "arah",
+     "s": 14.0
+    }
+   ]
+  },
+  {
+   "text": "BEAT 2 ucapkan Ini jarum wesel titik tempat dua rel bersilang",
+   "at": 15.9,
+   "kunci": 22.9,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 15.9
+    },
+    {
+     "w": "2",
+     "s": 17.3
+    },
+    {
+     "w": "ucapkan",
+     "s": 18.7
+    },
+    {
+     "w": "Ini",
+     "s": 20.1
+    },
+    {
+     "w": "jarum",
+     "s": 21.5
+    },
+    {
+     "w": "wesel",
+     "s": 22.9
+    },
+    {
+     "w": "titik",
+     "s": 24.3
+    },
+    {
+     "w": "tempat",
+     "s": 25.7
+    },
+    {
+     "w": "dua",
+     "s": 27.1
+    },
+    {
+     "w": "rel",
+     "s": 28.5
+    },
+    {
+     "w": "bersilang",
+     "s": 29.9
+    }
+   ]
+  },
+  {
+   "text": "BEAT 3 ucapkan Rahasia pertama tapak roda kereta itu lebar Sebelum",
+   "at": 31.8,
+   "kunci": 38.8,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 31.8
+    },
+    {
+     "w": "3",
+     "s": 33.2
+    },
+    {
+     "w": "ucapkan",
+     "s": 34.6
+    },
+    {
+     "w": "Rahasia",
+     "s": 36.0
+    },
+    {
+     "w": "pertama",
+     "s": 37.4
+    },
+    {
+     "w": "tapak",
+     "s": 38.8
+    },
+    {
+     "w": "roda",
+     "s": 40.2
+    },
+    {
+     "w": "kereta",
+     "s": 41.6
+    },
+    {
+     "w": "itu",
+     "s": 43.0
+    },
+    {
+     "w": "lebar",
+     "s": 44.4
+    },
+    {
+     "w": "Sebelum",
+     "s": 45.8
+    }
+   ]
+  },
+  {
+   "text": "BEAT 4 ucapkan Rahasia kedua ada di seberang rel paksa Kedua",
+   "at": 47.7,
+   "kunci": 54.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 47.7
+    },
+    {
+     "w": "4",
+     "s": 49.1
+    },
+    {
+     "w": "ucapkan",
+     "s": 50.5
+    },
+    {
+     "w": "Rahasia",
+     "s": 51.9
+    },
+    {
+     "w": "kedua",
+     "s": 53.3
+    },
+    {
+     "w": "ada",
+     "s": 54.7
+    },
+    {
+     "w": "di",
+     "s": 56.1
+    },
+    {
+     "w": "seberang",
+     "s": 57.5
+    },
+    {
+     "w": "rel",
+     "s": 58.9
+    },
+    {
+     "w": "paksa",
+     "s": 60.3
+    },
+    {
+     "w": "Kedua",
+     "s": 61.7
+    }
+   ]
+  },
+  {
+   "text": "BEAT 5 PENUTUP ucapkan Jadi setiap kali kamu dengar jeglek di",
+   "at": 63.6,
+   "kunci": 70.6,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 63.6
+    },
+    {
+     "w": "5",
+     "s": 65.0
+    },
+    {
+     "w": "PENUTUP",
+     "s": 66.4
+    },
+    {
+     "w": "ucapkan",
+     "s": 67.8
+    },
+    {
+     "w": "Jadi",
+     "s": 69.2
+    },
+    {
+     "w": "setiap",
+     "s": 70.6
+    },
+    {
+     "w": "kali",
+     "s": 72.0
+    },
+    {
+     "w": "kamu",
+     "s": 73.4
+    },
+    {
+     "w": "dengar",
+     "s": 74.8
+    },
+    {
+     "w": "jeglek",
+     "s": 76.2
+    },
+    {
+     "w": "di",
+     "s": 77.6
+    }
+   ]
+  }
+ ]
+}

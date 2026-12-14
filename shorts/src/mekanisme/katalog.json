@@ -509,5 +509,35 @@
    "https://railwaynews.net/wiki/the-iron-grip-rail-fastening-systems-the-pandrol-clip",
    "https://snti.ft.ugm.ac.id/wp-content/uploads/sites/25/2024/08/SNTI2023_A-08_Lalu-Rahman-Wiradarma_2023_Fix.pdf"
   ]
+ },
+ "jarum_wesel_rel_paksa": {
+  "komposisi": "JarumWeselRelPaksa",
+  "topik": "Jarum wesel (frog) dan rel paksa (check rail/guard rail). Di bagian persilangan wesel, dua rel bersilang dan membentuk ujung runcing yang disebut jarum, diapit dua rel sayap. Supaya bibir roda bisa lewat di jalur lurus maupun belok, ada celah atau alur di depan ujung jarum. Rel di sini benar-benar terputus sebentar. Tapak roda cukup lebar, jadi saat melintas ia berpindah dari rel sayap ke ujung jarum dan tetap ditopang. Bibir roda yang lewat di dalam alur bisa tersasar ke sisi yang salah dari ujung jarum. Untuk mencegahnya, rel paksa dipasang di sisi dalam rel lantak di seberang jarum. Rel paksa menahan bibir roda di sisi seberang, jadi seluruh as roda (yang kedua rodanya terkunci satu poros) tidak bisa bergeser ke samping. Akibatnya bibir roda di sisi jarum dipaksa masuk ke alur yang benar. Bunyi jeglek saat kereta lewat wesel berasal dari roda yang menyeberangi celah ini.",
+  "rintangan": [
+   "celah atau alur di depan ujung jarum, tempat rel benar-benar terputus",
+   "ujung jarum yang runcing bisa tertumbuk atau terlewati dari sisi yang salah oleh bibir roda",
+   "as roda bisa bergeser ke samping karena ada ruang main antara roda dan rel",
+   "sedikit kejutan dan bunyi jeglek saat tapak roda berpindah dari rel sayap ke jarum"
+  ],
+  "beats": [
+   "BEAT 1 HOOK (ucapkan): 'Roda kereta ini menggelinding lurus ke arah rel yang terputus, dan ia lewat tanpa jatuh sesenti pun.' PERAGAKAN: kamera rendah sejajar rel di stasiun dua peron, KRL masuk ke wesel, lalu potong ke close-up satu roda menuju celah yang disorot garis merah berkedip. Frame dibekukan tepat sebelum roda masuk ke celah. Kata kunci: terputus, celah, lewat.",
+   "BEAT 2 (ucapkan): 'Ini jarum wesel, titik tempat dua rel bersilang. Supaya bibir roda bisa lewat ke jalur lurus maupun belok, rel di sini sengaja dibuat bolong. Jadi bunyi jeglek yang sering kamu dengar itu memang dari sini.' PERAGAKAN: pindah ke panggung gelap, kamera mengorbit di atas model wesel. Lidah wesel, rel lantak, jarum, dan dua rel sayap menyala satu per satu dengan label. Celah di depan ujung jarum berdenyut merah. Kata kunci: jarum, sengaja bolong, jeglek.",
+   "BEAT 3 (ucapkan): 'Rahasia pertama: tapak roda kereta itu lebar. Sebelum ujung rel sayap habis, tapak roda sudah menginjak ujung jarum. Rodanya menyeberang, seperti kakimu melangkahi selokan kecil.' PERAGAKAN: potongan melintang, satu roda dibuat transparan. Kamera samping dengan gerak lambat. Tapak roda (pita hijau) menyentuh rel sayap dan ujung jarum sekaligus. Kontak berpindah ke jarum, lalu bibir roda (pita oranye) meluncur di dalam alur. Kata kunci: tapak lebar, menyeberang, melangkahi.",
+   "BEAT 4 (ucapkan): 'Rahasia kedua ada di seberang: rel paksa. Kedua roda terkunci di satu as. Rel pendek ini memegang bibir roda kiri, jadi roda kanan tak bisa melenceng dan dipaksa masuk ke alur yang benar.' PERAGAKAN: kamera dari atas melihat satu as lengkap dengan dua roda. Rel paksa di sisi seberang menyala biru. Ghost tembus pandang merah memperlihatkan as tanpa rel paksa yang bergeser ke samping dengan bibir roda menuju sisi salah ujung jarum, lalu ghost itu memudar. Versi asli: bibir roda kiri bersentuhan dengan rel paksa (percikan kecil biru, bukan api), as tetap lurus, dan bibir roda kanan masuk ke alur yang benar. Kata kunci: rel paksa, satu as, dipaksa.",
+   "BEAT 5 PENUTUP (ucapkan): 'Jadi setiap kali kamu dengar jeglek di wesel, itu tanda roda sedang melangkahi celah yang dijaga rel paksa di seberangnya. Dan di wesel berikutnya…' PERAGAKAN: kembali ke dunia kereta. Kamera tracking di samping KRL yang melintas wesel dekat perlintasan berpalang (antrean motor dan mobil menunggu), diiringi SFX jeglek-jeglek per gandar. Kamera turun ke celah jarum tepat saat roda berikutnya mendekat. Akhiri di frame yang sama dengan hook supaya bisa loop. Kata kunci: jeglek, dijaga, wesel berikutnya."
+  ],
+  "fakta": [
+   "Jarum wesel adalah komponen yang memungkinkan roda melewati salah satu rute di wesel. Di sini dua rel bersilang dan membentuk ujung runcing yang diapit rel sayap.",
+   "Di depan ujung jarum ada celah atau alur supaya bibir roda bisa lewat, jadi rel di titik itu memang tidak menyambung. Saat roda melintas, tapaknya berpindah dari rel sayap ke ujung jarum.",
+   "Rel paksa (disebut juga rel gongsol, dalam bahasa Inggris check rail atau guard rail) adalah potongan rel pendek di samping rel lantak, berseberangan dengan jarum. Fungsinya menjaga roda tetap di alur yang sesuai dan mencegah anjlok.",
+   "Dua roda kereta terpasang kaku di satu as. Karena itu, kalau rel paksa menahan bibir roda di satu sisi, roda di sisi lain ikut tertahan dan bibir rodanya diarahkan ke alur yang benar di jarum.",
+   "Rel paksa juga dipakai di tikungan yang sangat tajam meskipun tidak ada wesel di sana.",
+   "Lebar sepur kereta di Indonesia 1.067 mm."
+  ],
+  "sumber": [
+   "https://id.wikipedia.org/wiki/Wesel",
+   "https://en.wikipedia.org/wiki/Railroad_switch",
+   "https://en.wikipedia.org/wiki/Guard_rail_(rail_transport)"
+  ]
  }
 }
