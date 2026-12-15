@@ -48,6 +48,8 @@ import {KlipPenambatRel} from './mekanisme/KlipPenambatRel';
 import klipPenambatRelContoh from './mekanisme/klip_penambat_rel-contoh.json';
 import {JarumWeselRelPaksa} from './mekanisme/JarumWeselRelPaksa';
 import jarumWeselRelPaksaContoh from './mekanisme/jarum_wesel_rel_paksa-contoh.json';
+import {MesinWesel} from './mekanisme/MesinWesel';
+import mesinWeselContoh from './mekanisme/mesin_penggerak_wesel-contoh.json';
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 
@@ -121,6 +123,8 @@ export const Root: React.FC = () => (
     <Composition id="KlipPenambatRel" component={KlipPenambatRel} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={klipPenambatRelContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="JarumWeselRelPaksa" component={JarumWeselRelPaksa} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={jarumWeselRelPaksaContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="MesinWesel" component={MesinWesel} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={mesinWeselContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
     <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}

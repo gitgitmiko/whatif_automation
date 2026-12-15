@@ -539,5 +539,33 @@
    "https://en.wikipedia.org/wiki/Railroad_switch",
    "https://en.wikipedia.org/wiki/Guard_rail_(rail_transport)"
   ]
+ },
+ "mesin_penggerak_wesel": {
+  "komposisi": "MesinWesel",
+  "topik": "Mesin penggerak wesel elektrik (point machine): motor listrik memutar roda gigi yang menggerakkan batang penggerak untuk menggeser lidah wesel, lalu lidah dikunci di ujung langkahnya. Batang pendeteksi yang terpisah hanya menutup kontak kalau lidah benar-benar menempel rapat ke rel lantak. Selama itu belum terjadi, sistem interlocking tidak mengizinkan sinyal hijau. Kalau lidah terganjal, kopling gesek selip untuk melindungi motor. Saat listrik gagal, petugas bisa memutar wesel dengan engkol tangan.",
+  "rintangan": [
+   "kerikil terjepit di antara lidah wesel dan rel lantak",
+   "lidah berhenti beberapa milimeter sebelum menempel, sehingga kontak deteksi tetap terbuka"
+  ],
+  "beats": [
+   "BEAT 1 (hook, emplasemen stasiun dua peron): kereta menunggu di peron dan sinyal di ujung peron masih MERAH. Kamera menyorot dekat kotak besi di samping wesel. Batang besi bergerak dan lidah wesel bergeser, tapi sebutir kerikil jatuh dan lidah berhenti sedikit sebelum menempel. Narasi: 'Motor ini mendorong rel baja berat, tapi satu kerikil kecil terjepit sudah cukup untuk membuat sinyal menolak hijau.' Kata kunci: kotak besi, kerikil, merah.",
+   "BEAT 2 (panggung gelap, kotak dibuka): tutup kotak mesin wesel terangkat. Narasi: 'Masinis tidak menggeser wesel. Petugas di ruang kendali menekan tombol, lalu motor listrik di kotak ini berputar.' Motor (silinder) berputar, roda gigi (torus/silinder) berputar, dan batang penggerak memanjang keluar dari kotak lalu mendorong kedua lidah wesel bersamaan. Kata kunci: motor, roda gigi, batang dorong.",
+   "BEAT 3 (kunci): lidah sampai di ujung langkah, lalu sebuah pengunci (blok kecil) turun ke takik di batang dan menyala kuning. Narasi: 'Begitu sampai di ujung, lidah wesel dikunci. Roda kereta yang lewat sekalipun tidak bisa mendorongnya balik.' Animasikan dorongan samping berupa panah ke lidah: lidah tidak bergeser. Kata kunci: dikunci, tidak bisa didorong balik.",
+   "BEAT 4 (batang pendeteksi, kerikil kembali): batang kedua yang lebih tipis (batang pendeteksi) disorot biru. Narasi: 'Ada batang kedua yang hanya bertugas memeriksa. Kontaknya baru menyambung kalau lidah benar-benar rapat.' Kerikil muncul lagi dan lidah berhenti dengan celah tipis. Kontak deteksi tetap terbuka (lampu indikator mati), roda gigi kopling slip berputar sendiri (diberi efek percikan putih kecil), dan sinyal tetap merah. 'Motor tidak dipaksa. Koplingnya selip, sinyal tetap merah, dan petugas datang memeriksa. Kalau listrik gagal, wesel bisa diputar dengan engkol tangan.' Tampilkan tangan memutar engkol. Kata kunci: memeriksa, rapat, selip, merah.",
+   "BEAT 5 (payoff di dunia kereta): kerikil diangkat petugas, lidah menempel rapat, pengunci jatuh (bunyi klak), kontak deteksi menyala hijau, sinyal berubah HIJAU, lalu kereta keluar dari peron dan berbelok mulus melewati wesel ke jalur sebelah. Narasi: 'Rapat, terkunci, terdeteksi. Baru setelah itu sinyal boleh hijau. Kereta tidak punya setir, tapi jalannya dijaga kotak kecil ini.' Kata kunci: rapat, terkunci, hijau."
+  ],
+  "fakta": [
+   "Mesin penggerak wesel elektrik terdiri dari tiga bagian utama: motor penggerak, batang penggerak, dan batang pendeteksi.",
+   "Motor listrik menyalurkan tenaganya lewat roda gigi (gearbox) ke batang penggerak yang menggeser lidah wesel. Untuk membalik arah, polaritas motor dibalik lewat relai.",
+   "Batang pendeteksi mengirim informasi posisi wesel ke sistem interlocking. Kontak deteksi hanya aktif kalau lidah wesel berada tepat di posisi ujungnya.",
+   "Pada mesin wesel bertenaga, lidah dikunci secara mekanis di ujung langkahnya. Pengujian halangan (obstruction test) dilakukan secara rutin dengan memasang pengganjal di dekat ujung lidah untuk memastikan kunci dan deteksi tidak mengizinkan posisi yang tidak rapat.",
+   "Kopling pembatas torsi bisa selip kalau lidah wesel terhalang, sehingga motor tidak rusak.",
+   "Mesin wesel dilengkapi tempat engkol tangan untuk menggerakkan wesel secara manual."
+  ],
+  "sumber": [
+   "https://ejournal.unesa.ac.id/index.php/JTE/article/download/74779/54526/200883",
+   "https://www.apta.com/wp-content/uploads/Standards_Documents/APTA-RT-SC-S-027-03.pdf",
+   "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10822005"
+  ]
  }
 }

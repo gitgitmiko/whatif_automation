@@ -1,0 +1,263 @@
+{
+ "voice": "",
+ "length": 79.8,
+ "rintangan": "kerikil terjepit di antara lidah wesel dan rel lantak",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "BEAT 1 hook emplasemen stasiun dua peron kereta menunggu di peron",
+   "at": 0.0,
+   "kunci": 7.0,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 1.4
+    },
+    {
+     "w": "hook",
+     "s": 2.8
+    },
+    {
+     "w": "emplasemen",
+     "s": 4.2
+    },
+    {
+     "w": "stasiun",
+     "s": 5.6
+    },
+    {
+     "w": "dua",
+     "s": 7.0
+    },
+    {
+     "w": "peron",
+     "s": 8.4
+    },
+    {
+     "w": "kereta",
+     "s": 9.8
+    },
+    {
+     "w": "menunggu",
+     "s": 11.2
+    },
+    {
+     "w": "di",
+     "s": 12.6
+    },
+    {
+     "w": "peron",
+     "s": 14.0
+    }
+   ]
+  },
+  {
+   "text": "BEAT 2 panggung gelap kotak dibuka tutup kotak mesin wesel terangkat",
+   "at": 15.9,
+   "kunci": 22.9,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 15.9
+    },
+    {
+     "w": "2",
+     "s": 17.3
+    },
+    {
+     "w": "panggung",
+     "s": 18.7
+    },
+    {
+     "w": "gelap",
+     "s": 20.1
+    },
+    {
+     "w": "kotak",
+     "s": 21.5
+    },
+    {
+     "w": "dibuka",
+     "s": 22.9
+    },
+    {
+     "w": "tutup",
+     "s": 24.3
+    },
+    {
+     "w": "kotak",
+     "s": 25.7
+    },
+    {
+     "w": "mesin",
+     "s": 27.1
+    },
+    {
+     "w": "wesel",
+     "s": 28.5
+    },
+    {
+     "w": "terangkat",
+     "s": 29.9
+    }
+   ]
+  },
+  {
+   "text": "BEAT 3 kunci lidah sampai di ujung langkah lalu sebuah pengunci",
+   "at": 31.8,
+   "kunci": 38.8,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 31.8
+    },
+    {
+     "w": "3",
+     "s": 33.2
+    },
+    {
+     "w": "kunci",
+     "s": 34.6
+    },
+    {
+     "w": "lidah",
+     "s": 36.0
+    },
+    {
+     "w": "sampai",
+     "s": 37.4
+    },
+    {
+     "w": "di",
+     "s": 38.8
+    },
+    {
+     "w": "ujung",
+     "s": 40.2
+    },
+    {
+     "w": "langkah",
+     "s": 41.6
+    },
+    {
+     "w": "lalu",
+     "s": 43.0
+    },
+    {
+     "w": "sebuah",
+     "s": 44.4
+    },
+    {
+     "w": "pengunci",
+     "s": 45.8
+    }
+   ]
+  },
+  {
+   "text": "BEAT 4 batang pendeteksi kerikil kembali batang kedua yang lebih tipis",
+   "at": 47.7,
+   "kunci": 54.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 47.7
+    },
+    {
+     "w": "4",
+     "s": 49.1
+    },
+    {
+     "w": "batang",
+     "s": 50.5
+    },
+    {
+     "w": "pendeteksi",
+     "s": 51.9
+    },
+    {
+     "w": "kerikil",
+     "s": 53.3
+    },
+    {
+     "w": "kembali",
+     "s": 54.7
+    },
+    {
+     "w": "batang",
+     "s": 56.1
+    },
+    {
+     "w": "kedua",
+     "s": 57.5
+    },
+    {
+     "w": "yang",
+     "s": 58.9
+    },
+    {
+     "w": "lebih",
+     "s": 60.3
+    },
+    {
+     "w": "tipis",
+     "s": 61.7
+    }
+   ]
+  },
+  {
+   "text": "BEAT 5 payoff di dunia kereta kerikil diangkat petugas lidah menempel",
+   "at": 63.6,
+   "kunci": 70.6,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 63.6
+    },
+    {
+     "w": "5",
+     "s": 65.0
+    },
+    {
+     "w": "payoff",
+     "s": 66.4
+    },
+    {
+     "w": "di",
+     "s": 67.8
+    },
+    {
+     "w": "dunia",
+     "s": 69.2
+    },
+    {
+     "w": "kereta",
+     "s": 70.6
+    },
+    {
+     "w": "kerikil",
+     "s": 72.0
+    },
+    {
+     "w": "diangkat",
+     "s": 73.4
+    },
+    {
+     "w": "petugas",
+     "s": 74.8
+    },
+    {
+     "w": "lidah",
+     "s": 76.2
+    },
+    {
+     "w": "menempel",
+     "s": 77.6
+    }
+   ]
+  }
+ ]
+}
