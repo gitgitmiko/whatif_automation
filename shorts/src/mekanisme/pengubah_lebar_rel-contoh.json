@@ -1,0 +1,263 @@
+{
+ "voice": "",
+ "length": 79.8,
+ "rintangan": "Dua lebar rel berbeda bertemu: rel sempit tak bisa langsung bersambung ke rel lebar",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "HOOK aksi Close-up roda yang melaju pelan masuk ke instalasi Kunci",
+   "at": 0.0,
+   "kunci": 7.0,
+   "words": [
+    {
+     "w": "HOOK",
+     "s": 0.0
+    },
+    {
+     "w": "aksi",
+     "s": 1.4
+    },
+    {
+     "w": "Close-up",
+     "s": 2.8
+    },
+    {
+     "w": "roda",
+     "s": 4.2
+    },
+    {
+     "w": "yang",
+     "s": 5.6
+    },
+    {
+     "w": "melaju",
+     "s": 7.0
+    },
+    {
+     "w": "pelan",
+     "s": 8.4
+    },
+    {
+     "w": "masuk",
+     "s": 9.8
+    },
+    {
+     "w": "ke",
+     "s": 11.2
+    },
+    {
+     "w": "instalasi",
+     "s": 12.6
+    },
+    {
+     "w": "Kunci",
+     "s": 14.0
+    }
+   ]
+  },
+  {
+   "text": "MASALAH Di dunia kereta tampilkan rel sempit di stasiun yang ujungnya",
+   "at": 15.9,
+   "kunci": 22.9,
+   "words": [
+    {
+     "w": "MASALAH",
+     "s": 15.9
+    },
+    {
+     "w": "Di",
+     "s": 17.3
+    },
+    {
+     "w": "dunia",
+     "s": 18.7
+    },
+    {
+     "w": "kereta",
+     "s": 20.1
+    },
+    {
+     "w": "tampilkan",
+     "s": 21.5
+    },
+    {
+     "w": "rel",
+     "s": 22.9
+    },
+    {
+     "w": "sempit",
+     "s": 24.3
+    },
+    {
+     "w": "di",
+     "s": 25.7
+    },
+    {
+     "w": "stasiun",
+     "s": 27.1
+    },
+    {
+     "w": "yang",
+     "s": 28.5
+    },
+    {
+     "w": "ujungnya",
+     "s": 29.9
+    }
+   ]
+  },
+  {
+   "text": "LANGKAH 1 ANGKAT Di panggung penjelas gelap ada satu gandar dengan",
+   "at": 31.8,
+   "kunci": 38.8,
+   "words": [
+    {
+     "w": "LANGKAH",
+     "s": 31.8
+    },
+    {
+     "w": "1",
+     "s": 33.2
+    },
+    {
+     "w": "ANGKAT",
+     "s": 34.6
+    },
+    {
+     "w": "Di",
+     "s": 36.0
+    },
+    {
+     "w": "panggung",
+     "s": 37.4
+    },
+    {
+     "w": "penjelas",
+     "s": 38.8
+    },
+    {
+     "w": "gelap",
+     "s": 40.2
+    },
+    {
+     "w": "ada",
+     "s": 41.6
+    },
+    {
+     "w": "satu",
+     "s": 43.0
+    },
+    {
+     "w": "gandar",
+     "s": 44.4
+    },
+    {
+     "w": "dengan",
+     "s": 45.8
+    }
+   ]
+  },
+  {
+   "text": "LANGKAH 2 BUKA KUNCI DAN GESER Pasak kunci di hub roda",
+   "at": 47.7,
+   "kunci": 54.7,
+   "words": [
+    {
+     "w": "LANGKAH",
+     "s": 47.7
+    },
+    {
+     "w": "2",
+     "s": 49.1
+    },
+    {
+     "w": "BUKA",
+     "s": 50.5
+    },
+    {
+     "w": "KUNCI",
+     "s": 51.9
+    },
+    {
+     "w": "DAN",
+     "s": 53.3
+    },
+    {
+     "w": "GESER",
+     "s": 54.7
+    },
+    {
+     "w": "Pasak",
+     "s": 56.1
+    },
+    {
+     "w": "kunci",
+     "s": 57.5
+    },
+    {
+     "w": "di",
+     "s": 58.9
+    },
+    {
+     "w": "hub",
+     "s": 60.3
+    },
+    {
+     "w": "roda",
+     "s": 61.7
+    }
+   ]
+  },
+  {
+   "text": "LANGKAH 3 KUNCI DAN TURUN Rel penekan berakhir dan pasak melompat",
+   "at": 63.6,
+   "kunci": 70.6,
+   "words": [
+    {
+     "w": "LANGKAH",
+     "s": 63.6
+    },
+    {
+     "w": "3",
+     "s": 65.0
+    },
+    {
+     "w": "KUNCI",
+     "s": 66.4
+    },
+    {
+     "w": "DAN",
+     "s": 67.8
+    },
+    {
+     "w": "TURUN",
+     "s": 69.2
+    },
+    {
+     "w": "Rel",
+     "s": 70.6
+    },
+    {
+     "w": "penekan",
+     "s": 72.0
+    },
+    {
+     "w": "berakhir",
+     "s": 73.4
+    },
+    {
+     "w": "dan",
+     "s": 74.8
+    },
+    {
+     "w": "pasak",
+     "s": 76.2
+    },
+    {
+     "w": "melompat",
+     "s": 77.6
+    }
+   ]
+  }
+ ]
+}

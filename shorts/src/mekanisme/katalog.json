@@ -567,5 +567,35 @@
    "https://www.apta.com/wp-content/uploads/Standards_Documents/APTA-RT-SC-S-027-03.pdf",
    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10822005"
   ]
+ },
+ "pengubah_lebar_rel": {
+  "komposisi": "PengubahLebarRel",
+  "topik": "Pengubah lebar rel otomatis (gauge changer, sistem Talgo RD di Spanyol). Gandar khusus memungkinkan roda bergeser di sepanjang poros. Saat kereta melaju pelan (sekitar 15 km/jam) di instalasi sepanjang 20 m, rel pemandu luar mengangkat beban gerbong dari roda. Rel pemandu lalu menekan kunci roda sampai terbuka, mendorong roda ke posisi lebar rel baru, dan melepas kunci sehingga roda terkunci lagi.",
+  "rintangan": [
+   "Dua lebar rel berbeda bertemu: rel sempit tak bisa langsung bersambung ke rel lebar",
+   "Roda kereta biasanya terkunci mati di porosnya",
+   "Roda tidak bisa digeser saat menanggung berat gerbong",
+   "Kereta tidak boleh berhenti atau penumpang tidak perlu pindah kereta"
+  ],
+  "beats": [
+   "HOOK (aksi): Close-up roda yang melaju pelan masuk ke instalasi. Kunci roda terbuka dan roda meluncur ke luar di porosnya, lalu terdengar 'klik'. Narator: 'Kereta ini terus melaju, dan dalam 20 meter kedua rodanya bergeser hampir sejengkal di porosnya.' Kata kunci: terus melaju, bergeser, sejengkal.",
+   "MASALAH: Di dunia kereta, tampilkan rel sempit di stasiun yang ujungnya bertemu rel yang lebih lebar. Kereta biasa tidak bisa lewat. Narator: 'Di Indonesia saja, rel KRL lebarnya 1.067 milimeter, sedangkan rel Whoosh 1.435. Rodanya tidak cocok. Biasanya penumpang harus turun dan pindah kereta.' Kata kunci: dua lebar rel, tidak cocok, pindah kereta.",
+   "LANGKAH 1, ANGKAT: Di panggung penjelas gelap ada satu gandar dengan bantalan di kedua ujung. Rel pemandu di kiri-kanan naik perlahan dan menopang bantalan. Roda terangkat beberapa milimeter dari rel, dan panah beban menyala biru lalu berpindah dari roda ke rel pemandu. Narator: 'Pertama, berat gerbong diambil alih rel pemandu di luar roda. Roda sekarang bebas beban.' Kata kunci: berat dipindah, roda bebas.",
+   "LANGKAH 2, BUKA KUNCI DAN GESER: Pasak kunci di hub roda ditekan ke bawah oleh rel kecil dan menyala oranye ('TERBUKA'). Rel penggeser miring menggiring kedua roda meluncur ke luar di poros, dan penanda jarak menghitung naik sampai lebar baru. Narator: 'Rel lain menekan kunci roda sampai terbuka, lalu rel miring menggiring roda bergeser di porosnya. Kereta tetap berjalan, kira-kira lima belas kilometer per jam.' Kata kunci: kunci terbuka, digiring, tetap berjalan.",
+   "LANGKAH 3, KUNCI DAN TURUN: Rel penekan berakhir dan pasak melompat naik masuk ke alur baru, lalu menyala hijau ('TERKUNCI') dengan bunyi klik. Rel pemandu menurun dan roda menapak di rel lebar. Kembali ke dunia: seluruh rangkaian keluar dari instalasi dan melaju di rel lebar melewati sawah menuju pantai. Narator: 'Kunci menutup lagi di posisi baru, roda kembali memikul gerbong. Rangkaian 100 meter selesai dalam sekitar setengah menit, tanpa satu penumpang pun turun.' Penutup loop: kamera kembali ke close-up roda berikutnya yang mulai masuk. Kata kunci: terkunci lagi, tanpa turun."
+  ],
+  "fakta": [
+   "Indonesia memakai rel 1.067 mm untuk jaringan kereta konvensional dan KRL, serta rel 1.435 mm (standar) untuk kereta cepat Whoosh.",
+   "Spanyol punya jaringan lebar Iberia 1.668 mm dan jalur kecepatan tinggi 1.435 mm. Talgo membuat sistem pengubah lebar otomatis untuk melewati batas keduanya.",
+   "Instalasi pengubah Talgo RD panjangnya sekitar 20 m dan dilewati kereta pada kecepatan sekitar 15 km/jam, sehingga rangkaian 100 m selesai dalam sekitar 24 detik.",
+   "Urutannya: beban kereta dipindah ke rel pemandu, kunci roda dibuka, roda digeser ke lebar baru, lalu dikunci kembali.",
+   "Sistem pengubah lebar yang dipakai hanya bisa menangani dua lebar rel. Di sistem Spanyol, permukaan logam disemprot air terus-menerus untuk mengurangi panas dan aus.",
+   "Talgo sudah memakai gandar lebar-berubah pada kereta penumpang sejak 1969."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Variable_gauge",
+   "https://europeanrailtimetable.eu/blogs/travel-articles/changing-gauge-without-changing-trains",
+   "https://vialibre-ffe.com/pdf/Track_gauge_changeover.pdf"
+  ]
  }
 }
