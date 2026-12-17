@@ -1,0 +1,263 @@
+{
+ "voice": "",
+ "length": 79.8,
+ "rintangan": "Rel emplasemen di stasiun yang sedikit menurun",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "BEAT 1 hook 12 dtk narator Petugas memutar roda besi kecil",
+   "at": 0.0,
+   "kunci": 7.0,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 1.4
+    },
+    {
+     "w": "hook",
+     "s": 2.8
+    },
+    {
+     "w": "12",
+     "s": 4.2
+    },
+    {
+     "w": "dtk",
+     "s": 5.6
+    },
+    {
+     "w": "narator",
+     "s": 7.0
+    },
+    {
+     "w": "Petugas",
+     "s": 8.4
+    },
+    {
+     "w": "memutar",
+     "s": 9.8
+    },
+    {
+     "w": "roda",
+     "s": 11.2
+    },
+    {
+     "w": "besi",
+     "s": 12.6
+    },
+    {
+     "w": "kecil",
+     "s": 14.0
+    }
+   ]
+  },
+  {
+   "text": "BEAT 2 masalahnya 18 dtk narator Saat kereta berjalan rem bekerja",
+   "at": 15.9,
+   "kunci": 22.9,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 15.9
+    },
+    {
+     "w": "2",
+     "s": 17.3
+    },
+    {
+     "w": "masalahnya",
+     "s": 18.7
+    },
+    {
+     "w": "18",
+     "s": 20.1
+    },
+    {
+     "w": "dtk",
+     "s": 21.5
+    },
+    {
+     "w": "narator",
+     "s": 22.9
+    },
+    {
+     "w": "Saat",
+     "s": 24.3
+    },
+    {
+     "w": "kereta",
+     "s": 25.7
+    },
+    {
+     "w": "berjalan",
+     "s": 27.1
+    },
+    {
+     "w": "rem",
+     "s": 28.5
+    },
+    {
+     "w": "bekerja",
+     "s": 29.9
+    }
+   ]
+  },
+  {
+   "text": "BEAT 3 rantai dan tuas 22 dtk pindah ke panggung penjelas",
+   "at": 31.8,
+   "kunci": 38.8,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 31.8
+    },
+    {
+     "w": "3",
+     "s": 33.2
+    },
+    {
+     "w": "rantai",
+     "s": 34.6
+    },
+    {
+     "w": "dan",
+     "s": 36.0
+    },
+    {
+     "w": "tuas",
+     "s": 37.4
+    },
+    {
+     "w": "22",
+     "s": 38.8
+    },
+    {
+     "w": "dtk",
+     "s": 40.2
+    },
+    {
+     "w": "pindah",
+     "s": 41.6
+    },
+    {
+     "w": "ke",
+     "s": 43.0
+    },
+    {
+     "w": "panggung",
+     "s": 44.4
+    },
+    {
+     "w": "penjelas",
+     "s": 45.8
+    }
+   ]
+  },
+  {
+   "text": "BEAT 4 penguncinya 20 dtk narator Lalu kenapa rantainya tidak terurai",
+   "at": 47.7,
+   "kunci": 54.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 47.7
+    },
+    {
+     "w": "4",
+     "s": 49.1
+    },
+    {
+     "w": "penguncinya",
+     "s": 50.5
+    },
+    {
+     "w": "20",
+     "s": 51.9
+    },
+    {
+     "w": "dtk",
+     "s": 53.3
+    },
+    {
+     "w": "narator",
+     "s": 54.7
+    },
+    {
+     "w": "Lalu",
+     "s": 56.1
+    },
+    {
+     "w": "kenapa",
+     "s": 57.5
+    },
+    {
+     "w": "rantainya",
+     "s": 58.9
+    },
+    {
+     "w": "tidak",
+     "s": 60.3
+    },
+    {
+     "w": "terurai",
+     "s": 61.7
+    }
+   ]
+  },
+  {
+   "text": "BEAT 5 melepas dan penutup 18 dtk narator Untuk melepasnya petugas",
+   "at": 63.6,
+   "kunci": 70.6,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 63.6
+    },
+    {
+     "w": "5",
+     "s": 65.0
+    },
+    {
+     "w": "melepas",
+     "s": 66.4
+    },
+    {
+     "w": "dan",
+     "s": 67.8
+    },
+    {
+     "w": "penutup",
+     "s": 69.2
+    },
+    {
+     "w": "18",
+     "s": 70.6
+    },
+    {
+     "w": "dtk",
+     "s": 72.0
+    },
+    {
+     "w": "narator",
+     "s": 73.4
+    },
+    {
+     "w": "Untuk",
+     "s": 74.8
+    },
+    {
+     "w": "melepasnya",
+     "s": 76.2
+    },
+    {
+     "w": "petugas",
+     "s": 77.6
+    }
+   ]
+  }
+ ]
+}

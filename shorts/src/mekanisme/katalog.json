@@ -597,5 +597,34 @@
    "https://europeanrailtimetable.eu/blogs/travel-articles/changing-gauge-without-changing-trains",
    "https://vialibre-ffe.com/pdf/Track_gauge_changeover.pdf"
   ]
+ },
+ "rem_tangan_gerbong": {
+  "komposisi": "RemTanganGerbong",
+  "topik": "Rem tangan gerbong (hand brake). Roda tangan di ujung gerbong memutar poros berroda gigi yang menggulung rantai pada drum. Ujung rantai yang lain menarik tuas rem, yang terhubung ke rangkaian batang rem yang sama dengan yang digerakkan silinder rem udara. Sepatu rem pun menekan tapak roda. Roda gigi pengunci (ratchet) dan pawl (pasak penahan) mencegah rantai terurai sendiri, jadi rem tetap menjepit walau tangan dilepas. Untuk melepasnya, pawl diangkat. Rem tangan dipakai saat gerbong diparkir atau dilepas dari lokomotif, karena tekanan di silinder rem udara bisa bocor pelan-pelan seiring waktu, terutama di rel yang menurun.",
+  "rintangan": [
+   "Rel emplasemen di stasiun yang sedikit menurun",
+   "Gerbong lepas dari lokomotif, selang rem udara terlepas",
+   "Tekanan di silinder rem udara turun pelan-pelan (jarum manometer bergerak turun)",
+   "Gerbong berisiko bergeser pelan, cukup tersirat lewat roda yang mulai bergulir beberapa senti, tanpa tabrakan"
+  ],
+  "beats": [
+   "BEAT 1 (hook, ±12 dtk): narator: 'Petugas memutar roda besi kecil ini, dan gerbong berton-ton di rel menurun langsung terkunci diam. Kereta memang tak punya setir. Jadi roda ini untuk apa?' Peragaan: close-up tangan petugas memutar roda tangan di ujung gerbong barang di peron stasiun, rantai di bawahnya menegang, dan roda gerbong yang tadi bergulir pelan langsung berhenti. Kata kunci: roda besi, terkunci, tak punya setir.",
+   "BEAT 2 (masalahnya, ±18 dtk): narator: 'Saat kereta berjalan, rem bekerja dengan udara bertekanan. Tapi waktu gerbong dilepas dan diparkir, udara di silinder rem bisa bocor sedikit demi sedikit. Di rel yang sedikit menurun, gerbong bisa mulai bergeser sendiri.' Peragaan: lokomotif melepas sambungan dan menjauh di jalur emplasemen, selang rem dilepas, inset manometer turun pelan, sepatu rem di roda merenggang, dan gerbong bergeser beberapa senti. Kata kunci: udara bocor, diparkir, bergeser.",
+   "BEAT 3 (rantai dan tuas, ±22 dtk): pindah ke panggung penjelas gelap. Narator: 'Roda setir ini memutar poros. Poros itu menggulung rantai di sebuah drum, dan rantai menarik tuas panjang. Lewat roda gigi dan tuas-tuas itu, tenaga satu tangan dilipatgandakan sampai cukup kuat menekan sepatu rem.' Peragaan: model tembus pandang. Roda tangan berputar, gigi kecil memutar gigi besar, rantai menggulung di drum, tuas berayun, batang rem tertarik, dan sepatu rem bergerak menempel ke tapak roda. Panah tenaga makin tebal di tiap tahap. Kata kunci: rantai menggulung, tuas, tenaga berlipat.",
+   "BEAT 4 (penguncinya, ±20 dtk): narator: 'Lalu kenapa rantainya tidak terurai lagi saat tangan dilepas? Ada gigi bergerigi miring dan pasak kecil bernama pawl. Setiap putaran, pawl jatuh ke celah gigi, klik, klik. Ia hanya mengizinkan putaran ke satu arah.' Peragaan: close-up ratchet dan pawl dengan bunyi klik di setiap gigi. Tangan dilepas, roda tangan mencoba berputar balik tapi tertahan pawl. Sepatu rem tetap menjepit dan menyala oranye sebagai tanda tekanan. Kata kunci: klik, satu arah, tetap terkunci.",
+   "BEAT 5 (melepas dan penutup, ±18 dtk): narator: 'Untuk melepasnya, petugas mengangkat pawl. Rantai terurai, sepatu rem merenggang, dan gerbong siap ditarik lagi. Jadi kereta memang tak punya setir, tapi gerbongnya punya roda setir untuk berhenti.' Peragaan: tuas pelepas diangkat, pawl terangkat, roda tangan berputar balik, dan sepatu rem merenggang. Kembali ke dunia kereta: lokomotif menyambung lagi, sinyal berganti hijau, rangkaian berangkat melewati sawah. Penutup kembali ke close-up roda tangan supaya video berputar mulus ke awal. Kata kunci: angkat pawl, lepas, roda setir untuk berhenti."
+  ],
+  "fakta": [
+   "Rem tangan gerbong memakai roda tangan yang memutar drum untuk menggulung rantai. Ujung rantai yang lain terhubung lewat tuas ke batang rem yang membawa sepatu rem, sehingga sepatu rem menekan roda.",
+   "Roda gigi pengunci (ratchet) ditahan oleh pawl supaya tidak berputar balik. Karena itu rem tetap terpasang walau tangan dilepas. Untuk melepasnya, pawl dilepas dari giginya.",
+   "Rem udara bekerja lewat tekanan di silinder rem, dan tekanan itu bisa bocor seiring waktu. Karena itu gerbong yang diparkir, terutama di rel menurun, diamankan dengan rem tangan.",
+   "Roda gigi dan rangkaian tuas melipatgandakan tenaga tangan petugas sehingga cukup menahan gerbong berton-ton.",
+   "Rem tangan bekerja secara mekanis tanpa udara maupun listrik, jadi tetap bisa dipakai walau gerbong terlepas dari lokomotif."
+  ],
+  "sumber": [
+   "https://patents.google.com/patent/US6397978",
+   "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6854570",
+   "https://en.wikipedia.org/wiki/Railway_brake"
+  ]
  }
 }
