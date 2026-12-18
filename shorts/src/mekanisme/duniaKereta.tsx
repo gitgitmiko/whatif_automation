@@ -597,7 +597,10 @@ const MOUNTAINS: {p: V3; r: number; h: number}[] = [
 // ------------------------------------------------------------------ the world
 export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: number) => number; kereta?: Kereta[]; views?: View[]; children?: React.ReactNode}> =
   ({frame, t, palangAt = () => 0, kereta = [], views, children}) => {
-    const palang = palangAt(t);
+    // the gates also follow the trains actually drawn, whatever palangAt says: a set or shot that forgets a train
+    // (palangFor([]), one train of two, a story shot) no longer lets cars cross in front of it
+    const shut = (u: number) => palangAt(u) > 0.02 || bahaya(kereta, u);
+    const palang = Math.max(palangAt(t), lengan(kereta, t));
     const T = useMemo(() => ({...makeTextures(), sawah: sawahTex(), water: waterTex(), sand: sandTex(), asphalt: asphaltTex(),
       sign: signTex('STASIUN ANDAI', '#1f3f6b', '#ffffff'),
       fac: [facade('#3b6c8f', '#c9ced3', 1), facade('#2f4f5f', '#8a939b', 2), facade('#5c8fb0', '#e8e6e0', 3), facade('#24384a', '#3b4651', 4)]}), []);
@@ -617,7 +620,7 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
       return m;
     }), [L, T]);
     const sleepers = useMemo(() => [0, JALUR2].flatMap((x) => Array.from({length: 2154}, (_, i) => ({p: [x, TOP - 0.08, -700 + i * 0.65] as V3, s: [2.6, 1, 1] as V3}))), []);
-    const cars = useMemo(() => traffic(t, (u) => palangAt(u) > 0.02), [t, palangAt]);
+    const cars = useMemo(() => traffic(t, shut), [t, palangAt, kereta]);
     const blink = Math.floor(frame / 12) % 2 === 0 && palang > 0.01;
     T.water.offset.set(frame * 0.0006, frame * 0.0003);
     // everything that never moves is built once: React skips it on every later frame
@@ -729,6 +732,20 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
       </>
     );
   };
+
+// a train is a danger to the crossing (s = 0) from when its front is `warn` m out until its tail is 15 m past
+export const bahaya = (kereta: Kereta[], u: number, warn = 160) => kereta.some((k) => {
+  const f = k.front(u);
+  return f > -warn && f - k.len < 15;
+});
+// the arms for the trains alone: 3 s down once danger starts, 3 s up after it ends (looked up on a 0.1 s grid)
+export const lengan = (kereta: Kereta[], t: number) => {
+  if (!kereta.length) return 0;
+  const now = bahaya(kereta, t);
+  let k = 1;
+  while (k <= 30 && bahaya(kereta, t - k * 0.1) === now) k++;
+  return now ? Math.min(k / 30, 1) : Math.max(1 - k / 30, 0);
+};
 
 // the gates' position for trains on the two tracks: down from when a front is `warn` m out until its tail clears, 3 s each way
 export const palangFor = (trains: {front: (t: number) => number; len: number; at: number}[], t: number, warn = 160) =>
