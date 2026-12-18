@@ -136,13 +136,20 @@ def test_pilih_shot():
 def ide(**kw):
     script = copy.deepcopy(PALANG)
     script["lines"][0]["text"] = "Gerbong ini selalu sepi, padahal kereta lainnya penuh."
-    for i in (2, 5, 9, 14):
-        script["lines"][i]["shot_baru"] = {"jenis": "palang_dekat" if i < 9 else "warung_rel", "x": 1}
+    # every line a beat of one of eight scenes, up to four lines each, but the last three (stock)
+    names = [f"adegan_{k}" for k in range(8)]
+    n = len(script["lines"]) - 3
+    for i in range(n):
+        script["lines"][i]["shot_baru"] = {"jenis": names[i * 8 // n], "x": 1}
+    seen = {}
+    for x in script["lines"]:
+        if x.get("shot_baru"):
+            seen[x["shot_baru"]["jenis"]] = seen.get(x["shot_baru"]["jenis"], 0) + 1
+            x["shot_baru"]["beat"] = seen[x["shot_baru"]["jenis"]]
     script["waktu"] = "sore"
     out = {"topik": "nerobos palang perlintasan", "yt_title": "Kenapa Bapak Ini Selalu Berhenti Paling Depan?", "thumb": "JANGAN NEROBOS",
            "tempat": "gerbong", "tokoh_utama": "pelajar", "pola": "misteri",
-           "description": "d", "tags": ["kereta"], "shot_baru": [{"nama": "palang_dekat", "deskripsi": "lengan palang turun dari dekat", "opsi": {"x": "angka"}},
-                         {"nama": "warung_rel", "deskripsi": "warung kopi di pinggir rel, kereta lewat di belakang", "opsi": {}}],
+           "description": "d", "tags": ["kereta"], "shot_baru": [{"nama": k, "deskripsi": "beat 1: lengan palang turun; beat 2: close-up lampu", "opsi": {"x": "angka"}} for k in names],
            "script": script}
     out.update(kw)
     return out
@@ -150,7 +157,7 @@ def ide(**kw):
 
 def test_ide_cek_accepts_sample():
     out = ide_cerita.cek(ide(), riwayat=[{"topik": "pintu KRL ditahan"}])
-    assert out["shot_baru"][0]["nama"] == "palang_dekat"
+    assert out["shot_baru"][0]["nama"] == "adegan_0"
 
 
 def test_ide_cek_rejects():
@@ -161,7 +168,7 @@ def test_ide_cek_rejects():
             return True
         return False
     assert no(ide(shot_baru=[{"nama": "perlintasan", "deskripsi": "x", "opsi": {}}]))          # an existing shot name
-    assert no(ide(shot_baru=[{"nama": f"baru_{i}", "deskripsi": "x", "opsi": {}} for i in range(4)]))  # more than three
+    assert no(ide(shot_baru=ide()["shot_baru"] + [{"nama": f"baru_{i}", "deskripsi": "x", "opsi": {}} for i in range(3)]))  # more than ten
     assert no(ide(shot_baru=[{"nama": "Palang Dekat", "deskripsi": "x", "opsi": {}}]))         # not snake_case
     o = ide(); o["script"]["lines"][3]["shot_baru"] = {"jenis": "tidak_ada"}; assert no(o)     # a line uses an unlisted one
     o = ide(); o["script"]["lines"][4]["shot"] = {"jenis": "set", "set": "rem", "beat": 4}; assert no(o)  # a technical stage
@@ -186,15 +193,20 @@ def test_ide_new_animation_each_day():
             return True
         return False
     assert no(ide(shot_baru=[]))                                          # no new scene at all
+    assert no(ide(shot_baru=ide()["shot_baru"][:7]))                      # fewer than eight scenes
     o = ide()
-    for x in o["script"]["lines"]:
+    for x in o["script"]["lines"][:5]:
         x.pop("shot_baru", None)
-    o["script"]["lines"][2]["shot_baru"] = {"jenis": "palang_dekat"}
-    assert no(o)                                                           # new scenes on fewer than four lines
+    assert no(o)                                                           # over 20 % of lines on stock shots
     o = ide()
-    for x in o["script"]["lines"][:14]:
-        x["shot"] = {"jenis": "wajah", "tokoh": "bapak", "expr": "biasa"}
-    assert no(o)                                                           # close-ups above 30 %
+    o["script"]["lines"][1]["shot_baru"]["beat"] = 1
+    assert no(o)                                                           # the same beat twice: the same picture again
+    o = ide()
+    for x in o["script"]["lines"][:6]:
+        x["shot_baru"] = {"jenis": "adegan_0"}
+    o = ide_cerita.rapikan(o)
+    assert [x["shot_baru"]["beat"] for x in o["script"]["lines"][:6]] == [1, 2, 3, 4, 5, 6]
+    assert no(o)                                                           # one scene over four lines
     lalu = [{"topik": "z", "tempat": "peron", "tokoh_utama": "ibu", "pola": "dibenci", "waktu": "sore", "shots": {}}]
     assert no(ide(), lalu)                                                 # the same time of day as yesterday
     top = ide_cerita.tiga_teratas(ide()["script"])

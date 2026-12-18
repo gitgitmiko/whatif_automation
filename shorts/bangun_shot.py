@@ -1,11 +1,15 @@
-"""The night's new story shots (after bangun_aset.py, done by 00:40). python3 shorts/bangun_shot.py <day>
+"""The day's new story scenes, built in the morning (pipeline/server.py SHOT_AT, done by DEADLINE, before the 14:00
+production). python3 shorts/bangun_shot.py <day>
 
-When tomorrow's story idea (slot4 in data/ideas/<day>.json) asks for new shots (shot_baru), Claude Code builds each one
+Moved off the night (2026-12-18): sharing the evening with the ideas and the mechanism set, it hit the Claude usage
+limit and the story fell back to stock shots. A usage-limit stop is marked "limit" and the server tries again later.
+
+When the day's story idea (slot4 in data/ideas/<day>.json) asks for new shots (shot_baru), Claude Code builds each one
 as a new file in shorts/src/cerita/tambahan/ and registers it in tambahan/index.ts, alone in a git worktree. This
 script then checks the work: only those files changed (no earlier shot or set edited), the typecheck passes, a still
 from the middle of every line of tomorrow's script (with the new shots) is neither dark nor flat, and the approved
-crossing story still renders. Pass: committed, merged into main, pushed. Fail: thrown away; the story is made with
-its fallback shots. Outcome in data/aset/<day>-cerita.json, stills in data/aset/<day>-cerita.jpg.
+crossing story still renders. Pass: committed, merged into main, pushed. Fail: thrown away; the slot is skipped (no
+stock-shot story). Outcome in data/aset/<day>-cerita.json, stills in data/aset/<day>-cerita.jpg.
 """
 import datetime as dt
 import json
@@ -23,7 +27,8 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from bangun_aset import CLAUDE, OUT, gray, sh  # noqa: E402
 from common import GL, load, log, save  # noqa: E402
 
-DEADLINE = "00:40"  # the 01:00 production reads main
+DEADLINE = "13:30"  # the slot4 production (14:00) reads main
+LIMIT = ("hit your", "limit")  # the claude CLI's usage-limit message, e.g. "You've hit your 5-hour limit"
 TAMBAHAN = "shorts/src/cerita/tambahan/"
 INDEX = TAMBAHAN + "index.ts"
 
@@ -38,6 +43,8 @@ Tomorrow's story uses them on these lines (text and options):
 {uses}
 
 Deliver exactly this, nothing else:
+Each shot is one scene of the story told over several lines: the line passes `beat` (s.opsi.beat, 1..n, see each shot's "beat" count and description). Every beat must look clearly DIFFERENT, as its description says: its own action and its own camera position (not the same move again), so the pictures follow the script.
+
 1. For each shot a NEW file src/cerita/tambahan/<nama>.tsx exporting `export const <nama> = (s: ShotIn): ShotOut => ...` (import types and helpers from '../shots'; extra objects go in `benda`, built from three.js primitives and kit3d pieces, never images). The camera keeps moving for the whole line (s.u 0-1, s.tl seconds, s.T length); people are recognisable, faces readable at phone size, nothing important hidden behind the caption band at 43% of the height.
 2. Register each in src/cerita/tambahan/index.ts: an import and a line `  <nama>: <nama>,` inside TAMBAHAN (two-space indent).
 3. Check: `npx tsc --noEmit`, then stills of each line that uses a new shot:
@@ -98,7 +105,7 @@ def validate(wt, idea, contoh, day, base):
 
 def main(day):
     marker = OUT / f"{day}-cerita.json"
-    if marker.exists():
+    if marker.exists() and load(marker).get("status") != "limit":
         log("already built:", load(marker))
         return
     OUT.mkdir(parents=True, exist_ok=True)
@@ -124,8 +131,8 @@ def main(day):
         uses = [{"baris": i, "text": x["text"], "shot_baru": x["shot_baru"]} for i, x in enumerate(idea["script"]["lines"]) if x.get("shot_baru")]
         frames = ", ".join(f"l{u['baris']}: {round(u['baris'] * 72 + 40)}" for u in uses)
         now = dt.datetime.now()
-        stop = now.replace(hour=int(DEADLINE[:2]), minute=int(DEADLINE[3:]), second=0) + dt.timedelta(days=1 if now.hour >= 12 else 0)
-        budget = max(min((stop - now).total_seconds() - 20 * 60, 90 * 60), 15 * 60)
+        stop = now.replace(hour=int(DEADLINE[:2]), minute=int(DEADLINE[3:]), second=0)
+        budget = max(min((stop - now).total_seconds() - 20 * 60, 150 * 60), 20 * 60)  # 8-10 shots: up to 2.5 h
         prompt = PROMPT.format(n=len(names), specs=json.dumps(idea["shot_baru"], ensure_ascii=False, indent=1),
                                uses=json.dumps(uses, ensure_ascii=False, indent=1), frames=frames, gl=GL, minutes=int(budget / 60) - 5)
         env = {k: v for k, v in os.environ.items() if not (k.startswith("CLAUDE_CODE") and k != "CLAUDE_CODE_OAUTH_TOKEN") and k != "CLAUDECODE"}  # the long-lived token (setup-token) is kept
@@ -136,6 +143,11 @@ def main(day):
                             "--allowedTools", "Read", "Write", "Edit", "Glob", "Grep", "Bash(npx tsc:*)", "Bash(npx remotion still:*)",
                             "Bash(ls:*)", "Bash(mkdir:*)"],
                            input=prompt, cwd=wt / "shorts", stdout=fh, stderr=subprocess.STDOUT, text=True, env=env, timeout=budget)
+        tail = (OUT / f"{day}-cerita.log").read_text()[-2000:]
+        if all(k in tail for k in LIMIT):
+            save(marker, {"status": "limit", "shot": names, "alasan": tail.strip()[-200:]})
+            log(f"story shots {names}: Claude usage limit, the server tries again later")
+            return
         validate(wt, idea, contoh, day, base)
         sh(["git", "add", "-A", TAMBAHAN], wt)
         sh(["git", "commit", "-q", "-m", f"Story shots {', '.join(names)}, built by the nightly shot builder for {day}\n\n"
@@ -150,7 +162,7 @@ def main(day):
             time.sleep(5 * (k + 1))
         save(marker, {"status": "ok", "shot": names, "menit": round((time.time() - started) / 60)})
         log(f"built story shots {names}: merged and pushed")
-    except Exception as e:  # noqa: BLE001 - any failure: tomorrow's story uses its fallback shots
+    except Exception as e:  # noqa: BLE001 - any failure: today's story slot is skipped
         keep = OUT / f"{day}-cerita-gagal"
         if (wt / TAMBAHAN).exists():
             shutil.copytree(wt / TAMBAHAN, keep, dirs_exist_ok=True)
@@ -158,7 +170,7 @@ def main(day):
         log(f"story shots {names} failed: {e}")
         try:
             from peran import catat
-            catat("whatif", "shot-gagal", f"shot cerita {names} gagal dibangun ({str(e)[:150]}); video cerita pakai shot cadangan")
+            catat("whatif", "shot-gagal", f"shot cerita {names} gagal dibangun ({str(e)[:150]}); slot cerita hari ini dilewati")
         except Exception:  # noqa: BLE001
             pass
     finally:

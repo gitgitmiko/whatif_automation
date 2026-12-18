@@ -2,9 +2,11 @@
 
 Opus writes a whole story script in the CeritaKereta format (the pilot format: an ordinary person everyone hates for
 something they do around trains turns out to be right), a second Opus pass checks facts and rules, and the result is
-added to data/ideas/<day>.json as the slot4 idea (the mechanism ideas stay). Every line has a shot that is already
-built; a scene the built shots cannot show may get one of at most two new shots (shot_baru), which the night builder
-(bangun_shot.py) tries to make; if it fails the line keeps its fallback shot. Topics never repeat (data/cerita.jsonl).
+added to data/ideas/<day>.json as the slot4 idea (the mechanism ideas stay). The story is told in BARU_MIN-BARU_MAX
+scenes of its own (shot_baru), each carrying 1-MAX_PER_ADEGAN consecutive-in-meaning lines, its action moving on with
+each line (opsi beat 1..n); at most STOK_MAKS of the lines use built stock shots. The morning builder (bangun_shot.py)
+makes the scenes; if it fails the slot is skipped (user, 2026-12-18: no more stock-shot stories). Topics never repeat
+(data/cerita.jsonl).
 """
 import datetime as dt
 import json
@@ -39,6 +41,8 @@ POLA = {
 }
 CONTOH_FORMAT = [{"text": "kalimat pendek", "shot": {"jenis": "wajah", "tokoh": "nama", "expr": "kaget"}, "cuaca": "cerah", "sfx": "", "emosi": "kaget", "kuning": ["kata"]},
                  {"text": "kalimat yang diucapkan tokoh", "shot": {"jenis": "peron", "expr": "marah"}, "cuaca": "cerah", "sfx": "", "emosi": "tegang", "suara": "nama"}]
+# user 2026-12-18: the pictures must follow the script, not the same few shots again
+BARU_MIN, BARU_MAX, MAX_PER_ADEGAN, STOK_MAKS = 8, 10, 4, 0.2
 norm = lambda t: re.sub(r"\W+", " ", str(t).lower()).strip()
 awal = lambda t, n=3: " ".join(norm(t).split()[:n])
 
@@ -71,7 +75,7 @@ Tulis SATU cerita untuk besok. Aturan:
 - Dilarang: nama operator/merek nyata (KAI, KCI, Whoosh...), nama orang nyata, korban, darah, adegan menakutkan, ajakan berbahaya. {YT_POLICY}
 - Topik BERBEDA dari yang sudah pernah dibuat: {RIWAYAT}
 
-ANIMASI HARUS BARU TIAP HARI: setiap cerita WAJIB meminta 2-3 adegan baru khas cerita ini (lokasi/benda/aksi yang belum ada di daftar), dipakai di minimal 4 kalimat penting; close-up wajah paling banyak 30% kalimat; tentukan "waktu" cerita (pagi|siang|sore|malam, beda dari video kemarin: {WAKTU_LARANG}) di dalam "script". Setiap kalimat WAJIB punya "shot" dari daftar shot yang SUDAH ADA di bawah (pakai opsi persis seperti dijelaskan) sebagai cadangan. Adegan baru (2-3) ditulis begini: tulis di "shot_baru" (nama snake_case baru, deskripsi visual konkret 2-4 kalimat untuk animator 3D: lokasi di dunia kereta, kamera, siapa/apa yang bergerak, dan opsi yang ia terima) lalu di kalimat itu tambahkan "shot_baru": {{"jenis": <nama>, ...opsi}} DI SAMPING "shot" cadangan. Shot "set" (panggung mekanisme teknis) DILARANG.
+GAMBAR HARUS MENGIKUTI NASKAH (penonton bosan melihat shot yang sama diulang): bagi cerita menjadi {BARU_MIN}-{BARU_MAX} ADEGAN BARU khas cerita ini (lokasi/benda/aksi yang belum ada di daftar). Tiap adegan dipakai di 1-{MAX_PER_ADEGAN} kalimat yang berurutan, dan di tiap kalimat itu yang terlihat BERBEDA sesuai isi kalimatnya: kalimat ke-1 adegan itu "beat": 1, ke-2 "beat": 2, dst. Deskripsi adegan WAJIB menjelaskan apa yang terjadi dan dari mana kamera melihat di TIAP beat (mis. "beat 1: bapak mengangkat palu, kamera rendah di samping roda; beat 2: palu mengenai roda, close-up pelek; beat 3: penumpang di jendela menoleh"). Paling banyak {STOK_PERSEN}% kalimat memakai shot yang sudah ada saja (tanpa shot_baru), termasuk wajah/peron/hp/banding. Tentukan "waktu" cerita (pagi|siang|sore|malam, beda dari video kemarin: {WAKTU_LARANG}) di dalam "script". Setiap kalimat WAJIB punya "shot" dari daftar shot yang SUDAH ADA di bawah (pakai opsi persis seperti dijelaskan) sebagai cadangan. Adegan baru ditulis begini: tulis di "shot_baru" (nama snake_case baru, "beat": jumlah kalimatnya, deskripsi visual konkret untuk animator 3D: lokasi di dunia kereta, siapa/apa yang bergerak, lalu isi tiap beat seperti di atas, dan opsi lain yang ia terima) lalu di tiap kalimatnya tambahkan "shot_baru": {{"jenis": <nama>, "beat": <k>, ...opsi}} DI SAMPING "shot" cadangan. Shot "set" (panggung mekanisme teknis) DILARANG.
 
 DAFTAR SHOT YANG ADA (nama: kegunaan dan opsinya):
 {SHOTS}
@@ -85,7 +89,7 @@ Bentuk JSON per kalimat (CONTOH FORMAT saja, jangan tiru isinya): {CONTOH}
 Balas HANYA satu objek JSON:
 {{"topik": "...", "tempat": "lokasi utama, satu dari: {TEMPAT}", "tokoh_utama": "jenis tokoh utama dalam 1-2 kata (mis. pelajar, kurir, nenek, satpam)", "pola": "{POLA_NAMA}", "yt_title": "judul YouTube <=70 huruf, tanya/penasaran, boleh 1 emoji", "thumb": "2-4 KATA BESAR", "description": "ringkasan cerita 2 kalimat, lalu 'Ceritanya fiksi, tapi faktanya nyata:' dan 2-3 poin fakta, lalu 'Tokoh dan kejadiannya fiksi.', lalu 4-6 hashtag", "tags": ["..."], "sources": ["url sumber fakta"], "shot_baru": [], "script": {{"title": "...", "description": "...", "mekanisme": "rem", "waktu": "pagi|siang|sore|malam", "tokoh": {{...}}, "lines": [...]}}}}"""
 
-CEK_SYS = """Kamu editor dan pemeriksa fakta naskah YouTube Shorts kereta api. Periksa naskah cerita JSON di bawah: (1) fakta kereta di dalamnya benar (cek di web bila ragu) dan penjelasannya sederhana; (2) tidak ada nama operator/merek/orang nyata, korban, atau pelanggaran: {YT_POLICY}; (3) ceritanya masuk akal (orang biasa, bukan petugas yang bebas memilih cara kerja), hook di kalimat 1, punchline menyambung ke hook; (4) tiap kalimat punya shot yang ada dan opsinya sesuai adegan. Perbaiki seperlunya dan kembalikan JSON LENGKAP dengan bentuk yang sama persis (semua field)."""
+CEK_SYS = """Kamu editor dan pemeriksa fakta naskah YouTube Shorts kereta api. Periksa naskah cerita JSON di bawah: (1) fakta kereta di dalamnya benar (cek di web bila ragu) dan penjelasannya sederhana; (2) tidak ada nama operator/merek/orang nyata, korban, atau pelanggaran: {YT_POLICY}; (3) ceritanya masuk akal (orang biasa, bukan petugas yang bebas memilih cara kerja), hook di kalimat 1, punchline menyambung ke hook; (4) tiap kalimat punya shot yang ada dan opsinya sesuai adegan; (5) gambar mengikuti naskah: tiap shot_baru punya deskripsi per beat yang cocok dengan kalimat-kalimatnya, beat tiap adegan 1,2,3 berurutan, maksimal 4 kalimat per adegan. Perbaiki seperlunya dan kembalikan JSON LENGKAP dengan bentuk yang sama persis (semua field)."""
 
 
 def shot_menu():
@@ -124,7 +128,11 @@ def rapikan(out):
     for b in out.get("shot_baru") or []:  # the new scene's name under another key, or not snake_case
         b["nama"] = re.sub(r"\W+", "_", str(b.get("nama") or b.get("jenis") or b.get("name") or "")).strip("_").lower()
         b.setdefault("deskripsi", b.get("description") or b.get("visual") or "")
+    seen = {}
     for x in out["script"].get("lines") or []:
+        if isinstance(x.get("shot_baru"), dict) and x["shot_baru"].get("jenis"):  # a scene line with no beat: its turn
+            n = seen[x["shot_baru"]["jenis"]] = seen.get(x["shot_baru"]["jenis"], 0) + 1
+            x["shot_baru"].setdefault("beat", n)
         for sh in (x.get("shot") or {}, x.get("shot_baru") or {}):
             if sh.get("jenis") == "hp" and not sh.get("pesan"):
                 sh["pesan"] = [{"nama": "", "teks": str(sh.get("angka") or x.get("text", ""))}]
@@ -164,13 +172,12 @@ def cek(out, riwayat=()):
         raise ValueError("the opening line starts like a recent one")
     baru = out.get("shot_baru") or []
     known = cerita.jenis_terdaftar()
-    if not 2 <= len(baru) <= 3:
-        raise ValueError("every story asks for 2-3 new scenes (shot_baru) of its own, so its animation is new")
-    if sum(1 for x in out["script"]["lines"] if x.get("shot_baru")) < 4:
-        raise ValueError("the new scenes must carry at least 4 lines (shot_baru on those lines)")
-    shots = efektif(out["script"])
-    if shots.count("wajah") > 0.3 * len(shots):
-        raise ValueError("too many face close-ups (over 30 % of the lines); show places and action instead")
+    if not BARU_MIN <= len(baru) <= BARU_MAX:
+        raise ValueError(f"tell the story in {BARU_MIN}-{BARU_MAX} new scenes (shot_baru) of its own, so the pictures follow the script")
+    lines = out["script"]["lines"]
+    stok = sum(1 for x in lines if not x.get("shot_baru"))
+    if stok > STOK_MAKS * len(lines):
+        raise ValueError(f"{stok} lines use only stock shots (at most {int(STOK_MAKS * 100)} %); give them a beat of a new scene")
     waktu = out["script"].get("waktu")
     if waktu not in WAKTU:
         raise ValueError(f"script.waktu must be one of {WAKTU}")
@@ -182,11 +189,17 @@ def cek(out, riwayat=()):
         if not NAMA.match(b.get("nama", "")) or b["nama"] in known or not (b.get("deskripsi") or "").strip():
             raise ValueError(f"bad new shot {b.get('nama')!r} (snake_case, new, with a description)")
     names = {b["nama"] for b in baru}
+    beats = {n: [] for n in names}
     for i, x in enumerate(out["script"]["lines"], 1):
         if x.get("shot_baru") and x["shot_baru"].get("jenis") not in names:
             raise ValueError(f"line {i}: shot_baru {x['shot_baru'].get('jenis')!r} is not in shot_baru")
+        if x.get("shot_baru"):
+            beats[x["shot_baru"]["jenis"]].append(x["shot_baru"].get("beat"))
         if (x.get("shot") or {}).get("jenis") == "set":
             raise ValueError(f"line {i}: no technical set stages in a story")
+    for n, b in beats.items():  # each line of a scene shows its own next step, never the same picture again
+        if b != list(range(1, len(b) + 1)) or not 1 <= len(b) <= MAX_PER_ADEGAN:
+            raise ValueError(f"scene {n!r}: its lines must have beat 1, 2, ... in order, 1-{MAX_PER_ADEGAN} lines (got {b})")
     cerita.check({**out["script"], "lines": [{k: v for k, v in x.items() if k != "shot_baru"} for x in out["script"]["lines"]]})
     return out
 
@@ -204,7 +217,8 @@ def main(day):
               .replace("{WAKTU_LARANG}", str(rw[-1].get("waktu") or "-") if rw else "-")
               .replace("{TEMPAT_LARANG}", ", ".join(sorted({str(r.get("tempat")) for r in rw[-2:]})) or "-")
               .replace("{SHOTS}", shot_menu()).replace("{SFX}", ", ".join(sorted(p.stem for p in cerita.SFX_DIR.glob("*.wav"))))
-              .replace("{CONTOH}", json.dumps(CONTOH_FORMAT, ensure_ascii=False)).replace("{{", "{").replace("}}", "}"))
+              .replace("{BARU_MIN}", str(BARU_MIN)).replace("{BARU_MAX}", str(BARU_MAX)).replace("{MAX_PER_ADEGAN}", str(MAX_PER_ADEGAN))
+              .replace("{STOK_PERSEN}", str(int(STOK_MAKS * 100))).replace("{CONTOH}", json.dumps(CONTOH_FORMAT, ensure_ascii=False)).replace("{{", "{").replace("}}", "}"))
     brief = {"besok": day, "pola": pola, "video_terakhir": terakhir}
     out = produce.opus(system, json.dumps(brief, ensure_ascii=False))
     for attempt in (1, 2, 3):

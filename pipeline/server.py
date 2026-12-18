@@ -38,12 +38,16 @@ WIB = dt.timezone(dt.timedelta(hours=7))
 # ("02:30", "15:00") / ("04:00", "18:00") once more sets are built a night.
 # 2026-12-12: slot4 is the story format (shorts/cerita.py, written at 19:00 by shorts/ide_cerita.py, new shots built
 # at night by shorts/bangun_shot.py); produced after the mechanism Short so the GPU is free.
-SLOTS = {"slot2": ("01:00", "12:00"), "slot4": ("03:00", "18:00")}
+# 2026-12-18: the story's scenes are built in the morning (SHOT_AT, off the evening's Claude usage) and slot4 is
+# produced at 14:00 (a story render takes ~4 min on the GPU); with no built scenes the slot is skipped.
+SLOTS = {"slot2": ("01:00", "12:00"), "slot4": ("14:00", "18:00")}
 # Reserve stock: a few extra Shorts a day, kept for slots whose production fails (Claude/Flow down). /api/ready falls
 # back to them, the newest first.
 RESERVE_SLOT, RESERVE_TARGET, RESERVE_PER_DAY, RESERVE_WINDOW = "cadangan", 15, 2, ("08:30", "18:30")
 IDEAS_AT = "19:00"  # tomorrow's ideas: shorts/ide_mekanisme.py for the train channel, shorts/ideas.py otherwise
 ASET_AT = "22:00"   # shorts/bangun_aset.py builds tomorrow's new mechanism set (done by 00:20)
+SHOT_AT = ("07:00", "13:00")  # shorts/bangun_shot.py builds today's story scenes; a usage-limit stop is retried
+SHOT_RETRY = dt.timedelta(minutes=30)
 ASET = ROOT / "data" / "aset"
 IDEAS = ROOT / "data" / "ideas"
 STYLE_3D_FROM = "2026-11-16"  # from this day each Short is drawn as Flow 3D renders, the cartoon style is the fallback
@@ -56,7 +60,7 @@ PIPE = ROOT / "pipeline"
 DB = ROOT / "data" / "whatif.db"
 lock = threading.Lock()
 ANALYTICS = ROOT / "data" / "analytics"
-state = {"busy": None, "ideas": None, "researching": False, "building": False}  # ideas: when the evening research last started
+state = {"busy": None, "ideas": None, "researching": False, "building": False, "shooting": False}  # ideas: when the evening research last started
 
 
 def db():
@@ -159,15 +163,12 @@ def mekanisme(rid, d, slot):
 
 
 def cerita(rid, d, slot):
-    """True when shorts/cerita.py made this run's final.mp4 and script.json from the evening's story idea."""
+    """True when shorts/cerita.py made this run's final.mp4 and script.json from the evening's story idea, None when
+    the morning builder did not make the story's scenes (skip: no stock-shot stories), False when it failed."""
     ideas = IDEAS / f"{now():%Y-%m-%d}.json"
-    have = lambda: ideas.exists() and any(i.get("slot") == slot and i.get("script") for i in load(ideas).get("ideas", []))
-    if not have():  # the evening writer failed (its retry would need the whole research again): write it now
-        log(rid, f"no story idea for {slot}: writing one now")
-        with open(d / "ide.log", "w") as f:
-            subprocess.run([PYTHON, SHORTS / "ide_cerita.py", f"{now():%Y-%m-%d}"], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=2 * 3600)
-        if not have():
-            return False
+    m = ASET / f"{now():%Y-%m-%d}-cerita.json"
+    if not (m.exists() and load(m).get("status") == "ok" and has_story(f"{now():%Y-%m-%d}")):
+        return None
     with open(d / "run.log", "w") as f:
         p = subprocess.run([PYTHON, SHORTS / "cerita.py", rid, "--idea", str(ideas), slot],
                            stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=3 * 3600)
@@ -189,7 +190,13 @@ def produce(slot):
     banked, used_script = None, False
     try:
         if FORMAT == "kereta" and slot in CERITA_SLOTS:
-            if not cerita(rid, d, slot):
+            made = cerita(rid, d, slot)
+            if made is None:
+                update(rid, status="dilewati", stage=None, finished_at=now().isoformat(), error="adegan cerita tidak terbangun")
+                log(rid, "skipped: the story's scenes were not built")
+                catat("whatif", "cerita-dilewati", f"{rid}: adegan cerita tidak terbangun, slot dilewati")
+                return
+            if not made:
                 raise RuntimeError("format cerita gagal, lihat run.log")
             s = load(d / "script.json")
             update(rid, topic=s["title"], title=s["yt_title"])
@@ -310,14 +317,45 @@ def aset():
             f.write(f"\n=== {now().isoformat()} (untuk {day})\n")
             f.flush()
             subprocess.run([PYTHON, SHORTS / "bangun_aset.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=3 * 3600)
-            f.write("--- shot cerita\n")
-            f.flush()
-            subprocess.run([PYTHON, SHORTS / "bangun_shot.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=2 * 3600)
         log("aset:", load(ASET / f"{day}.json") if (ASET / f"{day}.json").exists() else "no outcome, see data/aset.log")
     except Exception as e:  # noqa: BLE001 - tomorrow's slot falls back to a built set
         log("aset failed:", e)
     finally:
         state["building"] = False
+
+
+def has_story(day):
+    f = IDEAS / f"{day}.json"
+    return f.exists() and any(i.get("slot") in CERITA_SLOTS and i.get("script") for i in load(f).get("ideas", []))
+
+
+def shot():
+    """Today's story scenes (shorts/bangun_shot.py), the story written first if the evening writer failed."""
+    day = now().date().isoformat()
+    try:
+        with open(ROOT / "data" / "aset.log", "a") as f:
+            f.write(f"\n=== {now().isoformat()} shot cerita {day}\n")
+            f.flush()
+            if not has_story(day):
+                subprocess.run([PYTHON, SHORTS / "ide_cerita.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=2 * 3600)
+            if has_story(day):
+                subprocess.run([PYTHON, SHORTS / "bangun_shot.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=3 * 3600)
+        m = ASET / f"{day}-cerita.json"
+        log("shot cerita:", load(m) if m.exists() else "no outcome, see data/aset.log")
+    except Exception as e:  # noqa: BLE001 - no scenes: the slot is skipped
+        log("shot cerita failed:", e)
+    finally:
+        state["shooting"] = False
+
+
+def shot_due(t):
+    """In SHOT_AT, when today's scenes are not settled yet: never tried, or stopped by the usage limit 30 min ago."""
+    lo, hi = (t.replace(hour=int(x[:2]), minute=int(x[3:]), second=0, microsecond=0) for x in SHOT_AT)
+    if FORMAT != "kereta" or not lo <= t < hi or state.get("shooting") or ENV.get("PAUSE_PRODUCTION") == "1":
+        return False
+    m = ASET / f"{t.date().isoformat()}-cerita.json"
+    return not m.exists() or (load(m).get("status") == "limit"
+                              and t - dt.datetime.fromtimestamp(m.stat().st_mtime, WIB) > SHOT_RETRY)
 
 
 def aset_due(t):
@@ -343,6 +381,10 @@ def scheduler():
             state["ideas"], state["researching"] = t, True
             log("scheduler: researching tomorrow's Shorts")
             threading.Thread(target=research, daemon=True).start()
+        if shot_due(t):
+            state["shooting"] = True
+            log("scheduler: building today's story scenes")
+            threading.Thread(target=shot, daemon=True).start()
         if aset_due(t):
             state["building"] = True
             log("scheduler: building tomorrow's mechanism set")
