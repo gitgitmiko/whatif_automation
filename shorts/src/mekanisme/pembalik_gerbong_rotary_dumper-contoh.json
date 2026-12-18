@@ -1,0 +1,263 @@
+{
+ "voice": "",
+ "length": 79.8,
+ "rintangan": "Gerbong tidak punya pintu bawah, jadi muatan harus dikeluarkan dari atas",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "BEAT 1 hook kata kunci 50 ton terbalik masih tersambung Narator",
+   "at": 0.0,
+   "kunci": 7.0,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 1.4
+    },
+    {
+     "w": "hook",
+     "s": 2.8
+    },
+    {
+     "w": "kata",
+     "s": 4.2
+    },
+    {
+     "w": "kunci",
+     "s": 5.6
+    },
+    {
+     "w": "50",
+     "s": 7.0
+    },
+    {
+     "w": "ton",
+     "s": 8.4
+    },
+    {
+     "w": "terbalik",
+     "s": 9.8
+    },
+    {
+     "w": "masih",
+     "s": 11.2
+    },
+    {
+     "w": "tersambung",
+     "s": 12.6
+    },
+    {
+     "w": "Narator",
+     "s": 14.0
+    }
+   ]
+  },
+  {
+   "text": "BEAT 2 kata kunci tanpa pintu 60 gerbong Tarahan Narator kereta",
+   "at": 15.9,
+   "kunci": 22.9,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 15.9
+    },
+    {
+     "w": "2",
+     "s": 17.3
+    },
+    {
+     "w": "kata",
+     "s": 18.7
+    },
+    {
+     "w": "kunci",
+     "s": 20.1
+    },
+    {
+     "w": "tanpa",
+     "s": 21.5
+    },
+    {
+     "w": "pintu",
+     "s": 22.9
+    },
+    {
+     "w": "60",
+     "s": 24.3
+    },
+    {
+     "w": "gerbong",
+     "s": 25.7
+    },
+    {
+     "w": "Tarahan",
+     "s": 27.1
+    },
+    {
+     "w": "Narator",
+     "s": 28.5
+    },
+    {
+     "w": "kereta",
+     "s": 29.9
+    }
+   ]
+  },
+  {
+   "text": "BEAT 3 kata kunci dijepit diputar bersama relnya Narator gerbong berhenti",
+   "at": 31.8,
+   "kunci": 38.8,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 31.8
+    },
+    {
+     "w": "3",
+     "s": 33.2
+    },
+    {
+     "w": "kata",
+     "s": 34.6
+    },
+    {
+     "w": "kunci",
+     "s": 36.0
+    },
+    {
+     "w": "dijepit",
+     "s": 37.4
+    },
+    {
+     "w": "diputar",
+     "s": 38.8
+    },
+    {
+     "w": "bersama",
+     "s": 40.2
+    },
+    {
+     "w": "relnya",
+     "s": 41.6
+    },
+    {
+     "w": "Narator",
+     "s": 43.0
+    },
+    {
+     "w": "gerbong",
+     "s": 44.4
+    },
+    {
+     "w": "berhenti",
+     "s": 45.8
+    }
+   ]
+  },
+  {
+   "text": "BEAT 4 kata kunci sumbu segaris perangkai perangkai putar Narator rahasianya",
+   "at": 47.7,
+   "kunci": 54.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 47.7
+    },
+    {
+     "w": "4",
+     "s": 49.1
+    },
+    {
+     "w": "kata",
+     "s": 50.5
+    },
+    {
+     "w": "kunci",
+     "s": 51.9
+    },
+    {
+     "w": "sumbu",
+     "s": 53.3
+    },
+    {
+     "w": "segaris",
+     "s": 54.7
+    },
+    {
+     "w": "perangkai",
+     "s": 56.1
+    },
+    {
+     "w": "perangkai",
+     "s": 57.5
+    },
+    {
+     "w": "putar",
+     "s": 58.9
+    },
+    {
+     "w": "Narator",
+     "s": 60.3
+    },
+    {
+     "w": "rahasianya",
+     "s": 61.7
+    }
+   ]
+  },
+  {
+   "text": "BEAT 5 kata kunci maju satu gerbong berulang dua sekaligus Narator",
+   "at": 63.6,
+   "kunci": 70.6,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 63.6
+    },
+    {
+     "w": "5",
+     "s": 65.0
+    },
+    {
+     "w": "kata",
+     "s": 66.4
+    },
+    {
+     "w": "kunci",
+     "s": 67.8
+    },
+    {
+     "w": "maju",
+     "s": 69.2
+    },
+    {
+     "w": "satu",
+     "s": 70.6
+    },
+    {
+     "w": "gerbong",
+     "s": 72.0
+    },
+    {
+     "w": "berulang",
+     "s": 73.4
+    },
+    {
+     "w": "dua",
+     "s": 74.8
+    },
+    {
+     "w": "sekaligus",
+     "s": 76.2
+    },
+    {
+     "w": "Narator",
+     "s": 77.6
+    }
+   ]
+  }
+ ]
+}

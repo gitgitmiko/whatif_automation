@@ -54,6 +54,8 @@ import {PengubahLebarRel} from './mekanisme/PengubahLebarRel';
 import pengubahLebarRelContoh from './mekanisme/pengubah_lebar_rel-contoh.json';
 import {RemTanganGerbong} from './mekanisme/RemTanganGerbong';
 import remTanganGerbongContoh from './mekanisme/rem_tangan_gerbong-contoh.json';
+import {PembalikGerbong} from './mekanisme/PembalikGerbong';
+import pembalikGerbongContoh from './mekanisme/pembalik_gerbong_rotary_dumper-contoh.json';
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 
@@ -133,6 +135,8 @@ export const Root: React.FC = () => (
     <Composition id="PengubahLebarRel" component={PengubahLebarRel} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={pengubahLebarRelContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="RemTanganGerbong" component={RemTanganGerbong} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={remTanganGerbongContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="PembalikGerbong" component={PembalikGerbong} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={pembalikGerbongContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
     <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}

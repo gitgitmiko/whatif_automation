@@ -626,5 +626,34 @@
    "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6854570",
    "https://en.wikipedia.org/wiki/Railway_brake"
   ]
+ },
+ "pembalik_gerbong_rotary_dumper": {
+  "komposisi": "PembalikGerbong",
+  "topik": "Rotary car dumper: gerbong batu bara dijepit lalu diputar bersama potongan relnya sampai sekitar 160 derajat, sehingga muatan jatuh ke bunker di bawah. Sumbu putar segaris dengan alat perangkai. Gerbong dibuat dengan alat perangkai putar di satu ujung, jadi gerbong bisa berputar sementara gerbong tetangganya tetap tegak dan rangkaian tak perlu dilepas. Pendorong (positioner) lalu memajukan rangkaian satu gerbong, dan prosesnya berulang.",
+  "rintangan": [
+   "Gerbong tidak punya pintu bawah, jadi muatan harus dikeluarkan dari atas",
+   "Melepas dan menyambung 60 gerbong satu per satu akan memakan waktu berjam-jam",
+   "Gerbong yang terbalik bisa terlepas dari rel kalau tidak dijepit",
+   "Kalau berputar pada titik beratnya, gerbong akan memuntir alat perangkai gerbong di sebelahnya"
+  ],
+  "beats": [
+   "BEAT 1 (hook, kata kunci: 50 ton, terbalik, masih tersambung). Narator: 'Gerbong ini membawa 50 ton batu bara. Sekarang ia diputar sampai terbalik, dan ia masih tersambung ke gerbong di belakangnya.' Peragaan: cincin raksasa berputar, gerbong ikut terbalik, batu bara longsor ke bawah, sementara gerbong di depan dan belakangnya tetap tegak.",
+   "BEAT 2 (kata kunci: tanpa pintu, 60 gerbong, Tarahan). Narator: kereta batu bara sepanjang 60 gerbong tiba di pelabuhan. Gerbongnya berbentuk bak terbuka tanpa pintu bawah. Melepas sambungan satu per satu akan memakan waktu berjam-jam. Peragaan: rangkaian panjang masuk perlahan melewati sawah dan pantai menuju bangunan pembalik, lalu kamera menyorot bak yang penuh.",
+   "BEAT 3 (kata kunci: dijepit, diputar bersama relnya). Narator: gerbong berhenti tepat di dalam cincin. Penjepit turun menekan bibir bak dari atas, dan bantalan samping menahan sisinya. Cincin lalu berputar perlahan bersama potongan relnya sampai sekitar 160 derajat, dan batu bara tumpah ke bunker. Peragaan di panggung gelap: penjepit menyala kuning saat mengunci, cincin berputar, partikel hitam jatuh ke corong.",
+   "BEAT 4 (kata kunci: sumbu segaris perangkai, perangkai putar). Narator: rahasianya ada di sumbu putar. Kalau gerbong diputar pada titik beratnya, sambungannya ikut terpuntir. Karena itu sumbu putar dibuat segaris dengan alat perangkai, dan di satu ujung gerbong alat perangkai itu bisa ikut berputar. Peragaan: garis sumbu biru menyala menembus kedua alat perangkai. Kamera mendekat ke perangkai putar yang berputar di dudukannya, sementara perangkai gerbong tetangga diam. Perbandingan singkat: versi sumbu salah (titik berat lebih tinggi) membuat sambungan terpuntir dan ditandai silang merah, lalu versi benar ditandai centang hijau.",
+   "BEAT 5 (kata kunci: maju satu gerbong, berulang, dua sekaligus). Narator: cincin kembali tegak, penjepit terangkat, lalu lengan pendorong memajukan seluruh rangkaian tepat satu panjang gerbong. Di Tarahan, alatnya tipe tandem, jadi dua gerbong dibalik sekaligus, dan dirancang membongkar sekitar 3.000 ton per jam. Peragaan: siklus berulang 2-3 kali dengan tempo dipercepat, lalu gerbong kosong keluar. Penutup loop: gerbong penuh berikutnya masuk ke cincin."
+  ],
+  "fakta": [
+   "Di Pelabuhan Tarahan (Lampung), batu bara dari kereta Babaranjang dibongkar dengan Rotary Car Dumper (RCD) yang memutar gerbong sekitar 160 derajat.",
+   "Tarahan memakai dua unit rotary car dumper tandem buatan thyssenkrupp untuk rangkaian sampai 60 gerbong, dengan laju bongkar rata-rata dirancang sekitar 3.000 ton per jam (2 x 33 gerbong per jam).",
+   "Kereta ke Tarahan membawa 60 gerbong dengan kapasitas sekitar 50 ton per gerbong (sumber lain menyebut 50-70 ton).",
+   "Paten Erskine Ramsay tahun 1901 menempatkan pusat putaran dumper pada garis alat perangkai, sehingga gerbong bisa dibalik tanpa dilepas dari rangkaian.",
+   "Gerbong untuk dumper semacam ini cukup diberi alat perangkai putar di satu ujung. Saat dibalik, gerbong itu berputar sementara gerbong di sebelahnya tetap tegak."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Rotary_car_dumper",
+   "https://www.drycargomag.com/thyssenkrupp-railcar-unloaders-for-tarahan-port",
+   "https://www.goodnewsfromindonesia.id/berita/berita/kereta-api-babaranjang-kereta-api-terpanjang-di-indonesia-yang-punya-rangkaian-hingga-60-gerbong"
+  ]
  }
 }
