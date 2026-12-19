@@ -19,6 +19,8 @@ from tts import alnum  # noqa: E402
 from common import GL, RUNS, load, log, save  # noqa: E402
 
 USED = ROOT / "data" / "mekanisme.jsonl"
+KATA = (45, 80)  # words of an andai script (asked 50-70): ~25 s
+DURASI = (20, 32)  # seconds an andai take may last
 NONE_LEFT = 3  # exit code: no set to use (none built)
 
 # The sets: shorts/src/mekanisme/katalog.json, one entry per built composition (the nightly asset builder adds to
@@ -27,38 +29,40 @@ NONE_LEFT = 3  # exit code: no set to use (none built)
 KATALOG = HERE / "src" / "mekanisme" / "katalog.json"
 MEKANISME = json.loads(KATALOG.read_text())
 
-RULES = """Kamu penulis Shorts kereta api (penonton Indonesia) untuk format "cara kerja": satu mekanisme kereta dijelaskan dalam animasi 3D yang SUDAH JADI, durasi 1-2 menit (dibacakan narator yang hidup, tidak terburu-buru), lima bagian.
+# 2026-12-20: the "Andai Kereta" format (a what-if about trains answered with a real number, ~25 s, a loop); the
+# 1-2 minute mechanism scripts fell to 1-2 thousand views. Every set left unused is an andai set.
+RULES = """Kamu penulis Shorts "Andai Kereta" (penonton Indonesia): satu PENGANDAIAN tentang kereta dijawab dengan hitungan/fakta nyata, diperagakan animasi 3D yang SUDAH JADI, durasi sekitar 25 detik, dibacakan narator yang hidup. Video ini LOOP: penonton menontonnya berulang.
 
-Hook (hasil riset 6 detik pertama Shorts 35-79 juta views, WAJIB):
-- Kalimat pertama dimulai dengan AKSI yang sedang terlihat dan taruhannya, bukan keadaan, bukan pertanyaan, bukan perkenalan. Contoh POLA (jangan disalin, tulis kalimatmu sendiri untuk mekanisme ini): "Kereta ini meluncur ke arah truk yang mogok... dan remnya tidak akan sempat." DILARANG membuka dengan "Ada...", "Pernahkah...", "Tahukah kamu", "Apa jadinya".
-- Bahaya atau keanehan terasa dalam 1,5 detik pertama.
-- Kalimat kedua langsung memberi kejutan atau kunci rasa penasaran (mis. kereta tidak punya setir).
-- Tanpa ajakan komentar/subscribe; bagian 5 menutup tuntas dan nyambung bila video diulang.
+Hook (WAJIB):
+- Kalimat pertama dimulai dengan AKSI yang sedang terlihat dan taruhannya, bukan keadaan, bukan pertanyaan, bukan perkenalan. Contoh POLA (jangan disalin): "Sepuluh gajah sudah menarik sekuat tenaga... dan kereta ini belum bergeser sesenti pun." DILARANG membuka dengan "Ada...", "Pernahkah...", "Tahukah kamu", "Apa jadinya", "Bagaimana".
+- Keanehan terasa dalam 1,5 detik pertama.
+- Tanpa ajakan komentar/subscribe.
 
 Aturan lain:
-- Tepat 5 bagian ("lines"), satu per BEAT di bawah, urutannya sama. Tiap bagian 2-4 kalimat (30-45 kata): jelaskan lebih dalam, angka, perbandingan yang mudah dibayangkan, kenapa dibuat begitu. Total 160-210 kata. Bahasa lisan yang enak dibaca narator: bercerita, ada kejutan dan pertanyaan yang langsung dijawab, tidak kaku, kalimat tidak terlalu panjang.
-- Tiap bagian punya "kunci": SATU kata yang ADA PERSIS di bagian itu (sebaiknya di kalimat pertamanya), saat gerakan beat itu terjadi.
+- Tepat {N} bagian ("lines"), satu per BEAT di bawah, urutannya sama. Tiap bagian 1-2 kalimat pendek. Total 50-70 kata (sekitar 25 detik). Bagian 2 memberi angka atau hitungan yang mengejutkan, sederhana dan bisa dimengerti anak SMP. Bagian terakhir memberi jawabannya dan kalimat terakhirnya NYAMBUNG ke kalimat pertama saat video diulang (mis. berakhir dengan "...makanya sepuluh gajah tadi" lalu video kembali ke sepuluh gajah).
+- Tiap bagian punya "kunci": SATU kata yang ADA PERSIS di bagian itu, saat gerakan beat itu terjadi.
 - Tiap bagian punya "emosi": salah satu dari panik, tegang, serius, kagum, senang, lega, kaget.
-- Fakta harus benar; pakai fakta yang diberikan, boleh cek web. Skenario hook boleh hipotetis, jangan sebut kecelakaan nyata atau menyalahkan perusahaan/instansi nyata, jangan menakut-nakuti orang naik kereta.
-- Bila "rintangan_pilihan" tidak kosong: pilih satu sebagai "rintangan" dan sebut di kalimat pertama. Bila kosong: "rintangan" = null.
-- Judul YouTube: rasa penasaran, maks 70 karakter, 1 emoji, tanpa clickbait palsu. Deskripsi 2 paragraf: penjelasan, lalu catatan bahwa ini ilustrasi animasi (sebut cara kerja sebenarnya di jalur modern bila relevan).
+- Fakta dan angka harus benar; pakai fakta yang diberikan, boleh cek web. Pengandaiannya hipotetis, sebut itu wajar; jangan kekejaman pada hewan, kecelakaan nyata, menyalahkan perusahaan/instansi nyata, atau menakut-nakuti orang naik kereta.
+- Bila "rintangan_pilihan" tidak kosong: pilih satu sebagai "rintangan". Bila kosong: "rintangan" = null.
+- Judul YouTube: rasa penasaran, maks 70 karakter, 1 emoji, boleh diawali "Andai", tanpa clickbait palsu. Deskripsi 2 paragraf: hitungannya, lalu catatan bahwa ini pengandaian dan ilustrasi animasi.
 - Jangan mengulang judul yang sudah pernah dibuat.
 {YT_POLICY}
 
-Kalau ada "ide_terpilih", tulis ide itu (boleh dipertajam, jangan diganti); "kandidat" cukup berisi ide itu. Kalau tidak ada: pilih ide dulu. Set animasi ini sudah pernah dipakai (lihat "judul_set_ini_sebelumnya"), jadi cari SUDUT BARU yang tetap bisa diperagakan beat yang sama (skenario, pertanyaan, angka, atau jenis kereta lain), bukan mengulang. Tulis 5 kandidat, beri skor potensi views 1-10 (hook aksi+taruhan di 1,5 detik, rasa penasaran, relevan untuk penonton Indonesia, belum pernah dibuat), lalu tulis naskah untuk kandidat dengan skor tertinggi.
-"thumb": 2-4 kata huruf besar untuk thumbnail, inti rasa penasarannya (mis. "TANPA SETIR?!").
+Kalau ada "ide_terpilih", tulis ide itu (boleh dipertajam, jangan diganti); "kandidat" cukup berisi ide itu. Kalau tidak ada: tulis 5 kandidat sudut cerita untuk animasi ini, beri skor potensi views 1-10, lalu tulis naskah untuk yang tertinggi.
+"thumb": 2-4 kata huruf besar untuk thumbnail, inti rasa penasarannya (mis. "BERAPA GAJAH?!").
 
 Balas HANYA JSON:
-{"kandidat":[{"ide":"...","skor":8,"alasan":"..."}, ...5],
+{"kandidat":[{"ide":"...","skor":8,"alasan":"..."}],
  "rintangan":"...","yt_title":"...","thumb":"...","description":"...","tags":["8-12 tag"],
- "lines":[{"text":"...","kunci":"...","emosi":"..."}, ...5]}"""
+ "lines":[{"text":"...","kunci":"...","emosi":"..."}]}"""
 
-CHECK = """Kamu editor Shorts kereta. Kamu menerima naskah format "cara kerja" (5 bagian, satu per beat) beserta beat, fakta dan aturan. Periksa dan PERBAIKI langsung:
-1. Fakta salah atau dilebihkan -> perbaiki (boleh cek web).
+CHECK = """Kamu editor Shorts "Andai Kereta". Kamu menerima naskah ({N} bagian, satu per beat) beserta beat, fakta dan aturan. Periksa dan PERBAIKI langsung:
+1. Fakta atau hitungan salah atau dilebihkan -> perbaiki (boleh cek web).
 2. Kalimat pertama harus aksi + taruhan yang terlihat (bukan "Ada...", bukan pertanyaan); kalau lemah, tulis ulang lebih tajam.
-3. Tiap "kunci" harus satu kata yang ada persis di bagiannya; tiap bagian harus sesuai beat-nya, 2-4 kalimat; total 160-210 kata (video 1-2 menit).
-4. Aturan YouTube dan larangan (kecelakaan nyata, menakut-nakuti, CTA) dipatuhi.
+3. Tiap "kunci" harus satu kata yang ada persis di bagiannya; tiap bagian sesuai beat-nya; total 50-70 kata (video sekitar 25 detik); kalimat terakhir nyambung ke kalimat pertama (loop).
+4. Aturan YouTube dan larangan (kecelakaan nyata, kekejaman pada hewan, menakut-nakuti, CTA) dipatuhi.
 Balas HANYA JSON: {"issues":["apa yang kamu ubah"],"script":{...naskah lengkap dengan skema yang sama...}}"""
+
 
 
 def history():
@@ -83,11 +87,12 @@ def words(text):
 def check_script(s, m):
     """Raises on a script the composition cannot follow."""
     lines = s.get("lines") or []
-    if len(lines) != 5:
-        raise ValueError(f"need 5 lines, got {len(lines)}")
+    if len(lines) != len(m["beats"]):
+        raise ValueError(f"need {len(m['beats'])} lines, got {len(lines)}")
     n = sum(len(words(x["text"])) for x in lines)
-    if not 140 <= n <= 240:  # read at ~2.5 words/s: 1-2 minutes
-        raise ValueError(f"{n} words, want 160-210")
+    lo, hi = KATA if len(m["beats"]) == 3 else (140, 240)  # an old 5-beat set: its 1-2 minute script
+    if not lo <= n <= hi:
+        raise ValueError(f"{n} words, want 50-70")
     for i, x in enumerate(lines):
         if alnum(x.get("kunci", "").lower()) not in {alnum(w.lower()) for w in words(x["text"])}:
             raise ValueError(f"line {i + 1}: key word {x.get('kunci')!r} not in {x['text']!r}")
@@ -106,16 +111,17 @@ def check_script(s, m):
 
 
 def write(key, m, idea=None):
-    brief = {"mekanisme": m["topik"], "beat": m["beats"], "fakta": m["fakta"], "rintangan_pilihan": m["rintangan"],
+    brief = {"pengandaian": m["topik"], "beat": m["beats"], "fakta": m["fakta"], "angka": m.get("angka"), "rintangan_pilihan": m["rintangan"],
              "judul_yang_sudah_pernah_dibuat": produce.previous_titles(),
              "judul_set_ini_sebelumnya": [h["title"] for h in history() if h["mekanisme"] == key]}
     if idea and idea.get("mekanisme") == key:  # the evening research already chose the angle: write that one
         brief["ide_terpilih"] = {k: idea.get(k) for k in ("topic", "angle", "hook", "yt_title", "alasan")}
-    system = RULES.replace("{YT_POLICY}", produce.YT_POLICY)
+    system = RULES.replace("{YT_POLICY}", produce.YT_POLICY).replace("{N}", str(len(m["beats"])))
+    check = CHECK.replace("{N}", str(len(m["beats"])))
     draft = produce.opus(system, json.dumps(brief, ensure_ascii=False))
     for k in sorted(draft.get("kandidat", []), key=lambda k: -float(k.get("skor") or 0)):
         log(f"ide {k.get('skor')}: {k.get('ide')}")
-    checked = produce.opus(CHECK, json.dumps({"naskah": draft, **brief, "aturan": system}, ensure_ascii=False))
+    checked = produce.opus(check, json.dumps({"naskah": draft, **brief, "aturan": system}, ensure_ascii=False))
     for i in checked.get("issues", []):
         log("fixed:", i)
     s = checked.get("script") or draft
@@ -123,7 +129,7 @@ def write(key, m, idea=None):
         return check_script(s, m)
     except ValueError as e:  # one more pass with the reason
         log("script rejected:", e)
-        again = produce.opus(CHECK, json.dumps({"naskah": s, **brief, "aturan": system, "masalah": str(e)}, ensure_ascii=False))
+        again = produce.opus(check, json.dumps({"naskah": s, **brief, "aturan": system, "masalah": str(e)}, ensure_ascii=False))
         return check_script(again.get("script") or s, m)
 
 
@@ -168,6 +174,8 @@ def main(rid, idea=None):
         line["kunci"] = key_time(line, x["kunci"])
         lines.append(line)
     seed = sum(map(ord, rid)) % 997  # a different countryside each run
+    if len(m["beats"]) == 3 and not DURASI[0] <= p["frames"] / fps <= DURASI[1]:
+        raise RuntimeError(f"take is {p['frames'] / fps:.1f} s, an andai Short is {DURASI[0]}-{DURASI[1]} s")
     naskah = {"voice": "voice.mp3", "length": p["frames"] / fps, "rintangan": s["rintangan"], "seed": seed, "lines": lines}
     save(d / "naskah.json", naskah)
     for f in ("Anton-Regular.ttf", "Montserrat.ttf"):

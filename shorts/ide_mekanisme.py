@@ -1,4 +1,4 @@
-"""Tomorrow's "how it works" Short, chosen at 19:00. python3 shorts/ide_mekanisme.py <YYYY-MM-DD>
+"""Tomorrow's "Andai Kereta" Short (a what-if about trains, ~25 s; was "how it works" until 2026-12-20), chosen at 19:00. python3 shorts/ide_mekanisme.py <YYYY-MM-DD>
 
 slot2 (12:00) gets a NEW mechanism with a spec the 22:00 asset builder (bangun_aset.py) turns into a composition.
 A set is never reused (same animation = looks like a reupload): slot3/slot4 take a built set that has no video yet,
@@ -19,20 +19,27 @@ from common import load, log, save  # noqa: E402
 
 NEW_SLOT = "slot2"
 
-SYS = """Kamu kepala konten channel YouTube Shorts kereta api format "cara kerja": tiap video menjelaskan SATU mekanisme kereta dalam animasi 3D (Remotion + three.js) 1-2 menit, 5 bagian (beat) dibacakan pelan oleh narator. Video terbaik kita: wesel (kereta tak punya setir), 18 ribu views, ditonton 113%.
+BEATS = 3  # the "andai" format (2026-12-20): three lines, ~25 s, a loop
 
-Pilih 1 ide untuk BESOK, slot2: mekanisme BARU yang belum ada di katalog. Malam ini sebuah agen AI akan membangun animasinya dalam ~80 menit dengan bentuk dasar three.js (box, silinder, lathe, torus) di dunia kereta 3D yang sudah ada (rel ganda dengan kabel listrik atas dan sinyal warna yang mengikuti kereta, stasiun dua peron dengan penumpang, perlintasan berpalang dengan antrean truk/mobil/motor, sawah, kampung, kota, pantai; plus panggung penjelas gelap); manfaatkan lokasi-lokasi itu dalam spec. Jadi pilih mekanisme yang BENDANYA JELAS dan GERAKANNYA SEDERHANA tapi memuaskan dilihat (bagian yang bergeser, berputar, mengunci, menyala), bukan konsep abstrak. Contoh arah: palang pintu perlintasan otomatis, pintu otomatis KRL, rel gigi di tanjakan, sistem rem darurat masinis (deadman), bogie dan suspensinya, wesel pegas, kereta gantung. Sertakan "spec" lengkap untuk agen.
+SYS = """Kamu kepala konten channel YouTube Shorts "Andai Kereta": tiap video satu PENGANDAIAN tentang kereta yang dijawab dengan hitungan atau fakta nyata, diperagakan dalam SATU animasi 3D (Remotion + three.js) sekitar 25 detik yang loop, 3 bagian (beat) dibacakan narator. Video terbaik kita pendek dan loop: wesel (kereta tak punya setir) 300 ribu views ditonton 106%, palang perlintasan 100 ribu (97%); video 1-2 menit kita jatuh ke 1-2 ribu views.
 
-Prioritas: potensi views. Pakai data "performa" (views dan persen ditonton per video kita) untuk menilai pola yang menang. Hook = aksi + taruhan yang terlihat di 1,5 detik pertama (bukan pertanyaan, bukan "Ada..."). Fakta harus benar (boleh cek web). Hindari kecelakaan nyata, politik, SARA, menakut-nakuti orang naik kereta.
+Pilih 1 ide untuk BESOK, slot2: pengandaian BARU "Andai kereta ..." yang luas dan bikin penasaran, tidak harus soal mekanisme kereta. Contoh arah (jangan disalin persis): andai kereta ditarik gajah, butuh berapa gajah?; andai KRL didorong penumpangnya sendiri; andai rel dibuat dari es; andai kereta melaju di Bulan; andai satu gerbong diisi air; andai kereta selebar jalan tol; andai lokomotif diganti mesin motor. Syarat ide:
+- jawabannya NYATA dan bisa dihitung atau dicek (gaya tarik gajah, berat kereta, gesekan roda, dsb.), dengan satu ANGKA yang mengejutkan sebagai jawaban;
+- bisa diperagakan dengan SATU gerakan yang memuaskan dilihat (gajah ditambah satu per satu sampai kereta bergerak, es mencair di bawah roda, ...), bukan konsep abstrak;
+- belum pernah dibuat (lihat judul dan katalog).
+Malam ini agen AI membangun animasinya dalam ~80 menit dengan bentuk dasar three.js (box, silinder, lathe, torus, bola) di dunia kereta 3D yang sudah ada (rel ganda dengan kabel listrik atas, stasiun dua peron dengan penumpang, perlintasan berpalang dengan antrean kendaraan, sawah, kampung, kota, pantai; plus panggung penjelas gelap). Hewan/benda baru harus mudah dikenali dari bentuk dasar itu. Tiga beat: (1) aksi + taruhan yang langsung terlihat (mis. sepuluh gajah menarik, kereta tidak bergeser), (2) hitungan/kejutan dengan angka besar di layar, (3) jawaban terlihat terjadi lalu nyambung ke awal (loop). Sertakan "spec" lengkap untuk agen.
+
+Prioritas: potensi views. Pakai data "performa" (views dan persen ditonton per video kita) untuk menilai pola yang menang. Hook = aksi + taruhan yang terlihat di 1,5 detik pertama (bukan pertanyaan, bukan "Ada..."). Fakta dan hitungan harus benar (boleh cek web). Hindari kecelakaan nyata, kekejaman pada hewan, politik, SARA, menakut-nakuti orang naik kereta.
 {YT_POLICY}
 
 Balas HANYA JSON:
 {"insight":"2-4 kalimat: pola yang menang dan kenapa ide ini",
  "ideas":[
   {"slot":"slot2","baru":true,"mekanisme":"slug_huruf_kecil","topic":"pertanyaan singkat","angle":"1-2 kalimat","hook":"draf kalimat 1","yt_title":"maks 70 karakter + 1 emoji","alasan":"kenapa views tinggi","skor":8,
-   "spec":{"komposisi":"NamaPascalCase","topik":"...","rintangan":[],"beats":["5 beat: apa yang dikatakan DAN diperagakan, urut, masing-masing dengan saran kata kunci"],
+   "spec":{"komposisi":"NamaPascalCase","topik":"...","rintangan":[],"beats":["3 beat: apa yang dikatakan DAN diperagakan, urut, masing-masing dengan saran kata kunci"],
      "fakta":["4-6 fakta nyata"],"sumber":["2-3 URL"],
-     "visual":"untuk agen: shot hook (aksi dekat, kamera bergerak), benda apa yang dimodelkan di panggung, bagian mana yang bergerak/menyala di tiap beat, shot penutup"}}]}"""
+     "angka":"jawaban singkat untuk layar, mis. 30 GAJAH",
+     "visual":"untuk agen: shot hook (aksi dekat, kamera bergerak), hewan/benda apa yang dimodelkan dan dari bentuk apa, apa yang bergerak di tiap beat, kapan angka muncul, shot penutup yang nyambung ke shot pertama"}}]}"""
 
 
 def performance():
@@ -56,8 +63,9 @@ def check(out):
     comps = {m["komposisi"] for m in mekanisme.MEKANISME.values()}
     if not re.fullmatch(r"[A-Z][A-Za-z]{2,30}", spec.get("komposisi") or "") or spec["komposisi"] in comps:
         raise ValueError(f"slot2 needs a new composition name, got {spec.get('komposisi')!r}")
-    if len(spec.get("beats") or []) != 5 or not spec.get("fakta") or not spec.get("visual"):
-        raise ValueError("slot2 spec needs 5 beats, facts and a visual brief")
+    if len(spec.get("beats") or []) != BEATS or not spec.get("fakta") or not spec.get("visual"):
+        raise ValueError(f"slot2 spec needs {BEATS} beats, facts and a visual brief")
+    spec["format"] = "andai"
     new["baru"] = True
     out["ideas"] = [new]  # no reuse slots: a built set gets one video only
     return out
@@ -80,7 +88,7 @@ def main(day):
     except ValueError as e:  # one more go with the reason
         log("ideas rejected:", e)
         out = check(produce.opus(system, json.dumps({**brief, "jawaban_sebelumnya": out, "masalah": str(e)}, ensure_ascii=False)))
-    out["format"] = "mekanisme"
+    out["format"] = "mekanisme"  # server.produce runs mekanisme.py for it; the set's own catalog entry says "andai"
     save(ROOT / "data" / "ideas" / f"{day}.json", out)
     log("insight:", out.get("insight", ""))
     for i in out["ideas"]:

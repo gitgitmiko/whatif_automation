@@ -16,10 +16,11 @@ from common import GL, load, log, save  # noqa: E402
 
 CLAUDE = Path.home() / ".local" / "bin" / "claude"
 OUT = ROOT / "data" / "aset"
-DEADLINE = "00:20"  # the 01:00 production needs the CPU and a settled main branch
+DEADLINE = "05:00"  # the 06:00 slot2 production needs the GPU and a settled main branch
+LIMIT = ("hit your", "limit")  # the claude CLI's usage-limit message: marked "limit", pipeline/server.py tries again
 FIELDS = ("komposisi", "topik", "rintangan", "beats", "fakta", "sumber")
 
-PROMPT = """You are building ONE new mechanism set for an automated YouTube Shorts channel about how trains work. The set is a Remotion + three.js composition in this repository (you are in a git worktree of it; cwd is shorts/).
+PROMPT = """You are building ONE new set for an automated YouTube Shorts channel "Andai Kereta": each video is one what-if about trains ("what if a train were pulled by elephants - how many would it take?") answered with a real number, about 25 s long and watched on a loop. The set is a Remotion + three.js composition in this repository (you are in a git worktree of it; cwd is shorts/).
 
 Read first: src/mekanisme/README.md (the quality bar), src/mekanisme/ContohDunia.tsx (THE TEMPLATE: copy its structure - timeline, trains, shots, light, stage, captions, audio), src/mekanisme/duniaKereta.tsx (the shared railway world the set takes place in: its exports and the layout comments at the top), src/mekanisme/dunia.tsx (Train, Rod, viewsOf, captions), and for the quality of an explainer model and a hook src/mekanisme/Pantograf.tsx and src/mekanisme/Wesel.tsx.
 
@@ -28,9 +29,9 @@ Build the mechanism in this spec (JSON):
 Its key is "{key}". Tomorrow's script idea for it: {idea}
 
 Deliver exactly this, nothing else:
-1. src/mekanisme/{komp}.tsx exporting `{komp}: React.FC<Naskah>`, built like ContohDunia.tsx: timeline from the script's line starts and key-word times (kunci) - one beat per line, each beat's motion on its line's kunci; the world is <DuniaKereta> (import it, never copy or edit it) with the set's trains on path1/path2 handed to its `kereta` prop and the gates to `palangAt` via palangFor, `views` from `viewsOf`; put each shot where the world helps the story - the level crossing (z = 0, road traffic queueing at the gates), the station (z 140-300, two platforms, passengers), the colour-light signals (SINYAL), the overhead line (wires at y 5.5 and 6.8, masts every 50 m outside the tracks: keep cameras clear of them), the rice fields (z below -40), the kampung, the city - and build each train's front so a train is where the shot looks; the mechanism's own moving parts are added as children of DuniaKereta near the track, or on a dark explainer stage far away (x = 5000); the light as in ContohDunia (no Environment); 5 shots, one per line; each line is narrated slowly for 12-25 s, so every shot keeps moving for its whole length (a slow camera move plus the mechanism cycling again or seen from a second angle within the shot), never a frozen frame; captions with `captionLines` + `SoftCaptions`; audio like the others (voice when naskah.voice is set, horn wav at the start), plus from public/sfx (`sfx/<name>.wav`) an sfx on each line's kunci that matches what happens there ({sfx}), a quiet whoosh (volume 0.15) on each shot change, and under a line that tells of rain a `hujan` bed (a seamless 12 s loop, volume 0.25, `loop`). The hook shot must be close action that grows in the first 1.5 s (see the Wesel/Rem hooks: a flash-forward train rushing at the camera or obstacle). The stage model must be recognisable as the real object (shaped parts, the moving part lit), never plain boxes.
+1. src/mekanisme/{komp}.tsx exporting `{komp}: React.FC<Naskah>`, built like ContohDunia.tsx: timeline from the script's line starts and key-word times (kunci) - one beat per line, each beat's motion on its line's kunci; the spec's "angka" (the answer) shown BIG on screen (Anton font, readable at phone size, above or below the caption band) from the kunci of the line that gives it; any animal or object the what-if needs (elephants, people pushing, ice rails...) built from three.js primitives so it is recognisable at a glance (shape, colour, a simple walk or push cycle), many copies via instancing or a map when the idea needs a crowd; the world is <DuniaKereta> (import it, never copy or edit it) with the set's trains on path1/path2 handed to its `kereta` prop and the gates to `palangAt` via palangFor, `views` from `viewsOf`; put each shot where the world helps the story - the level crossing (z = 0, road traffic queueing at the gates), the station (z 140-300, two platforms, passengers), the colour-light signals (SINYAL), the overhead line (wires at y 5.5 and 6.8, masts every 50 m outside the tracks: keep cameras clear of them), the rice fields (z below -40), the kampung, the city - and build each train's front so a train is where the shot looks; the mechanism's own moving parts are added as children of DuniaKereta near the track, or on a dark explainer stage far away (x = 5000); the light as in ContohDunia (no Environment); 3 shots, one per line; each line is narrated for about 6-10 s, so every shot keeps moving for its whole length (a slow camera move plus the mechanism cycling again or seen from a second angle within the shot), never a frozen frame; captions with `captionLines` + `SoftCaptions`; audio like the others (voice when naskah.voice is set, horn wav at the start), plus from public/sfx (`sfx/<name>.wav`) an sfx on each line's kunci that matches what happens there ({sfx}), a quiet whoosh (volume 0.15) on each shot change, and under a line that tells of rain a `hujan` bed (a seamless 12 s loop, volume 0.25, `loop`). The hook shot must be close action that grows in the first 1.5 s (see the Wesel/Rem hooks), and the last shot ends on a picture that leads straight back into the first (the video loops). The stage model must be recognisable as the real object (shaped parts, the moving part lit), never plain boxes.
 2. Register it in src/Root.tsx exactly like Pantograf: import, then a <Composition id="{komp}" ... defaultProps={{...contoh json as Naskah}} calculateMetadata={{...props.length...}} />. The sample script src/mekanisme/{key}-contoh.json already exists; use it as defaultProps.
-3. Add the entry "{key}" to src/mekanisme/katalog.json with the fields komposisi, topik, rintangan, beats (5), fakta, sumber, taken from the spec. Do not change other entries.
+3. Add the entry "{key}" to src/mekanisme/katalog.json with the fields komposisi, topik, rintangan, beats (3), fakta, sumber, angka, format ("andai"), taken from the spec. Do not change other entries.
 4. Check your work: run `npx tsc --noEmit -p .`, then render a still from the middle of EVERY line and LOOK at each one (Read the png):
    npx remotion still {komp} out/aset/s<N>.png --props=src/mekanisme/{key}-contoh.json --frame=<N> --gl={gl} --scale=0.3 --timeout=150000 --log=error
    (frames: {frames}). Fix what is wrong (subject too small or cut off in the portrait frame, things blocking the camera, an unreadable model) and render again. Keep it to about 25 renders.
@@ -41,18 +42,19 @@ def sh(cmd, cwd, timeout=600, check=True):
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=check)
 
 
+PER_LINE = 8.0  # seconds a sample line lasts: three lines make a ~25 s take
+
+
 def sample(spec):
-    """A sample script for the studio and the checks: one placeholder line per beat, even timings, key word mid-line."""
-    lines, t = [], 0.0
-    for b in spec["beats"]:
-        words = re.sub(r"[^\w\s-]", " ", b).split()[:11] or ["beat"]
-        ws = []
-        for w in words:
-            ws.append({"w": w, "s": round(t, 2)})
-            t += 1.4  # slow narration: a line lasts ~15 s, like the real 1-2 minute takes
-        lines.append({"text": " ".join(words), "at": ws[0]["s"], "kunci": ws[len(ws) // 2]["s"], "words": ws})
-        t += 0.5
-    return {"voice": "", "length": round(t + 0.3, 2), "rintangan": (spec.get("rintangan") or [None])[0], "seed": 1, "lines": lines}
+    """A sample script for the studio and the checks: one placeholder line per beat, PER_LINE seconds each, its words
+    spread evenly, key word mid-line."""
+    lines = []
+    for k, b in enumerate(spec["beats"]):
+        words = re.sub(r"[^\w\s-]", " ", b).split()[:20] or ["beat"]
+        at = k * PER_LINE
+        ws = [{"w": w, "s": round(at + i * (PER_LINE - 0.6) / len(words), 2)} for i, w in enumerate(words)]
+        lines.append({"text": " ".join(words), "at": at, "kunci": ws[len(ws) // 2]["s"], "words": ws})
+    return {"voice": "", "length": round(len(lines) * PER_LINE, 2), "rintangan": (spec.get("rintangan") or [None])[0], "seed": 1, "lines": lines}
 
 
 def gray(png):
@@ -62,7 +64,7 @@ def gray(png):
     return np.frombuffer(raw, np.uint8).astype(float)
 
 
-def validate(wt, key, komp, base, contoh, day):
+def validate(wt, key, komp, spec, base, contoh, day):
     """Raises with the reason a build is not fit for production."""
     sw = wt / "shorts"
     changed = sh(["git", "diff", "--name-only", base], wt).stdout.split() + sh(["git", "ls-files", "--others", "--exclude-standard"], wt).stdout.split()
@@ -79,7 +81,7 @@ def validate(wt, key, komp, base, contoh, day):
     if any(new.get(k) != v for k, v in old.items()):
         raise ValueError("a built set's catalog entry was changed")
     e = new.get(key) or {}
-    if any(f not in e for f in FIELDS) or e["komposisi"] != komp or len(e["beats"]) != 5:
+    if any(f not in e for f in FIELDS) or e["komposisi"] != komp or len(e["beats"]) != len(spec["beats"]):
         raise ValueError(f"catalog entry {key!r} incomplete")
     if not (sw / "src" / "mekanisme" / f"{komp}.tsx").exists() or f'id="{komp}"' not in (sw / "src" / "Root.tsx").read_text():
         raise ValueError("composition file or its registration missing")
@@ -107,7 +109,7 @@ def validate(wt, key, komp, base, contoh, day):
 
 def main(day):
     marker = OUT / f"{day}.json"
-    if marker.exists():
+    if marker.exists() and load(marker).get("status") != "limit":
         log("already built:", load(marker))
         return
     OUT.mkdir(parents=True, exist_ok=True)
@@ -144,7 +146,12 @@ def main(day):
                             "--allowedTools", "Read", "Write", "Edit", "Glob", "Grep", "Bash(npx tsc:*)", "Bash(npx remotion still:*)",
                             "Bash(ls:*)", "Bash(mkdir:*)"],
                            input=prompt, cwd=wt / "shorts", stdout=fh, stderr=subprocess.STDOUT, text=True, env=env, timeout=budget)
-        validate(wt, key, komp, base, contoh, day)
+        tail = (OUT / f"{day}.log").read_text()[-2000:]
+        if all(k in tail for k in LIMIT):
+            save(marker, {"status": "limit", "mekanisme": key, "alasan": tail.strip()[-200:]})
+            log(f"build of {key}: Claude usage limit, the server tries again later")
+            return
+        validate(wt, key, komp, spec, base, contoh, day)
         sh(["git", "add", "-A", "shorts/src/mekanisme", "shorts/src/Root.tsx"], wt)
         sh(["git", "commit", "-q", "-m",
             f"Mechanism set \"{key}\" ({komp}), built by the nightly asset builder for {day}\n\n{spec.get('topik', '')}\n\n"

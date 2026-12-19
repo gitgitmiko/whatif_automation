@@ -40,12 +40,16 @@ WIB = dt.timezone(dt.timedelta(hours=7))
 # at night by shorts/bangun_shot.py); produced after the mechanism Short so the GPU is free.
 # 2026-12-18: the story's scenes are built in the morning (SHOT_AT, off the evening's Claude usage) and slot4 is
 # produced at 14:00 (a story render takes ~4 min on the GPU); with no built scenes the slot is skipped.
-SLOTS = {"slot2": ("01:00", "12:00"), "slot4": ("14:00", "18:00")}
+# 2026-12-20: slot2 is the "Andai Kereta" format (~25 s, renders in a minute on the GPU), produced at 06:00 so the
+# night's set build has until 05:00 to retry after a Claude usage limit (ASET_UNTIL).
+SLOTS = {"slot2": ("06:00", "12:00"), "slot4": ("14:00", "18:00")}
 # Reserve stock: a few extra Shorts a day, kept for slots whose production fails (Claude/Flow down). /api/ready falls
 # back to them, the newest first.
 RESERVE_SLOT, RESERVE_TARGET, RESERVE_PER_DAY, RESERVE_WINDOW = "cadangan", 15, 2, ("08:30", "18:30")
 IDEAS_AT = "19:00"  # tomorrow's ideas: shorts/ide_mekanisme.py for the train channel, shorts/ideas.py otherwise
-ASET_AT = "22:00"   # shorts/bangun_aset.py builds tomorrow's new mechanism set (done by 00:20)
+ASET_AT = "22:00"   # shorts/bangun_aset.py builds tomorrow's new set (done by its DEADLINE, 05:00)
+ASET_UNTIL = dt.timedelta(hours=5, minutes=30)  # a build stopped by the usage limit is retried until 03:30
+ASET_RETRY = dt.timedelta(minutes=30)
 SHOT_AT = ("07:00", "13:00")  # shorts/bangun_shot.py builds today's story scenes; a usage-limit stop is retried
 SHOT_RETRY = dt.timedelta(minutes=30)
 ASET = ROOT / "data" / "aset"
@@ -205,8 +209,11 @@ def produce(slot):
             return
         made = FORMAT == "kereta" and slot in MEKANISME_SLOTS and mekanisme(rid, d, slot)
         if made is None:
-            update(rid, status="dilewati", stage=None, finished_at=now().isoformat(), error="semua set mekanisme sudah dipakai")
-            log(rid, "skipped: no unused mechanism set")
+            m = ASET / f"{now():%Y-%m-%d}.json"
+            st = load(m).get("status") if m.exists() else None
+            why = "set baru gagal dibangun (limit Claude)" if st == "limit" else "set baru gagal dibangun" if st == "gagal" else "semua set sudah dipakai"
+            update(rid, status="dilewati", stage=None, finished_at=now().isoformat(), error=why)
+            log(rid, "skipped:", why)
             return
         if made:
             s = load(d / "script.json")
@@ -311,7 +318,7 @@ def ideas_due(t):
 
 def aset():
     """Tomorrow's new mechanism set, built by an agent in a worktree and merged only if it passes its checks."""
-    day = (now().date() + dt.timedelta(days=1)).isoformat()
+    day = aset_day(now())
     try:
         with open(ROOT / "data" / "aset.log", "a") as f:
             f.write(f"\n=== {now().isoformat()} (untuk {day})\n")
@@ -358,12 +365,23 @@ def shot_due(t):
                               and t - dt.datetime.fromtimestamp(m.stat().st_mtime, WIB) > SHOT_RETRY)
 
 
+def aset_day(t):
+    """The day the night's set is for: tomorrow before midnight, today after (a retry at 02:00 is for today)."""
+    return ((t - dt.timedelta(hours=12)).date() + dt.timedelta(days=1)).isoformat()
+
+
 def aset_due(t):
-    """From 22:00 until 23:00, once: tomorrow's ideas are there and no build has run for that day."""
-    tomorrow = (t.date() + dt.timedelta(days=1)).isoformat()
-    start_at = t.replace(hour=int(ASET_AT[:2]), minute=int(ASET_AT[3:]), second=0, microsecond=0)
-    return (FORMAT == "kereta" and start_at <= t < start_at + dt.timedelta(hours=1) and not state["building"] and not state["busy"]
-            and (IDEAS / f"{tomorrow}.json").exists() and not (ASET / f"{tomorrow}.json").exists() and ENV.get("PAUSE_PRODUCTION") != "1")
+    """From 22:00 until 03:30: tomorrow's ideas are there and no build has settled that day (none ran, or the last
+    one stopped at the Claude usage limit 30 minutes ago)."""
+    day = aset_day(t)
+    start_at = dt.datetime.fromisoformat(day).replace(tzinfo=t.tzinfo) - dt.timedelta(days=1) + dt.timedelta(
+        hours=int(ASET_AT[:2]), minutes=int(ASET_AT[3:]))
+    if not (FORMAT == "kereta" and start_at <= t < start_at + ASET_UNTIL and not state["building"] and not state["busy"]
+            and (IDEAS / f"{day}.json").exists() and ENV.get("PAUSE_PRODUCTION") != "1"):
+        return False
+    m = ASET / f"{day}.json"
+    return not m.exists() or (load(m).get("status") == "limit"
+                              and t - dt.datetime.fromtimestamp(m.stat().st_mtime, WIB) > ASET_RETRY)
 
 
 def todays(slot, day):
