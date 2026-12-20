@@ -19,6 +19,16 @@ import {kereta_barang_lewat} from './kereta_barang_lewat';
 import {batu_penyangga} from './batu_penyangga';
 import {ember_ditaruh} from './ember_ditaruh';
 import {senja_rel} from './senja_rel';
+import {jamu_gendong_gang} from './jamu_gendong_gang';
+import {jalan_setapak_rel} from './jalan_setapak_rel';
+import {jalan_memutar} from './jalan_memutar';
+import {warung_ibu_ibu} from './warung_ibu_ibu';
+import {rini_menarik_ke_rel} from './rini_menarik_ke_rel';
+import {kaki_di_batu_rel} from './kaki_di_batu_rel';
+import {kereta_menderu_setapak} from './kereta_menderu_setapak';
+import {debu_dan_lega} from './debu_dan_lega';
+import {mata_tertipu} from './mata_tertipu';
+import {antre_memutar_bareng} from './antre_memutar_bareng';
 
 // Shots added night by night for tomorrow's story (shorts/bangun_shot.py): one file per shot in this folder, each
 // registered here under its name. Existing entries and files are never edited. cerita.py reads these names.
@@ -43,4 +53,14 @@ export const TAMBAHAN: Record<string, (s: ShotIn) => ShotOut> = {
   batu_penyangga: batu_penyangga,
   ember_ditaruh: ember_ditaruh,
   senja_rel: senja_rel,
+  jamu_gendong_gang: jamu_gendong_gang,
+  jalan_setapak_rel: jalan_setapak_rel,
+  jalan_memutar: jalan_memutar,
+  warung_ibu_ibu: warung_ibu_ibu,
+  rini_menarik_ke_rel: rini_menarik_ke_rel,
+  kaki_di_batu_rel: kaki_di_batu_rel,
+  kereta_menderu_setapak: kereta_menderu_setapak,
+  debu_dan_lega: debu_dan_lega,
+  mata_tertipu: mata_tertipu,
+  antre_memutar_bareng: antre_memutar_bareng,
 };
