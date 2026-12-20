@@ -655,5 +655,35 @@
    "https://www.drycargomag.com/thyssenkrupp-railcar-unloaders-for-tarahan-port",
    "https://www.goodnewsfromindonesia.id/berita/berita/kereta-api-babaranjang-kereta-api-terpanjang-di-indonesia-yang-punya-rangkaian-hingga-60-gerbong"
   ]
+ },
+ "krl_ditarik_kerbau": {
+  "komposisi": "AndaiKrlDitarikKerbau",
+  "topik": "Andai KRL kosong 12 kereta (sekitar 350 ton) ditarik kerbau sawah di rel datar dan lurus, butuh berapa ekor? Jawaban: sekitar 15 ekor, karena hambatan gulir roda baja di rel baja hanya sekitar 2,5 kg per ton.",
+  "rintangan": [
+   "Kerbau harus terlihat jelas sebagai kerbau (tanduk lengkung besar, badan abu-abu gelap), bukan sapi atau gajah",
+   "Kerbau tidak boleh terlihat tersiksa: tanpa cambuk, tanpa tali yang menjerat, tanpa ekspresi kesakitan. Cukup kepala menunduk dan kaki melangkah pelan seperti membajak",
+   "Jangan menyebut merek atau instansi. Kereta cukup disebut 'KRL'",
+   "Angka harus sesuai fakta: rel datar dan lurus, kereta kosong, kecepatan jalan kaki. Sebut 'sekitar', jangan klaim angka pasti"
+  ],
+  "beats": [
+   "BEAT 1 (0-7 dtk), aksi + taruhan. Kata kunci: 'Seekor kerbau sawah menarik KRL 350 ton.' Visual: close-up kerbau melangkah, tali tegang ke kopler depan KRL, roda KRL diam. Narator: 'Seekor kerbau sawah menarik KRL tiga ratus lima puluh ton. Tak bergeser. Dua ekor... lima... sepuluh...' Kerbau muncul satu per satu (pop-in dengan pantulan kecil), tali menegang, roda tetap diam. Penghitung kecil di pojok: 1, 2, 5, 10.",
+   "BEAT 2 (7-16 dtk), hitungan dan kejutan. Kata kunci: '350 ton = 700 kerbau', 'cuma 2,5 kg per ton'. Visual: pindah ke panggung penjelas gelap. Kiri: KRL. Kanan: timbangan dengan tumpukan ikon kerbau, angka besar '350 TON = ±700 KERBAU'. Narator: 'Kereta ini seberat tujuh ratus kerbau. Tapi roda baja di atas rel baja nyaris tak melawan, cuma sekitar dua setengah kilo per ton. Totalnya kira-kira delapan ratus tujuh puluh lima kilo. Satu kerbau sanggup menarik sekitar enam puluh kilo sepanjang hari.' Angka '875 kgf ÷ 60 kgf' muncul. Sisipan kecil: ban di aspal, 'di jalan raya: ±3x lebih berat'.",
+   "BEAT 3 (16-25 dtk), jawaban terjadi lalu loop. Kata kunci: 'Kerbau kelima belas...'. Visual: kembali ke rel dekat sawah. Kerbau ke-11 sampai ke-15 masuk barisan. Saat kerbau ke-15 masuk, roda mulai berputar, KRL bergulir pelan, kerikil rel bergetar halus. Angka besar '±15 KERBAU'. Narator: 'Kerbau kelima belas, dan tiga ratus lima puluh ton itu mulai bergulir. Lima belas ekor menarik seberat tujuh ratus. Tapi semua berawal dari satu...' Kamera turun ke kerbau paling depan, close-up sama dengan frame pertama, lalu loop."
+  ],
+  "fakta": [
+   "Hambatan awal (starting resistance) gerbong berbantalan rol pada suhu di atas titik beku sekitar 5 lb per short ton (tabel turunan AREMA), kira-kira 2,5 kgf per ton metrik atau 0,25% dari berat",
+   "Rumus Davis untuk kecepatan rendah, dengan beban gandar sekitar 7-8 ton, juga menghasilkan sekitar 4-5 lb/ton (±2,5 kgf/ton). Jadi menarik pelan di rel datar butuh gaya sekitar 0,25% dari berat kereta",
+   "FAO (F. Inns): sapi dan kerbau bisa memberi gaya tarik berkelanjutan sekitar 10-12% dari berat badannya. Kerbau 500 kg ≈ 50-60 kgf. Satu uji kerbau mencatat sekitar 449 N pada 0,9 m/detik",
+   "Satu kereta KRL seri 205 eks-Jepang beratnya sekitar 25-34 ton, jadi rangkaian 12 kereta kosong ≈ 350 ton ≈ 700 kerbau @500 kg",
+   "Hitungan: 350 t × 2,5 kgf/t ≈ 875 kgf; 875 ÷ 60 ≈ 15 kerbau. Berlaku untuk rel datar, lurus, kereta kosong, kecepatan jalan kaki",
+   "Hambatan gulir ban truk di aspal sekitar 0,006-0,01 (0,6-1% berat), sekitar 3 kali hambatan roda baja di rel. Itu sebabnya dulu ada trem dan jalan rel yang ditarik kuda"
+  ],
+  "sumber": [
+   "https://www.fao.org/4/w0613t/w0613T0g.htm",
+   "https://www.advanced-steam.org/ufaqs/rolling-resistance/",
+   "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/394327/1/Use-of-buffaloes-as-traction.pdf"
+  ],
+  "angka": "±15 KERBAU",
+  "format": "andai"
  }
 }

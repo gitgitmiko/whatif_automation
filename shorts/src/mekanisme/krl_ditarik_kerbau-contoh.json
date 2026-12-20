@@ -1,0 +1,269 @@
+{
+ "voice": "",
+ "length": 24.0,
+ "rintangan": "Kerbau harus terlihat jelas sebagai kerbau (tanduk lengkung besar, badan abu-abu gelap), bukan sapi atau gajah",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "BEAT 1 0-7 dtk aksi taruhan Kata kunci Seekor kerbau sawah menarik KRL 350 ton Visual close-up kerbau melangkah tali",
+   "at": 0.0,
+   "kunci": 3.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 0.37
+    },
+    {
+     "w": "0-7",
+     "s": 0.74
+    },
+    {
+     "w": "dtk",
+     "s": 1.11
+    },
+    {
+     "w": "aksi",
+     "s": 1.48
+    },
+    {
+     "w": "taruhan",
+     "s": 1.85
+    },
+    {
+     "w": "Kata",
+     "s": 2.22
+    },
+    {
+     "w": "kunci",
+     "s": 2.59
+    },
+    {
+     "w": "Seekor",
+     "s": 2.96
+    },
+    {
+     "w": "kerbau",
+     "s": 3.33
+    },
+    {
+     "w": "sawah",
+     "s": 3.7
+    },
+    {
+     "w": "menarik",
+     "s": 4.07
+    },
+    {
+     "w": "KRL",
+     "s": 4.44
+    },
+    {
+     "w": "350",
+     "s": 4.81
+    },
+    {
+     "w": "ton",
+     "s": 5.18
+    },
+    {
+     "w": "Visual",
+     "s": 5.55
+    },
+    {
+     "w": "close-up",
+     "s": 5.92
+    },
+    {
+     "w": "kerbau",
+     "s": 6.29
+    },
+    {
+     "w": "melangkah",
+     "s": 6.66
+    },
+    {
+     "w": "tali",
+     "s": 7.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 2 7-16 dtk hitungan dan kejutan Kata kunci 350 ton 700 kerbau cuma 2 5 kg per ton Visual",
+   "at": 8.0,
+   "kunci": 11.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 8.0
+    },
+    {
+     "w": "2",
+     "s": 8.37
+    },
+    {
+     "w": "7-16",
+     "s": 8.74
+    },
+    {
+     "w": "dtk",
+     "s": 9.11
+    },
+    {
+     "w": "hitungan",
+     "s": 9.48
+    },
+    {
+     "w": "dan",
+     "s": 9.85
+    },
+    {
+     "w": "kejutan",
+     "s": 10.22
+    },
+    {
+     "w": "Kata",
+     "s": 10.59
+    },
+    {
+     "w": "kunci",
+     "s": 10.96
+    },
+    {
+     "w": "350",
+     "s": 11.33
+    },
+    {
+     "w": "ton",
+     "s": 11.7
+    },
+    {
+     "w": "700",
+     "s": 12.07
+    },
+    {
+     "w": "kerbau",
+     "s": 12.44
+    },
+    {
+     "w": "cuma",
+     "s": 12.81
+    },
+    {
+     "w": "2",
+     "s": 13.18
+    },
+    {
+     "w": "5",
+     "s": 13.55
+    },
+    {
+     "w": "kg",
+     "s": 13.92
+    },
+    {
+     "w": "per",
+     "s": 14.29
+    },
+    {
+     "w": "ton",
+     "s": 14.66
+    },
+    {
+     "w": "Visual",
+     "s": 15.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 3 16-25 dtk jawaban terjadi lalu loop Kata kunci Kerbau kelima belas Visual kembali ke rel dekat sawah Kerbau",
+   "at": 16.0,
+   "kunci": 19.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 16.0
+    },
+    {
+     "w": "3",
+     "s": 16.37
+    },
+    {
+     "w": "16-25",
+     "s": 16.74
+    },
+    {
+     "w": "dtk",
+     "s": 17.11
+    },
+    {
+     "w": "jawaban",
+     "s": 17.48
+    },
+    {
+     "w": "terjadi",
+     "s": 17.85
+    },
+    {
+     "w": "lalu",
+     "s": 18.22
+    },
+    {
+     "w": "loop",
+     "s": 18.59
+    },
+    {
+     "w": "Kata",
+     "s": 18.96
+    },
+    {
+     "w": "kunci",
+     "s": 19.33
+    },
+    {
+     "w": "Kerbau",
+     "s": 19.7
+    },
+    {
+     "w": "kelima",
+     "s": 20.07
+    },
+    {
+     "w": "belas",
+     "s": 20.44
+    },
+    {
+     "w": "Visual",
+     "s": 20.81
+    },
+    {
+     "w": "kembali",
+     "s": 21.18
+    },
+    {
+     "w": "ke",
+     "s": 21.55
+    },
+    {
+     "w": "rel",
+     "s": 21.92
+    },
+    {
+     "w": "dekat",
+     "s": 22.29
+    },
+    {
+     "w": "sawah",
+     "s": 22.66
+    },
+    {
+     "w": "Kerbau",
+     "s": 23.03
+    }
+   ]
+  }
+ ]
+}
