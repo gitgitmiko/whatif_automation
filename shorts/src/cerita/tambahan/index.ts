@@ -29,6 +29,16 @@ import {kereta_menderu_setapak} from './kereta_menderu_setapak';
 import {debu_dan_lega} from './debu_dan_lega';
 import {mata_tertipu} from './mata_tertipu';
 import {antre_memutar_bareng} from './antre_memutar_bareng';
+import {papan_s35_belakang_rumah} from './papan_s35_belakang_rumah';
+import {mesin_jahit_teeet} from './mesin_jahit_teeet';
+import {tanya_tetangga} from './tanya_tetangga';
+import {hitungan_kalender} from './hitungan_kalender';
+import {teras_tikungan_bambu} from './teras_tikungan_bambu';
+import {gerobak_cilok_headset} from './gerobak_cilok_headset';
+import {klakson_tembus} from './klakson_tembus';
+import {kereta_lewat_gerobak} from './kereta_lewat_gerobak';
+import {papan_s35_dekat} from './papan_s35_dekat';
+import {ratna_tenang} from './ratna_tenang';
 
 // Shots added night by night for tomorrow's story (shorts/bangun_shot.py): one file per shot in this folder, each
 // registered here under its name. Existing entries and files are never edited. cerita.py reads these names.
@@ -63,4 +73,14 @@ export const TAMBAHAN: Record<string, (s: ShotIn) => ShotOut> = {
   debu_dan_lega: debu_dan_lega,
   mata_tertipu: mata_tertipu,
   antre_memutar_bareng: antre_memutar_bareng,
+  papan_s35_belakang_rumah: papan_s35_belakang_rumah,
+  mesin_jahit_teeet: mesin_jahit_teeet,
+  tanya_tetangga: tanya_tetangga,
+  hitungan_kalender: hitungan_kalender,
+  teras_tikungan_bambu: teras_tikungan_bambu,
+  gerobak_cilok_headset: gerobak_cilok_headset,
+  klakson_tembus: klakson_tembus,
+  kereta_lewat_gerobak: kereta_lewat_gerobak,
+  papan_s35_dekat: papan_s35_dekat,
+  ratna_tenang: ratna_tenang,
 };
