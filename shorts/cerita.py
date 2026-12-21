@@ -160,14 +160,55 @@ def gabung(s, pn, pcs):
     return {"fps": fps, "frames": pn["frames"] + shift, "scenes": scenes}, cuts
 
 
+SR = 48000
+
+
+def pcm(f):
+    """An audio file -> mono int16 samples at SR."""
+    import subprocess
+    import numpy as np
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(r, np.int16)
+
+
+def sunyi(a, t, cari=1.0, win=0.03):
+    """The first quiet moment (two quiet 30 ms windows in a row) at or after t s in samples a, t if none within cari s.
+    whisper's word starts run early, so a splice at the next line's start can land inside the last word before it."""
+    import numpy as np
+    n = round(win * SR)
+    x = a[round(t * SR):round((t + cari) * SR) + n].astype(float)
+    k = len(x) // n
+    if k < 2:
+        return t
+    rms = np.sqrt((x[:k * n].reshape(k, n) ** 2).mean(1))
+    loud = np.sqrt((a.astype(float) ** 2).mean()) or 1
+    q = rms < 0.1 * loud
+    hit = next((j for j in range(k - 1) if q[j] and q[j + 1]), None)
+    return t if hit is None else t + hit * win
+
+
+def rapikan(s, pn, a):
+    """Move each narrator line that follows a character's line to start after the narration's quiet gap (samples a),
+    so the character clip spliced there never cuts a word. pn is changed in place; words keep their own times."""
+    fps, k, ns = pn["fps"], 0, pn["scenes"]
+    for x in s["lines"]:
+        if not x.get("suara"):
+            k += 1
+            continue
+        if not 0 < k < len(ns):
+            continue
+        sc = ns[k]
+        d = round(sunyi(a, sc["from"] / fps) * fps) - sc["from"]
+        if d > 0:
+            sc["from"] += d
+            sc["words"] = [{**w, "s": w["s"] - d} for w in sc["words"]]
+    return pn
+
+
 def sambung(narr, clips, cuts, out):
     """Splice the character clips (mp3 files, in cut order) into the narration (mp3) at the cuts -> out (mp3)."""
     import subprocess
     import numpy as np
-    SR = 48000
-    def pcm(f):
-        r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
-        return np.frombuffer(r, np.int16)
     a, parts, at = pcm(narr), [], 0
     for f, (t, jeda, _) in zip(clips, cuts):
         cut = min(round(t * SR), len(a))
@@ -225,7 +266,7 @@ def main(rid, script, produksi=False):
         finally:
             produce.GEMINI_STYLE = style
         clips.append(dc / "public" / "voice.mp3")
-    p, cuts = gabung(s, pn, pcs)
+    p, cuts = gabung(s, rapikan(s, pn, pcm(pub / "voice.mp3")), pcs)
     if cuts:
         sambung(pub / "voice.mp3", clips, cuts, d / "voice-all.mp3")
         shutil.move(d / "voice-all.mp3", pub / "voice.mp3")

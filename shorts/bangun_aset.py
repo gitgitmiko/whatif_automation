@@ -3,7 +3,8 @@
 Claude Code works alone in a separate git worktree (never the production folder), allowed only to edit files, render
 stills and typecheck. Then this script checks the result: the catalog entry is complete, only src/mekanisme/ and
 Root.tsx changed, no file that existed before (the shared world, the template, the built sets) was edited, the typecheck passes, a still from the middle of every line is neither
-dark nor flat, and Wesel still renders. Pass: committed, merged into main, pushed. Fail: thrown away; the slot then
+dark nor flat, Wesel still renders, and a separate reviewer watching strips of frames from every line
+(periksa_aset.py) finds nothing serious, after at most one fix round. Pass: committed, merged into main, pushed. Fail: thrown away; the slot then
 uses a built set (mekanisme.py falls back). Outcome in data/aset/<day>.json, stills in data/aset/<day>.jpg.
 """
 import datetime as dt, json, os, re, shutil, subprocess, sys, time
@@ -13,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 from common import GL, load, log, save  # noqa: E402
+from periksa_aset import Limit, jalankan  # noqa: E402
 
 CLAUDE = Path.home() / ".local" / "bin" / "claude"
 OUT = ROOT / "data" / "aset"
@@ -134,7 +136,7 @@ def main(day):
         frames = ", ".join(str(round((x["at"] + e) / 2 * 30)) for x, e in zip(contoh["lines"], ends))
         now = dt.datetime.now()
         stop = now.replace(hour=int(DEADLINE[:2]), minute=int(DEADLINE[3:]), second=0) + dt.timedelta(days=1 if now.hour >= 12 else 0)
-        budget = max(min((stop - now).total_seconds() - 25 * 60, 100 * 60), 20 * 60)  # leave time for the checks
+        budget = max(min((stop - now).total_seconds() - 55 * 60, 100 * 60), 20 * 60)  # leave time for the checks, the review and a fix round
         prompt = PROMPT.format(gl=GL, spec=json.dumps(spec, ensure_ascii=False, indent=1), key=key, komp=komp, frames=frames,
                                sfx=", ".join(p.stem for p in sorted((HERE / "public" / "sfx").glob("*.wav"))),
                                idea=json.dumps({k: new.get(k) for k in ("topic", "angle", "hook")}, ensure_ascii=False), minutes=int(budget / 60) - 5)
@@ -152,6 +154,10 @@ def main(day):
             log(f"build of {key}: Claude usage limit, the server tries again later")
             return
         validate(wt, key, komp, spec, base, contoh, day)
+        jalankan(wt / "shorts", komp, f"src/mekanisme/{key}-contoh.json", contoh, list(range(len(contoh["lines"]))), dict(enumerate(spec["beats"])),
+                 [f"src/mekanisme/{komp}.tsx"], OUT / f"{day}.log", GL,
+                 f"npx remotion still {komp} out/aset/s<N>.png --props=src/mekanisme/{key}-contoh.json --frame=<N> --gl={GL} --scale=0.3 (frames {frames})",
+                 lambda: validate(wt, key, komp, spec, base, contoh, day))
         sh(["git", "add", "-A", "shorts/src/mekanisme", "shorts/src/Root.tsx"], wt)
         sh(["git", "commit", "-q", "-m",
             f"Mechanism set \"{key}\" ({komp}), built by the nightly asset builder for {day}\n\n{spec.get('topik', '')}\n\n"
@@ -166,6 +172,9 @@ def main(day):
             time.sleep(5 * (k + 1))
         save(marker, {"status": "ok", "mekanisme": key, "komposisi": komp, "menit": round((time.time() - started) / 60)})
         log(f"built {key}: merged and pushed")
+    except Limit as e:
+        save(marker, {"status": "limit", "mekanisme": key, "alasan": str(e)[-200:]})
+        log(f"build of {key}: Claude usage limit during the review, the server tries again later")
     except Exception as e:  # noqa: BLE001 - any failure: no new set tonight, the slot uses a built one
         keep = OUT / f"{day}-gagal"  # the agent's work, kept for a look before the worktree goes
         shutil.copytree(wt / "shorts" / "src" / "mekanisme", keep / "mekanisme", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.png"))

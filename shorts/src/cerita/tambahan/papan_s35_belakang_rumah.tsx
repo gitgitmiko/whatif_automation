@@ -510,9 +510,10 @@ export const Gerobak: React.FC<{tl: number; roda?: number}> = ({tl, roda = 0}) =
     <mesh position={[0.45, 2.49, 0]} rotation={[0, Math.PI / 8, 0]} scale={[1.01, 1, 1.01]}><coneGeometry args={[0.6, 0.3, 8, 1, true, 0, Math.PI / 4]} /><meshStandardMaterial color="#fdd835" roughness={0.7} side={2} /></mesh>
     <mesh position={[0.45, 2.49, 0]} rotation={[0, Math.PI / 8 + Math.PI, 0]} scale={[1.01, 1, 1.01]}><coneGeometry args={[0.6, 0.3, 8, 1, true, 0, Math.PI / 4]} /><meshStandardMaterial color="#fdd835" roughness={0.7} side={2} /></mesh>
     {/* the wheels, a front stand, the handle */}
+    {/* roda > 0 rolls the cart forward (-x); the tyre stands upright in the xy plane, its axle along z */}
     {[0.34, -0.34].map((z) => (
-      <group key={z} position={[-0.1, 0.3, z]} rotation={[0, 0, -roda]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.27, 0.03, 6, 20]} /><meshStandardMaterial color="#1b1b1b" roughness={0.8} /></mesh>
+      <group key={z} position={[-0.1, 0.3, z]} rotation={[0, 0, roda]}>
+        <mesh><torusGeometry args={[0.27, 0.03, 6, 20]} /><meshStandardMaterial color="#1b1b1b" roughness={0.8} /></mesh>
         {[0, 1, 2].map((k) => <Box key={k} p={[0, 0, 0]} s={[0.5, 0.012, 0.012]} rot={[0, 0, k * 1.05]} c="#aaa" shadow={false} />)}
       </group>
     ))}

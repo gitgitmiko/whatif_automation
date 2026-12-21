@@ -8,7 +8,8 @@ When the day's story idea (slot4 in data/ideas/<day>.json) asks for new shots (s
 as a new file in shorts/src/cerita/tambahan/ and registers it in tambahan/index.ts, alone in a git worktree. This
 script then checks the work: only those files changed (no earlier shot or set edited), the typecheck passes, a still
 from the middle of every line of tomorrow's script (with the new shots) is neither dark nor flat, and the approved
-crossing story still renders. Pass: committed, merged into main, pushed. Fail: thrown away; the slot is skipped (no
+crossing story still renders, and a separate reviewer watching strips of frames from those lines (periksa_aset.py)
+finds nothing serious, after at most one fix round. Pass: committed, merged into main, pushed. Fail: thrown away; the slot is skipped (no
 stock-shot story). Outcome in data/aset/<day>-cerita.json, stills in data/aset/<day>-cerita.jpg.
 """
 import datetime as dt
@@ -26,6 +27,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "pipeline"))
 from bangun_aset import CLAUDE, OUT, gray, sh  # noqa: E402
 from common import GL, load, log, save  # noqa: E402
+from periksa_aset import Limit, jalankan  # noqa: E402
 
 DEADLINE = "13:30"  # the slot4 production (14:00) reads main
 LIMIT = ("hit your", "limit")  # the claude CLI's usage-limit message, e.g. "You've hit your 5-hour limit"
@@ -132,7 +134,7 @@ def main(day):
         frames = ", ".join(f"l{u['baris']}: {round(u['baris'] * 72 + 40)}" for u in uses)
         now = dt.datetime.now()
         stop = now.replace(hour=int(DEADLINE[:2]), minute=int(DEADLINE[3:]), second=0)
-        budget = max(min((stop - now).total_seconds() - 20 * 60, 150 * 60), 20 * 60)  # 8-10 shots: up to 2.5 h
+        budget = max(min((stop - now).total_seconds() - 50 * 60, 150 * 60), 20 * 60)  # 8-10 shots: up to 2.5 h; the review and a fix round after
         prompt = PROMPT.format(n=len(names), specs=json.dumps(idea["shot_baru"], ensure_ascii=False, indent=1),
                                uses=json.dumps(uses, ensure_ascii=False, indent=1), frames=frames, gl=GL, minutes=int(budget / 60) - 5)
         env = {k: v for k, v in os.environ.items() if not (k.startswith("CLAUDE_CODE") and k != "CLAUDE_CODE_OAUTH_TOKEN") and k != "CLAUDECODE"}  # the long-lived token (setup-token) is kept
@@ -149,6 +151,14 @@ def main(day):
             log(f"story shots {names}: Claude usage limit, the server tries again later")
             return
         validate(wt, idea, contoh, day, base)
+        spec = {b["nama"]: b for b in idea["shot_baru"]}
+        idx = [u["baris"] for u in uses]
+        maksud = {i: {"shot": spec.get(x["shot_baru"]["jenis"], {}).get("deskripsi", ""), "beat": x["shot_baru"].get("beat")}
+                  for i, x in enumerate(idea["script"]["lines"]) if i in idx}
+        jalankan(wt / "shorts", "CeritaKereta", str(wt / "data" / "shot-contoh.json"), contoh, idx, maksud,
+                 [f"src/cerita/tambahan/{n}.tsx" for n in names], OUT / f"{day}-cerita.log", GL,
+                 f"npx remotion still CeritaKereta out/shot/l<i>.png --props=../data/shot-contoh.json --frame=<f> --gl={GL} --scale=0.3 (frames {frames})",
+                 lambda: validate(wt, idea, contoh, day, base))
         sh(["git", "add", "-A", TAMBAHAN], wt)
         sh(["git", "commit", "-q", "-m", f"Story shots {', '.join(names)}, built by the nightly shot builder for {day}\n\n"
             f"{idea.get('yt_title', '')}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"], wt)
@@ -162,6 +172,9 @@ def main(day):
             time.sleep(5 * (k + 1))
         save(marker, {"status": "ok", "shot": names, "menit": round((time.time() - started) / 60)})
         log(f"built story shots {names}: merged and pushed")
+    except Limit as e:
+        save(marker, {"status": "limit", "shot": names, "alasan": str(e)[-200:]})
+        log(f"story shots {names}: Claude usage limit during the review, the server tries again later")
     except Exception as e:  # noqa: BLE001 - any failure: today's story slot is skipped
         keep = OUT / f"{day}-cerita-gagal"
         if (wt / TAMBAHAN).exists():

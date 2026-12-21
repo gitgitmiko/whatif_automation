@@ -104,6 +104,49 @@ def test_gabung_inserts_character_line():
     assert p["frames"] == 300 + shift
 
 
+def test_rapikan_moves_splice_past_the_last_word():
+    import numpy as np
+    # speech 0-2.3 s, quiet 2.3-2.6 s, speech again; whisper put line 2 at 2.0 s (inside the last word)
+    a = np.zeros(4 * cerita.SR, np.int16)
+    a[:round(2.3 * cerita.SR)] = 8000
+    a[round(2.6 * cerita.SR):] = 8000
+    assert abs(cerita.sunyi(a, 2.0) - 2.31) < 0.04
+    assert cerita.sunyi(a, 0.5, cari=1.0) == 0.5  # no gap within reach: unchanged
+    s = {"lines": [{"text": "a"}, {"text": "b", "suara": "x"}, {"text": "c"}]}
+    pn = {"fps": 30, "frames": 120, "scenes": [{"from": 0, "words": [{"w": "a", "s": 0}]},
+                                              {"from": 60, "words": [{"w": "c", "s": 3}]}]}
+    cerita.rapikan(s, pn, a)
+    assert 69 <= pn["scenes"][1]["from"] <= 71
+    assert pn["scenes"][1]["from"] + pn["scenes"][1]["words"][0]["s"] == 63  # the word keeps its own time
+
+
+def test_periksa_hasil_and_one_fix_round():
+    import periksa_aset as pa
+    out = 'Ban berputar terbalik.\n{"masalah": [{"baris": 3, "apa": "roda", "berat": "serius"}, {"baris": 4, "apa": "x", "berat": "kecil"}]}\n'
+    assert [x["baris"] for x in pa.hasil(out)] == [3, 4]
+    assert pa.hasil('{"masalah": []}') == []
+    try:
+        pa.hasil("no json")
+        assert False
+    except ValueError:
+        pass
+    calls = []
+    # fixed on the second look: passes after one fix and a re-validation
+    looks = iter([[{"baris": 1, "apa": "a"}], []])
+    pa.putaran(lambda: next(looks), lambda m: calls.append("fix"), lambda: calls.append("val"))
+    assert calls == ["fix", "val"]
+    # clean first look: no fix
+    calls.clear()
+    pa.putaran(lambda: [], lambda m: calls.append("fix"), lambda: calls.append("val"))
+    assert calls == []
+    # still wrong after the fix: the build fails
+    try:
+        pa.putaran(lambda: [{"baris": 2, "apa": "melayang"}], lambda m: None, lambda: None)
+        assert False
+    except ValueError as e:
+        assert "melayang" in str(e)
+
+
 def test_perlambat_stretches_times():
     pn = {"fps": 30, "frames": 300, "scenes": [{"from": 0, "words": [{"w": "a", "s": 0}, {"w": "b", "s": 22}]},
                                               {"from": 88, "words": [{"w": "c", "s": 0}]}]}
