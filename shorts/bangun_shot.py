@@ -9,7 +9,7 @@ as a new file in shorts/src/cerita/tambahan/ and registers it in tambahan/index.
 script then checks the work: only those files changed (no earlier shot or set edited), the typecheck passes, a still
 from the middle of every line of tomorrow's script (with the new shots) is neither dark nor flat, and the approved
 crossing story still renders, and a separate reviewer watching strips of frames from those lines (periksa_aset.py)
-finds nothing serious, after at most one fix round. Pass: committed, merged into main, pushed. Fail: thrown away; the slot is skipped (no
+finds nothing serious, after a few fix rounds. Pass: committed, merged into main, pushed. Fail: thrown away; the slot is skipped (no
 stock-shot story). Outcome in data/aset/<day>-cerita.json, stills in data/aset/<day>-cerita.jpg.
 """
 import datetime as dt
@@ -158,7 +158,7 @@ def main(day):
         jalankan(wt / "shorts", "CeritaKereta", str(wt / "data" / "shot-contoh.json"), contoh, idx, maksud,
                  [f"src/cerita/tambahan/{n}.tsx" for n in names], OUT / f"{day}-cerita.log", GL,
                  f"npx remotion still CeritaKereta out/shot/l<i>.png --props=../data/shot-contoh.json --frame=<f> --gl={GL} --scale=0.3 (frames {frames})",
-                 lambda: validate(wt, idea, contoh, day, base))
+                 lambda: validate(wt, idea, contoh, day, base), stop)
         sh(["git", "add", "-A", TAMBAHAN], wt)
         sh(["git", "commit", "-q", "-m", f"Story shots {', '.join(names)}, built by the nightly shot builder for {day}\n\n"
             f"{idea.get('yt_title', '')}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"], wt)

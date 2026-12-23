@@ -4,7 +4,7 @@ Claude Code works alone in a separate git worktree (never the production folder)
 stills and typecheck. Then this script checks the result: the catalog entry is complete, only src/mekanisme/ and
 Root.tsx changed, no file that existed before (the shared world, the template, the built sets) was edited, the typecheck passes, a still from the middle of every line is neither
 dark nor flat, Wesel still renders, and a separate reviewer watching strips of frames from every line
-(periksa_aset.py) finds nothing serious, after at most one fix round. Pass: committed, merged into main, pushed. Fail: thrown away; the slot then
+(periksa_aset.py) finds nothing serious, after a few fix rounds. Pass: committed, merged into main, pushed. Fail: thrown away; the slot then
 uses a built set (mekanisme.py falls back). Outcome in data/aset/<day>.json, stills in data/aset/<day>.jpg.
 """
 import datetime as dt, json, os, re, shutil, subprocess, sys, time
@@ -157,7 +157,7 @@ def main(day):
         jalankan(wt / "shorts", komp, f"src/mekanisme/{key}-contoh.json", contoh, list(range(len(contoh["lines"]))), dict(enumerate(spec["beats"])),
                  [f"src/mekanisme/{komp}.tsx"], OUT / f"{day}.log", GL,
                  f"npx remotion still {komp} out/aset/s<N>.png --props=src/mekanisme/{key}-contoh.json --frame=<N> --gl={GL} --scale=0.3 (frames {frames})",
-                 lambda: validate(wt, key, komp, spec, base, contoh, day))
+                 lambda: validate(wt, key, komp, spec, base, contoh, day), stop)
         sh(["git", "add", "-A", "shorts/src/mekanisme", "shorts/src/Root.tsx"], wt)
         sh(["git", "commit", "-q", "-m",
             f"Mechanism set \"{key}\" ({komp}), built by the nightly asset builder for {day}\n\n{spec.get('topik', '')}\n\n"

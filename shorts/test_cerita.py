@@ -147,6 +147,30 @@ def test_periksa_hasil_and_one_fix_round():
         assert "melayang" in str(e)
 
 
+def test_putaran_keeps_fixing_while_there_is_time():
+    import periksa_aset as pa
+    bad = [{"baris": 1, "apa": "a"}]
+    calls, looks = [], iter([bad, bad, bad, []])
+    pa.putaran(lambda: next(looks), lambda m: calls.append("fix"), lambda: None, lambda: True)
+    assert calls == ["fix"] * 3
+    # never more than three rounds, and only the first one when the deadline is near
+    for lanjut, n in ((True, 3), (False, 1)):
+        calls.clear()
+        try:
+            pa.putaran(lambda: bad, lambda m: calls.append("fix"), lambda: None, lambda: lanjut)
+            assert False, "must fail"
+        except ValueError:
+            assert len(calls) == n
+
+
+def test_digits_heard_are_spelled_out():
+    import tts
+    for heard, spoken in (("350", "tiga ratus lima puluh"), ("110.000", "seratus sepuluh ribu"), ("1.800", "seribu delapan ratus"),
+                          ("2,5", "dua koma lima"), ("ke-15,", "ke lima belas"), (",5", "lima"), ("11", "sebelas"), ("0", "nol"),
+                          ("3000000", "tiga juta"), ("KRL", "KRL"), ("60.", "enam puluh")):
+        assert tts.alnum(tts.eja(heard)) == tts.alnum(spoken), (heard, tts.eja(heard))
+
+
 def test_perlambat_stretches_times():
     pn = {"fps": 30, "frames": 300, "scenes": [{"from": 0, "words": [{"w": "a", "s": 0}, {"w": "b", "s": 22}]},
                                               {"from": 88, "words": [{"w": "c", "s": 0}]}]}

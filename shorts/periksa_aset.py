@@ -2,15 +2,18 @@
 bangun_aset.py). The builders' own checks see one still a line (dark or flat?); a wheel lying flat or rolling backwards
 passes those (2026-12-21, the cilok cart). Here the sample video is rendered small once, each line that uses the new
 code becomes a strip of frames across it, and a separate Claude - read-only, not the builder - looks at the strips and
-the new code. Serious problems go back to the builder for one fix, then the build's checks and this look run again;
-problems that stay fail the build (the slot is skipped, as for any failed build).
+the new code. Serious problems go back to the builder for a fix, then the build's checks and this look run again, up to
+ROUNDS times while the deadline allows; problems that stay fail the build (the slot is skipped, as for any failed build).
 """
+import datetime as dt
 import json
 import os
 import subprocess
 from pathlib import Path
 
 N = 4  # frames a line, spread across it
+ROUNDS = 3  # fix rounds; with one, 4 of the first 5 builds were thrown away (2026-12-22/23)
+ROUND_TIME = dt.timedelta(minutes=50)  # the longest a round takes: fix, checks, strips, review
 CLAUDE = Path.home() / ".local" / "bin" / "claude"
 LIMIT = ("hit your", "limit")  # the claude CLI's usage-limit message
 
@@ -93,21 +96,22 @@ def cek(sw, files, rows, logf, timeout=25 * 60):
     return [x for x in m if x.get("berat") == "serius"]
 
 
-def putaran(periksa, perbaiki, validasi):
-    """periksa() -> serious problems. One fix round (perbaiki(problems), then validasi()) when there are any; raises
-    ValueError when they stay."""
+def putaran(periksa, perbaiki, validasi, lanjut=lambda: False):
+    """periksa() -> serious problems. A fix round (perbaiki(problems), then validasi()) when there are any, and up to
+    ROUNDS of them while lanjut() says there is time; raises ValueError when problems stay."""
     m = periksa()
-    if not m:
-        return
-    perbaiki(m)
-    validasi()
-    m = periksa()
+    for k in range(ROUNDS):
+        if not m or (k and not lanjut()):
+            break
+        perbaiki(m)
+        validasi()
+        m = periksa()
     if m:
         raise ValueError("pemeriksa: " + "; ".join(f"baris {x.get('baris')}: {x.get('apa', '')}"[:120] for x in m)[:400])
 
 
-def jalankan(sw, komp, props, contoh, idx, maksud, files, logf, gl, still, validasi, fix_minutes=20):
-    """The whole look for one build: strips, review, one fix round, review again. maksud: line index -> what it must
+def jalankan(sw, komp, props, contoh, idx, maksud, files, logf, gl, still, validasi, stop, fix_minutes=20):
+    """The whole look for one build: strips, review, fix rounds until stop. maksud: line index -> what it must
     show. Raises ValueError (fails the build) or Limit."""
     out = sw / "out" / "periksa"
 
@@ -121,4 +125,4 @@ def jalankan(sw, komp, props, contoh, idx, maksud, files, logf, gl, still, valid
                sw, logf, fix_minutes * 60, ["Read", "Write", "Edit", "Glob", "Grep", "Bash(npx tsc:*)", "Bash(npx remotion still:*)", "Bash(ls:*)", "Bash(mkdir:*)"],
                edits=True)
 
-    putaran(periksa, perbaiki, validasi)
+    putaran(periksa, perbaiki, validasi, lambda: dt.datetime.now() + ROUND_TIME < stop)

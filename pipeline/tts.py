@@ -52,6 +52,30 @@ def alnum(s):
     return ALNUM.sub("", s).replace("_", "")
 
 
+SATUAN = "nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas".split()
+
+
+def terbilang(n):
+    """350 -> "tiga ratus lima puluh"."""
+    if n < 12:
+        return SATUAN[n]
+    if n < 20:
+        return SATUAN[n - 10] + " belas"
+    for base, name, one in ((10**12, "triliun", ""), (10**9, "miliar", ""), (10**6, "juta", ""), (1000, "ribu", "seribu"),
+                            (100, "ratus", "seratus"), (10, "puluh", "")):
+        if n >= base:
+            a, b = divmod(n, base)
+            return (one if a == 1 and one else f"{terbilang(a)} {name}") + (f" {terbilang(b)}" if b else "")
+
+
+def eja(word):
+    """Digits as the words a narrator says: whisper writes "350" for "tiga ratus lima puluh", which made good takes look
+    a quarter short (2026-12-21) and threw the word times off."""
+    word = re.sub(r"(?<=\d)\.(?=\d{3}(?!\d))", "", word)
+    word = re.sub(r"(?<=\d),(?=\d)", " koma ", word)
+    return re.sub(r"\d+", lambda m: terbilang(int(m[0])), word)
+
+
 def spoken_form(text, extra=()):
     """The text as the voice should read it: SAY plus the scene's own respellings, whole words, any case."""
     for written, say in sorted([*SAY.items(), *extra], key=lambda kv: -len(kv[0])):
@@ -177,7 +201,11 @@ def heard(wav):
                          capture_output=True, check=True).stdout
     segs, _ = _whisper.transcribe(np.frombuffer(raw, np.int16).astype(np.float32) / 32768, language="id",
                                   word_timestamps=True)
-    return [(w.word.strip(), w.start, w.end) for s in segs for w in s.words if alnum(w.word)]
+    # A sentence at an impossible pace (speech is ~15 letters a second) is whisper's own: "Terima kasih kerana menonton!"
+    # in the last 0.3 s of a take, which pushed every caption near the end 1.5 s late.
+    return [(eja(w.word.strip()), w.start, w.end) for s in segs if s.words
+            and len(alnum(s.text)) <= 40 * max(s.words[-1].end - s.words[0].start, 0.1)
+            for w in s.words if alnum(w.word)]
 
 
 def batches(scenes):
