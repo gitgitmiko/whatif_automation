@@ -24,7 +24,7 @@ FIELDS = ("komposisi", "topik", "rintangan", "beats", "fakta", "sumber")
 
 PROMPT = """You are building ONE new set for an automated YouTube Shorts channel "Andai Kereta": each video is one what-if about trains ("what if a train were pulled by elephants - how many would it take?") answered with a real number, about 25 s long and watched on a loop. The set is a Remotion + three.js composition in this repository (you are in a git worktree of it; cwd is shorts/).
 
-Read first: src/mekanisme/README.md (the quality bar), src/mekanisme/ContohDunia.tsx (THE TEMPLATE: copy its structure - timeline, trains, shots, light, stage, captions, audio), src/mekanisme/duniaKereta.tsx (the shared railway world the set takes place in: its exports and the layout comments at the top), src/mekanisme/dunia.tsx (Train, Rod, viewsOf, captions), and for the quality of an explainer model and a hook src/mekanisme/Pantograf.tsx and src/mekanisme/Wesel.tsx.
+Read first: src/mekanisme/README.md (the quality bar), src/mekanisme/ContohDunia.tsx (THE TEMPLATE: copy its structure - timeline, trains, shots, light, stage, captions, audio), src/mekanisme/duniaKereta.tsx (the shared railway world the set takes place in: its exports and the layout comments at the top), src/mekanisme/dunia.tsx (Train, Rod, viewsOf, captions), src/kit3d/kereta/README.md (the real Indonesian trains: use <KeretaIndonesia> or <UnitKereta> of the kind the story is about - KRL, CC206, Whoosh, ... - instead of <Train>; import them, never edit them), and for the quality of an explainer model and a hook src/mekanisme/Pantograf.tsx and src/mekanisme/Wesel.tsx.
 
 Build the mechanism in this spec (JSON):
 {spec}
