@@ -1,0 +1,269 @@
+{
+ "voice": "",
+ "length": 24.0,
+ "rintangan": "air harus terlihat naik di balik kaca jendela (bidang biru transparan yang naik di dalam badan gerbong)",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "BEAT 1 0 7 dtk AKSI TARUHAN Narator Satu gerbong KRL kosong diisi air sampai atap dan pegasnya mulai ambles",
+   "at": 0.0,
+   "kunci": 3.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 0.37
+    },
+    {
+     "w": "0",
+     "s": 0.74
+    },
+    {
+     "w": "7",
+     "s": 1.11
+    },
+    {
+     "w": "dtk",
+     "s": 1.48
+    },
+    {
+     "w": "AKSI",
+     "s": 1.85
+    },
+    {
+     "w": "TARUHAN",
+     "s": 2.22
+    },
+    {
+     "w": "Narator",
+     "s": 2.59
+    },
+    {
+     "w": "Satu",
+     "s": 2.96
+    },
+    {
+     "w": "gerbong",
+     "s": 3.33
+    },
+    {
+     "w": "KRL",
+     "s": 3.7
+    },
+    {
+     "w": "kosong",
+     "s": 4.07
+    },
+    {
+     "w": "diisi",
+     "s": 4.44
+    },
+    {
+     "w": "air",
+     "s": 4.81
+    },
+    {
+     "w": "sampai",
+     "s": 5.18
+    },
+    {
+     "w": "atap",
+     "s": 5.55
+    },
+    {
+     "w": "dan",
+     "s": 5.92
+    },
+    {
+     "w": "pegasnya",
+     "s": 6.29
+    },
+    {
+     "w": "mulai",
+     "s": 6.66
+    },
+    {
+     "w": "ambles",
+     "s": 7.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 2 7 16 dtk HITUNGAN KEJUTAN Narator Ruang dalamnya kira-kira dua puluh kali tiga kali dua meter seratus sepuluh",
+   "at": 8.0,
+   "kunci": 11.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 8.0
+    },
+    {
+     "w": "2",
+     "s": 8.37
+    },
+    {
+     "w": "7",
+     "s": 8.74
+    },
+    {
+     "w": "16",
+     "s": 9.11
+    },
+    {
+     "w": "dtk",
+     "s": 9.48
+    },
+    {
+     "w": "HITUNGAN",
+     "s": 9.85
+    },
+    {
+     "w": "KEJUTAN",
+     "s": 10.22
+    },
+    {
+     "w": "Narator",
+     "s": 10.59
+    },
+    {
+     "w": "Ruang",
+     "s": 10.96
+    },
+    {
+     "w": "dalamnya",
+     "s": 11.33
+    },
+    {
+     "w": "kira-kira",
+     "s": 11.7
+    },
+    {
+     "w": "dua",
+     "s": 12.07
+    },
+    {
+     "w": "puluh",
+     "s": 12.44
+    },
+    {
+     "w": "kali",
+     "s": 12.81
+    },
+    {
+     "w": "tiga",
+     "s": 13.18
+    },
+    {
+     "w": "kali",
+     "s": 13.55
+    },
+    {
+     "w": "dua",
+     "s": 13.92
+    },
+    {
+     "w": "meter",
+     "s": 14.29
+    },
+    {
+     "w": "seratus",
+     "s": 14.66
+    },
+    {
+     "w": "sepuluh",
+     "s": 15.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 3 16 25 dtk JAWABAN TERLIHAT LOOP Narator Tiap gandar menanggung tiga puluh lima ton padahal rel kita dirancang",
+   "at": 16.0,
+   "kunci": 19.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 16.0
+    },
+    {
+     "w": "3",
+     "s": 16.37
+    },
+    {
+     "w": "16",
+     "s": 16.74
+    },
+    {
+     "w": "25",
+     "s": 17.11
+    },
+    {
+     "w": "dtk",
+     "s": 17.48
+    },
+    {
+     "w": "JAWABAN",
+     "s": 17.85
+    },
+    {
+     "w": "TERLIHAT",
+     "s": 18.22
+    },
+    {
+     "w": "LOOP",
+     "s": 18.59
+    },
+    {
+     "w": "Narator",
+     "s": 18.96
+    },
+    {
+     "w": "Tiap",
+     "s": 19.33
+    },
+    {
+     "w": "gandar",
+     "s": 19.7
+    },
+    {
+     "w": "menanggung",
+     "s": 20.07
+    },
+    {
+     "w": "tiga",
+     "s": 20.44
+    },
+    {
+     "w": "puluh",
+     "s": 20.81
+    },
+    {
+     "w": "lima",
+     "s": 21.18
+    },
+    {
+     "w": "ton",
+     "s": 21.55
+    },
+    {
+     "w": "padahal",
+     "s": 21.92
+    },
+    {
+     "w": "rel",
+     "s": 22.29
+    },
+    {
+     "w": "kita",
+     "s": 22.66
+    },
+    {
+     "w": "dirancang",
+     "s": 23.03
+    }
+   ]
+  }
+ ]
+}

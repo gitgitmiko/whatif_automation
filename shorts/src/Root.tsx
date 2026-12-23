@@ -58,6 +58,8 @@ import {PembalikGerbong} from './mekanisme/PembalikGerbong';
 import pembalikGerbongContoh from './mekanisme/pembalik_gerbong_rotary_dumper-contoh.json';
 import {AndaiKrlDitarikKerbau} from './mekanisme/AndaiKrlDitarikKerbau';
 import andaiKrlDitarikKerbauContoh from './mekanisme/krl_ditarik_kerbau-contoh.json';
+import {GerbongKrlDiisiAir} from './mekanisme/GerbongKrlDiisiAir';
+import gerbongKrlDiisiAirContoh from './mekanisme/gerbong_krl_diisi_air-contoh.json';
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 
@@ -141,6 +143,8 @@ export const Root: React.FC = () => (
     <Composition id="PembalikGerbong" component={PembalikGerbong} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={pembalikGerbongContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="AndaiKrlDitarikKerbau" component={AndaiKrlDitarikKerbau} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={andaiKrlDitarikKerbauContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="GerbongKrlDiisiAir" component={GerbongKrlDiisiAir} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={gerbongKrlDiisiAirContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
     <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}

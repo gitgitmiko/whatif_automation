@@ -685,5 +685,33 @@
   ],
   "angka": "±15 KERBAU",
   "format": "andai"
+ },
+ "gerbong_krl_diisi_air": {
+  "komposisi": "GerbongKrlDiisiAir",
+  "topik": "Andai satu gerbong KRL kosong diisi air sampai penuh. Isinya sekitar 110 ribu liter atau 110 ton, setara 1.800 penumpang (satu rangkaian KRL penuh). Beban per gandar jadi sekitar 35 ton, hampir 2x batas 18 ton untuk rel 1.067 mm.",
+  "rintangan": [
+   "air harus terlihat naik di balik kaca jendela (bidang biru transparan yang naik di dalam badan gerbong)",
+   "gerbong berdiri sendiri di jalur simpan dekat sawah, TANPA orang di dalam atau di dekatnya",
+   "jangan tampilkan rel patah, anjlok, atau kerusakan; cukup indikator angka merah dan pegas yang ambles"
+  ],
+  "beats": [
+   "BEAT 1 (0–7 dtk) AKSI + TARUHAN. Narator: 'Satu gerbong KRL kosong diisi air sampai atap, dan pegasnya mulai ambles. Kira-kira seberat apa?' Peragaan: pipa air besar dari tandon di pinggir rel mengalirkan air masuk lewat pintu yang terbuka. Permukaan air biru naik dari lantai sampai kaca jendela, lalu terus naik. Pegas bogie memendek sedikit demi sedikit dan badan gerbong turun beberapa sentimeter. Pojok layar: penghitung LITER berputar cepat. Kata kunci: 'sampai atap', 'pegasnya ambles'.",
+   "BEAT 2 (7–16 dtk) HITUNGAN + KEJUTAN. Narator: 'Ruang dalamnya kira-kira dua puluh kali tiga kali dua meter: seratus sepuluh ribu liter. Satu liter air satu kilo, jadi seratus sepuluh TON. Kalau penumpang rata-rata enam puluh kilo, itu seribu delapan ratus orang, sama dengan satu rangkaian KRL penuh di jam sibuk, dijejalkan ke SATU gerbong.' Peragaan: panggung penjelas gelap. Gerbong penuh air di kiri, di kanan satu rangkaian penumpang (silinder kecil berkepala bola) yang berbaris lalu menyusut dan memadat masuk ke garis bentuk satu gerbong. Teks besar muncul berurutan: '110.000 LITER' lalu '110 TON' lalu '= 1.800 PENUMPANG'. Kata kunci: 'seratus sepuluh ton', 'seribu delapan ratus orang'.",
+   "BEAT 3 (16–25 dtk) JAWABAN TERLIHAT + LOOP. Narator: 'Tiap gandar menanggung tiga puluh lima ton, padahal rel kita dirancang untuk delapan belas. Hampir dua kali lipat. Jadi airnya harus keluar...' Peragaan: kembali ke dunia kereta. Close-up bogie: pegas tertekan habis, label gandar '35 T' merah di samping '18 T' hijau. Pintu gerbong terbuka dan air meluncur keluar ke selokan sawah (partikel dan bidang biru turun, tanpa orang di sekitar). Badan gerbong naik kembali dan pegas memanjang. Gerbong kosong lagi, pipa tandon mulai mengalir, dan potongan berakhir tepat di frame pembuka. Kata kunci: 'hampir dua kali lipat', '...airnya harus keluar' (kalimat menggantung yang menyambung ke hook)."
+  ],
+  "fakta": [
+   "Gerbong KRL eks-Jepang (mis. seri 205) panjangnya sekitar 20 m dan lebar 2,8 m. Ruang dalam sekitar 19,5 x 2,6 x 2,3 m ≈ 110–117 m³, dibulatkan ke bawah menjadi 110 ribu liter.",
+   "1 liter air beratnya sekitar 1 kg, jadi 110 ribu liter ≈ 110 ton (≈ 5.800 galon 19 liter).",
+   "Kapasitas normal satu kereta tengah seri 205 sekitar 144 orang (54 duduk + 90 berdiri). Air 110 ton setara ~1.800 orang dengan berat 60 kg.",
+   "Menurut Detik, satu rangkaian KRL eks-Jepang menampung sekitar 1.600–1.800 penumpang.",
+   "PM 60 Tahun 2012: beban gandar maksimum untuk rel 1.067 mm adalah 18 ton. Gerbong ~30 ton + air 110 ton dibagi 4 gandar ≈ 35 ton per gandar, hampir 2x batas."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/205_series",
+   "https://peraturan.bpk.go.id/Download/138947/pm_no._60_tahun_2012.pdf",
+   "https://news.detik.com/intermeso/d-7982174/babak-baru-krl-jabodetabek"
+  ],
+  "angka": "110 TON = 1.800 PENUMPANG",
+  "format": "andai"
  }
 }
