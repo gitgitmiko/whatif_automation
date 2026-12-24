@@ -63,6 +63,7 @@ import gerbongKrlDiisiAirContoh from './mekanisme/gerbong_krl_diisi_air-contoh.j
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 import {SudutTokoh, TokohSheet} from './kit3d/tokoh/sheet';
+import {KendaraanSheet, KendaraanSheetProps} from './kit3d/kendaraan/sheet';
 import {KeretaRangkaianSheet, KeretaUnitSheet, UnitProps} from './kit3d/kereta/sheet';
 
 export const Root: React.FC = () => (
@@ -83,6 +84,7 @@ export const Root: React.FC = () => (
     <Still id="PropSheet" component={PropSheet} width={1080} height={1920} />
     <Still id="EffectSheet" component={EffectSheet} width={1080} height={1920} />
     <Composition id="Tokoh" component={TokohSheet} durationInFrames={120} fps={30} width={1600} height={1000} defaultProps={{lembar: 'semua'} as SudutTokoh} />
+    <Composition id="Kendaraan" component={KendaraanSheet} durationInFrames={120} fps={30} width={1280} height={800} defaultProps={{jenis: 'mpv'} as KendaraanSheetProps} />
     <Still id="KeretaUnit" component={KeretaUnitSheet} width={1280} height={720} defaultProps={{nama: 'cc206', sudut: 'depan'} as UnitProps} />
     <Composition id="KeretaRangkaian" component={KeretaRangkaianSheet} durationInFrames={180} fps={30} width={1080} height={1920} defaultProps={{jenis: 'argo' as const}} />
     <Still id="Watermark" component={Watermark} width={150} height={150} />

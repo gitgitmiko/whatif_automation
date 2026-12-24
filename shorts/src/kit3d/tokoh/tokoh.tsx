@@ -1,7 +1,7 @@
 import {useEffect, useMemo} from 'react';
 import * as THREE from 'three';
 import {V3} from '../core';
-import {poseAt} from '../person';
+import {Pose, poseAt} from '../person';
 import {Baris, TAU, ambil, lembar, lonjong, muka} from './bentuk';
 import {Kepala} from './wajah';
 
@@ -194,10 +194,11 @@ const Rok: React.FC<{hip: [number, number]; knee: [number, number]; pinggang: [n
 // poses in which the right hand is free to hold something at the side
 const BEBAS = ['berdiri', 'berjalan', 'menoleh', 'menunjuk', 'menelepon', 'melambai', 'menghitung'];
 export type TokohProps = {pose?: string; expr?: string; frame: number; u?: number; position?: V3; rotationY?: number; scale?: number;
-  topi?: boolean; bawa?: boolean};  // hat on, thing in the hand: both on unless a scene says otherwise
-export const Tokoh: React.FC<TokohProps & {rupa: Rupa}> = ({rupa, pose = 'berdiri', expr = 'biasa', frame, u = 0, position = [0, 0, 0], rotationY = 0, scale = 1, topi = true, bawa = true}) => {
+  topi?: boolean; bawa?: boolean;  // hat on, thing in the hand: both on unless a scene says otherwise
+  sendi?: Partial<Pose>};  // joint angles that replace the pose's own (a rider on a motorcycle)
+export const Tokoh: React.FC<TokohProps & {rupa: Rupa}> = ({rupa, pose = 'berdiri', expr = 'biasa', frame, u = 0, position = [0, 0, 0], rotationY = 0, scale = 1, topi = true, bawa = true, sendi}) => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const m = useMemo(() => buatBahan(rupa), [rupa.nama]), p = {...poseAt(pose, frame, u)}, bk = p.lie ? 0 : rupa.bungkuk ?? 0, badanX = 0.18 * (rupa.bahu ?? 1);
+  const m = useMemo(() => buatBahan(rupa), [rupa.nama]), p = {...poseAt(pose, frame, u), ...sendi}, bk = p.lie ? 0 : rupa.bungkuk ?? 0, badanX = 0.18 * (rupa.bahu ?? 1);
   if (pose === 'menelepon') { p.sh = [[-1.6, 0.34], p.sh[1]]; p.el = [-2.2, p.el[1]]; }  // these arms are longer than person.tsx's: this brings the phone to the ear
   const pegang = bawa && !!rupa.Bawa && BEBAS.includes(pose), lebar = Math.max(rupa.gemuk ?? 0, 0) * 1.6;
   const sh = p.sh.map(([a, b], i): [number, number] => [(i && pegang && rupa.lenganBawa ? rupa.lenganBawa[0] : a) - bk, b + (Math.abs(a) < 1 && b < 1 ? lebar : 0)]) as [[number, number], [number, number]];
