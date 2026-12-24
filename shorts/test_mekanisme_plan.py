@@ -75,6 +75,19 @@ def test_the_question_comes_early_and_the_answer_late():
     mekanisme.cek_penasaran([ok[0], "Beratnya tiga puluh ribu kilo.", ok[2]], "±30 GAJAH")
 
 
+def test_captions_are_checked():
+    import caption_sosmed as c
+    v = {"judul": "Relnya kuat nggak?", "deskripsi": "Gerbong diisi air.", "hashtag": ["kereta", "#Kereta Api", "#kereta", "#andai"]}
+    out = c.cek({"run": "r", "facebook": v, "tiktok": v})
+    assert out["tiktok"]["hashtag"] == ["#kereta", "#KeretaApi", "#andai"]
+    for salah in ({"judul": ""}, {"judul": "x" * 71}, {"hashtag": ["#a"]}, {"deskripsi": "Tonton di YouTube"}):
+        try:
+            c.cek({"run": "r", "facebook": v, "tiktok": {**v, **salah}})
+        except ValueError:
+            continue
+        raise AssertionError(f"accepted {salah}")
+
+
 def test_limit_marker_is_retried():
     assert all(k in "You've hit your 5-hour limit · resets 10:40pm" for k in bangun_aset.LIMIT)
 
