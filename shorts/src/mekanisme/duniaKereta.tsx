@@ -7,6 +7,7 @@ import {Baju} from '../kit3d/personReal';
 import {Hero3D} from '../kit3d/person';
 import {Warga as Orang3D, helmDari} from '../kit3d/tokoh/warga';
 import {JenisKendaraan, KENDARAAN, Kendaraan} from '../kit3d/kendaraan';
+import {Bentuk, LEBAR, TINGGI, Trotoar} from './trotoar';
 import {Burung, G, Gubuk, Path, Rail, TOP, TRAIN, Trees, View, bedShape, clearOf, makeTextures, off, sawahTex} from './dunia';
 
 // One whole railway world for the mechanism sets: a double track running north-south (z) through a station, a level
@@ -68,6 +69,18 @@ const asphaltTex = () => tex(256, 256, (g) => {
 // From the north along the coast, round the corner, east across the tracks and into the city.
 const ROAD: [number, number][] = [[-122, 900], [-122, 26], [-96, 0], [800, 0]];
 const SEG = ROAD.slice(1).map((b, i) => { const a = ROAD[i]; return {a, b, L: Math.hypot(b[0] - a[0], b[1] - a[1])}; });
+// The pavements: along the whole road, and along the office district's streets. At the level crossing they slope down to
+// the road's own height (people and carts of the shots stand there at y = 0) and stop short of the tracks.
+const datar = (x: number, a: number, b: number) => Math.min(Math.max(Math.max(a - x, x - b) / 4, 0), 1);
+const JALAN: Bentuk = {titik: ROAD, tepi: 4, tinggi: (x, z) => (Math.abs(z) < 9 && x > -60 && x < 60 ? 0.01 + (TINGGI - 0.01) * datar(x, JALUR2 - 13, 13) : TINGGI), putus: (x, z) => Math.abs(z) < 9 && x > JALUR2 - 4.2 && x < 4.2};
+const JALAN_KOTA: Bentuk[] = [60, 140, 220].flatMap((z) => [z, -z]).map((z) => ({titik: [[85, z], [305, z]], tepi: 4.5}));
+// how high the pavement is under (x, z), 0 off it: whoever stands there is lifted onto it
+export const tinggiTrotoar = (x: number, z: number) => {
+  const di = (j: Bentuk, d: number) => d > j.tepi && d < j.tepi + LEBAR;
+  if (x > -96 && di(JALAN, Math.abs(z)) && !JALAN.putus!(x, z)) return 0.045 + JALAN.tinggi!(x, z);
+  if (z > 26 && di(JALAN, Math.abs(x + 122))) return 0.045 + TINGGI;
+  return x > 85 && x < 305 && JALAN_KOTA.some((j) => di(j, Math.abs(z - j.titik[0][1]))) ? 0.045 + TINGGI : 0;
+};
 export const ROAD_LEN = SEG.reduce((n, s) => n + s.L, 0);
 export const road: Path = (s) => {
   let u = ((s % ROAD_LEN) + ROAD_LEN) % ROAD_LEN;
@@ -391,7 +404,7 @@ const Warga: React.FC<{orang: Orang[]; t: number; frame: number}> = ({orang, t, 
   return (
     <>
       {orang.map((o, i) => {
-        const {p, ry} = posAt(o, t, i), d = see([p[0], p[1] + 0.9, p[2]], 1.2, FAR);
+        const {p: q, ry} = posAt(o, t, i), p: V3 = [q[0], Math.max(q[1], tinggiTrotoar(q[0], q[2])), q[2]], d = see([p[0], p[1] + 0.9, p[2]], 1.2, FAR);
         if (d < 4.5) return null;  // off screen, too far, or so close a person would fill the frame
         return d < NEAR
           ? <Orang3D key={i} hero={siapa(o.baju, i)} pose={o.pose} frame={frame + i * 17} position={p} rotationY={ry} bawa={!!o.baju.kerja} />
@@ -679,6 +692,8 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
           </group>
         ))}
 
+        <Trotoar jalan={JALAN} />{JALAN_KOTA.map((j, i) => <Trotoar key={i} jalan={j} />)}
+
         {/* station, shophouses, offices on paved city blocks, kampung, mosque */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[195, -0.01, 0]} receiveShadow><planeGeometry args={[220, 580]} /><meshStandardMaterial color="#9a9ca0" roughness={0.95} /></mesh>
         {[60, 140, 220].map((z) => [z, -z]).flat().map((z) => <mesh key={z} rotation={[-Math.PI / 2, 0, 0]} position={[195, 0.02, z]}><planeGeometry args={[220, 9]} /><meshStandardMaterial map={T.asphalt} roughness={0.95} /></mesh>)}
@@ -744,7 +759,7 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
         {SINYAL.map((s, i) => (
           <Sinyal key={i} x={s.jalur === 1 ? 2.5 : JALUR2 - 2.5} z={s.jalur === 1 ? -s.s : s.s} face={s.jalur === 1 ? 1 : -1} a={aspek(s, kereta, t)} />
         ))}
-        <group position={[24.4, 0, 5.6]} rotation={[0, Math.PI, 0]}><Kendaraan jenis="gerobak_bakso" /></group>
+        <group position={[24.4, tinggiTrotoar(24.4, 5.6), 5.6]} rotation={[0, Math.PI, 0]}><Kendaraan jenis="gerobak_bakso" /></group>
         <Warga orang={orang} t={t} frame={frame} />
         {[[70, -232], [-32, -82]].map(([x, z], i) => <group key={i} position={[x, 0.03, z]} rotation={[0, i * 2 + 0.5, 0]}><PROPS.sapi frame={frame} /></group>)}
         {children}

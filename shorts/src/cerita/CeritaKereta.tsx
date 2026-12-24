@@ -7,7 +7,7 @@ import {Box, clamp} from '../kit3d/core';
 import {Hero3D} from '../kit3d/person';
 import {Warga} from '../kit3d/tokoh/warga';
 import {Sky, viewsOf} from '../mekanisme/dunia';
-import {DuniaKereta, path1, path2} from '../mekanisme/duniaKereta';
+import {DuniaKereta, path1, path2, tinggiTrotoar} from '../mekanisme/duniaKereta';
 import {Banding} from './banding';
 import {Hp} from './hp';
 import {JenisCerita, Train, jenisDari, panjang} from './kereta';
@@ -82,7 +82,7 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
           {s.stage === 'kabin' && <Kabin frame={frame} />}
           {s.garis && <Box p={[3.2, 1.01, GARIS_Z]} s={[2.6, 0.02, 0.3]} c="#ffd21f" e="#ffd21f" ei={0.4} shadow={false} />}
           {(s.orang ?? []).map((o: Orang, i) =>
-            <Warga key={i} hero={o.hero} pose={o.pose} expr={o.expr} frame={frame + i * 11} position={o.p} rotationY={o.ry} scale={o.scale} />)}
+            <Warga key={i} hero={o.hero} pose={o.pose} expr={o.expr} frame={frame + i * 11} position={[o.p[0], Math.max(o.p[1], tinggiTrotoar(o.p[0], o.p[2])), o.p[2]]} rotationY={o.ry} scale={o.scale} />)}
           {(s.motor ?? []).map((m, i) => <MotorCerita key={`m${i}`} m={m} i={i} frame={frame} />)}
           {s.benda}
           {s.lampu && (
