@@ -1,5 +1,6 @@
 import {Box, V3, smooth} from '../../kit3d/core';
-import {Hero3D, Person} from '../../kit3d/person';
+import {Hero3D} from '../../kit3d/person';
+import {Warga} from '../../kit3d/tokoh/warga';
 import {JALUR2, trainLen} from '../../mekanisme/duniaKereta';
 import {FACE, Motor, PENUMPANG, ShotIn, ShotOut, kursi} from '../shots';
 
@@ -20,7 +21,7 @@ const Pengendara: React.FC<{hero: Hero3D; expr: string; p: V3; ry: number; lean:
   return (
     <group position={p} rotation={[0, ry, 0]}>
       <group rotation={[lean, 0, 0]}>
-        <Person hero={hero} pose="menyetir" expr={expr} frame={f} />
+        <Warga hero={hero} pose="menyetir" expr={expr} frame={f} />
         {/* the jacket's hem and its open front flapping back off the body */}
         {[-0.17, 0.17].map((x, i) => (
           <group key={x} position={[x, 1.0, 0.1]} rotation={[0.7 + flap(i), 0, x > 0 ? -0.2 : 0.2]}>

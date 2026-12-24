@@ -1,5 +1,5 @@
 import {Box, V3, brake, smooth} from '../../kit3d/core';
-import {Person} from '../../kit3d/person';
+import {Warga} from '../../kit3d/tokoh/warga';
 import {Orang, PENUMPANG, ShotIn, ShotOut} from '../shots';
 import {KITE, KZ, Layangan, Rod, Benang} from './layangan_di_kabel';
 
@@ -120,11 +120,11 @@ export const Krl: React.FC<{front: number; panto: number; expr: string; frame: n
       return <group key={i} position={[0, 0, cz]}><Car kepala={i === 0} ekor={i === CARS - 1} panto={i === 0 ? panto : undefined} /></group>;
     })}
     {DUDUK.map(([i, z], k) => (
-      <Person key={k} hero={PENUMPANG[k % PENUMPANG.length]} pose={k % 3 === 2 ? 'memegang' : 'berdiri'} expr={expr} frame={frame + k * 13}
+      <Warga key={k} hero={PENUMPANG[k % PENUMPANG.length]} pose={k % 3 === 2 ? 'memegang' : 'berdiri'} expr={expr} frame={frame + k * 13}
         position={[0.82, FLOOR, -(front - i * (L + GAP)) + L / 2 + z]} rotationY={lihat + (k % 2 ? 0.15 : -0.1)} />
     ))}
     {/* the driver behind the windscreen, looking ahead */}
-    <Person hero={MASINIS} pose="memegang" expr={expr} frame={frame + 5} position={[-0.45, FLOOR - 0.15, -front + 1.0]} rotationY={Math.PI} />
+    <Warga hero={MASINIS} pose="memegang" expr={expr} frame={frame + 5} position={[-0.45, FLOOR - 0.15, -front + 1.0]} rotationY={Math.PI} />
     {/* light inside the lead car */}
     <pointLight position={[0.2, 4.1, -front + 6]} intensity={10} distance={10} color="#fff2d6" />
   </group>

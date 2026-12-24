@@ -49,3 +49,7 @@ export const lonjong = (rows: Baris[], o: {e?: number; a?: (y: number) => [numbe
 export const pita = (x: (s: number) => number, bawah: (s: number) => number, atas: (s: number) => number, z: (x: number, y: number) => number, angkat: number) =>
   lembar((u, v) => { const s = u * 2 - 1, y = bawah(s) + (atas(s) - bawah(s)) * v; return [x(s), y, z(x(s), y) + angkat]; }, 24, 4);
 
+
+// A shape or a set of materials made once per key and shared by everyone who uses it: a crowd costs little more than one.
+const gudang = new Map<string, unknown>();
+export const sekali = <T,>(kunci: string, buat: () => T): T => { if (!gudang.has(kunci)) gudang.set(kunci, buat()); return gudang.get(kunci) as T; };

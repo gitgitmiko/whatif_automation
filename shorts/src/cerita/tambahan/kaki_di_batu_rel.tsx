@@ -1,5 +1,6 @@
 import {Box, V3, rand, smooth} from '../../kit3d/core';
-import {Person, poseAt} from '../../kit3d/person';
+import {poseAt} from '../../kit3d/person';
+import {Warga} from '../../kit3d/tokoh/warga';
 import {ShotIn, ShotOut} from '../shots';
 import {cl, mix, mixV, tangan} from './gang_cor';
 import {FZ, Kampung, SumiO, Tas, Wanita, exOf, hadap, rini, sumi, toW} from './jamu_gendong_gang';
@@ -62,7 +63,7 @@ export const kaki_di_batu_rel = (s: ShotIn): ShotOut => {
           <Kampung tl={tl} />
           <Kerikil />
           <group position={P} rotation={[0, -Math.PI / 2, 0]}>
-            <Person hero={R} pose="berjalan" expr="senang" frame={Math.round(fs)} />
+            <Warga hero={R} pose="berjalan" expr="senang" frame={Math.round(fs)} />
             <SandalKaki pose="berjalan" f={Math.round(fs)} />
           </group>
           <SumiO s={s} pose="memegang" expr="takut" p={[3.5, 0.036, FZ - 0.2]} ry={-Math.PI / 2 - 0.4} />

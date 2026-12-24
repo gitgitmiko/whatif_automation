@@ -1,10 +1,12 @@
 import {useMemo} from 'react';
 import * as THREE from 'three';
 import {V3, rand} from '../core';
-import {Baris, ambil, lembar, lonjong} from './bentuk';
+import {Baris, ambil, lembar, lonjong, sekali} from './bentuk';
 import {Bahan, Kain, Rupa, Tokoh, TokohProps} from './tokoh';
+import {COKLAT} from './wajah';
 
-// The cast of the railway world: ten people told apart by their outline alone. Generic clothes, no company logos.
+// The cast of the railway world: ten people told apart by their outline alone, and four ordinary ones (pemuda, gadis,
+// bapak, ibu) whose clothes take any colours. Generic clothes, no company logos.
 // <Pemeran siapa="ibu_pedagang" pose="melambai" expr="senang" frame={frame} position={[x, y, z]} rotationY={ry} />
 
 const kancing = (k: Kain, c: string, tepi: string, dari = 0.88) => { for (let y = dari; y < 1.27; y += 0.075) { k.bulat(0, y, 0.0078, tepi); k.bulat(0, y, 0.0064, c); } };
@@ -87,7 +89,7 @@ export const PEMERAN = {
   },
   // the market woman: round, a hijab, an apron, a basket of vegetables
   ibu_pedagang: {
-    nama: 'ibu_pedagang', tinggi: 0.93, kepala: 1.06, bahu: 1.08, gemuk: 0.05, perut: 0.055, dada: 0.03, perempuan: true, pipi: true, kulit: '#c08a62', bibir: '#b4473f', rambut: {gaya: 'none'}, topi: 'hijab', topiC: ['#d9558a', '#8f2a55'], aksen: '#f2c230', kaki: 'sandal', kakiC: '#7a4a2c',
+    nama: 'ibu_pedagang', tinggi: 0.93, kepala: 1.06, bahu: 1.08, gemuk: 0.05, perut: 0.055, dada: 0.03, perempuan: true, pipi: true, kulit: '#c08a62', bibir: '#b4473f', rambut: {gaya: 'none'}, topi: 'hijab', topiC: ['#d9558a', '#8f2a55'], aksen: '#f2c230', celemek: true, kaki: 'sandal', kakiC: '#7a4a2c',
     bawah: {jenis: 'rok', c: '#3f6f8f', ujung: 0.92, cat: (k) => { k.kotak(0, 0, 1, 1, '#2f6f86'); bunga(k, 0, 0, 1, 1, 64, 0.034, ['#f3e3c2', '#f2a7b8'], '#f2c230'); k.kotak(0, 0, 1, 0.035, '#1f4f63'); }},
     baju: {c: '#2f8a86', lengan: 'panjang', lipit: '#246d6a', keluar: false, cat: (k, depan) => {
       k.lipatan(L);
@@ -216,9 +218,42 @@ export const PEMERAN = {
     lenganBawa: [-0.12, -0.5],
     Bawa: ({m, lantai}) => <group><Batang p={[0, 0.06 - lantai / 2, 0]} l={lantai + 0.12} r={0.014} b={m.kayu} /><group position={[0, 0.045 - lantai, 0]}><Batang p={[0, 0, 0]} l={0.2} r={0.034} rot={[Math.PI / 2, 0, 0]} b={m.besi} />{[-1, 1].map((s) => <Batang key={s} p={[0, 0, s * 0.105]} l={0.024} r={0.041} rot={[Math.PI / 2, 0, 0]} b={m.besi} />)}</group></group>,
   },
+  // ---- ordinary people: their clothes take the colours a story gives them (WARNA below)
+  pemuda: {
+    nama: 'pemuda', kulit: '#b98058', rambut: {gaya: 'cepak'}, kaki: 'kets', kakiC: '#e9e7e1', bawah: {jenis: 'celana', c: '#3a4a66'},
+    baju: {c: '#3a7bd5', lengan: 'pendek', keluar: true, cat: (k, depan) => { k.lipatan(L); if (depan) { k.bidang([[-0.07, 1.4], [0.07, 1.4], [0.05, 1.305], [0, 1.285], [-0.05, 1.305]], 'rgba(0,0,0,0.22)'); k.kotak(-0.4, 1.06, 0.8, 0.05, 'rgba(255,255,255,0.75)'); k.kotak(-0.4, 1.035, 0.8, 0.012, 'rgba(255,255,255,0.75)'); } }},
+  },
+  gadis: {
+    nama: 'gadis', tinggi: 0.95, bahu: 0.87, dada: 0.018, perempuan: true, kulit: '#c8946c', bibir: '#b84a48', rambut: {gaya: 'kuncir', c: '#231917'}, aksen: '#d9558a', kaki: 'kets', kakiC: '#f3f1ec', bawah: {jenis: 'celana', c: '#46506a'},
+    baju: {c: '#e58aa5', lengan: 'pendek', keluar: true, kerah: '#fff', cat: (k, depan) => { k.lipatan(L); if (depan) { k.garis([[0, 0.7], [0, 1.36]], 'rgba(0,0,0,0.18)', 0.003); kancing(k, '#fff', 'rgba(0,0,0,0.35)'); } }},
+  },
+  bapak: {
+    nama: 'bapak', bahu: 1.04, gemuk: 0.016, perut: 0.04, kulit: '#a9744d', kumis: true, kerut: true, rambut: {gaya: 'cepak', c: '#2b2522'}, kaki: 'sandal', kakiC: '#3a2c22', aksen: '#3a2c22', bawah: {jenis: 'celana', c: '#3b3b42'},
+    baju: {c: '#7f8f5a', lengan: 'pendek', keluar: true, kerah: '#8f9f6a', cat: (k, depan) => { k.lipatan(L); if (depan) { plaket(k, 'rgba(255,255,255,0.12)', 'rgba(0,0,0,0.25)'); kancing(k, '#f4f0e4', 'rgba(0,0,0,0.4)'); saku(k, 1, 'rgba(0,0,0,0.1)', 'rgba(0,0,0,0.35)'); } }},
+  },
+  ibu: {
+    nama: 'ibu', tinggi: 0.94, kepala: 1.05, bahu: 1.0, gemuk: 0.028, perut: 0.028, dada: 0.025, perempuan: true, pipi: true, kulit: '#bf8961', bibir: '#b4473f', rambut: {gaya: 'none'}, topi: 'hijab', topiC: ['#8c6bb1', '#5b3f7e'], kaki: 'sandal', kakiC: '#4a3a30', aksen: '#4a3a30', bawah: {jenis: 'rok', c: '#4a4a66', ujung: 0.95},
+    baju: {c: '#b58fc9', lengan: 'panjang', keluar: true, cat: (k) => { k.lipatan(L); }, pola: () => {}},
+  },
 } satisfies Record<string, Rupa>;
 export type NamaPemeran = keyof typeof PEMERAN;
 export const NAMA_PEMERAN = Object.keys(PEMERAN) as NamaPemeran[];
-export const LABEL: Record<NamaPemeran, string> = {masinis: 'Masinis', petugas_palang: 'Petugas palang', ibu_pedagang: 'Ibu pedagang', bapak_kampung: 'Bapak kampung', pekerja_kantoran: 'Pekerja kantoran', ojol: 'Pengemudi ojol', nenek: 'Nenek', anak_sd: 'Anak SD', petani: 'Petani', teknisi_rel: 'Teknisi rel'};
+export const LABEL: Record<NamaPemeran, string> = {pemuda: 'Pemuda', gadis: 'Gadis', bapak: 'Bapak', ibu: 'Ibu', masinis: 'Masinis', petugas_palang: 'Petugas palang', ibu_pedagang: 'Ibu pedagang', bapak_kampung: 'Bapak kampung', pekerja_kantoran: 'Pekerja kantoran', ojol: 'Pengemudi ojol', nenek: 'Nenek', anak_sd: 'Anak SD', petani: 'Petani', teknisi_rel: 'Teknisi rel'};
 
 export const Pemeran: React.FC<TokohProps & {siapa: NamaPemeran}> = ({siapa, ...p}) => <Tokoh key={siapa} rupa={PEMERAN[siapa]} {...p} />;
+
+// The four ordinary people in a story's own colours; the uniformed ones keep theirs, only the skin may differ.
+export type Warna = {seragam?: string; celana?: string; kulit?: string; rambut?: string; hijab?: string; helm?: string; topi?: Rupa['topi'] | null};
+const WARNA: NamaPemeran[] = ['pemuda', 'gadis', 'bapak', 'ibu'];
+const campur = (c: string, d: string, k: number) => `#${new THREE.Color(c).lerp(new THREE.Color(d), k).getHexString()}`;
+export const rupaWarna = (siapa: NamaPemeran, w: Warna): Rupa => {
+  const r: Rupa = PEMERAN[siapa], bebas = WARNA.includes(siapa), kunci = JSON.stringify(bebas ? w : {k: siapa === 'bapak_kampung' || siapa === 'nenek' ? undefined : w.kulit, h: w.helm});  // those two have skin painted on their clothes
+  return sekali(`rupa-${siapa}-${kunci}`, () => {
+    const kulit = siapa === 'bapak_kampung' || siapa === 'nenek' ? r.kulit : w.kulit ?? r.kulit;
+    if (!bebas) return {...r, nama: `${siapa}-${kunci}`, kulit, helm: w.helm};
+    const c = w.seragam ?? r.baju.c, h = w.hijab;
+    return {...r, nama: `${siapa}-${kunci}`, kulit, helm: w.helm, rambut: {...r.rambut, c: w.rambut ?? r.rambut.c}, topi: w.topi === null ? undefined : w.topi ?? r.topi,
+      topiC: w.topi === 'peci' ? ['#1a1a1e', '#111'] : w.topi === 'kain' ? COKLAT : h ? [h, campur(h, '#000000', 0.4)] : r.topiC,
+      baju: {...r.baju, c, lipit: campur(c, '#000000', 0.14), kerah: r.baju.kerah && campur(c, '#ffffff', 0.22)}, bawah: {...r.bawah, c: w.celana ?? r.bawah.c}};
+  });
+};

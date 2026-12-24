@@ -2,7 +2,7 @@ import {useEffect, useMemo} from 'react';
 import * as THREE from 'three';
 import {V3} from '../core';
 import {Pose, poseAt} from '../person';
-import {Baris, TAU, ambil, lembar, lonjong, muka} from './bentuk';
+import {Baris, TAU, ambil, lembar, lonjong, muka, sekali} from './bentuk';
 import {Kepala} from './wajah';
 
 // One body for the whole cast (pemeran.tsx): a rounded family-cartoon figure of about 4.5 heads whose looks (Rupa) set
@@ -19,7 +19,8 @@ export type Rupa = {
   baju: {c: string; cat: KainFn; lengan: 'pendek' | 'panjang' | 'buntung'; lipit?: string; kerah?: string; keluar?: boolean; pola?: (k: Kain) => void};
   bawah: {jenis: 'celana' | 'pendek' | 'gulung' | 'rok'; c: string; cat?: (k: Kain) => void; ujung?: number};  // ujung: how far down the leg a skirt reaches, 0-1
   kaki: 'sepatu' | 'bot' | 'kets' | 'sandal' | 'telanjang'; kakiC?: string; sarung?: string;  // sarung: glove colour
-  sabuk?: string; aksen?: string; jam?: boolean;
+  sabuk?: string; aksen?: string; jam?: boolean; celemek?: boolean;  // celemek: an apron over the skirt, in the accent colour
+  helm?: string;  // a motorcycle helmet of this colour, over whatever is worn
   Badan?: React.FC<{m: Bahan; z: (x: number, y: number) => number; baris: Baris[]}>;  // things on the torso
   Kepala?: React.FC<{m: Bahan}>;
   Bawa?: React.FC<{m: Bahan; lantai: number}>;  // held in the right hand, always upright; lantai: metres from the hand to the floor
@@ -60,7 +61,7 @@ const buatBahan = (r: Rupa) => {
     rambut: bahan(rambut, 0.85), cepak: bahan(`#${new THREE.Color(rambut).lerp(new THREE.Color(kulit), 0.1).getHexString()}`, 0.95), alis: bahan(r.alis ?? rambut, 0.85), garisMata: bahan('#1c1715', 0.85), kacamata: bahan('#3a2c22', 0.35, 0.2),
     depan: kain(true), belakang: kain(false), kain: pola(4, 2.5), kelim: pola(11, 1.35), lipit: bahan(r.baju.lipit ?? r.baju.c, 0.85, 0, D), kerah: bahan(r.baju.kerah ?? r.baju.c, 0.8, 0, D),
     celana: bahan(r.bawah.c, 0.85, 0, D), rok, sabuk: bahan(r.sabuk ?? '#17181b', 0.5), alas: bahan(r.kakiC ?? '#15161a', r.kaki === 'sepatu' ? 0.22 : 0.7, 0, D), sol: bahan(r.kaki === 'kets' ? '#f1efe9' : '#17181b', 0.6, 0, D), sarung: bahan(r.sarung ?? kulit, r.sarung ? 0.85 : 0.62),
-    navy: bahan(t1, 0.75), navyTua: bahan(t2 ?? t1, 0.7), topi: bahan(t1, 0.85, 0, D), topi2: bahan(t2 ?? t1, 0.85, 0, D), topiKilap: bahan(t1, 0.25, 0, D), hijab: bahan(t1, 0.9, 0, D),
+    navy: bahan(t1, 0.75), navyTua: bahan(t2 ?? t1, 0.7), topi: bahan(t1, 0.85, 0, D), topi2: bahan(t2 ?? t1, 0.85, 0, D), topiKilap: bahan(t1, 0.25, 0, D), helm: bahan(r.helm ?? t1, 0.25, 0, D), hijab: bahan(t1, 0.9, 0, D),
     kilap: bahan('#15161a', 0.22, 0.1, D), hitam: bahan('#17181b', 0.5), hitam2: bahan('#202226', 0.95, 0, D), emas: bahan('#e0ad3a', 0.35, 0.35), perak: bahan('#d4d7db', 0.3, 0.5), aksen: bahan(r.aksen ?? '#d9413a', 0.7, 0, D),
     kayu: bahan('#9b6b3d', 0.85), besi: bahan('#6f767d', 0.4, 0.5), anyam: bahan('#c79a55', 0.95, 0, D), hijau: bahan('#4f9a3a', 0.85), merah: bahan('#d3352c', 0.6), jingga: bahan('#ef7a22', 0.7, 0, D),
   };
@@ -94,7 +95,7 @@ const Tangan: React.FC<{side: 1 | -1; tunjuk: boolean; hp: boolean; genggam: num
 const LENGAN: Baris[] = [[-0.245, 0.0255, 0.024], [-0.2, 0.0285, 0.027], [-0.1, 0.0375, 0.037], [-0.01, 0.0395, 0.0395], [0.02, 0.036, 0.036]];
 type LenganProps = {side: 1 | -1; sh: [number, number]; el: number; x: number; rupa: Rupa; tunjuk: boolean; hp?: boolean; genggam?: number; m: Bahan; children?: React.ReactNode};
 const Lengan: React.FC<LenganProps> = ({side, sh, el, x, rupa, tunjuk, hp = false, genggam, m, children}) => {
-  const jenis = rupa.baju.lengan, g = useMemo(() => ({
+  const jenis = rupa.baju.lengan, g = sekali('lengan', () => ({
     atas: lonjong([[-0.255, 0.0397, 0.0397], [-0.15, 0.042, 0.043], [-0.05, 0.046, 0.046], [0.02, 0.046, 0.047], [0.045, 0.024, 0.026], [0.05, 0.001, 0.001]], {nu: 20, nv: 18}),
     bawah: lonjong(LENGAN, {nu: 20, nv: 14}),
     pendek: lonjong([[-0.168, 0.057, 0.06], [-0.166, 0.066, 0.069], [-0.1, 0.0655, 0.068], [-0.03, 0.064, 0.066], [0.022, 0.054, 0.055], [0.047, 0.03, 0.031], [0.053, 0.001, 0.001]], {nu: 26, nv: 26}),
@@ -102,7 +103,7 @@ const Lengan: React.FC<LenganProps> = ({side, sh, el, x, rupa, tunjuk, hp = fals
     panjang: lonjong([[-0.255, 0.052, 0.053], [-0.15, 0.056, 0.058], [-0.03, 0.062, 0.064], [0.022, 0.054, 0.055], [0.047, 0.03, 0.031], [0.053, 0.001, 0.001]], {nu: 26, nv: 26}),
     ujung: lonjong([[-0.216, 0.037, 0.037], [-0.214, 0.041, 0.041], [-0.1, 0.048, 0.049], [0, 0.052, 0.053]], {nu: 24, nv: 16}),
     manset: lonjong([[-0.219, 0.0425, 0.0425], [-0.192, 0.0435, 0.0435]], {nu: 24, nv: 2}),
-  }), []);
+  }));
   return (
     <group position={[side * x, 1.222, -0.004]} rotation={[sh[0], 0, side * (sh[1] + 0.06)]}>
       {jenis === 'pendek' && <><mesh geometry={g.pendek} material={m.kain} castShadow /><mesh geometry={g.lipit} material={m.lipit} /></>}
@@ -126,7 +127,7 @@ const Lengan: React.FC<LenganProps> = ({side, sh, el, x, rupa, tunjuk, hp = fals
 
 const PAHA = 0.365, BETIS = 0.372;
 const Kaki: React.FC<{side: 1 | -1; hip: number; knee: number; x: number; rupa: Rupa; m: Bahan}> = ({side, hip, knee, x, rupa, m}) => {
-  const g = useMemo(() => ({
+  const g = sekali('kaki', () => ({
     paha: lonjong([[-0.365, 0.063, 0.0665], [-0.2, 0.074, 0.084], [-0.06, 0.083, 0.113], [0.02, 0.081, 0.1235], [0.045, 0.05, 0.08], [0.05, 0.001, 0.001]], {nu: 26, nv: 30}),
     pendek: lonjong([[-0.265, 0.074, 0.08], [-0.263, 0.086, 0.094], [-0.06, 0.086, 0.115], [0.02, 0.081, 0.1235], [0.045, 0.05, 0.08], [0.05, 0.001, 0.001]], {nu: 26, nv: 30}),
     betis: lonjong([[-0.345, 0.05, 0.056], [-0.343, 0.06, 0.066], [-0.2, 0.0605, 0.066], [-0.03, 0.063, 0.0665], [0.0, 0.063, 0.0665]], {nu: 26, nv: 26}),
@@ -139,7 +140,7 @@ const Kaki: React.FC<{side: 1 | -1; hip: number; knee: number; x: number; rupa: 
     sol: lonjong([[-0.087, 0.0005, 0.0005], [-0.086, 0.015, 0.011], [-0.076, 0.042, 0.012], [0.05, 0.051, 0.012], [0.125, 0.054, 0.012], [0.172, 0.04, 0.012], [0.19, 0.012, 0.01], [0.191, 0.0005, 0.0005]], {e: 0.55, nu: 24, nv: 20}),
     telapak: lonjong([[-0.07, 0.002, 0.002, 0.01], [-0.06, 0.03, 0.028, 0.004], [-0.01, 0.036, 0.034, 0], [0.05, 0.04, 0.024, 0.01], [0.105, 0.046, 0.017, 0.018], [0.13, 0.04, 0.014, 0.02], [0.138, 0.002, 0.002, 0.02]], {e: 0.9, nu: 22, nv: 22}),
     bot: lonjong([[-0.375, 0.058, 0.064], [-0.32, 0.066, 0.072], [-0.22, 0.0685, 0.0745], [-0.205, 0.07, 0.076], [-0.203, 0.06, 0.066]], {nu: 24, nv: 16}),
-  }), []);
+  }));
   const j = rupa.bawah.jenis, telanjang = j !== 'celana', kain = j === 'rok' ? null : j === 'pendek' ? g.pendek : g.paha;
   const k = rupa.kaki, kosong = k === 'sandal' || k === 'telanjang', lutut: V3 = j === 'gulung' || j === 'celana' ? [0.063, 0.063, 0.0665] : [0.049, 0.049, 0.052];
   return (
@@ -197,14 +198,12 @@ export type TokohProps = {pose?: string; expr?: string; frame: number; u?: numbe
   topi?: boolean; bawa?: boolean;  // hat on, thing in the hand: both on unless a scene says otherwise
   sendi?: Partial<Pose>};  // joint angles that replace the pose's own (a rider on a motorcycle)
 export const Tokoh: React.FC<TokohProps & {rupa: Rupa}> = ({rupa, pose = 'berdiri', expr = 'biasa', frame, u = 0, position = [0, 0, 0], rotationY = 0, scale = 1, topi = true, bawa = true, sendi}) => {
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const m = useMemo(() => buatBahan(rupa), [rupa.nama]), p = {...poseAt(pose, frame, u), ...sendi}, bk = p.lie ? 0 : rupa.bungkuk ?? 0, badanX = 0.18 * (rupa.bahu ?? 1);
+  const m = sekali(`bahan-${rupa.nama}`, () => buatBahan(rupa)), p = {...poseAt(pose, frame, u), ...sendi}, bk = p.lie ? 0 : rupa.bungkuk ?? 0, badanX = 0.18 * (rupa.bahu ?? 1);
   if (pose === 'menelepon') { p.sh = [[-1.6, 0.34], p.sh[1]]; p.el = [-2.2, p.el[1]]; }  // these arms are longer than person.tsx's: this brings the phone to the ear
   const pegang = bawa && !!rupa.Bawa && BEBAS.includes(pose), lebar = Math.max(rupa.gemuk ?? 0, 0) * 1.6;
   const sh = p.sh.map(([a, b], i): [number, number] => [(i && pegang && rupa.lenganBawa ? rupa.lenganBawa[0] : a) - bk, b + (Math.abs(a) < 1 && b < 1 ? lebar : 0)]) as [[number, number], [number, number]];
   const el = [p.el[0], pegang && rupa.lenganBawa ? rupa.lenganBawa[1] : p.el[1]], lean = (p.lean ?? 0) + bk;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const g = useMemo(() => {
+  const g = sekali(`badan-${rupa.nama}`, () => {
     const B = barisBadan(rupa), z = muka(B, 0.88), uv = (q: V3): [number, number] => [q[0] / 0.6 + 0.5, (q[1] - 0.78) / 0.6];
     const [, wx, wz, wc] = ambil(B, 0), [, sx, sz, sc] = ambil(B, 0.09);
     return {
@@ -226,7 +225,7 @@ export const Tokoh: React.FC<TokohProps & {rupa: Rupa}> = ({rupa, pose = 'berdir
         return [Math.cos(t) * ry[1] * (1 + Math.sin(t * 7) * 0.012 * v), 1.375 - v * (0.24 + 0.11 * depan ** 2), ry[3] + Math.sin(t) * ry[2] * (1 + Math.sin(t * 7) * 0.02 * v)];
       }, 64, 24),
     };
-  }, [rupa.nama]);
+  });
   const napas = 1 + Math.sin(frame * (p.br ? 0.5 : 0.1)) * (p.br ?? 0.006), kakiX = 0.083 * (0.55 + 0.45 * (g.wx / 0.16)), y0 = p.y ?? 0;
   // the right hand: its turn (to hold things upright) and its height over the floor
   const tangan = useMemo(() => {
@@ -241,7 +240,7 @@ export const Tokoh: React.FC<TokohProps & {rupa: Rupa}> = ({rupa, pose = 'berdir
       <group position={[0, p.lie ? 0.14 : y0, p.lie ? 0.8 : 0]} rotation={[p.lie ? -Math.PI / 2 : 0, 0, 0]}>
         <Kaki side={1} hip={p.hip[0]} knee={p.knee[0]} x={kakiX} rupa={rupa} m={m} /><Kaki side={-1} hip={p.hip[1]} knee={p.knee[1]} x={kakiX} rupa={rupa} m={m} />
         {rok ? <Rok {...rokProps} bahan={m.rok} /> : <mesh geometry={g.pinggul} material={m.celana} castShadow />}
-        {rupa.nama === 'ibu_pedagang' && <Rok {...rokProps} ujung={rokProps.ujung * 0.74} bahan={m.aksen} tebal={0.016} busur={[0.35, Math.PI - 0.35]} />}
+        {rupa.celemek && <Rok {...rokProps} ujung={rokProps.ujung * 0.74} bahan={m.aksen} tebal={0.016} busur={[0.35, Math.PI - 0.35]} />}
         <group position={[0, 0.82, 0]} rotation={[lean, 0, 0]}><group position={[0, -0.82, 0]}>
           {rupa.sabuk && <><mesh geometry={g.sabuk} material={m.sabuk} /><mesh position={[0, 0.8285, g.z(0, 0.83) + 0.009]} material={m.emas}><boxGeometry args={[0.046, 0.03, 0.008]} /></mesh></>}
           <group position={[0, 0.8, 0]} scale={[1, napas, napas]}><group position={[0, -0.8, 0]}>

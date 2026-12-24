@@ -96,9 +96,10 @@ def cek(sw, files, rows, logf, timeout=25 * 60):
     return [x for x in m if x.get("berat") == "serius"]
 
 
-def putaran(periksa, perbaiki, validasi, lanjut=lambda: False):
+def putaran(periksa, perbaiki, validasi, lanjut=lambda: False, boleh=0):
     """periksa() -> serious problems. A fix round (perbaiki(problems), then validasi()) when there are any, and up to
-    ROUNDS of them while lanjut() says there is time; raises ValueError when problems stay."""
+    ROUNDS of them while lanjut() says there is time. Returns the lines still wrong when they are at most `boleh`;
+    raises ValueError when more stay."""
     m = periksa()
     for k in range(ROUNDS):
         if not m or (k and not lanjut()):
@@ -106,23 +107,32 @@ def putaran(periksa, perbaiki, validasi, lanjut=lambda: False):
         perbaiki(m)
         validasi()
         m = periksa()
-    if m:
+    sisa = sorted({x.get("baris") for x in m if isinstance(x.get("baris"), int)})
+    if m and (len(sisa) > boleh or not sisa):
         raise ValueError("pemeriksa: " + "; ".join(f"baris {x.get('baris')}: {x.get('apa', '')}"[:120] for x in m)[:400])
+    return sisa
 
 
-def jalankan(sw, komp, props, contoh, idx, maksud, files, logf, gl, still, validasi, stop, fix_minutes=20):
+def jalankan(sw, komp, props, contoh, idx, maksud, files, logf, gl, still, validasi, stop, fix_minutes=20, grup=None, boleh=0):
     """The whole look for one build: strips, review, fix rounds until stop. maksud: line index -> what it must
-    show. Raises ValueError (fails the build) or Limit."""
-    out = sw / "out" / "periksa"
+    show. grup: line index -> its scene; after a fix only the scenes that were wrong are looked at again (a fresh look
+    at 30 lines always finds something new). Returns the lines (1-based) still wrong, at most `boleh`; raises ValueError
+    (fails the build) or Limit."""
+    out, aktif = sw / "out" / "periksa", list(idx)
 
     def periksa():
-        g = strips(sw, komp, props, contoh, idx, out, gl)
-        rows = [{"baris": i + 1, "teks": contoh["lines"][i]["text"], "maksud": maksud[i], "gambar": str(g[i].relative_to(sw))} for i in idx]
-        return cek(sw, files, rows, logf)
+        nonlocal aktif
+        g = strips(sw, komp, props, contoh, aktif, out, gl)
+        rows = [{"baris": i + 1, "teks": contoh["lines"][i]["text"], "maksud": maksud[i], "gambar": str(g[i].relative_to(sw))} for i in aktif]
+        m = cek(sw, files, rows, logf)
+        salah = {grup[x["baris"] - 1] for x in m if grup and x.get("baris", 0) - 1 in grup}
+        if salah:
+            aktif = [i for i in idx if grup[i] in salah]
+        return m
 
     def perbaiki(m):
         claude(FIX.format(masalah=json.dumps(m, ensure_ascii=False, indent=1), files=", ".join(files), still=still, minutes=fix_minutes - 3),
                sw, logf, fix_minutes * 60, ["Read", "Write", "Edit", "Glob", "Grep", "Bash(npx tsc:*)", "Bash(npx remotion still:*)", "Bash(ls:*)", "Bash(mkdir:*)"],
                edits=True)
 
-    putaran(periksa, perbaiki, validasi, lambda: dt.datetime.now() + ROUND_TIME < stop)
+    return putaran(periksa, perbaiki, validasi, lambda: dt.datetime.now() + ROUND_TIME < stop, boleh)

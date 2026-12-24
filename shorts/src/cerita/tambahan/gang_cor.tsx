@@ -1,7 +1,9 @@
 import {useLayoutEffect, useMemo, useRef} from 'react';
 import * as THREE from 'three';
 import {Box, V3, rand, smooth} from '../../kit3d/core';
-import {Hero3D, Person, poseAt} from '../../kit3d/person';
+import {Hero3D, Pose} from '../../kit3d/person';
+import {kepalaTokoh, tanganTokoh} from '../../kit3d/tokoh/sendi';
+import {Warga} from '../../kit3d/tokoh/warga';
 import {PENUMPANG, ShotIn, ShotOut} from '../shots';
 
 // A narrow cracked-asphalt gang running beside track 1 (x = 0) between the level crossing and the station, z 30-72:
@@ -43,18 +45,9 @@ export const ratmi = (s: ShotIn) => {
   return (n && s.tokoh[n]) || PENUMPANG[3];
 };
 
-// where a pose puts a hand (side 1 = the left, +x), in the person's own frame (feet at the origin, facing +z)
-export const tangan = (pose: string, f: number, side: 1 | -1 = 1): V3 => {
-  const p = poseAt(pose, f), k = side === 1 ? 0 : 1, th = p.sh[k][0], el = p.el[k];
-  const y = 1.22 - 0.3 * Math.cos(th) - 0.32 * Math.cos(th + el), z = -0.3 * Math.sin(th) - 0.32 * Math.sin(th + el);
-  const l = p.lean ?? 0, dy = y - 0.8;
-  return [side * (0.27 + 0.15 * Math.sin(p.sh[k][1])), 0.8 + dy * Math.cos(l) - z * Math.sin(l) + (p.y ?? 0), dy * Math.sin(l) + z * Math.cos(l)];
-};
-// the head's centre in the same frame
-export const kepala = (pose: string, f: number): V3 => {
-  const p = poseAt(pose, f), l = p.lean ?? 0;
-  return [0, 0.8 + 0.7 * Math.cos(l) + (p.y ?? 0), 0.7 * Math.sin(l)];
-};
+// where a pose puts a hand (side 1 = the left, +x) and the head's middle, in the person's own frame
+export const tangan = tanganTokoh;
+export const kepala = kepalaTokoh;
 
 // a rod from a to b
 export const Rod: React.FC<{a: V3; b: V3; r: number; c: string; m?: number; ro?: number}> = ({a, b, r, c, m = 0, ro = 0.7}) => {
@@ -68,11 +61,11 @@ export const Rod: React.FC<{a: V3; b: V3; r: number; c: string; m?: number; ro?:
 };
 
 // a person drawn by the shot itself (so the frame its pose uses is known)
-export const Orang: React.FC<{hero: Hero3D; pose: string; expr?: string; p: V3; ry: number; tl: number; tilt?: number; children?: React.ReactNode}> =
-  ({hero, pose, expr = 'biasa', p, ry, tl, tilt = 0, children}) => (
+export const Orang: React.FC<{hero: Hero3D; pose: string; expr?: string; p: V3; ry: number; tl: number; tilt?: number; sendi?: Partial<Pose>; children?: React.ReactNode}> =
+  ({hero, pose, expr = 'biasa', p, ry, tl, tilt = 0, sendi, children}) => (
     <group position={p} rotation={[0, ry, 0]}>
       <group rotation={[tilt, 0, 0]}>
-        <Person hero={hero} pose={pose} expr={expr} frame={Math.round(tl * 30)} />
+        <Warga hero={hero} pose={pose} expr={expr} frame={Math.round(tl * 30)} sendi={sendi} />
       </group>
       {children}
     </group>

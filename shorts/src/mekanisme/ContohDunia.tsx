@@ -5,8 +5,9 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {V3, smooth} from '../kit3d/core';
 import {SoftCaptions} from '../scene3d';
-import {Naskah, Sky, TRAIN, Train, captionLines, viewsOf} from './dunia';
-import {DuniaKereta, JALUR2, Kereta, Sinyal, palangFor, path1, path2, trainLen} from './duniaKereta';
+import {KeretaIndonesia, panjangKereta} from '../kit3d/kereta/armada';
+import {Naskah, Sky, TRAIN, captionLines, viewsOf} from './dunia';
+import {DuniaKereta, JALUR2, Kereta, Sinyal, palangFor, path1, path2} from './duniaKereta';
 
 // THE TEMPLATE for a mechanism set in DuniaKereta (the shared railway world): copy its structure, not its subject.
 // Subject here, automatic block signals: 1 hook at the level crossing, a train rushing at the camera, gates down, a queue;
@@ -25,7 +26,7 @@ import {DuniaKereta, JALUR2, Kereta, Sinyal, palangFor, path1, path2, trainLen} 
 
 const STAGE: V3 = [5000, 0, 0];
 const V = 20;  // drawn train speed, m/s
-const CARS = 5, LEN = trainLen(CARS);
+const JENIS = 'argo', CARS = 5, LEN = panjangKereta(JENIS, CARS);  // which Indonesian train: kit3d/kereta/README.md
 const ramp = (t: number, a: number, d: number) => smooth(Math.min(Math.max((t - a) / d, 0), 1));
 
 const timeline = (n: Naskah) => {
@@ -123,7 +124,7 @@ const Scene: React.FC<{frame: number; t: number; tl: TL}> = ({frame, t, tl}) => 
         <DuniaKereta frame={frame} t={t} palangAt={tl.palang} kereta={tl.ada(t)} views={views}>
           {tl.ada(t).map((k, i) => {
             const fr = k.front(t);
-            return fr > -720 && fr - k.len < 720 && <Train key={i} path={k.jalur === 1 ? path1 : path2} front={fr} frame={frame} cars={CARS} />;
+            return fr > -720 && fr - k.len < 720 && <KeretaIndonesia key={i} jenis={JENIS} path={k.jalur === 1 ? path1 : path2} front={fr} frame={frame} n={CARS} />;
           })}
         </DuniaKereta>
       )}

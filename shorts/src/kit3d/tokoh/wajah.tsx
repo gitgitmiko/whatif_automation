@@ -1,6 +1,5 @@
-import {useMemo} from 'react';
 import * as THREE from 'three';
-import {Baris, TAU, lembar, lonjong, muka, pita} from './bentuk';
+import {Baris, TAU, lembar, lonjong, muka, pita, sekali} from './bentuk';
 import type {Bahan, Rupa} from './tokoh';
 
 // ------------------------------------------------------------------ the head (origin at its middle, chin at -0.19)
@@ -43,7 +42,7 @@ const Mata: React.FC<{s: 1 | -1; r: Raut; kedip: boolean; lentik: boolean; m: Ba
 
 const Mulut: React.FC<{r: Raut; m: Bahan}> = ({r, m}) => {
   const [w, naik, buka] = r.mulut;
-  const g = useMemo(() => {
+  const g = sekali(`mulut${r.mulut}`, () => {
     const y0 = -0.112, x = (s: number) => s * w, tengah = (s: number) => y0 + naik * (s * s - 0.4), l = (s: number) => Math.sqrt(Math.max(1 - s * s, 0));
     const atas = (t: number) => (s: number) => tengah(s) + (buka * 0.3 + t) * l(s), bawah = (t: number) => (s: number) => tengah(s) - (buka * 0.7 + t) * l(s);
     const xb = (s: number) => s * (w + 0.004);
@@ -53,7 +52,7 @@ const Mulut: React.FC<{r: Raut; m: Bahan}> = ({r, m}) => {
       gigi: buka > 0.012 ? pita((s) => s * w * 0.9, (s) => atas(0)(s * 0.9) - Math.min(buka * 0.3, 0.012) * l(s), (s) => atas(-0.001)(s * 0.9), zMuka, 0.0042) : null,
       lidah: buka > 0.03 ? pita((s) => s * w * 0.6, (s) => bawah(-0.002)(s * 0.6), (s) => bawah(-0.002)(s * 0.6) + buka * 0.32 * l(s), zMuka, 0.0042) : null,
     };
-  }, [w, naik, buka]);
+  });
   return (
     <>
       <mesh geometry={g.bibir} material={buka ? m.bibir : m.garis} />
@@ -64,23 +63,23 @@ const Mulut: React.FC<{r: Raut; m: Bahan}> = ({r, m}) => {
 
 const Alis: React.FC<{s: 1 | -1; r: Raut; m: Bahan}> = ({s, r, m}) => {
   const [t, miring] = r.alis;
-  const g = useMemo(() => {
+  const g = sekali(`alis${s}${r.alis}`, () => {
     // u runs from the inner to the outer end
     const y = (k: number) => 0.069 + t + 0.009 * (1 - k * k) - miring * 0.034 * k, tebal = (k: number) => 0.0088 * (1 - 0.35 * k) * Math.sqrt(Math.max(1 - k ** 6, 0));
     const x = (k: number) => s * (0.068 + 0.036 * k);
     return pita((q) => x(s * q), (q) => y(s * q) - tebal(s * q), (q) => y(s * q) + tebal(s * q), zMuka, 0.005);
-  }, [s, t, miring]);
+  });
   return <mesh geometry={g} material={m.alis} />;
 };
 
 const Topi: React.FC<{m: Bahan}> = ({m}) => {
-  const g = useMemo(() => ({
+  const g = sekali('pet', () => ({
     pita: lonjong([[0.078, 0.171, 0.176, -0.006], [0.1, 0.173, 0.178, -0.006], [0.128, 0.173, 0.178, -0.006]], {nv: 6}),
     atas: lonjong([[0.126, 0.172, 0.177, -0.006], [0.15, 0.187, 0.192, -0.004], [0.176, 0.203, 0.21, -0.002], [0.192, 0.2, 0.207, -0.002], [0.204, 0.16, 0.166, -0.004], [0.21, 0.08, 0.085, -0.006], [0.211, 0.001, 0.001, -0.006]], {nu: 48}),
     // the peak: a crescent that dips towards the front
     lidah: lembar((u, v) => { const a = Math.PI * (0.5 + (0.5 - u) * 0.74), l = Math.sin(Math.PI * u) ** 0.6 * 0.085 * v; return [Math.cos(a) * (0.171 + l * 0.55), 0.084 - l * 0.42 - 0.006 * v * v, -0.006 + Math.sin(a) * (0.176 + l)]; }, 32, 8),
     tali: lonjong([[0.081, 0.1755, 0.1805, -0.006], [0.0865, 0.1765, 0.1815, -0.006], [0.092, 0.1755, 0.1805, -0.006]], {a: () => [0.12, Math.PI - 0.12], nv: 4}),
-  }), []);
+  }));
   return (
     <group position={[0, 0.016, 0]} rotation={[-0.09, 0, 0]}>
       <mesh geometry={g.pita} material={m.navyTua} castShadow /><mesh geometry={g.atas} material={m.navy} castShadow />
@@ -97,21 +96,24 @@ const Topi: React.FC<{m: Bahan}> = ({m}) => {
 
 // ------------------------------------------------------------------ what people wear on their heads
 // a cloth cap with a peak: the railway field cap and the red school cap
-const TopiKain: React.FC<{m: Bahan; lencana: string}> = ({m, lencana}) => {
-  const g = useMemo(() => ({
+export const COKLAT = ['#7a5232', '#5e3d22'];
+const TopiKain: React.FC<{m: Bahan; lencana?: string}> = ({m, lencana}) => {
+  const g = sekali('topi_kain', () => ({
     atas: lonjong([[0.07, 0.17, 0.174, -0.006], [0.115, 0.1665, 0.172, -0.006], [0.16, 0.146, 0.154, -0.008], [0.189, 0.105, 0.112, -0.008], [0.202, 0.045, 0.05, -0.008], [0.204, 0.001, 0.001, -0.008]]),
     lidah: lembar((u, v) => { const a = Math.PI * (0.5 + (0.5 - u) * 0.62), l = Math.sin(Math.PI * u) ** 0.5 * 0.135 * v; return [Math.cos(a) * (0.17 + l * 0.42), 0.086 - l * 0.36 - (Math.cos(a) * v) ** 2 * 0.05, -0.006 + Math.sin(a) * (0.174 + l)]; }, 32, 8),
-  }), []);
+  }));
   return (
     <group position={[0, 0.006, 0]} rotation={[-0.08, 0, 0]}>
       <mesh geometry={g.atas} material={m.topi} castShadow /><mesh geometry={g.lidah} material={m.topi2} castShadow />
       <mesh position={[0, 0.205, -0.008]} material={m.topi2}><sphereGeometry args={[0.011, 12, 8]} /></mesh>
-      <mesh position={[0, 0.132, 0.163]} rotation={[1.25, 0, 0]}><cylinderGeometry args={[0.022, 0.022, 0.006, 5]} /><meshStandardMaterial color={lencana} /></mesh>
+      {lencana && <mesh position={[0, 0.132, 0.163]} rotation={[1.25, 0, 0]}><cylinderGeometry args={[0.022, 0.022, 0.006, 5]} /><meshStandardMaterial color={lencana} /></mesh>}
     </group>
   );
 };
+// the same cap off the head (blown away, held in the hands): its opening at the origin
+export const TopiLepas: React.FC<{c?: string}> = ({c = COKLAT[0]}) => { const m = sekali(`topi_lepas${c}`, () => new THREE.MeshStandardMaterial({color: c, roughness: 0.85, side: THREE.DoubleSide})); return <group position={[0, -0.08, 0]}><TopiKain m={{topi: m, topi2: m} as Bahan} /></group>; };
 const Peci: React.FC<{m: Bahan}> = ({m}) => {
-  const g = useMemo(() => lonjong([[0.092, 0.168, 0.174, -0.008], [0.21, 0.158, 0.168, -0.008], [0.222, 0.152, 0.162, -0.008], [0.224, 0.08, 0.09, -0.008], [0.224, 0.001, 0.001, -0.008]], {nv: 24}), []);
+  const g = sekali('peci', () => lonjong([[0.092, 0.168, 0.174, -0.008], [0.21, 0.158, 0.168, -0.008], [0.222, 0.152, 0.162, -0.008], [0.224, 0.08, 0.09, -0.008], [0.224, 0.001, 0.001, -0.008]], {nv: 24}));
   return <group rotation={[-0.1, 0, 0]}><mesh geometry={g} material={m.topi} castShadow /></group>;
 };
 const Caping: React.FC<{m: Bahan}> = ({m}) => (
@@ -123,17 +125,17 @@ const Caping: React.FC<{m: Bahan}> = ({m}) => (
 );
 // an open-face motorcycle helmet with its visor up
 const HelmMotor: React.FC<{m: Bahan}> = ({m}) => {
-  const g = useMemo(() => {
+  const g = sekali('helm_motor', () => {
     const T: Baris[] = [[-0.12, 0.168, 0.162, -0.02], [-0.06, 0.192, 0.194, -0.014], [0.03, 0.203, 0.208, -0.008], [0.11, 0.196, 0.202, -0.006], [0.175, 0.158, 0.165, -0.006], [0.212, 0.095, 0.1, -0.006], [0.226, 0.001, 0.001, -0.006]];
     const buka = (y: number) => (y < 0.07 ? 1.32 : Math.max(1.32 - (y - 0.07) * 40, 0));
     const a = (d: number) => (y: number): [number, number] => [Math.PI / 2 + buka(y) - d, Math.PI / 2 + TAU - buka(y) + d];
     return {kulit: lonjong(T, {a: a(0), nu: 60, nv: 60}), dalam: lonjong(T, {a: a(0.05), tebal: -0.012, nu: 48, nv: 40}),
       garis: lonjong([[0.128, 0.193, 0.199, -0.006], [0.15, 0.181, 0.188, -0.006]], {tebal: 0.002, nv: 4}),
       kaca: lembar((u, v) => { const x = Math.PI * (0.5 + (0.5 - u) * 0.84), y = 0.088 + v * 0.085, r = 0.212 - v * v * 0.02; return [Math.cos(x) * r, y + Math.sin(x) * 0.012, -0.006 + Math.sin(x) * (r + 0.018)]; }, 36, 8)};
-  }, []);
+  });
   return (
     <group>
-      <mesh geometry={g.kulit} material={m.topiKilap} castShadow /><mesh geometry={g.dalam} material={m.hitam2} /><mesh geometry={g.garis} material={m.topi2} />
+      <mesh geometry={g.kulit} material={m.helm} castShadow /><mesh geometry={g.dalam} material={m.hitam2} /><mesh geometry={g.garis} material={m.putih} />
       <mesh geometry={g.kaca}><meshStandardMaterial color="#26323c" transparent opacity={0.72} roughness={0.08} metalness={0.2} side={THREE.DoubleSide} /></mesh>
       {[1, -1].map((s) => <group key={s}><mesh position={[s * 0.208, 0.085, 0]} rotation={[0, 0, Math.PI / 2]} material={m.hitam}><cylinderGeometry args={[0.022, 0.024, 0.012, 20]} /></mesh>
         <mesh position={[s * 0.128, -0.155, 0.045]} rotation={[-0.35, 0, s * -0.62]} material={m.hitam}><boxGeometry args={[0.016, 0.12, 0.004]} /></mesh></group>)}
@@ -141,10 +143,10 @@ const HelmMotor: React.FC<{m: Bahan}> = ({m}) => {
   );
 };
 const HelmProyek: React.FC<{m: Bahan}> = ({m}) => {
-  const g = useMemo(() => ({
+  const g = sekali('helm_proyek', () => ({
     atas: lonjong([[0.078, 0.183, 0.19, -0.006], [0.12, 0.181, 0.19, -0.006], [0.175, 0.153, 0.163, -0.006], [0.213, 0.095, 0.105, -0.006], [0.228, 0.001, 0.001, -0.006]]),
     bibir: lembar((u, v) => { const a = TAU * -u, d = 0.022 + 0.055 * Math.max(Math.sin(a), 0) ** 3; return [Math.cos(a) * (0.181 + d * v), 0.08 - 0.014 * v, -0.006 + Math.sin(a) * (0.188 + d * v)]; }, 48, 3),
-  }), []);
+  }));
   return (
     <group rotation={[-0.06, 0, 0]}>
       <mesh geometry={g.atas} material={m.topiKilap} castShadow /><mesh geometry={g.bibir} material={m.topiKilap} castShadow />
@@ -155,17 +157,17 @@ const HelmProyek: React.FC<{m: Bahan}> = ({m}) => {
 };
 // the head part of a hijab: an inner band, and the cloth round the face down to under the chin (its cape is on the body)
 const Hijab: React.FC<{m: Bahan}> = ({m}) => {
-  const g = useMemo(() => {
+  const g = sekali('hijab', () => {
     const T: Baris[] = [[-0.235, 0.085, 0.085, 0.0], [-0.2, 0.108, 0.11, 0.012], [-0.15, 0.135, 0.128, 0.012], [-0.08, 0.163, 0.157, 0.006], [0, 0.179, 0.177, -0.002], [0.08, 0.176, 0.182, -0.01], [0.145, 0.143, 0.153, -0.016], [0.188, 0.085, 0.095, -0.016], [0.208, 0.001, 0.001, -0.014]];
     const lubang = (w: number, a0: number, b0: number) => (y: number): [number, number] => { const c = (a0 + b0) / 2, h = (a0 - b0) / 2, q = 1 - ((y - c) / h) ** 2, o = q > 0 ? w * q ** 0.42 : 0; return [Math.PI / 2 + o, Math.PI / 2 + TAU - o]; };
     return {luar: lonjong(T, {a: lubang(1.0, 0.108, -0.182), nu: 60, nv: 90}), ciput: lonjong(T, {a: lubang(0.95, 0.094, -0.176), tebal: -0.008, nu: 60, nv: 80})};
-  }, []);
+  });
   return <><mesh geometry={g.ciput} material={m.topi2} /><mesh geometry={g.luar} material={m.hijab} castShadow /></>;
 };
 
 // ------------------------------------------------------------------ hair
 const Rambut: React.FC<{gaya: Rupa['rambut']['gaya']; tertutup: boolean; m: Bahan}> = ({gaya, tertutup, m}) => {
-  const g = useMemo(() => {
+  const g = sekali('rambut', () => {
     const buka = (y: number) => (y < -0.045 ? 2.0 : y < -0.02 ? 1.62 - (y + 0.02) * 15.2 : y < 0.085 ? 1.62 - (y + 0.02) * 4.6 : Math.max(1.14 - (y - 0.085) * 16, 0));
     const a = (y: number): [number, number] => [Math.PI / 2 + buka(y), Math.PI / 2 + TAU - buka(y)];
     // long hair drawn back: a parting high on the forehead, covering the temples and the nape
@@ -176,7 +178,7 @@ const Rambut: React.FC<{gaya: Rupa['rambut']['gaya']; tertutup: boolean; m: Baha
       ekor: lonjong([[-0.27, 0.001, 0.001, -0.02], [-0.25, 0.018, 0.016, -0.018], [-0.15, 0.04, 0.036, -0.008], [-0.05, 0.041, 0.036, 0], [0, 0.022, 0.022, 0]], {helai: 0.0016, nu: 120, nv: 20}),
       sanggul: lonjong([[-0.062, 0.001, 0.001], [-0.055, 0.04, 0.03], [0, 0.075, 0.055], [0.055, 0.04, 0.03], [0.062, 0.001, 0.001]], {helai: 0.0022, nu: 140, nv: 24}),
     };
-  }, []);
+  });
   if (gaya === 'none') return null;
   if (gaya === 'cepak') return <><mesh geometry={g.cepak} material={m.cepak} />{!tertutup && <mesh geometry={g.jambul} material={m.rambut} castShadow />}</>;
   return (
@@ -189,28 +191,28 @@ const Rambut: React.FC<{gaya: Rupa['rambut']['gaya']; tertutup: boolean; m: Baha
 };
 
 const Kerut: React.FC<{m: Bahan}> = ({m}) => {
-  const g = useMemo(() => {
+  const g = sekali('kerut', () => {
     const l = (x0: number, y0: number, x1: number, y1: number, k: number) => {
       const x = (s: number) => x0 + ((x1 - x0) * (s + 1)) / 2, y = (s: number) => y0 + ((y1 - y0) * (s + 1)) / 2 + k * (1 - s * s), t = (s: number) => 0.0016 * Math.sqrt(1 - s * s * 0.98);
       return pita(x, (s) => y(s) - t(s), (s) => y(s) + t(s), zMuka, 0.0015);
     };
     return [l(-0.05, 0.1, 0.05, 0.1, 0.005), l(-0.04, 0.115, 0.04, 0.115, 0.005), ...[1, -1].flatMap((s) => (s > 0 ? [l(0.034, -0.062, 0.062, -0.103, 0.004), l(0.108, 0.004, 0.128, 0.012, 0), l(0.108, -0.008, 0.128, -0.012, 0)] : [l(-0.062, -0.103, -0.034, -0.062, 0.004), l(-0.128, 0.012, -0.108, 0.004, 0), l(-0.128, -0.012, -0.108, -0.008, 0)]))];
-  }, []);
+  });
   return <>{g.map((x, i) => <mesh key={i} geometry={x} material={m.kerut} />)}</>;
 };
 
 export const Kepala: React.FC<{expr: string; frame: number; topi: boolean; rupa: Rupa; m: Bahan}> = ({expr, frame, topi, rupa, m}) => {
-  const r = RAUT[expr] ?? RAUT.biasa, kedip = (frame + rupa.nama.length * 13) % 97 < 4, pakai = topi || rupa.topi === 'hijab' ? rupa.topi : undefined;
-  const g = useMemo(() => ({kepala: lonjong(KEPALA, {nu: 48, nv: 48}), kumis: pita((s) => s * 0.043, (s) => -0.086 - 0.012 * s * s - 0.004, (s) => -0.086 - 0.012 * s * s + 0.0085 * Math.sqrt(1 - s ** 4 * 0.98), zMuka, 0.006)}), []);
+  const r = RAUT[expr] ?? RAUT.biasa, kedip = (frame + rupa.nama.length * 13) % 97 < 4, pakai = rupa.topi === 'hijab' ? 'hijab' : rupa.helm ? undefined : topi ? rupa.topi : undefined;
+  const g = sekali('kepala', () => ({kepala: lonjong(KEPALA, {nu: 48, nv: 48}), kumis: pita((s) => s * 0.043, (s) => -0.086 - 0.012 * s * s - 0.004, (s) => -0.086 - 0.012 * s * s + 0.0085 * Math.sqrt(1 - s ** 4 * 0.98), zMuka, 0.006)}));
   return (
     <group>
       <mesh geometry={g.kepala} material={m.kulit} castShadow />
-      {pakai !== 'hijab' && <Rambut gaya={rupa.rambut.gaya} tertutup={!!pakai} m={m} />}
+      {pakai !== 'hijab' && <Rambut gaya={rupa.rambut.gaya} tertutup={!!pakai || !!rupa.helm} m={m} />}
       {([1, -1] as const).map((s) => (
         <group key={s}>
           <Mata s={s} r={r} kedip={kedip} lentik={!!rupa.perempuan} m={m} /><Alis s={s} r={r} m={m} />
           {/* ear: a rim and its hollow */}
-          {pakai !== 'hijab' && pakai !== 'helm_motor' && <group position={[s * 0.165, -0.01, -0.008]} rotation={[0, s * 0.35, s * -0.12]}>
+          {pakai !== 'hijab' && pakai !== 'helm_motor' && !rupa.helm && <group position={[s * 0.165, -0.01, -0.008]} rotation={[0, s * 0.35, s * -0.12]}>
             <mesh scale={[0.35, 1, 0.72]} material={m.kulit} castShadow><sphereGeometry args={[0.043, 18, 14]} /></mesh>
             <mesh position={[s * 0.009, 0, 0.006]} scale={[0.25, 0.68, 0.46]} material={m.kelopak}><sphereGeometry args={[0.041, 14, 10]} /></mesh>
             {rupa.perempuan && <mesh position={[s * 0.01, -0.044, 0.01]} material={m.emas}><sphereGeometry args={[0.0075, 12, 8]} /></mesh>}
@@ -227,8 +229,8 @@ export const Kepala: React.FC<{expr: string; frame: number; topi: boolean; rupa:
       <mesh position={[0, -0.024, zMuka(0, -0.024) - 0.002]} rotation={[-0.38, 0, 0]} scale={[0.95, 2.1, 0.85]} material={m.kulit}><sphereGeometry args={[0.0165, 16, 12]} /></mesh>
       <Mulut r={r} m={m} />
       {rupa.kumis && <mesh geometry={g.kumis} material={m.alis} />}{rupa.kerut && <Kerut m={m} />}
-      {pakai === 'pet' && <Topi m={m} />}{pakai === 'kain' && <TopiKain m={m} lencana={rupa.topiC?.[2] ?? '#e0ad3a'} />}{pakai === 'peci' && <Peci m={m} />}{pakai === 'caping' && <Caping m={m} />}
-      {pakai === 'helm_motor' && <HelmMotor m={m} />}{pakai === 'helm_proyek' && <HelmProyek m={m} />}{pakai === 'hijab' && <Hijab m={m} />}
+      {pakai === 'pet' && <Topi m={m} />}{pakai === 'kain' && <TopiKain m={m} lencana={rupa.topiC?.[2]} />}{pakai === 'peci' && <Peci m={m} />}{pakai === 'caping' && <Caping m={m} />}
+      {(pakai === 'helm_motor' || rupa.helm) && <HelmMotor m={m} />}{pakai === 'helm_proyek' && <HelmProyek m={m} />}{pakai === 'hijab' && <Hijab m={m} />}
       {rupa.Kepala && <rupa.Kepala m={m} />}
     </group>
   );

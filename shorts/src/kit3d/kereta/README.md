@@ -38,4 +38,5 @@ Listrik (pantograf): krl_*, mrt, whoosh. LRT memakai rel ketiga. Lainnya diesel/
 Ukuran: CC203 14,13 m; CC206 15,85 m; CC205 17,68 m; KRL 20 m; LRT Jabodebek 17,1 m; panjang kereta Whoosh, LRT Jakarta, CC201, K1/K3, gerbong dan B51 perkiraan.
 Lebar rel dunia 3D tetap 1,5 m (aslinya di Jawa dan Sumatera 1,067 m). Belum dibuat: LRT Palembang, KRL bandara EA203, CC202, CC300, D301, D52, E10.
 
+Di cerita (`src/cerita`): kereta dipilih naskah lewat `kereta`, digambar `<Train>` dari `src/cerita/kereta.tsx`.
 Menambah kereta: `badan.tsx` (loft penampang + kuas livery dalam meter), lalu daftarkan di `UNIT` dan `KERETA_ID`.

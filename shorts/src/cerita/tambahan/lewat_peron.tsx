@@ -1,5 +1,6 @@
 import {Box, Mat, V3, smooth} from '../../kit3d/core';
-import {Hero3D, Person} from '../../kit3d/person';
+import {Hero3D} from '../../kit3d/person';
+import {Warga} from '../../kit3d/tokoh/warga';
 import {trainLen} from '../../mekanisme/duniaKereta';
 import {PENUMPANG, ShotIn, ShotOut} from '../shots';
 
@@ -30,7 +31,7 @@ const Tokoh: React.FC<{hero: Hero3D; expr: string; pose: string; p: V3; ry: numb
   return (
     <group position={p} rotation={[0, 0, lean]}>
       <group rotation={[0, ry, 0]}>
-        <Person hero={hero} pose={pose} expr={expr} frame={f} u={u} />
+        <Warga hero={hero} pose={pose} expr={expr} frame={f} u={u} />
         {dasi && (
           <group position={[0, 1.24, 0.14]} rotation={[0.25 * angin + flap * 0.4, 0, -0.9 * angin + flap]}>
             <Box p={[0, -0.16, 0]} s={[0.07, 0.32, 0.015]} c="#b8202a" shadow={false} />

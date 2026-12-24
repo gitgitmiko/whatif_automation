@@ -1,7 +1,8 @@
 import {useMemo} from 'react';
 import * as THREE from 'three';
 import {Box, V3, rand} from '../../kit3d/core';
-import {Hero3D, Person} from '../../kit3d/person';
+import {Hero3D} from '../../kit3d/person';
+import {Warga} from '../../kit3d/tokoh/warga';
 import {PENUMPANG, ShotIn, ShotOut, lampuKereta} from '../shots';
 import {Orang, Rod, cl, kepala, mix, mixV, tangan} from './gang_cor';
 import {Wanita} from './jamu_gendong_gang';
@@ -547,7 +548,7 @@ export const Yanto: React.FC<{s: ShotIn; pose: string; expr: string; p: V3; ry: 
       <group position={[p[0], p[1] + lompat, p[2]]} rotation={[0, ry, 0]}>
         <group position={[0, 0.85, 0]} rotation={[tilt + nod, 0, sw]}>
           <group position={[0, -0.85, 0]}>
-            <Person hero={yantoOf(s)} pose={pose} expr={expr} frame={f} u={u} />
+            <Warga hero={yantoOf(s)} pose={pose} expr={expr} frame={f} u={u} />
             <Headset hc={[hc[0], hc[1] + 0.03, hc[2]]} leher={leher} />
           </group>
         </group>

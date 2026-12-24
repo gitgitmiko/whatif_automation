@@ -4,12 +4,14 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Box, clamp} from '../kit3d/core';
-import {PROPS} from '../kit3d/props';
-import {Hero3D, Person} from '../kit3d/person';
-import {Sky, Train, viewsOf} from '../mekanisme/dunia';
-import {DuniaKereta, path1, path2, trainLen} from '../mekanisme/duniaKereta';
+import {Hero3D} from '../kit3d/person';
+import {Warga} from '../kit3d/tokoh/warga';
+import {Sky, viewsOf} from '../mekanisme/dunia';
+import {DuniaKereta, path1, path2} from '../mekanisme/duniaKereta';
 import {Banding} from './banding';
 import {Hp} from './hp';
+import {JenisCerita, Train, jenisDari, panjang} from './kereta';
+import {MotorCerita} from './motor';
 import {Kabin, Roda} from './panggung';
 import {Rain} from './rain';
 import {SetShot} from './sets';
@@ -22,7 +24,7 @@ import {TAMBAHAN} from './tambahan';
 export type Baris = {text: string; at: number; words: {w: string; s: number}[]; shot: Opsi & {jenis: string};
   cuaca: 'cerah' | 'gerimis' | 'deras'; sfx?: string; kuning?: string[]};
 // waktu: the story's time of day, a light wash over the picture (each story another one, so days do not look alike)
-export type Cerita = {voice: string; length: number; mekanisme: string; tokoh: Record<string, Hero3D>; lines: Baris[];
+export type Cerita = {voice: string; length: number; mekanisme: string; tokoh: Record<string, Hero3D>; lines: Baris[]; kereta?: string;  // kereta: a key of KERETA_ID (kit3d/kereta)
   waktu?: 'pagi' | 'siang' | 'sore' | 'malam'};
 const WAKTU: Record<string, {c: string; blend: 'multiply' | 'soft-light'}> = {
   pagi: {c: 'rgba(255,214,170,0.22)', blend: 'soft-light'},
@@ -30,7 +32,6 @@ const WAKTU: Record<string, {c: string; blend: 'multiply' | 'soft-light'}> = {
   malam: {c: 'rgba(25,40,95,0.55)', blend: 'multiply'},
 };
 
-const CARS = 5, LEN = trainLen(CARS);
 const ALL = {...SHOTS, ...TAMBAHAN};
 const shotOf = (jenis: string, s: ShotIn): ShotOut => (ALL[jenis] ?? SHOTS.langit)(s);
 const LIGHT = {
@@ -64,9 +65,10 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
   cam.fov = s.fov; cam.near = 0.05; cam.far = 3000;
   cam.updateProjectionMatrix();
   const f = s.at, S = s.stage ? 12 : 60;
+  const jenis = jenisDari(c.kereta), LEN = panjang(jenis);
   const kereta = (s.kereta ?? []).map((k) => ({jalur: k.jalur, len: LEN, front: () => k.front}));
   return (
-    <>
+    <JenisCerita.Provider value={jenis}>
       <Sky />
       <fog attach="fog" args={[L.fog, L.near, L.far]} />
       <hemisphereLight args={['#dbe8ff', '#b3a990', L.hemi]} />
@@ -76,14 +78,12 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
         shadow-camera-far={600} shadow-camera-bias={-0.0002} shadow-normalBias={0.02} />
       {s.stage === 'roda' ? <Roda mode={s.mode ?? 'berputar'} frame={Math.round(s.tl * 30)} /> : (
         <DuniaKereta frame={frame} t={t} kereta={kereta} views={views} palangAt={() => s.palang ?? 0}>
-          {kereta.map((k, i) => <Train key={i} path={k.jalur === 1 ? path1 : path2} front={k.front()} frame={frame} cars={CARS} />)}
+          {kereta.map((k, i) => <Train key={i} path={k.jalur === 1 ? path1 : path2} front={k.front()} frame={frame} />)}
           {s.stage === 'kabin' && <Kabin frame={frame} />}
           {s.garis && <Box p={[3.2, 1.01, GARIS_Z]} s={[2.6, 0.02, 0.3]} c="#ffd21f" e="#ffd21f" ei={0.4} shadow={false} />}
-          {[...(s.orang ?? []), ...(s.motor ?? []).flatMap((m) => (m.rider ? [m.rider] : []))].map((o: Orang, i) =>
-            <Person key={i} hero={o.hero} pose={o.pose} expr={o.expr} frame={frame + i * 11} position={o.p} rotationY={o.ry} scale={o.scale} />)}
-          {(s.motor ?? []).map((m, i) => (
-            <group key={`m${i}`} position={m.p} rotation={[m.rusak ? Math.PI / 2 : 0, m.ry, 0]}><PROPS.motor frame={frame} /></group>
-          ))}
+          {(s.orang ?? []).map((o: Orang, i) =>
+            <Warga key={i} hero={o.hero} pose={o.pose} expr={o.expr} frame={frame + i * 11} position={o.p} rotationY={o.ry} scale={o.scale} />)}
+          {(s.motor ?? []).map((m, i) => <MotorCerita key={`m${i}`} m={m} i={i} frame={frame} />)}
           {s.benda}
           {s.lampu && (
             <group position={s.lampu}>
@@ -94,7 +94,7 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
         </DuniaKereta>
       )}
       {l.cuaca !== 'cerah' && s.stage !== 'kabin' && <Rain at={s.cam} frame={frame} heavy={l.cuaca === 'deras'} />}
-    </>
+    </JenisCerita.Provider>
   );
 };
 

@@ -22,9 +22,9 @@ export const GARIS_Z = 150;             // the stop mark on platform 1: a front 
 
 export const FACE = -Math.PI / 2;  // a Person faces +z; this turns them to face -x (from platform 1 towards the track)
 export const PENUMPANG: Hero3D[] = [
-  {seragam: '#d64545', rambut: '#1b1714', kulit: '#c68a5a', topi: 'none'}, {seragam: '#3a7bd5', rambut: '#2a2018', kulit: '#a8714a', topi: 'none'},
-  {seragam: '#f2c14e', rambut: '#111', kulit: '#d29a6a', topi: 'none'}, {seragam: '#4caf7a', rambut: '#3b2a1e', kulit: '#b97f52', topi: 'none'},
-  {seragam: '#8e5bd6', rambut: '#151515', kulit: '#c68a5a', topi: 'none'},
+  {pemeran: 'gadis', seragam: '#d64545', rambut: '#1b1714', kulit: '#c68a5a', topi: 'none'}, {pemeran: 'bapak', seragam: '#3a7bd5', rambut: '#2a2018', kulit: '#a8714a', topi: 'none'},
+  {pemeran: 'pekerja_kantoran', seragam: '#f2c14e', rambut: '#111', kulit: '#d29a6a', topi: 'none'}, {pemeran: 'pemuda', seragam: '#4caf7a', rambut: '#2b1f18', kulit: '#b97f52', topi: 'none'},
+  {pemeran: 'ibu', seragam: '#8e5bd6', hijab: '#e3c9f2', rambut: '#151515', kulit: '#c68a5a', topi: 'none'},
 ];
 export const ZP = 211;  // where on platform 1 the characters stand
 // The level crossing (road along x at z = 0, the east gate's arm at x = 3.9 over z 0-4.4): riders wait on their bikes
@@ -54,11 +54,11 @@ export const SHOTS: Record<string, (s: ShotIn) => ShotOut> = {
       {hero: s.tokoh[o.kanan], expr: o.expr_kanan ?? 'biasa', pose: o.pose_kanan ?? 'berdiri', p: [5, 1, zr], ry: FACE - 0.25},
     ];
     return o.geser
-      ? {cam: [1.6, 2.5, s.u < 0.5 ? zl : zr], at: [5, 2.3, s.u < 0.5 ? zl : zr], fov: 26, orang}
+      ? {cam: [1.6, 2.5, s.u < 0.5 ? zl : zr], at: [5, 2.17, s.u < 0.5 ? zl : zr], fov: 26, orang}
       : {cam: [-1.8 + 0.6 * s.u, 2.5, ZP], at: [5, 1.85, ZP], fov: 34, orang};
   },
   // one face, close; dekat: closer still
-  wajah: (s) => s.opsi.tempat === 'perlintasan' ? wajahPerlintasan(s) : ({cam: [2.5 + 0.3 * s.u, 2.5, ZP + 0.4 - 0.3 * s.u], at: [5, 2.3, ZP], fov: s.opsi.dekat ? 24 : 32,
+  wajah: (s) => s.opsi.tempat === 'perlintasan' ? wajahPerlintasan(s) : ({cam: [2.5 + 0.3 * s.u, 2.5, ZP + 0.4 - 0.3 * s.u], at: [5, 2.17, ZP], fov: s.opsi.dekat ? 24 : 32,
     orang: [{hero: s.tokoh[s.opsi.tokoh], expr: s.opsi.expr ?? 'biasa', pose: 'berdiri', p: [5, 1, ZP], ry: FACE}]}),
   // the driver at the controls, seen from beside the windscreen; a shock shakes the camera
   kabin: (s) => ({cam: [KABIN[0] + 1.05, 3.35 - 0.05 * s.u, KABIN[2] - 1.0 + 0.15 * s.u], at: [KABIN[0] - 0.35, 2.9, KABIN[2] + 0.3], fov: 50,

@@ -3,7 +3,10 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Box, Many, V3, rand} from '../kit3d/core';
 import {PROPS} from '../kit3d/props';
-import {Baju, PersonReal} from '../kit3d/personReal';
+import {Baju} from '../kit3d/personReal';
+import {Hero3D} from '../kit3d/person';
+import {Warga as Orang3D, helmDari} from '../kit3d/tokoh/warga';
+import {JenisKendaraan, KENDARAAN, Kendaraan} from '../kit3d/kendaraan';
 import {Burung, G, Gubuk, Path, Rail, TOP, TRAIN, Trees, View, bedShape, clearOf, makeTextures, off, sawahTex} from './dunia';
 
 // One whole railway world for the mechanism sets: a double track running north-south (z) through a station, a level
@@ -82,7 +85,7 @@ const LANE = 1.9;  // keep left: lane centre this far left of the road's centre 
 
 // ------------------------------------------------------------------ traffic: car-following, stopping at the gates
 type Kind = 'sedan' | 'taxi' | 'suv' | 'pickup' | 'angkot' | 'bus' | 'trailer' | 'truk' | 'motor';
-const LEN: Record<Kind, number> = {sedan: 4.5, taxi: 4.5, suv: 4.8, pickup: 5.2, angkot: 4.3, bus: 12, trailer: 15, truk: 7.4, motor: 2};
+const LEN: Record<Kind, number> = {sedan: 3.8, taxi: 4.2, suv: 4.2, pickup: 4.2, angkot: 4, bus: 12, trailer: 6.5, truk: 6.2, motor: 2};
 const VMAX: Record<Kind, number> = {sedan: 13, taxi: 12.5, suv: 13, pickup: 12, angkot: 10, bus: 10, trailer: 9, truk: 9.5, motor: 13.5};
 const MIX: Kind[] = ['sedan', 'motor', 'suv', 'taxi', 'trailer', 'motor', 'angkot', 'sedan', 'bus', 'motor', 'pickup', 'suv', 'truk', 'taxi', 'motor', 'sedan'];
 const CARC = ['#c2272d', '#e8e8ea', '#20242b', '#7c858f', '#1f4e9c', '#b8b2a6', '#0f5c4a'];
@@ -197,6 +200,18 @@ const VEHICLE: Record<Kind, React.FC<{c: string; frame: number}>> = {
   ),
   truk: ({frame}) => <group position={[-0.3, 0, 0]}><PROPS.truk frame={frame} /></group>,
   motor: ({c, frame}) => <group><PROPS.motor frame={frame} /><Rider c={c} /></group>,
+};
+
+// Near the camera the traffic is drawn with the real Indonesian vehicles (kit3d/kendaraan), further off with the light
+// boxes above in the same colours. Which model each one is follows from its place in the queue.
+const DEKAT = 95, PENGENDARA: Hero3D[] = [{pemeran: 'ojol'}, {pemeran: 'pemuda', seragam: '#d64545'}, {pemeran: 'gadis', seragam: '#5aa7a0'}, {pemeran: 'bapak', seragam: '#7a86a8'}, {pemeran: 'ibu', seragam: '#c98a4a', hijab: '#6d4a7a'}, {pemeran: 'pemuda', seragam: '#3d3f46'}];
+const model = (k: Kind, i: number): JenisKendaraan => k === 'sedan' ? 'mobil_kota' : k === 'taxi' ? 'taksi' : k === 'suv' ? 'mpv' : k === 'pickup' ? (i % 2 ? 'pikap' : 'pikap_gas') : k === 'angkot' ? 'angkot'
+  : k === 'bus' ? (i % 2 ? 'bus_antarkota' : 'bus_kota') : k === 'trailer' ? (['truk_tangki', 'truk_boks', 'truk_sampah'] as const)[i % 3] : k === 'truk' ? 'truk_bak' : i % 3 ? 'motor_matic' : 'motor_bebek';
+const Lalu: React.FC<{k: Kind; c: string; i: number; jarak: number; frame: number}> = ({k, c, i, jarak, frame}) => {
+  const j = model(k, i), cat = k === 'sedan' || k === 'suv' || k === 'motor' ? c : undefined;
+  if (k !== 'motor') return <Kendaraan jenis={j} c={cat} jarak={jarak} />;
+  const n = KENDARAAN[j as 'motor_matic'].naik, h = PENGENDARA[i % PENGENDARA.length];
+  return <><Kendaraan jenis={j} c={cat} jarak={jarak} /><Orang3D hero={h} helm={helmDari(h)} pose="menyetir" frame={frame + i * 17} bawa={false} position={[n.x, n.y, 0]} rotationY={Math.PI / 2} sendi={n.sendi} /></>;
 };
 
 // ------------------------------------------------------------------ the crossing: barrier arms, lights, crossbucks
@@ -342,7 +357,7 @@ const posAt = (o: Orang, t: number, i: number): {p: V3; ry: number} => {
   return {p: [o.p[0] + dx * k, o.p[1], o.p[2] + dz * k], ry: Math.atan2(out ? dx : -dx, out ? dz : -dz)};
 };
 // Far people (and the crowd generally) are a handful of shared meshes with no shadow; only those near the camera get
-// PersonReal (~45 meshes and their own materials each). Off-screen or very far people are not built at all.
+// the story cast (kit3d/tokoh). Off-screen or very far people are not built at all.
 const NEAR = 22, FAR = 160;
 const LITE = {
   leg: new THREE.BoxGeometry(0.13, 0.86, 0.15), body: new THREE.CylinderGeometry(0.19, 0.16, 0.56, 8),
@@ -368,6 +383,9 @@ const PersonLite: React.FC<{b: Baju; pose: string; frame: number; p: V3; ry: num
     </group>
   );
 };
+// who a passer-by is: the farmers, the staff, women in a hijab, men in a peci, and the rest by their number
+const siapa = (b: Baju, i: number): Hero3D => ({seragam: b.baju, celana: b.celana, kulit: b.kulit, rambut: b.rambut, hijab: b.hijab, peci: b.topi === 'peci',
+  pemeran: b.kerja ? 'petugas_palang' : b.topi === 'caping' ? 'petani' : b.hijab ? 'ibu' : b.topi === 'peci' ? 'bapak' : ['pemuda', 'gadis', 'pekerja_kantoran', 'bapak', 'pemuda'][i % 5]});
 const Warga: React.FC<{orang: Orang[]; t: number; frame: number}> = ({orang, t, frame}) => {
   const see = useSight();
   return (
@@ -376,7 +394,7 @@ const Warga: React.FC<{orang: Orang[]; t: number; frame: number}> = ({orang, t, 
         const {p, ry} = posAt(o, t, i), d = see([p[0], p[1] + 0.9, p[2]], 1.2, FAR);
         if (d < 4.5) return null;  // off screen, too far, or so close a person would fill the frame
         return d < NEAR
-          ? <PersonReal key={i} pose={o.pose} frame={frame + i * 17} position={p} rotationY={ry} baju={o.baju} />
+          ? <Orang3D key={i} hero={siapa(o.baju, i)} pose={o.pose} frame={frame + i * 17} position={p} rotationY={ry} bawa={!!o.baju.kerja} />
           : <PersonLite key={i} b={o.baju} pose={o.pose} frame={frame + i * 17} p={p} ry={ry} />;
       })}
     </>
@@ -510,7 +528,7 @@ const Stasiun: React.FC<{sign: THREE.Texture}> = ({sign}) => {
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[34, 0.03, zc]} receiveShadow><planeGeometry args={[18, 120]} /><meshStandardMaterial color="#55585e" roughness={0.95} /></mesh>
       {Array.from({length: 9}, (_, i) => (
         <group key={i} position={[31, 0.02, z1 + 20 + i * 14]} rotation={[0, Math.PI / 2, 0]}>
-          {(() => { const V = VEHICLE[(['sedan', 'taxi', 'suv', 'angkot'] as Kind[])[i % 4]]; return <V c={CARC[i % CARC.length]} frame={0} />; })()}
+          <Kendaraan jenis={(['mobil_kota', 'taksi', 'mpv', 'angkot'] as const)[i % 4]} c={i % 4 === 0 || i % 4 === 2 ? CARC[i % CARC.length] : undefined} />
         </group>
       ))}
       {/* a footbridge over both tracks at the south end */}
@@ -716,8 +734,9 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
         {[[JALUR2 - 8.5, -4.4, -1], [3.9, 4.4, 1]].map(([x, z, w]) => <Palang key={x} x={x} z={z} way={w as 1 | -1} down={palang} blink={blink} />)}
         {cars.map((c, i) => {
           const {p, ry} = carPose(c), V = VEHICLE[c.kind];
-          if (see([p[0], 1.5, p[2]], LEN[c.kind] / 2 + 1, 400) < 0) return null;
-          return <group key={i} position={p} rotation={[0, ry, 0]}><V c={c.c} frame={frame} /></group>;
+          const d = see([p[0], 1.5, p[2]], LEN[c.kind] / 2 + 1, 400);
+          if (d < 0) return null;
+          return <group key={i} position={p} rotation={[0, ry, 0]}>{d < DEKAT ? <Lalu k={c.kind} c={c.c} i={i} jarak={c.u} frame={frame} /> : <V c={c.c} frame={frame} />}</group>;
         })}
         {Array.from({length: 9}, (_, i) => (
           <group key={i} position={[-60 + frame * 0.2 + i * 2.2, 40 - Math.abs(i - 4) * 1.4 + Math.sin(frame * 0.05 + i) * 0.4, -120 + Math.abs(i - 4) * 2.5]}><Burung frame={frame} i={i} /></group>
@@ -725,7 +744,7 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
         {SINYAL.map((s, i) => (
           <Sinyal key={i} x={s.jalur === 1 ? 2.5 : JALUR2 - 2.5} z={s.jalur === 1 ? -s.s : s.s} face={s.jalur === 1 ? 1 : -1} a={aspek(s, kereta, t)} />
         ))}
-        <group position={[24.4, 0, 5.6]} rotation={[0, Math.PI, 0]}><PROPS.gerobak frame={frame} /></group>
+        <group position={[24.4, 0, 5.6]} rotation={[0, Math.PI, 0]}><Kendaraan jenis="gerobak_bakso" /></group>
         <Warga orang={orang} t={t} frame={frame} />
         {[[70, -232], [-32, -82]].map(([x, z], i) => <group key={i} position={[x, 0.03, z]} rotation={[0, i * 2 + 0.5, 0]}><PROPS.sapi frame={frame} /></group>)}
         {children}

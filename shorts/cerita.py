@@ -15,6 +15,8 @@ sys.path.insert(0, str(HERE.parent / "pipeline"))
 
 FPS = 30
 SHOTS_TS = HERE / "src" / "cerita" / "shots.tsx"
+PEMERAN_TS = HERE / "src" / "kit3d" / "tokoh" / "pemeran.tsx"
+ARMADA_TS = HERE / "src" / "kit3d" / "kereta" / "armada.tsx"
 TAMBAHAN_TS = HERE / "src" / "cerita" / "tambahan" / "index.ts"
 
 
@@ -32,6 +34,41 @@ def jenis_terdaftar():
     return _keys(SHOTS_TS.read_text(), "SHOTS") | _keys(TAMBAHAN_TS.read_text(), "TAMBAHAN")
 
 
+def pemeran_terdaftar():
+    """The people a story may cast (kit3d/tokoh/pemeran.tsx PEMERAN)."""
+    return _keys(PEMERAN_TS.read_text(), "PEMERAN")
+
+
+def kereta_terdaftar():
+    """The trains a story may run (kit3d/kereta/armada.tsx KERETA_ID)."""
+    return _keys(ARMADA_TS.read_text(), "KERETA_ID")
+
+
+def tebak_pemeran(nama, t):
+    """Who a character is when the script does not say: from the name, then the voice."""
+    n = nama.lower().split()
+    if t.get("topi") == "masinis":
+        return "masinis"
+    if {"nenek", "mbah", "eyang", "oma"} & set(n):
+        return "nenek"
+    if {"bu", "ibu", "bude", "tante", "mpok"} & set(n):
+        return "ibu"
+    if {"pak", "bapak", "pakde", "kakek", "haji"} & set(n):
+        return "bapak"
+    if {"mbak", "neng", "teh"} & set(n) or t.get("suara") in SUARA_PEREMPUAN:
+        return "gadis"
+    return "pemuda"
+
+
+def rapikan_tokoh(tokoh):
+    """Every character with a pemeran the renderer knows, in place."""
+    known, tokoh = pemeran_terdaftar(), tokoh or {}
+    for nama, t in tokoh.items():
+        if t.get("pemeran") not in known:
+            t["pemeran"] = tebak_pemeran(nama, t)
+    return tokoh
+
+
 def pilih_shot(s):
     """The script as rendered: a line's shot_baru when that shot was built, else its fallback shot."""
     known = jenis_terdaftar()
@@ -45,6 +82,7 @@ def pilih_shot(s):
     return {**s, "lines": lines}
 
 
+SUARA_PEREMPUAN = {"Leda", "Kore", "Aoede", "Sulafat", "Zephyr", "Callirrhoe", "Autonoe", "Despina", "Erinome", "Laomedeia", "Achernar", "Gacrux", "Pulcherrima", "Vindemiatrix"}  # Gemini's female voices
 MODES = {"masuk_peron": {"pas", "kebablasan", "ngerem_jauh"}, "roda": {"berputar", "terkunci", "pasir"},
          "hp": {"video", "grup"}, "perlintasan": {"depan", "antre", "rel"}, "nerobos": {"lolos", "nyangkut"},
          "motor_rel": {"mati", "datang", "lompat", "terseret"}}
@@ -73,6 +111,11 @@ def check(s):
     if s.get("mekanisme") not in SETS_PY:
         raise ValueError(f"mekanisme {s.get('mekanisme')!r} has no entry in src/cerita/sets.tsx")
     tokoh = s.get("tokoh") or {}
+    if s.get("kereta") is not None and s["kereta"] not in kereta_terdaftar():
+        raise ValueError(f"kereta {s['kereta']!r} not in {sorted(kereta_terdaftar())}")
+    for nama, t in tokoh.items():
+        if t.get("pemeran") is not None and t["pemeran"] not in pemeran_terdaftar():
+            raise ValueError(f"tokoh {nama!r}: pemeran {t['pemeran']!r} not in {sorted(pemeran_terdaftar())}")
     jenis = jenis_terdaftar()
     if not s.get("lines"):
         raise ValueError("no lines")
@@ -270,7 +313,7 @@ def main(rid, script, produksi=False):
     if cuts:
         sambung(pub / "voice.mp3", clips, cuts, d / "voice-all.mp3")
         shutil.move(d / "voice-all.mp3", pub / "voice.mp3")
-    naskah = {"voice": "voice.mp3", "length": p["frames"] / p["fps"], "mekanisme": s["mekanisme"], "tokoh": s["tokoh"],
+    naskah = {"voice": "voice.mp3", "length": p["frames"] / p["fps"], "mekanisme": s["mekanisme"], "tokoh": rapikan_tokoh(s["tokoh"]), **({"kereta": s["kereta"]} if s.get("kereta") else {}),
               "lines": lines_from_take(s, p), **({"waktu": s["waktu"]} if s.get("waktu") else {})}
     save(d / "naskah.json", naskah)
     for f in ("Anton-Regular.ttf", "Montserrat.ttf"):
@@ -323,7 +366,7 @@ def sample(s, per=2.4):
         ws = x["text"].split()
         at = round(i * per, 3)
         lines.append(_line(x, at, [{"w": w, "s": round(at + k * (per - 0.4) / len(ws), 3)} for k, w in enumerate(ws)]))
-    return {"voice": "", "length": round(len(lines) * per, 3), "mekanisme": s["mekanisme"], "tokoh": s["tokoh"],
+    return {"voice": "", "length": round(len(lines) * per, 3), "mekanisme": s["mekanisme"], "tokoh": rapikan_tokoh(s["tokoh"]), **({"kereta": s["kereta"]} if s.get("kereta") else {}),
             "lines": lines}
 
 

@@ -147,6 +147,20 @@ def test_periksa_hasil_and_one_fix_round():
         assert "melayang" in str(e)
 
 
+def test_pemeran_and_kereta():
+    assert {"masinis", "ibu_pedagang", "pemuda", "ibu"} <= cerita.pemeran_terdaftar()
+    assert {"argo", "krl_cli125", "whoosh"} <= cerita.kereta_terdaftar()
+    t = cerita.rapikan_tokoh({"Bu Sumi": {}, "Pak Darto": {"pemeran": "ojol"}, "Rini": {"suara": "Leda"}, "Yanto": {"pemeran": "robot"}, "Mbah Kinah": {}})
+    assert [t[k]["pemeran"] for k in t] == ["ibu", "ojol", "gadis", "pemuda", "nenek"]
+    for salah in ({"kereta": "shinkansen"}, {"tokoh": {**PALANG["tokoh"], "x": {"pemeran": "robot"}}}):
+        try:
+            cerita.check({**PALANG, **salah})
+        except ValueError:
+            continue
+        raise AssertionError(f"accepted {salah}")
+    assert all(x.get("pemeran") for x in cerita.sample(PALANG)["tokoh"].values())
+
+
 def test_putaran_keeps_fixing_while_there_is_time():
     import periksa_aset as pa
     bad = [{"baris": 1, "apa": "a"}]
@@ -161,6 +175,43 @@ def test_putaran_keeps_fixing_while_there_is_time():
             assert False, "must fail"
         except ValueError:
             assert len(calls) == n
+
+
+def test_a_few_bad_lines_get_their_stock_shot():
+    import json
+    import tempfile
+    import bangun_shot
+    import periksa_aset as pa
+    bad = [{"baris": 4, "apa": "a"}, {"baris": 2, "apa": "b"}, {"baris": 4, "apa": "c"}]
+    fix = lambda m: None  # noqa: E731
+    assert pa.putaran(lambda: bad, fix, lambda: None, boleh=2) == [2, 4]
+    assert pa.putaran(lambda: [], fix, lambda: None) == []
+    for m, boleh in ((bad, 1), ([{"apa": "a problem without a line"}], 5)):
+        try:
+            pa.putaran(lambda: m, fix, lambda: None, boleh=boleh)
+            assert False, "must fail"
+        except ValueError:
+            pass
+    f = Path(tempfile.mkdtemp()) / "ideas.json"
+    f.write_text(json.dumps({"ideas": [{"format": "cerita", "script": {"lines": [{"shot_baru": {"jenis": "x"}, "shot": {}} for _ in range(3)]}}]}))
+    bangun_shot.pakai_cadangan(f, [2])
+    assert ["shot_baru" in x for x in json.loads(f.read_text())["ideas"][0]["script"]["lines"]] == [True, False, True]
+
+
+def test_after_a_fix_only_the_wrong_scenes_are_looked_at_again():
+    import datetime as dt
+    import periksa_aset as pa
+    dilihat, asli = [], (pa.strips, pa.cek, pa.claude)
+    hasil = iter([[{"baris": 3, "apa": "a"}], []])
+    pa.strips = lambda sw, k, p, c, idx, out, gl: dilihat.append(list(idx)) or {i: Path("/x/out.png") for i in idx}
+    pa.cek, pa.claude = (lambda *a, **k: next(hasil)), (lambda *a, **k: "")
+    try:
+        lines = [{"text": "t"}] * 4
+        assert pa.jalankan(Path("/x"), "K", "p", {"lines": lines}, [0, 1, 2, 3], {i: "" for i in range(4)}, [], None, "gl", "", lambda: None, dt.datetime.max,
+                           grup={0: "a", 1: "b", 2: "b", 3: "c"}) == []
+    finally:
+        pa.strips, pa.cek, pa.claude = asli
+    assert dilihat == [[0, 1, 2, 3], [1, 2]]
 
 
 def test_digits_heard_are_spelled_out():

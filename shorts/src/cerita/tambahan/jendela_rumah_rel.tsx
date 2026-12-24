@@ -1,5 +1,5 @@
 import {Box, V3, rand} from '../../kit3d/core';
-import {Person} from '../../kit3d/person';
+import {Warga} from '../../kit3d/tokoh/warga';
 import {PROPS} from '../../kit3d/props';
 import {PENUMPANG, ShotIn, ShotOut} from '../shots';
 
@@ -135,7 +135,7 @@ export const jendela_rumah_rel = (s: ShotIn): ShotOut => {
         <DeretRumah dalam />
         <Jendela t={tl} hujan />
         <group position={P} scale={[-1, 1, 1]}>
-          <Person hero={hero} pose="menoleh" expr={o.expr ?? 'biasa'} frame={Math.round(tl * 30)} rotationY={-body} scale={0.95} />
+          <Warga hero={hero} pose="menoleh" expr={o.expr ?? 'biasa'} frame={Math.round(tl * 30)} rotationY={-body} scale={0.95} />
         </group>
         {/* a dim lamp in the room, and the grey daylight from the window on his face */}
         <pointLight position={[16.6, 2.75, RZ - 1.2]} intensity={5} distance={7} color="#ffe2b8" />

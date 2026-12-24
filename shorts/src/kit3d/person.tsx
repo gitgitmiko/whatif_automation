@@ -4,7 +4,8 @@ import {Box, Mat, V3} from './core';
 // Feet at the origin, facing +Z. The uniform and hat change per profession; poses and expressions come from the script.
 
 export type Hero3D = {seragam?: string; celana?: string; kulit?: string; rambut?: string;
-  topi?: 'none' | 'masinis' | 'helm' | 'pet' | 'perawat'};
+  topi?: 'none' | 'masinis' | 'helm' | 'pet' | 'perawat';
+  pemeran?: string; hijab?: string; peci?: boolean};  // the new cast (tokoh/warga.tsx): who it is, a hijab's colour, a peci
 export const POSES = ['berdiri', 'duduk', 'lari', 'menunjuk', 'panik', 'memegang', 'menoleh', 'menekan', 'memeriksa', 'menghitung',
   'menyetir', 'menelepon', 'mengetik', 'mengangkat', 'melambai', 'berjalan', 'jongkok', 'berbaring', 'sesak', 'menarik'] as const;
 export const EXPRS = ['biasa', 'kaget', 'takut', 'lega', 'fokus', 'marah', 'senang', 'datar'] as const;

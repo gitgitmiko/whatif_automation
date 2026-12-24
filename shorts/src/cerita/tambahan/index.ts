@@ -39,6 +39,16 @@ import {klakson_tembus} from './klakson_tembus';
 import {kereta_lewat_gerobak} from './kereta_lewat_gerobak';
 import {papan_s35_dekat} from './papan_s35_dekat';
 import {ratna_tenang} from './ratna_tenang';
+import {pangkalan_ojek_stasiun} from './pangkalan_ojek_stasiun';
+import {kereta_diam_sore} from './kereta_diam_sore';
+import {catatan_nota} from './catatan_nota';
+import {pagar_peron_intip} from './pagar_peron_intip';
+import {tanda_datang} from './tanda_datang';
+import {kereta_cepat_menerjang} from './kereta_cepat_menerjang';
+import {kereta_lokal_berangkat} from './kereta_lokal_berangkat';
+import {peta_rel_tunggal} from './peta_rel_tunggal';
+import {stasiun_kecil_senja} from './stasiun_kecil_senja';
+import {pangkalan_senyum} from './pangkalan_senyum';
 
 // Shots added night by night for tomorrow's story (shorts/bangun_shot.py): one file per shot in this folder, each
 // registered here under its name. Existing entries and files are never edited. cerita.py reads these names.
@@ -83,4 +93,14 @@ export const TAMBAHAN: Record<string, (s: ShotIn) => ShotOut> = {
   kereta_lewat_gerobak: kereta_lewat_gerobak,
   papan_s35_dekat: papan_s35_dekat,
   ratna_tenang: ratna_tenang,
+  pangkalan_ojek_stasiun: pangkalan_ojek_stasiun,
+  kereta_diam_sore: kereta_diam_sore,
+  catatan_nota: catatan_nota,
+  pagar_peron_intip: pagar_peron_intip,
+  tanda_datang: tanda_datang,
+  kereta_cepat_menerjang: kereta_cepat_menerjang,
+  kereta_lokal_berangkat: kereta_lokal_berangkat,
+  peta_rel_tunggal: peta_rel_tunggal,
+  stasiun_kecil_senja: stasiun_kecil_senja,
+  pangkalan_senyum: pangkalan_senyum,
 };

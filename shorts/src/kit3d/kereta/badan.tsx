@@ -179,7 +179,7 @@ export const Lampu: React.FC<{p: V3; r?: number; c?: string; ei?: number; bingka
     <mesh position={[0.02, 0, 0]} rotation={[0, Math.PI / 2, 0]}><circleGeometry args={[r, 20]} /><Mat c={c} e={c} ei={ei} /></mesh>
   </group>
 );
-export const Sorot: React.FC<{x: number; y: number; lit: boolean}> = ({x, y, lit}) => <>{lit && <pointLight position={[x + 3, y, 0]} intensity={240} distance={45} color="#fff2c8" />}</>;
+export const Sorot: React.FC<{x: number; y: number; lit: boolean}> = ({x, y, lit}) => <>{lit && <pointLight position={[x + 7, y, 0]} intensity={200} distance={45} color="#fff2c8" />}</>;
 export const Kopler: React.FC<{x: number}> = ({x}) => (
   <group position={[x, 0.78, 0]}>
     <Box p={[-0.1, 0, 0]} s={[0.6, 0.2, 0.24]} c="#25272b" m={0.4} />

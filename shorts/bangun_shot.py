@@ -9,7 +9,7 @@ as a new file in shorts/src/cerita/tambahan/ and registers it in tambahan/index.
 script then checks the work: only those files changed (no earlier shot or set edited), the typecheck passes, a still
 from the middle of every line of tomorrow's script (with the new shots) is neither dark nor flat, and the approved
 crossing story still renders, and a separate reviewer watching strips of frames from those lines (periksa_aset.py)
-finds nothing serious, after a few fix rounds. Pass: committed, merged into main, pushed. Fail: thrown away; the slot is skipped (no
+finds nothing serious, after a few fix rounds (a few lines may stay wrong: they get their stock shot). Pass: committed, merged into main, pushed. Fail: thrown away; the slot is skipped (no
 stock-shot story). Outcome in data/aset/<day>-cerita.json, stills in data/aset/<day>-cerita.jpg.
 """
 import datetime as dt
@@ -36,7 +36,13 @@ INDEX = TAMBAHAN + "index.ts"
 
 PROMPT = """You are adding {n} new shot(s) to a Remotion + three.js story template for an automated YouTube Shorts channel about trains (you are in a git worktree; cwd is shorts/).
 
-Read first: src/cerita/shots.tsx (THE shot vocabulary: ShotIn/ShotOut, the helpers it exports - naik, kursi, crowd, geram, lampuKereta, FACE, XM, ZP, PENUMPANG - and how each shot places the camera, trains, people and bikes in the world), src/cerita/CeritaKereta.tsx (how a ShotOut is drawn: DuniaKereta world, trains on path1/path2, Person characters with pose/expr, motors, a headlight, `benda` = any extra three.js objects you return, rain on rainy lines), src/mekanisme/duniaKereta.tsx (the world's fixed layout: platform 1 x 1.75-9 top y 1, station z 140-300, level crossing z 0 with the gate arm at x 3.9, rice fields z < -40), src/kit3d/person.tsx (POSES, EXPRS) and src/kit3d/props.tsx (PROPS). When a train matters to a shot, use the real Indonesian ones: src/kit3d/kereta/README.md (KRL, CC206, Whoosh, ...).
+Read first: src/cerita/shots.tsx (THE shot vocabulary: ShotIn/ShotOut, the helpers it exports - naik, kursi, crowd, geram, lampuKereta, FACE, XM, ZP, PENUMPANG - and how each shot places the camera, trains, people and bikes in the world), src/cerita/CeritaKereta.tsx (how a ShotOut is drawn: DuniaKereta world, trains on path1/path2, Warga characters with pose/expr, motors, a headlight, `benda` = any extra three.js objects you return, rain on rainy lines), src/mekanisme/duniaKereta.tsx (the world's fixed layout: platform 1 x 1.75-9 top y 1, station z 140-300, level crossing z 0 with the gate arm at x 3.9, rice fields z < -40), src/kit3d/person.tsx (POSES, EXPRS) and src/kit3d/props.tsx (PROPS).
+
+People, vehicles and trains are REAL models; never build your own out of boxes:
+- a character of the story: put it in `orang` (hero = s.tokoh[name]) or, inside `benda`, <Warga hero={{s.tokoh[name]}} pose expr frame position rotationY /> from src/kit3d/tokoh/warga.tsx. Anyone else: <Pemeran siapa=... />, src/kit3d/tokoh/README.md. Never use Person from person.tsx.
+- a motorcycle with its rider: `motor`. Cars, angkot, buses, trucks, carts, a becak: <Kendaraan jenis=... jarak={{metres driven}} />, src/kit3d/kendaraan/README.md.
+- a train on the line: `kereta` (the story's own train), or <Train path front frame /> from src/cerita/kereta.tsx. One unit close up: src/kit3d/kereta/README.md.
+An object in a hand or at an ear goes through the character's own props (bawa, pose "menelepon"); do not guess joint positions.
 
 Build these shots (JSON; opsi = the options the story passes):
 {specs}
@@ -105,6 +111,15 @@ def validate(wt, idea, contoh, day, base):
         raise ValueError("the approved story no longer renders")
 
 
+def pakai_cadangan(ideas, baris):
+    """Take the new scene off these lines (1-based) of the day's story, so production draws their stock shot."""
+    d = load(ideas)
+    lines = next(i for i in d["ideas"] if i.get("format") == "cerita")["script"]["lines"]
+    for b in baris:
+        lines[b - 1].pop("shot_baru", None)
+    save(ideas, d)
+
+
 def main(day):
     marker = OUT / f"{day}-cerita.json"
     if marker.exists() and load(marker).get("status") != "limit":
@@ -155,10 +170,17 @@ def main(day):
         idx = [u["baris"] for u in uses]
         maksud = {i: {"shot": spec.get(x["shot_baru"]["jenis"], {}).get("deskripsi", ""), "beat": x["shot_baru"].get("beat")}
                   for i, x in enumerate(idea["script"]["lines"]) if i in idx}
-        jalankan(wt / "shorts", "CeritaKereta", str(wt / "data" / "shot-contoh.json"), contoh, idx, maksud,
+        from ide_cerita import STOK_MAKS
+        baris = idea["script"]["lines"]
+        boleh = max(int(STOK_MAKS * len(baris)) - sum(1 for x in baris if not x.get("shot_baru")), 0)
+        sisa = jalankan(wt / "shorts", "CeritaKereta", str(wt / "data" / "shot-contoh.json"), contoh, idx, maksud,
                  [f"src/cerita/tambahan/{n}.tsx" for n in names], OUT / f"{day}-cerita.log", GL,
                  f"npx remotion still CeritaKereta out/shot/l<i>.png --props=../data/shot-contoh.json --frame=<f> --gl={GL} --scale=0.3 (frames {frames})",
-                 lambda: validate(wt, idea, contoh, day, base), stop)
+                 lambda: validate(wt, idea, contoh, day, base), stop,
+                 grup={i: contoh["lines"][i]["shot"]["jenis"] for i in idx}, boleh=boleh)
+        if sisa:  # a few lines still read badly: those show their stock shot, the story goes out (stock stays <= STOK_MAKS)
+            pakai_cadangan(ideas, sisa)
+            log(f"lines {sisa} keep their stock shots")
         sh(["git", "add", "-A", TAMBAHAN], wt)
         sh(["git", "commit", "-q", "-m", f"Story shots {', '.join(names)}, built by the nightly shot builder for {day}\n\n"
             f"{idea.get('yt_title', '')}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"], wt)
@@ -170,7 +192,7 @@ def main(day):
             if sh(["git", "push", "origin", "HEAD"], ROOT, check=False).returncode == 0:
                 break
             time.sleep(5 * (k + 1))
-        save(marker, {"status": "ok", "shot": names, "menit": round((time.time() - started) / 60)})
+        save(marker, {"status": "ok", "shot": names, **({"cadangan_baris": sisa} if sisa else {}), "menit": round((time.time() - started) / 60)})
         log(f"built story shots {names}: merged and pushed")
     except Limit as e:
         save(marker, {"status": "limit", "shot": names, "alasan": str(e)[-200:]})
