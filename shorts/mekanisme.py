@@ -15,12 +15,13 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "pipeline"))
 import produce  # noqa: E402
-from tts import alnum  # noqa: E402
+from tts import alnum, eja  # noqa: E402
 from common import GL, RUNS, load, log, save  # noqa: E402
 
 USED = ROOT / "data" / "mekanisme.jsonl"
-KATA = (45, 80)  # words of an andai script (asked 50-70): ~25 s
-DURASI = (20, 32)  # seconds an andai take may last
+KATA = (45, 70)  # words of an andai script (asked 48-62): ~20-26 s
+TANYA = 16  # the question ends within this many words (~6 s); it is on screen from the first frame
+DURASI = (17, 30)  # seconds an andai take may last
 NONE_LEFT = 3  # exit code: no set to use (none built)
 
 # The sets: shorts/src/mekanisme/katalog.json, one entry per built composition (the nightly asset builder adds to
@@ -34,12 +35,13 @@ MEKANISME = json.loads(KATALOG.read_text())
 RULES = """Kamu penulis Shorts "Andai Kereta" (penonton Indonesia): satu PENGANDAIAN tentang kereta dijawab dengan hitungan/fakta nyata, diperagakan animasi 3D yang SUDAH JADI, durasi sekitar 25 detik, dibacakan narator yang hidup. Video ini LOOP: penonton menontonnya berulang.
 
 Hook (WAJIB):
-- Kalimat pertama dimulai dengan AKSI yang sedang terlihat dan taruhannya, bukan keadaan, bukan pertanyaan, bukan perkenalan. Contoh POLA (jangan disalin): "Sepuluh gajah sudah menarik sekuat tenaga... dan kereta ini belum bergeser sesenti pun." DILARANG membuka dengan "Ada...", "Pernahkah...", "Tahukah kamu", "Apa jadinya", "Bagaimana".
+- Bagian 1 = AKSI pendek yang sedang terlihat (maks 9 kata), LANGSUNG disusul SATU PERTANYAAN pendek yang membuat orang harus tahu jawabannya (pertanyaan selesai paling lambat di kata ke-14). Contoh POLA (jangan disalin): "Gerbong KRL ini diisi air sampai atap. Relnya kuat nggak?" / "Sepuluh gajah menarik, kereta ini diam. Butuh berapa lagi?" Bila "pertanyaan_di_layar" ada, ucapkan pertanyaan yang sama maknanya. Pertanyaannya punya taruhan (kuat atau tidak, bergerak atau tidak, berapa lagi, siapa menang), bukan pertanyaan hitungan kering. DILARANG membuka dengan "Ada...", "Pernahkah...", "Tahukah kamu", "Apa jadinya", "Bagaimana".
+- JAWABANNYA DITAHAN sampai bagian terakhir. Bagian 2 menambah tegang: petunjuk yang mengejutkan, perbandingan yang bisa dibayangkan, atau tebakan yang ternyata salah. Bagian 2 TIDAK BOLEH menyebut jawaban (angka di "angka") atau membocorkan hasilnya.
 - Keanehan terasa dalam 1,5 detik pertama.
 - Tanpa ajakan komentar/subscribe.
 
 Aturan lain:
-- Tepat {N} bagian ("lines"), satu per BEAT di bawah, urutannya sama. Tiap bagian 1-2 kalimat pendek. Total 50-70 kata (sekitar 25 detik). Bagian 2 memberi angka atau hitungan yang mengejutkan, sederhana dan bisa dimengerti anak SMP. Bagian terakhir memberi jawabannya dan kalimat terakhirnya NYAMBUNG ke kalimat pertama saat video diulang (mis. berakhir dengan "...makanya sepuluh gajah tadi" lalu video kembali ke sepuluh gajah).
+- Tepat {N} bagian ("lines"), satu per BEAT di bawah, urutannya sama. Tiap bagian 1-2 kalimat pendek. Total 48-62 kata (20-26 detik). Jangan membacakan rumus atau perkalian ("dua puluh kali dua setengah kali ..."): narator cukup menyebut hasilnya, hitungannya masuk deskripsi. Paling banyak 3 angka di seluruh naskah, bisa dimengerti anak SMP. Bagian terakhir MENJAWAB pertanyaan bagian 1 dengan tegas, dan kalimat terakhirnya NYAMBUNG ke kalimat pertama saat video diulang (mis. berakhir dengan "...makanya sepuluh gajah tadi" lalu video kembali ke sepuluh gajah).
 - Tiap bagian punya "kunci": SATU kata yang ADA PERSIS di bagian itu, saat gerakan beat itu terjadi.
 - Tiap bagian punya "emosi": salah satu dari panik, tegang, serius, kagum, senang, lega, kaget.
 - Fakta dan angka harus benar; pakai fakta yang diberikan, boleh cek web. Pengandaiannya hipotetis, sebut itu wajar; jangan kekejaman pada hewan, kecelakaan nyata, menyalahkan perusahaan/instansi nyata, atau menakut-nakuti orang naik kereta.
@@ -58,8 +60,8 @@ Balas HANYA JSON:
 
 CHECK = """Kamu editor Shorts "Andai Kereta". Kamu menerima naskah ({N} bagian, satu per beat) beserta beat, fakta dan aturan. Periksa dan PERBAIKI langsung:
 1. Fakta atau hitungan salah atau dilebihkan -> perbaiki (boleh cek web).
-2. Kalimat pertama harus aksi + taruhan yang terlihat (bukan "Ada...", bukan pertanyaan); kalau lemah, tulis ulang lebih tajam.
-3. Tiap "kunci" harus satu kata yang ada persis di bagiannya; tiap bagian sesuai beat-nya; total 50-70 kata (video sekitar 25 detik); kalimat terakhir nyambung ke kalimat pertama (loop).
+2. Bagian 1 harus aksi pendek yang terlihat + SATU pertanyaan bertaruhan (selesai paling lambat di kata ke-14); jawabannya baru muncul di bagian terakhir dan tidak bocor di bagian 2; tidak ada perkalian yang dibacakan. Uji: sesudah bagian 1, apakah orang HARUS tahu jawabannya? Sesudah bagian 2, apakah jawabannya masih belum ketahuan? Kalau tidak, tulis ulang.
+3. Tiap "kunci" harus satu kata yang ada persis di bagiannya; tiap bagian sesuai beat-nya; total 48-62 kata (video 20-26 detik); kalimat terakhir nyambung ke kalimat pertama (loop).
 4. Aturan YouTube dan larangan (kecelakaan nyata, kekejaman pada hewan, menakut-nakuti, CTA) dipatuhi.
 Balas HANYA JSON: {"issues":["apa yang kamu ubah"],"script":{...naskah lengkap dengan skema yang sama...}}"""
 
@@ -84,6 +86,27 @@ def words(text):
     return text.split()
 
 
+def jawaban(angka):
+    """The answer as the narrator says it: "±15 KERBAU" -> "lima belas"; of several numbers the last one."""
+    n = re.findall(r"\d+(?:\.\d{3})*(?:,\d+)?", str(angka or ""))
+    return eja(n[-1]) if n else ""
+
+
+def cek_penasaran(lines, angka):
+    """ValueError unless the script asks early and answers late (2026-12-24: the water carriage never said its question
+    aloud and gave the answer two thirds in, after reading out a multiplication)."""
+    if "?" not in lines[0]:
+        raise ValueError("line 1 has no question: a short action, then the question that the last line answers")
+    n = len(words(lines[0].split("?")[0]))
+    if n > TANYA:
+        raise ValueError(f"line 1's question ends at word {n}: at most {TANYA}, a shorter action first")
+    if any(re.search(r"\bkali\b[^.!?]*\bkali\b", eja(x), re.I) for x in lines):
+        raise ValueError("a multiplication is read out: say only its result, the sum goes in the description")
+    j = jawaban(angka)
+    if j and any(re.search(rf"\b{j}\b(?! (belas|puluh|ratus|ribu|juta))", eja(x), re.I) for x in lines[:-1]):
+        raise ValueError(f"the answer ({angka}) is given before the last line: hold it back")
+
+
 def check_script(s, m):
     """Raises on a script the composition cannot follow."""
     lines = s.get("lines") or []
@@ -92,7 +115,7 @@ def check_script(s, m):
     n = sum(len(words(x["text"])) for x in lines)
     lo, hi = KATA if len(m["beats"]) == 3 else (140, 240)  # an old 5-beat set: its 1-2 minute script
     if not lo <= n <= hi:
-        raise ValueError(f"{n} words, want 50-70")
+        raise ValueError(f"{n} words, want {lo}-{hi}")
     for i, x in enumerate(lines):
         if alnum(x.get("kunci", "").lower()) not in {alnum(w.lower()) for w in words(x["text"])}:
             raise ValueError(f"line {i + 1}: key word {x.get('kunci')!r} not in {x['text']!r}")
@@ -100,6 +123,8 @@ def check_script(s, m):
             x["emosi"] = "tegang"
     if re.match(r"\s*(ada|pernah|tahukah|apa jadinya|bagaimana)\b", lines[0]["text"], re.I):
         raise ValueError(f"line 1 opens with a state or question: {lines[0]['text']!r}")
+    if len(lines) == 3:
+        cek_penasaran([x["text"] for x in lines], m.get("angka"))
     if not m["rintangan"]:
         s["rintangan"] = None
     elif s.get("rintangan") not in m["rintangan"]:
@@ -111,7 +136,7 @@ def check_script(s, m):
 
 
 def write(key, m, idea=None):
-    brief = {"pengandaian": m["topik"], "beat": m["beats"], "fakta": m["fakta"], "angka": m.get("angka"), "rintangan_pilihan": m["rintangan"],
+    brief = {"pengandaian": m["topik"], "beat": m["beats"], "fakta": m["fakta"], "angka": m.get("angka"), "pertanyaan_di_layar": m.get("pertanyaan"), "rintangan_pilihan": m["rintangan"],
              "judul_yang_sudah_pernah_dibuat": produce.previous_titles(),
              "judul_set_ini_sebelumnya": [h["title"] for h in history() if h["mekanisme"] == key]}
     if idea and idea.get("mekanisme") == key:  # the evening research already chose the angle: write that one

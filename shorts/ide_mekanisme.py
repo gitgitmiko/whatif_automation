@@ -27,18 +27,22 @@ Pilih 1 ide untuk BESOK, slot2: pengandaian BARU "Andai kereta ..." yang luas da
 - jawabannya NYATA dan bisa dihitung atau dicek (gaya tarik gajah, berat kereta, gesekan roda, dsb.), dengan satu ANGKA yang mengejutkan sebagai jawaban;
 - bisa diperagakan dengan SATU gerakan yang memuaskan dilihat (gajah ditambah satu per satu sampai kereta bergerak, es mencair di bawah roda, ...), bukan konsep abstrak;
 - belum pernah dibuat (lihat judul dan katalog).
-Malam ini agen AI membangun animasinya dalam ~80 menit dengan bentuk dasar three.js (box, silinder, lathe, torus, bola) di dunia kereta 3D yang sudah ada (rel ganda dengan kabel listrik atas, stasiun dua peron dengan penumpang, perlintasan berpalang dengan antrean kendaraan, sawah, kampung, kota, pantai; plus panggung penjelas gelap). Hewan/benda baru harus mudah dikenali dari bentuk dasar itu. Tiga beat: (1) aksi + taruhan yang langsung terlihat (mis. sepuluh gajah menarik, kereta tidak bergeser), (2) hitungan/kejutan dengan angka besar di layar, (3) jawaban terlihat terjadi lalu nyambung ke awal (loop). Sertakan "spec" lengkap untuk agen.
+Malam ini agen AI membangun animasinya dalam ~80 menit dengan bentuk dasar three.js (box, silinder, lathe, torus, bola) di dunia kereta 3D yang sudah ada (rel ganda dengan kabel listrik atas, stasiun dua peron dengan penumpang, perlintasan berpalang dengan antrean kendaraan, sawah, kampung, kota, pantai; plus panggung penjelas gelap). Hewan/benda baru harus mudah dikenali dari bentuk dasar itu. Tiga beat, dibangun dari SATU PERTANYAAN yang baru terjawab di akhir:
+(1) 0-5 dtk: aksi yang langsung terlihat + pertanyaan bertaruhan yang DIUCAPKAN (mis. sepuluh gajah menarik, kereta diam: "Butuh berapa lagi?"); pertanyaan itu juga tampil besar di layar sejak frame pertama;
+(2) 5-14 dtk: ketegangan naik: percobaan yang belum cukup, petunjuk mengejutkan, atau tebakan yang ternyata salah; sesuatu di layar terus mendekati batasnya (penghitung, pegas, jarum), TANPA menyebut jawaban dan tanpa membacakan rumus;
+(3) 14-24 dtk: jawaban TERJADI di depan mata (kereta bergerak, batas terlewati) dan baru saat itu "angka" muncul besar, lalu nyambung ke awal (loop).
+Jangan pilih ide yang jawabannya cuma angka berat atau volume tanpa sesuatu yang bisa BERHASIL atau GAGAL di layar. Perubahan yang diperagakan harus jelas di layar HP (pegas ambles 13 cm tidak terlihat: buat close-up atau lebih-lebihkan sebagai ilustrasi). Sertakan "spec" lengkap untuk agen.
 
-Prioritas: potensi views. Pakai data "performa" (views dan persen ditonton per video kita) untuk menilai pola yang menang. Hook = aksi + taruhan yang terlihat di 1,5 detik pertama (bukan pertanyaan, bukan "Ada..."). Fakta dan hitungan harus benar (boleh cek web). Hindari kecelakaan nyata, kekejaman pada hewan, politik, SARA, menakut-nakuti orang naik kereta.
+Prioritas: potensi views. Pakai data "performa" (views dan persen ditonton per video kita) untuk menilai pola yang menang. Hook = aksi yang terlihat di 1,5 detik pertama, langsung disusul pertanyaan bertaruhan (bukan "Ada..."). Fakta dan hitungan harus benar (boleh cek web). Hindari kecelakaan nyata, kekejaman pada hewan, politik, SARA, menakut-nakuti orang naik kereta.
 {YT_POLICY}
 
 Balas HANYA JSON:
 {"insight":"2-4 kalimat: pola yang menang dan kenapa ide ini",
  "ideas":[
-  {"slot":"slot2","baru":true,"mekanisme":"slug_huruf_kecil","topic":"pertanyaan singkat","angle":"1-2 kalimat","hook":"draf kalimat 1","yt_title":"maks 70 karakter + 1 emoji","alasan":"kenapa views tinggi","skor":8,
+  {"slot":"slot2","baru":true,"mekanisme":"slug_huruf_kecil","topic":"pertanyaan singkat","angle":"1-2 kalimat","hook":"aksi pendek + pertanyaan yang diucapkan","pertanyaan":"3-6 kata untuk layar, mis. RELNYA KUAT NGGAK?","yt_title":"maks 70 karakter + 1 emoji","alasan":"kenapa views tinggi","skor":8,
    "spec":{"komposisi":"NamaPascalCase","topik":"...","rintangan":[],"beats":["3 beat: apa yang dikatakan DAN diperagakan, urut, masing-masing dengan saran kata kunci"],
      "fakta":["4-6 fakta nyata"],"sumber":["2-3 URL"],
-     "angka":"jawaban singkat untuk layar, mis. 30 GAJAH",
+     "pertanyaan":"sama dengan pertanyaan di atas","angka":"SATU jawaban singkat untuk layar, mis. 30 GAJAH",
      "visual":"untuk agen: shot hook (aksi dekat, kamera bergerak), hewan/benda apa yang dimodelkan dan dari bentuk apa, apa yang bergerak di tiap beat, kapan angka muncul, shot penutup yang nyambung ke shot pertama"}}]}"""
 
 
@@ -65,6 +69,8 @@ def check(out):
         raise ValueError(f"slot2 needs a new composition name, got {spec.get('komposisi')!r}")
     if len(spec.get("beats") or []) != BEATS or not spec.get("fakta") or not spec.get("visual"):
         raise ValueError(f"slot2 spec needs {BEATS} beats, facts and a visual brief")
+    if "?" not in (spec.get("pertanyaan") or "") or len(spec["pertanyaan"].split()) > 7:
+        raise ValueError(f"slot2 spec needs pertanyaan: a short question for the screen (at most 7 words, with '?'), got {spec.get('pertanyaan')!r}")
     spec["format"] = "andai"
     new["baru"] = True
     out["ideas"] = [new]  # no reuse slots: a built set gets one video only

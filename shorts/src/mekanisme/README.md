@@ -6,7 +6,8 @@ Satu mekanisme = satu komposisi di folder ini + satu entri di `MEKANISME` (`shor
 
 ## Hook (detik 0-3) — paling menentukan views
 - Frame 0 sudah AKSI dan DEKAT: kereta melaju ke arah kamera / ke rintangan dan membesar dalam 1,5 detik; kamera bergerak (dorong maju). Bukan pemandangan lebar dengan kereta kecil di kejauhan.
-- Kalimat 1 (ditulis AI) cocok dengan gambar itu: aksi + taruhan, bukan "Ada...", bukan pertanyaan.
+- Kalimat 1 (ditulis AI) cocok dengan gambar itu: aksi pendek + satu pertanyaan bertaruhan ("Relnya kuat nggak?"), bukan "Ada...".
+- Pertanyaan itu tampil besar di layar sejak frame 0; jawabannya (`angka`) baru muncul di `kunci` kalimat TERAKHIR. Di antaranya ada sesuatu yang terus mendekati batas.
 - Contoh benar: hook `Wesel` (atas belakang truk mogok, kereta lurus ke kamera, klakson).
 
 ## Kamera
