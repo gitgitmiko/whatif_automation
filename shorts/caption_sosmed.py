@@ -1,9 +1,9 @@
-"""Facebook and TikTok titles and descriptions for the channel's videos, for uploading them by hand.
+"""Facebook, TikTok and Threads texts for the channel's videos, for uploading them by hand.
 python3 shorts/caption_sosmed.py   (hourly from cron, before dashboard_gitgit/scripts/konten-arsip.py copies them)
 
-Every finished video (since the channel became the train channel) without a data/caption/<run>.json gets one, written
-from its YouTube title and description, so no new facts. The archive turns each into two text files under
-"Judul & Deskripsi" on files.gitgitmiko.my.id. A video Claude fails on is tried again the next hour.
+Every finished video (since the channel became the train channel) whose data/caption/<run>.json lacks a platform
+gets it, written from its YouTube title and description, so no new facts. The archive turns each into a text file per
+platform in the video's folder on files.gitgitmiko.my.id. A video Claude fails on is tried again the next hour.
 """
 import json
 import sqlite3
@@ -18,44 +18,50 @@ from common import claude_json, log, save  # noqa: E402
 DARI = "20261201"  # the train channel's first day
 OUT = ROOT / "data" / "caption"
 BATCH = 8
-MAKS = {"facebook": (90, 900), "tiktok": (70, 300)}  # longest title and description, in characters
-MIN_TAG, MAX_TAG = 3, 6
+# longest title (0: the platform has none) and description, in characters; fewest and most hashtags
+MAKS = {"facebook": (90, 900, 3, 6), "tiktok": (70, 300, 3, 6), "threads": (0, 440, 1, 1)}
 
-SYS = """Kamu penulis caption media sosial berbahasa Indonesia untuk video pendek tentang kereta. Pemilik video mengunggahnya sendiri, manual, di Facebook pribadinya dan di TikTok. Untuk TIAP video di masukan, tulis dua versi yang benar-benar berbeda gayanya:
+SYS = """Kamu penulis caption media sosial berbahasa Indonesia untuk video pendek tentang kereta. Pemilik video mengunggahnya sendiri, manual, di Facebook pribadinya, TikTok, dan Threads. Untuk TIAP video di masukan, tulis tiga versi yang benar-benar berbeda gayanya:
 
 - facebook: "judul" maks 80 karakter, bikin penasaran, boleh 1 emoji. "deskripsi" 2-4 kalimat (maks 700 karakter), gaya bercerita ke teman dan keluarga: buka dengan rasa penasaran, satu fakta paling menarik, tutup dengan pertanyaan ringan yang enak dijawab di komentar.
 - tiktok: "judul" maks 60 karakter, singkat dan menohok. "deskripsi" 1-2 kalimat pendek (maks 200 karakter), santai, bikin orang menonton sampai habis.
+- threads: TANPA judul. "deskripsi" 1-3 kalimat (maks 380 karakter) seperti celetukan atau obrolan spontan orang biasa, sudut pandang pribadi ("Baru kepikiran...", "Ternyata...", pendapat yang mengundang debat ringan; jangan selalu pembuka yang sama), boleh dipecah baris, tidak terdengar seperti iklan atau judul berita; akhiri dengan hal yang memancing balasan. "hashtag" TEPAT SATU, topik umum yang ramai (Threads hanya memakai satu topik).
 
 Aturan:
 - Pakai HANYA fakta dan angka yang ada di masukan; jangan menambah atau membulatkan sendiri. Jangan membocorkan jawaban atau akhir cerita di versi mana pun: pancing rasa penasarannya.
 - Pengandaian tetap disebut pengandaian; cerita fiksi jangan ditulis seolah kejadian nyata.
 - Jangan menyebut nama operator, merek, atau instansi; jangan menyebut YouTube, Shorts, subscribe, atau channel lain; tanpa tautan.
-- "hashtag": 4-6 per versi, diawali #, tanpa spasi, sesuai isi dan platformnya.
+- "hashtag": 4-6 untuk facebook dan tiktok, diawali #, tanpa spasi, sesuai isi dan platformnya.
 
-Balas HANYA JSON: {"video":[{"run":"<run dari masukan>","facebook":{"judul":"...","deskripsi":"...","hashtag":["#..."]},"tiktok":{"judul":"...","deskripsi":"...","hashtag":["#..."]}}]}"""
+Balas HANYA JSON: {"video":[{"run":"<run dari masukan>","facebook":{"judul":"...","deskripsi":"...","hashtag":["#..."]},"tiktok":{"judul":"...","deskripsi":"...","hashtag":["#..."]},"threads":{"deskripsi":"...","hashtag":["#..."]}}]}"""
 
 
 def cek(v):
     """One video's captions, tidied, or ValueError."""
     out = {"run": v["run"]}
-    for k, (j, d) in MAKS.items():
+    for k, (j, d, t0, t1) in MAKS.items():
         x = v.get(k) or {}
         judul, isi = str(x.get("judul") or "").strip(), str(x.get("deskripsi") or "").strip()
-        tag = list(dict.fromkeys("#" + str(t).strip().lstrip("#").replace(" ", "") for t in x.get("hashtag") or [] if str(t).strip("# ")))[:MAX_TAG]
-        if not judul or not isi or len(judul) > j or len(isi) > d or len(tag) < MIN_TAG:
+        tag = list(dict.fromkeys("#" + str(t).strip().lstrip("#").replace(" ", "") for t in x.get("hashtag") or [] if str(t).strip("# ")))[:t1]
+        if (j and not judul) or not isi or len(judul) > j > 0 or len(isi) > d or len(tag) < t0:
             raise ValueError(f"{v['run']} {k}: judul {len(judul)}/{j}, deskripsi {len(isi)}/{d}, {len(tag)} hashtag")
         if "http" in isi or "youtube" in (judul + isi).lower():
             raise ValueError(f"{v['run']} {k}: a link or YouTube in the text")
-        out[k] = {"judul": judul, "deskripsi": isi, "hashtag": tag}
+        out[k] = {**({"judul": judul} if j else {}), "deskripsi": isi, "hashtag": tag}
     return out
 
 
+def lama(run):
+    f = OUT / f"{run}.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
 def belum():
-    """Finished videos without captions, newest first."""
+    """Finished videos lacking the text of a platform, newest first."""
     with sqlite3.connect(f"file:{ROOT / 'data' / 'whatif.db'}?mode=ro", uri=True) as d:
         rows = d.execute("SELECT id, title, data FROM runs WHERE status IN ('rendered', 'uploaded') AND id >= ? AND data IS NOT NULL "
                          "ORDER BY id DESC", (DARI,)).fetchall()
-    return [(i, t, json.loads(j)) for i, t, j in rows if not (OUT / f"{i}.json").exists()]
+    return [(i, t, json.loads(j)) for i, t, j in rows if not MAKS.keys() <= lama(i).keys()]
 
 
 def main():
@@ -72,7 +78,7 @@ def main():
         for v in r.get("video", []):
             try:
                 if v.get("run") in runs:
-                    save(OUT / f"{v['run']}.json", {"judul_asli": runs[v["run"]], **cek(v)})  # the archive finds the video by that title
+                    save(OUT / f"{v['run']}.json", {"judul_asli": runs[v["run"]], **cek(v), **lama(v["run"])})  # the archive finds the video by that title
                     log("caption:", v["run"])
             except (ValueError, KeyError, TypeError, AttributeError) as e:
                 log("caption rejected:", e)

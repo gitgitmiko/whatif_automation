@@ -78,11 +78,12 @@ def test_the_question_comes_early_and_the_answer_late():
 def test_captions_are_checked():
     import caption_sosmed as c
     v = {"judul": "Relnya kuat nggak?", "deskripsi": "Gerbong diisi air.", "hashtag": ["kereta", "#Kereta Api", "#kereta", "#andai"]}
-    out = c.cek({"run": "r", "facebook": v, "tiktok": v})
+    out = c.cek({"run": "r", "facebook": v, "tiktok": v, "threads": v})
+    assert out["threads"] == {"deskripsi": "Gerbong diisi air.", "hashtag": ["#kereta"]}
     assert out["tiktok"]["hashtag"] == ["#kereta", "#KeretaApi", "#andai"]
     for salah in ({"judul": ""}, {"judul": "x" * 71}, {"hashtag": ["#a"]}, {"deskripsi": "Tonton di YouTube"}):
         try:
-            c.cek({"run": "r", "facebook": v, "tiktok": {**v, **salah}})
+            c.cek({"run": "r", "facebook": v, "tiktok": {**v, **salah}, "threads": v})
         except ValueError:
             continue
         raise AssertionError(f"accepted {salah}")
