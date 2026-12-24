@@ -28,7 +28,7 @@ SYS = """Kamu penulis caption media sosial berbahasa Indonesia untuk video pende
 - threads: TANPA judul. "deskripsi" 1-3 kalimat (maks 380 karakter) seperti celetukan atau obrolan spontan orang biasa, sudut pandang pribadi ("Baru kepikiran...", "Ternyata...", pendapat yang mengundang debat ringan; jangan selalu pembuka yang sama), boleh dipecah baris, tidak terdengar seperti iklan atau judul berita; akhiri dengan hal yang memancing balasan. "hashtag" TEPAT SATU, topik umum yang ramai (Threads hanya memakai satu topik).
 
 Aturan:
-- Pakai HANYA fakta dan angka yang ada di masukan; jangan menambah atau membulatkan sendiri. Jangan membocorkan jawaban atau akhir cerita di versi mana pun: pancing rasa penasarannya.
+- Pakai HANYA fakta dan angka yang ada di masukan; jangan menambah atau membulatkan sendiri. Jangan membocorkan jawaban atau akhir cerita di versi mana pun: pancing rasa penasarannya. Fakta yang MENJELASKAN misterinya (sebab, cara kerja, angka jawaban) termasuk bocoran, juga di versi facebook; pakai fakta lain sebagai pancingan.
 - Pengandaian tetap disebut pengandaian; cerita fiksi jangan ditulis seolah kejadian nyata.
 - Jangan menyebut nama operator, merek, atau instansi; jangan menyebut YouTube, Shorts, subscribe, atau channel lain; tanpa tautan.
 - "hashtag": 4-6 untuk facebook dan tiktok, diawali #, tanpa spasi, sesuai isi dan platformnya.
