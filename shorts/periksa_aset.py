@@ -12,7 +12,7 @@ import subprocess
 from pathlib import Path
 
 N = 4  # frames a line, spread across it
-ROUNDS = 3  # fix rounds; with one, 4 of the first 5 builds were thrown away (2026-12-22/23)
+ROUNDS = 8  # fix rounds, the deadline permitting; with three, both builds of 2026-12-25 were thrown away one fix short, hours early
 ROUND_TIME = dt.timedelta(minutes=50)  # the longest a round takes: fix, checks, strips, review
 CLAUDE = Path.home() / ".local" / "bin" / "claude"
 LIMIT = ("hit your", "limit")  # the claude CLI's usage-limit message

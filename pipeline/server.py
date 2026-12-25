@@ -323,7 +323,7 @@ def aset():
         with open(ROOT / "data" / "aset.log", "a") as f:
             f.write(f"\n=== {now().isoformat()} (untuk {day})\n")
             f.flush()
-            subprocess.run([PYTHON, SHORTS / "bangun_aset.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=3 * 3600)
+            subprocess.run([PYTHON, SHORTS / "bangun_aset.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=7 * 3600)  # it stops by its own DEADLINE
         log("aset:", load(ASET / f"{day}.json") if (ASET / f"{day}.json").exists() else "no outcome, see data/aset.log")
     except Exception as e:  # noqa: BLE001 - tomorrow's slot falls back to a built set
         log("aset failed:", e)
@@ -346,7 +346,7 @@ def shot():
             if not has_story(day):
                 subprocess.run([PYTHON, SHORTS / "ide_cerita.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=2 * 3600)
             if has_story(day):
-                subprocess.run([PYTHON, SHORTS / "bangun_shot.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=3 * 3600)
+                subprocess.run([PYTHON, SHORTS / "bangun_shot.py", day], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT, timeout=7 * 3600)  # it stops by its own DEADLINE
         m = ASET / f"{day}-cerita.json"
         log("shot cerita:", load(m) if m.exists() else "no outcome, see data/aset.log")
     except Exception as e:  # noqa: BLE001 - no scenes: the slot is skipped

@@ -167,8 +167,8 @@ def test_putaran_keeps_fixing_while_there_is_time():
     calls, looks = [], iter([bad, bad, bad, []])
     pa.putaran(lambda: next(looks), lambda m: calls.append("fix"), lambda: None, lambda: True)
     assert calls == ["fix"] * 3
-    # never more than three rounds, and only the first one when the deadline is near
-    for lanjut, n in ((True, 3), (False, 1)):
+    # never more than ROUNDS, and only the first one when the deadline is near
+    for lanjut, n in ((True, pa.ROUNDS), (False, 1)):
         calls.clear()
         try:
             pa.putaran(lambda: bad, lambda m: calls.append("fix"), lambda: None, lambda: lanjut)

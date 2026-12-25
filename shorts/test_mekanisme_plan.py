@@ -75,6 +75,16 @@ def test_the_question_comes_early_and_the_answer_late():
     mekanisme.cek_penasaran([ok[0], "Beratnya tiga puluh ribu kilo.", ok[2]], "±30 GAJAH")
 
 
+def test_a_set_finds_the_newest_idea_it_was_built_from():
+    import json
+    import tempfile
+    d = Path(tempfile.mkdtemp())
+    for day, key, hook in (("2026-12-23", "balon", "lama"), ("2026-12-25", "balon", "baru"), ("2026-12-26", "lain", "x")):
+        (d / f"{day}.json").write_text(json.dumps({"ideas": [{"mekanisme": key, "baru": True, "hook": hook}]}))
+    assert mekanisme.ide_untuk("balon", d)["hook"] == "baru"
+    assert mekanisme.ide_untuk("tidak_ada", d) is None
+
+
 def test_captions_are_checked():
     import caption_sosmed as c
     v = {"judul": "Relnya kuat nggak?", "deskripsi": "Gerbong diisi air.", "hashtag": ["kereta", "#Kereta Api", "#kereta", "#andai"]}

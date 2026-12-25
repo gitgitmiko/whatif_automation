@@ -82,6 +82,11 @@ def next_mechanism():
     return next(iter(unused()), None)
 
 
+def ide_untuk(key, folder=ROOT / "data" / "ideas"):
+    """The newest evening idea a set was built from (its angle, hook and title), or None."""
+    return next((i for f in sorted(folder.glob("*.json"), reverse=True) for i in load(f).get("ideas", []) if i.get("mekanisme") == key and i.get("baru")), None)
+
+
 def words(text):
     return text.split()
 
@@ -172,8 +177,8 @@ def key_time(line, kunci):
 
 
 def main(rid, idea=None):
-    # the evening research's pick for this slot; a set that does not exist (the night's build failed) falls back
-    key = idea["mekanisme"] if idea and idea.get("mekanisme") in unused() else next_mechanism()
+    # the oldest built set without a video, so an extra set waits as the reserve for a night whose build fails
+    key = next_mechanism()
     if not key:
         log("every built mechanism has had its video, this slot is skipped")
         sys.exit(NONE_LEFT)
@@ -183,8 +188,8 @@ def main(rid, idea=None):
     pub.mkdir(parents=True, exist_ok=True)
     print("STAGE naskah", flush=True)
     log(f"mekanisme: {key}")
-    if idea and idea.get("mekanisme") != key:
-        log(f"idea's set {idea.get('mekanisme')!r} is not built, using {key}")
+    if not idea or idea.get("mekanisme") != key:
+        idea = ide_untuk(key)
     s = write(key, m, idea)
     save(d / "script.draft.json", s)
     print("STAGE suara", flush=True)
