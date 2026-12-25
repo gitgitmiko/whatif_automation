@@ -713,5 +713,34 @@
   ],
   "angka": "110 TON = 1.800 PENUMPANG",
   "format": "andai"
+ },
+ "gerbong_krl_diangkat_balon": {
+  "komposisi": "AndaiGerbongBalon",
+  "topik": "Andai satu gerbong KRL kosong (sekitar 30 ton) diangkat balon helium pesta 11 inci yang masing-masing mengangkat sekitar 10 gram. Butuh sekitar 3 juta balon. Gumpalannya berdiameter sekitar 43 m, lebih dari dua kali panjang gerbong 20 m.",
+  "rintangan": [
+   "menggambar jutaan balon: pakai InstancedMesh berisi maksimal sekitar 4000 bola, lalu gumpalannya diperbesar (skala) seiring penghitung naik, jangan menambah objek satu per satu",
+   "gerbong harus tetap terbaca sebagai KRL di bawah gumpalan raksasa, jadi kamera harus mundur jauh di beat 3",
+   "jangan tampilkan balon meletus atau orang ikut terbang"
+  ],
+  "beats": [
+   "Beat 1 (0-5 dtk) HOOK: close-up tali-tali balon yang tegang di atap gerbong KRL di jalur stasiun, kamera dolly naik ke gumpalan sekitar 1.000 balon warna-warni yang bergoyang, sementara roda tetap menempel di rel. Narator: \"Seribu balon helium diikat ke satu gerbong KRL, dan gerbongnya nggak gerak sama sekali. Butuh berapa balon supaya terbang?\" Teks besar BUTUH BERAPA BALON? tampil sejak frame 0. Kata kunci: seribu balon, diam, butuh berapa.",
+   "Beat 2 (5-14 dtk) KETEGANGAN: gumpalan membesar bertahap. Penghitung di layar melompat dari 1.000 ke 10.000, 100.000, lalu 1.000.000. Jarum timbangan besar di bawah roda (gauge \"BERAT DI REL\") turun dari 30 TON ke 20 TON lalu 10 TON, tapi belum nol. Pegas bogie meregang dan badan gerbong naik sedikit (dilebih-lebihkan, close-up bogie). Narator: \"Sepuluh ribu? Belum terasa. Seratus ribu? Masih nempel. Sejuta balon pun baru mengangkat sepertiganya. Satu balon pesta ternyata cuma kuat angkat sepuluh gram, seberat dua lembar kertas.\" Kata kunci: belum, masih nempel, sepuluh gram.",
+   "Beat 3 (14-24 dtk) JAWABAN: penghitung berlari dari 2.000.000 ke 3.000.000, jarum menyentuh 0, flens roda terangkat dari rel, dan gerbong pelan-pelan naik dengan bayangan menjauh di peron. Kamera mundur dan memperlihatkan gumpalan balon raksasa yang jauh lebih besar dari gerbong. Saat roda lepas dari rel, angka besar 3 JUTA BALON muncul. Narator: \"Tiga juta balon! Gumpalannya selebar empat puluh tiga meter, dua kali panjang gerbongnya. Dan itu baru satu gerbong. Satu rangkaian, butuh berapa balon?\" Gerbong naik keluar frame, lalu kembali ke close-up tali tegang di atap gerbong berikutnya yang masih diam (loop). Kata kunci: tiga juta, terangkat, baru satu gerbong."
+  ],
+  "fakta": [
+   "Satu balon lateks 11 inci berisi helium mengangkat sekitar 10 gram (tabel helium Burton+Burton; Omni Calculator menyebut sekitar 10 gram setelah berat balonnya diperhitungkan).",
+   "Satu gerbong KRL eks-Jepang kosong beratnya sekitar 25-35 ton. Kita pakai 30 ton, sama dengan video kerbau (350 ton untuk 12 kereta).",
+   "30.000.000 gram : 10 gram = 3.000.000 balon.",
+   "Satu balon 11 inci berisi sekitar 14 liter helium, jadi 3 juta balon berisi sekitar 42.000 m³. Kalau dikumpulkan jadi satu bola, diameternya sekitar 43 m, sedangkan gerbong KRL panjangnya sekitar 20 m.",
+   "Daya angkat balon datang dari udara yang didesak: helium jauh lebih ringan dari udara, tapi selisihnya cuma sekitar 1 gram per liter."
+  ],
+  "sumber": [
+   "https://www.burtonandburton.com/_images/Helium_Balloon_Chart.pdf",
+   "https://www.omnicalculator.com/insights/science/how-many-helium-balloons-to-lift-you",
+   "https://en.wikipedia.org/wiki/205_series"
+  ],
+  "angka": "3 JUTA BALON",
+  "pertanyaan": "BUTUH BERAPA BALON?",
+  "format": "andai"
  }
 }

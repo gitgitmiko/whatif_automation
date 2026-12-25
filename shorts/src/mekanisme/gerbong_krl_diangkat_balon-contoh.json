@@ -1,0 +1,269 @@
+{
+ "voice": "",
+ "length": 24.0,
+ "rintangan": "menggambar jutaan balon: pakai InstancedMesh berisi maksimal sekitar 4000 bola, lalu gumpalannya diperbesar (skala) seiring penghitung naik, jangan menambah objek satu per satu",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "Beat 1 0-5 dtk HOOK close-up tali-tali balon yang tegang di atap gerbong KRL di jalur stasiun kamera dolly naik",
+   "at": 0.0,
+   "kunci": 3.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 0.37
+    },
+    {
+     "w": "0-5",
+     "s": 0.74
+    },
+    {
+     "w": "dtk",
+     "s": 1.11
+    },
+    {
+     "w": "HOOK",
+     "s": 1.48
+    },
+    {
+     "w": "close-up",
+     "s": 1.85
+    },
+    {
+     "w": "tali-tali",
+     "s": 2.22
+    },
+    {
+     "w": "balon",
+     "s": 2.59
+    },
+    {
+     "w": "yang",
+     "s": 2.96
+    },
+    {
+     "w": "tegang",
+     "s": 3.33
+    },
+    {
+     "w": "di",
+     "s": 3.7
+    },
+    {
+     "w": "atap",
+     "s": 4.07
+    },
+    {
+     "w": "gerbong",
+     "s": 4.44
+    },
+    {
+     "w": "KRL",
+     "s": 4.81
+    },
+    {
+     "w": "di",
+     "s": 5.18
+    },
+    {
+     "w": "jalur",
+     "s": 5.55
+    },
+    {
+     "w": "stasiun",
+     "s": 5.92
+    },
+    {
+     "w": "kamera",
+     "s": 6.29
+    },
+    {
+     "w": "dolly",
+     "s": 6.66
+    },
+    {
+     "w": "naik",
+     "s": 7.03
+    }
+   ]
+  },
+  {
+   "text": "Beat 2 5-14 dtk KETEGANGAN gumpalan membesar bertahap Penghitung di layar melompat dari 1 000 ke 10 000 100 000",
+   "at": 8.0,
+   "kunci": 11.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 8.0
+    },
+    {
+     "w": "2",
+     "s": 8.37
+    },
+    {
+     "w": "5-14",
+     "s": 8.74
+    },
+    {
+     "w": "dtk",
+     "s": 9.11
+    },
+    {
+     "w": "KETEGANGAN",
+     "s": 9.48
+    },
+    {
+     "w": "gumpalan",
+     "s": 9.85
+    },
+    {
+     "w": "membesar",
+     "s": 10.22
+    },
+    {
+     "w": "bertahap",
+     "s": 10.59
+    },
+    {
+     "w": "Penghitung",
+     "s": 10.96
+    },
+    {
+     "w": "di",
+     "s": 11.33
+    },
+    {
+     "w": "layar",
+     "s": 11.7
+    },
+    {
+     "w": "melompat",
+     "s": 12.07
+    },
+    {
+     "w": "dari",
+     "s": 12.44
+    },
+    {
+     "w": "1",
+     "s": 12.81
+    },
+    {
+     "w": "000",
+     "s": 13.18
+    },
+    {
+     "w": "ke",
+     "s": 13.55
+    },
+    {
+     "w": "10",
+     "s": 13.92
+    },
+    {
+     "w": "000",
+     "s": 14.29
+    },
+    {
+     "w": "100",
+     "s": 14.66
+    },
+    {
+     "w": "000",
+     "s": 15.03
+    }
+   ]
+  },
+  {
+   "text": "Beat 3 14-24 dtk JAWABAN penghitung berlari dari 2 000 000 ke 3 000 000 jarum menyentuh 0 flens roda",
+   "at": 16.0,
+   "kunci": 19.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 16.0
+    },
+    {
+     "w": "3",
+     "s": 16.37
+    },
+    {
+     "w": "14-24",
+     "s": 16.74
+    },
+    {
+     "w": "dtk",
+     "s": 17.11
+    },
+    {
+     "w": "JAWABAN",
+     "s": 17.48
+    },
+    {
+     "w": "penghitung",
+     "s": 17.85
+    },
+    {
+     "w": "berlari",
+     "s": 18.22
+    },
+    {
+     "w": "dari",
+     "s": 18.59
+    },
+    {
+     "w": "2",
+     "s": 18.96
+    },
+    {
+     "w": "000",
+     "s": 19.33
+    },
+    {
+     "w": "000",
+     "s": 19.7
+    },
+    {
+     "w": "ke",
+     "s": 20.07
+    },
+    {
+     "w": "3",
+     "s": 20.44
+    },
+    {
+     "w": "000",
+     "s": 20.81
+    },
+    {
+     "w": "000",
+     "s": 21.18
+    },
+    {
+     "w": "jarum",
+     "s": 21.55
+    },
+    {
+     "w": "menyentuh",
+     "s": 21.92
+    },
+    {
+     "w": "0",
+     "s": 22.29
+    },
+    {
+     "w": "flens",
+     "s": 22.66
+    },
+    {
+     "w": "roda",
+     "s": 23.03
+    }
+   ]
+  }
+ ]
+}
