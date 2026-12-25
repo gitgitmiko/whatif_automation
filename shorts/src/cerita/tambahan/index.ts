@@ -49,6 +49,16 @@ import {kereta_lokal_berangkat} from './kereta_lokal_berangkat';
 import {peta_rel_tunggal} from './peta_rel_tunggal';
 import {stasiun_kecil_senja} from './stasiun_kecil_senja';
 import {pangkalan_senyum} from './pangkalan_senyum';
+import {tikungan_rel_kampung} from './tikungan_rel_kampung';
+import {warung_tikungan_gosip} from './warung_tikungan_gosip';
+import {waterpass_bidik} from './waterpass_bidik';
+import {foto_lalu_bel} from './foto_lalu_bel';
+import {warga_menonton_tikungan} from './warga_menonton_tikungan';
+import {kereta_condong_tikungan} from './kereta_condong_tikungan';
+import {kopi_jendela_kereta} from './kopi_jendela_kereta';
+import {angkot_belok_tajam} from './angkot_belok_tajam';
+import {rel_luar_tinggi} from './rel_luar_tinggi';
+import {harjo_batal_lapor} from './harjo_batal_lapor';
 
 // Shots added night by night for tomorrow's story (shorts/bangun_shot.py): one file per shot in this folder, each
 // registered here under its name. Existing entries and files are never edited. cerita.py reads these names.
@@ -103,4 +113,14 @@ export const TAMBAHAN: Record<string, (s: ShotIn) => ShotOut> = {
   peta_rel_tunggal: peta_rel_tunggal,
   stasiun_kecil_senja: stasiun_kecil_senja,
   pangkalan_senyum: pangkalan_senyum,
+  tikungan_rel_kampung: tikungan_rel_kampung,
+  warung_tikungan_gosip: warung_tikungan_gosip,
+  waterpass_bidik: waterpass_bidik,
+  foto_lalu_bel: foto_lalu_bel,
+  warga_menonton_tikungan: warga_menonton_tikungan,
+  kereta_condong_tikungan: kereta_condong_tikungan,
+  kopi_jendela_kereta: kopi_jendela_kereta,
+  angkot_belok_tajam: angkot_belok_tajam,
+  rel_luar_tinggi: rel_luar_tinggi,
+  harjo_batal_lapor: harjo_batal_lapor,
 };
