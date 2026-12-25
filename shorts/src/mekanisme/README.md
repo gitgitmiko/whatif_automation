@@ -18,7 +18,7 @@ Satu mekanisme = satu komposisi di folder ini + satu entri di `MEKANISME` (`shor
 ## Model panggung (penjelasan)
 - Harus terbaca sebagai benda nyata tanpa narasi: bentuk khasnya dimodelkan (contoh: roda `Kerucut` pakai LatheGeometry dengan profil flens dan tapak miring; lidah wesel bergeser sungguhan). Kotak/silinder polos yang diberi warna tidak cukup.
 - Satu bagian yang sedang dijelaskan menyala (hijau/oranye/biru), sisanya warna logam biasa.
-- Orang memakai `Pemeran` (`src/kit3d/tokoh/README.md`), kendaraan `Kendaraan` (`src/kit3d/kendaraan/README.md`), kereta `KeretaIndonesia`/`UnitKereta` (`src/kit3d/kereta/README.md`). Jangan memakai `Person`/`PersonReal` atau merakit sendiri dari kotak.
+- Orang memakai `Pemeran` (`src/kit3d/tokoh/README.md`), kendaraan `Kendaraan` (`src/kit3d/kendaraan/README.md`), warung `Warung` (`src/kit3d/warung/README.md`), kereta `KeretaIndonesia`/`UnitKereta` (`src/kit3d/kereta/README.md`). Jangan memakai `Person`/`PersonReal` atau merakit sendiri dari kotak.
 
 ## Teknis
 - Naskah masuk lewat props (`Naskah` di `dunia.tsx`); gerakan tiap beat jatuh di `kunci` kalimatnya.

@@ -7,6 +7,8 @@ import {Baju} from '../kit3d/personReal';
 import {Hero3D} from '../kit3d/person';
 import {Warga as Orang3D, helmDari} from '../kit3d/tokoh/warga';
 import {JenisKendaraan, KENDARAAN, Kendaraan} from '../kit3d/kendaraan';
+import {JenisWarung, WARUNG, Warung} from '../kit3d/warung';
+import {NamaPemeran} from '../kit3d/tokoh/pemeran';
 import {Bentuk, LEBAR, TINGGI, Trotoar} from './trotoar';
 import {Burung, G, Gubuk, Path, Rail, TOP, TRAIN, Trees, View, bedShape, clearOf, makeTextures, off, sawahTex} from './dunia';
 
@@ -555,6 +557,30 @@ const Stasiun: React.FC<{sign: THREE.Texture}> = ({sign}) => {
   );
 };
 
+// the warung (kit3d/warung): along the road west of the crossing, their fronts on the pavement, and a row facing the
+// station's forecourt. ry: 0 looks towards +z, PI towards -z, -PI/2 towards -x
+export type WarungDunia = {jenis: JenisWarung; p: V3; ry: number; s: V3; pembeli: NamaPemeran[]; nama?: string};
+const DEPAN = 4 + LEBAR + 0.5;  // the shop fronts' distance from the road's centre line
+const diJalan = (jenis: JenisWarung, x: number, sisi: 1 | -1, pembeli: NamaPemeran[], nama?: string): WarungDunia => {
+  const {L, D, H} = WARUNG[jenis];
+  return {jenis, p: [x, 0, sisi * (DEPAN + D / 2)], ry: sisi > 0 ? Math.PI : 0, s: [L / 2, H, D / 2], pembeli, nama};
+};
+const diStasiun = (jenis: JenisWarung, z: number, pembeli: NamaPemeran[], nama?: string): WarungDunia => {
+  const {L, D, H} = WARUNG[jenis];
+  return {jenis, p: [43.6 + D / 2, 0, z], ry: -Math.PI / 2, s: [D / 2, H, L / 2], pembeli, nama};
+};
+export const WARUNG_DUNIA: WarungDunia[] = [
+  diJalan('kios', -21.5, 1, ['anak_sd']), diJalan('warung_madura', -27, 1, ['ibu', 'ojol']), diJalan('warteg', -33.5, 1, ['pekerja_kantoran', 'gadis']), diJalan('warkop', -41, 1, ['bapak', 'ojol', 'pemuda']), diJalan('warung_kampung', -52, 1, ['ibu', 'petani']),
+  diJalan('angkringan', -23, -1, ['pemuda', 'gadis', 'ojol']), diJalan('pecel_lele', -29.5, -1, ['bapak', 'ibu']), diJalan('warung_kampung', -44, -1, ['anak_sd'], 'WARUNG BU TINI'),
+  diStasiun('pecel_lele', 188, ['pekerja_kantoran', 'gadis']), diStasiun('warkop', 195, ['ojol', 'bapak'], 'WARKOP STASIUN'), diStasiun('warung_padang', 204, ['pekerja_kantoran', 'ibu', 'pemuda']), diStasiun('angkringan', 212, ['pemuda', 'ojol']), diStasiun('warung_madura', 219, ['gadis'], 'MADURA BERKAH'), diStasiun('kios', 225, ['bapak'], 'KIOS PERON'),
+];
+const diWarung = (x: number, z: number, pinggir: number) => WARUNG_DUNIA.some((w) => Math.abs(w.p[0] - x) < w.s[0] + pinggir && Math.abs(w.p[2] - z) < w.s[2] + pinggir);
+// those that do not stand between a shot's camera and its subject (one that is the subject itself stays) or round the camera
+const warungBebas = (views: View[] = []) => {
+  const pendek = views.map(({cam: c, at: a}) => { const k = Math.max(1 - 8 / (Math.hypot(a[0] - c[0], a[2] - c[2]) || 1), 0); return {cam: c, at: [c[0] + (a[0] - c[0]) * k, c[1] + (a[1] - c[1]) * k, c[2] + (a[2] - c[2]) * k] as V3}; });
+  return clearOf(WARUNG_DUNIA, pendek).filter((w) => views.every(({cam: c}) => c[1] > w.s[1] + 0.5 || Math.abs(c[0] - w.p[0]) > w.s[0] + 0.6 || Math.abs(c[2] - w.p[2]) > w.s[2] + 0.6));
+};
+
 const MASJID: [number, number][] = [[-58, 205], [48, -95]];
 // ------------------------------------------------------------------ the layout (fixed: tours and sets can aim at it)
 const layout = () => {
@@ -589,7 +615,7 @@ const layout = () => {
   for (let i = 0; i < 60; i++) palms.push({p: [LAUT_X + 6 + r(i + 1400) * 34, 0, -650 + i * 22 + r(i + 1410) * 10], s: 7 + r(i + 1420) * 5, ry: r(i + 1430) * 6});
   for (let i = 0; i < 16; i++) palms.push({p: [(i % 2 ? 1 : -1) * (16 + r(i + 1450) * 70), 0, -200 - r(i + 1460) * 450], s: 7 + r(i + 1470) * 4, ry: r(i + 1480) * 6});
   // trees fill the gaps: not on the tracks, the road, the station, the fields, the beach or the city blocks
-  const free = (x: number, z: number) => !(
+  const free = (x: number, z: number) => !(diWarung(x, z, 3) ||
     Math.abs(x - JALUR2 / 2) < 14 || Math.abs(z) < 9 || (x < -112) || (x > 8 && x < 45 && z > 120 && z < 320) ||
     (z < -175 && x > -112 && x < 165) || (z < -25 && x < -10) || (x > 60 && x < 300 && Math.abs(z) < 290) || (x > 12 && x < 72 && Math.abs(z) < 16) ||
     houses.some((h) => Math.abs(h.p[0] - x) < 5 && Math.abs(h.p[2] - z) < 5));
@@ -601,7 +627,7 @@ const layout = () => {
   const boats = Array.from({length: 9}, (_, i) => ({p: [LAUT_X - 20 - r(i + 3100) * 70, 0, -250 + r(i + 3200) * 230] as V3, ry: r(i + 3300) * 6, i}));
   const lamps = Array.from({length: 40}, (_, i) => ({p: [-80 + i * 12, 0, i % 2 ? 4.8 : -4.8] as V3, s: [0.4, 8, 0.4] as V3})).filter((l) => Math.abs(l.p[0] - JALUR2 / 2) > 12);
   const bunds = sawah.map((f) => ({p: [f.p[0], 0.1, f.p[2]] as V3, s: [f.s[0] + 1, 0.25, f.s[2] + 1] as V3}));
-  return {offices, ruko, houses, sawah, bunds, huts, palms, trees, boats, lamps};
+  return {offices, ruko, houses: houses.filter((h) => !diWarung(h.p[0], h.p[2], 3.6)), sawah, bunds, huts, palms, trees, boats, lamps};
 };
 
 // a mountain: a cone roughened with seeded bumps, green slopes into bare grey rock near the top
@@ -641,7 +667,7 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
     }), []);
     const L = useMemo(() => {
       const l = layout();
-      return {...l, trees: clearOf(l.trees, views), houses: clearOf(l.houses, views), offices: clearOf(l.offices, views), lamps: clearOf(l.lamps, views), ruko: clearOf(l.ruko, views)};
+      return {...l, trees: clearOf(l.trees, views), houses: clearOf(l.houses, views), offices: clearOf(l.offices, views), lamps: clearOf(l.lamps, views), ruko: clearOf(l.ruko, views), warung: warungBebas(views)};
     }, [views]);
     const orang = useMemo(orangLayout, []);
     const see = useSight();
@@ -760,6 +786,10 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
           <Sinyal key={i} x={s.jalur === 1 ? 2.5 : JALUR2 - 2.5} z={s.jalur === 1 ? -s.s : s.s} face={s.jalur === 1 ? 1 : -1} a={aspek(s, kereta, t)} />
         ))}
         <group position={[24.4, tinggiTrotoar(24.4, 5.6), 5.6]} rotation={[0, Math.PI, 0]}><Kendaraan jenis="gerobak_bakso" /></group>
+        {L.warung.map((w, i) => {
+          const d = see([w.p[0], w.s[1] / 2, w.p[2]], Math.hypot(...w.s), 420);
+          return d < 0 ? null : <Warung key={i} jenis={w.jenis} nama={w.nama} position={w.p} rotationY={w.ry} frame={frame + i * 23} jauh={d > 80} penjual={d < 40 ? undefined : false} pembeli={d < 40 ? w.pembeli : []} />;
+        })}
         <Warga orang={orang} t={t} frame={frame} />
         {[[70, -232], [-32, -82]].map(([x, z], i) => <group key={i} position={[x, 0.03, z]} rotation={[0, i * 2 + 0.5, 0]}><PROPS.sapi frame={frame} /></group>)}
         {children}

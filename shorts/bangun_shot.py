@@ -41,6 +41,7 @@ Read first: src/cerita/shots.tsx (THE shot vocabulary: ShotIn/ShotOut, the helpe
 People, vehicles and trains are REAL models; never build your own out of boxes:
 - a character of the story: put it in `orang` (hero = s.tokoh[name]) or, inside `benda`, <Warga hero={{s.tokoh[name]}} pose expr frame position rotationY /> from src/kit3d/tokoh/warga.tsx. Anyone else: <Pemeran siapa=... />, src/kit3d/tokoh/README.md. Never use Person from person.tsx.
 - a motorcycle with its rider: `motor`. Cars, angkot, buses, trucks, carts, a becak: <Kendaraan jenis=... jarak={{metres driven}} />, src/kit3d/kendaraan/README.md.
+- a warung, food stall, coffee shop or kiosk: <Warung jenis=... nama=... penjual=... pembeli=... />, src/kit3d/warung/README.md (a street of them already stands in the world: WARUNG_DUNIA in duniaKereta.tsx; keep your own objects out of those).
 - a train on the line: `kereta` (the story's own train), or <Train path front frame /> from src/cerita/kereta.tsx. One unit close up: src/kit3d/kereta/README.md.
 An object in a hand or at an ear goes through the character's own props (bawa, pose "menelepon"); do not guess joint positions.
 
