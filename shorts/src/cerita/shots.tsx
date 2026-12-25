@@ -13,7 +13,7 @@ export type Orang = {hero: Hero3D; expr: string; pose: string; p: V3; ry: number
 export type Motor = {p: V3; ry: number; rider?: Orang; rusak?: boolean};
 export type ShotOut = {cam: V3; at: V3; fov: number; kereta?: {jalur: 1 | 2; front: number}[]; orang?: Orang[];
   stage?: 'roda' | 'kabin'; mode?: string; shake?: number; garis?: boolean; set?: boolean;
-  palang?: number; motor?: Motor[]; lampu?: V3;
+  palang?: number; motor?: Motor[]; lampu?: V3; dalam?: boolean;  // dalam: indoors, so no rain falls round the camera
   benda?: React.ReactNode};  // benda: any extra three.js objects a shot draws in the world (nightly shots use it)
 
 export const RODA: V3 = [6000, 0, 0];   // the wheel-on-a-wet-rail close-up stage, far from the world

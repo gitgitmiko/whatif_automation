@@ -1,22 +1,27 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {V3, rand} from '../core';
 
 // How the houses and towers are put together: every piece goes into one merged geometry per material, its colour in the
 // vertices, so a whole house is a handful of meshes and a kampung of a hundred is no more (instanced, index.tsx).
 // Metres, y = 0 the ground, the front looks towards +z.
-export type Bahan = 'dinding' | 'cat' | 'genteng' | 'seng' | 'papan' | 'kaca' | 'f_kaca' | 'f_beton' | 'f_strip' | 'f_apartemen' | 'f_gelap' | `t_${string}`;
+export type Bahan = 'dinding' | 'cat' | 'genteng' | 'seng' | 'papan' | 'kaca' | 'f_kaca' | 'f_beton' | 'f_strip' | 'f_apartemen' | 'f_gelap' | `t_${string}` | `p_${string}` | 'lampu';
 // dinding: what each copy may paint its own colour; cat: any plain colour; f_*: facades, painted a few floors at a time;
-// t_*: one painted sign (tulisan)
+// t_*: one painted sign (tulisan), p_*: a painted pattern that repeats (pola); lampu: shines
 type G2 = CanvasRenderingContext2D;
 
 export class Rakit {
   g = new Map<Bahan, THREE.BufferGeometry[]>();
+  private M: THREE.Matrix4 | null = null;
+  // everything f adds is placed at p, turned ry: furniture is written once, facing +z
+  di(p: V3, ry: number, f: () => void) { const dulu = this.M, m = new THREE.Matrix4().makeRotationY(ry).setPosition(...p); this.M = dulu ? dulu.clone().multiply(m) : m; f(); this.M = dulu; return this; }
   tambah(b: Bahan, geo: THREE.BufferGeometry, c: string, m?: THREE.Matrix4) {
     const q = geo.index ? geo.toNonIndexed() : geo, n = q.attributes.position.count, w = new THREE.Color(c), col = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) col.set([w.r, w.g, w.b], i * 3);
     q.setAttribute('color', new THREE.BufferAttribute(col, 3));
     if (m) q.applyMatrix4(m);
+    if (this.M) q.applyMatrix4(this.M);
     this.g.set(b, [...(this.g.get(b) ?? []), q]);
     return this;
   }
@@ -68,6 +73,10 @@ export class Rakit {
     for (const zz of [z1, z0]) for (const s of [-1, 1]) { const m = q((s * w) / 4, y + h / 2 - 0.05, zz); this.kotak(m, o.muka === 'x' ? [0.04, 0.16, L] : [L, 0.16, 0.04], o.lis ?? '#6b4a2c', {rot: o.muka === 'x' ? [-s * a, 0, 0] : [0, 0, -s * a]}); }
     return this.kotak(q(0, y + h + 0.02, z), o.muka === 'x' ? [d + 0.04, 0.12, 0.2] : [0.2, 0.12, d + 0.04], o.bubung ?? '#8a3d26');
   }
+  // a soft block: cushions, mattresses, bags
+  bantal(p: V3, s: V3, c: string, o: {b?: Bahan; rot?: V3; r?: number} = {}) { return this.tambah(o.b ?? 'cat', new RoundedBoxGeometry(...s, 2, o.r ?? Math.min(...s) * 0.35), c, new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...(o.rot ?? [0, 0, 0]))), new THREE.Vector3(1, 1, 1))); }
+  // names a repeating pattern, to be used as b: `p_<id>` with ubin its size in metres
+  pola(id: string, lukis: (g: G2, W: number, H: number) => void, px = 256): Bahan { TULISAN.set(id, () => tekstur(px, px, (g) => lukis(g, px, px))); return `p_${id}`; }
   // a painted board looking towards +z before `rot`; id names it, the same id is the same painting
   tulisan(id: string, p: V3, w: number, h: number, lukis: (g: G2, W: number, H: number) => void, rot: V3 = [0, 0, 0]) {
     TULISAN.set(id, () => { const W = Math.round(Math.min(1024, w * 220)), H = Math.round((W * h) / w); return tekstur(W, H, (g) => lukis(g, W, H)); });
@@ -108,7 +117,9 @@ const TULISAN = new Map<string, () => THREE.Texture>();
 export const teks = (g: G2, s: string, x: number, y: number, tinggi: number, c: string, maks?: number) => { g.font = `bold ${tinggi}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c; g.fillText(s, x, y, maks); };
 const BAHAN: Partial<Record<Bahan, THREE.Material>> = {};
 export const bahan = (b: Bahan): THREE.Material => (BAHAN[b] ??= (() => {
-  if (b.startsWith('t_')) return new THREE.MeshStandardMaterial({map: TULISAN.get(b.slice(2))!(), roughness: 0.6, side: THREE.DoubleSide});
+  if (b === 'lampu') return new THREE.MeshBasicMaterial({vertexColors: true, toneMapped: false});
+  if (b.startsWith('p_')) return new THREE.MeshStandardMaterial({vertexColors: true, map: TULISAN.get(b.slice(2))!(), roughness: 0.85});
+  if (b.startsWith('t_')) return new THREE.MeshStandardMaterial({map: TULISAN.get(b.slice(2))!(), roughness: 0.6});
   const map = LUKIS[b]?.();
   if (b === 'kaca') return new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.15, metalness: 0.35});
   if (b[0] === 'f') return new THREE.MeshStandardMaterial({vertexColors: true, map, roughness: b === 'f_beton' || b === 'f_apartemen' ? 0.7 : 0.3, metalness: b === 'f_kaca' || b === 'f_gelap' ? 0.25 : 0.05});

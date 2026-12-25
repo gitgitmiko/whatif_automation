@@ -30,11 +30,13 @@ export type JenisUmum = keyof typeof UMUM;
 export type JenisBangunan = keyof typeof BANGUNAN;
 export const JENIS_BANGUNAN = Object.keys(BANGUNAN) as JenisBangunan[];
 
-const JADI = new Map<JenisBangunan, {bahan: Bahan; geo: THREE.BufferGeometry}[]>();
-const bentuk = (j: JenisBangunan) => { let b = JADI.get(j); if (!b) { const r = new Rakit(); ({...RAKIT_RUMAH, ...RAKIT_GEDUNG, ...RAKIT_UMUM})[j](r); JADI.set(j, b = r.hasil()); } return b; };
+type Bagian_ = {bahan: Bahan; geo: THREE.BufferGeometry};
+const JADI = new Map<string, Bagian_[]>();
+const jadikan = (id: string, buat: (r: Rakit) => void) => { let b = JADI.get(id); if (!b) { const r = new Rakit(); buat(r); JADI.set(id, b = r.hasil()); } return b; };
+const bentuk = (j: JenisBangunan) => jadikan(j, {...RAKIT_RUMAH, ...RAKIT_GEDUNG, ...RAKIT_UMUM}[j]);
 export type Letak = {p: V3; ry?: number; c?: string};  // c: the wall colour of this copy
 
-const Bagian: React.FC<{b: {bahan: Bahan; geo: THREE.BufferGeometry}; di: Letak[]; warna: string}> = ({b, di, warna}) => {
+const Bagian: React.FC<{b: Bagian_; di: Letak[]; warna: string}> = ({b, di, warna}) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(1, 1, 1), o = ref.current!;
@@ -45,6 +47,9 @@ const Bagian: React.FC<{b: {bahan: Bahan; geo: THREE.BufferGeometry}; di: Letak[
 };
 // many copies of one kind, at the cost of one
 export const BanyakBangunan: React.FC<{jenis: JenisBangunan; di: Letak[]}> = ({jenis, di}) => <>{di.length > 0 && bentuk(jenis).map((b) => <Bagian key={`${jenis}${b.bahan}${di.length}`} b={b} di={di} warna={BANGUNAN[jenis].warna[0]} />)}</>;
+const SATU: Letak[] = [{p: [0, 0, 0]}];
+// anything else put together with Rakit (rooms); id names it: the same id is the same thing
+export const Rakitan: React.FC<{id: string; buat: (r: Rakit) => void; di?: Letak[]}> = ({id, buat, di = SATU}) => <>{jadikan(id, buat).map((b) => <Bagian key={`${id}${b.bahan}${di.length}`} b={b} di={di} warna="#ffffff" />)}</>;
 export const Bangunan: React.FC<{jenis: JenisBangunan; position?: V3; rotationY?: number; c?: string}> = ({jenis, position = [0, 0, 0], rotationY = 0, c}) => {
   const di = useMemo(() => [{p: [0, 0, 0] as V3, c}], [c]);
   return <group position={position} rotation={[0, rotationY, 0]}><BanyakBangunan jenis={jenis} di={di} /></group>;

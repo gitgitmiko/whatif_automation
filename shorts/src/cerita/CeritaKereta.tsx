@@ -96,7 +96,7 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
           )}
         </DuniaKereta>
       )}
-      {l.cuaca !== 'cerah' && s.stage !== 'kabin' && <Rain at={s.cam} frame={frame} heavy={l.cuaca === 'deras'} />}
+      {l.cuaca !== 'cerah' && s.stage !== 'kabin' && !s.dalam && <Rain at={s.cam} frame={frame} heavy={l.cuaca === 'deras'} />}
     </JenisCerita.Provider></Bicara.Provider>
   );
 };

@@ -43,6 +43,7 @@ People, vehicles and trains are REAL models; never build your own out of boxes:
 - a motorcycle with its rider: `motor`. Cars, angkot, buses, trucks, carts, a becak: <Kendaraan jenis=... jarak={{metres driven}} />, src/kit3d/kendaraan/README.md.
 - a warung, food stall, coffee shop or kiosk: <Warung jenis=... nama=... penjual=... pembeli=... />, src/kit3d/warung/README.md (a street of them already stands in the world: WARUNG_DUNIA in duniaKereta.tsx; keep your own objects out of those).
 - a house or a taller building (joglo, village and estate houses, rented rooms, flats, shophouses, office towers) or a public one (two mosques, a primary school, a market, a minimarket, Monas): <Bangunan jenis=... c=... />, many copies: <BanyakBangunan />, src/kit3d/bangunan/README.md. Not Rumah from dunia.tsx. The public ones already stand in the world (UMUM_DUNIA in duniaKereta.tsx): aim a shot there.
+- a scene INDOORS (commuter, economy and executive coaches, a station's waiting hall, living room, kitchen, bedroom, classroom, village office): <Ruang jenis=... isi=... jalan=... />, src/kit3d/ruang/README.md; take the camera from kameraRuang(), the characters' places from tempatRuang(), and return `dalam: true`. Never build a coach or a room of your own when one of these fits.
 - a train on the line: `kereta` (the story's own train), or <Train path front frame /> from src/cerita/kereta.tsx. One unit close up: src/kit3d/kereta/README.md.
 An object in a hand or at an ear goes through the character's own props (bawa, pose "menelepon"); do not guess joint positions.
 
