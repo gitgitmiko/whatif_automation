@@ -290,7 +290,7 @@ export const Palang: React.FC<{turun: number; kedip: boolean}> = ({turun, kedip}
 
 // ------------------------------------------------------------------ the stage
 const LANGIT = new THREE.Vector3(-0.6, 0.45, 0.45).normalize();
-const Statis: React.FC = () => {
+const Statis: React.FC<{atap: boolean}> = ({atap}) => {
   const T = useMemo(() => {
     const m = makeTextures();
     const rumput = m.grass.clone(); rumput.repeat.set(60, 60); rumput.needsUpdate = true;
@@ -417,14 +417,14 @@ const Statis: React.FC = () => {
       {L.palem.map((p, i) => <group key={i} position={p.p}><Palma s={p.s} /></group>)}
       <Trees layout={L.trees} />
       {L.sawah.map((f, i) => <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={f.p} receiveShadow><planeGeometry args={[f.s[0], f.s[2]]} /><meshStandardMaterial map={T.sawah} color="#c8dca2" roughness={0.6} /></mesh>)}
-      <Warung />
+      <Warung atap={atap} />
     </group>
   );
 };
 
 // the wooden warung (its own frame: front towards +z, the track; the counter inside, a long table and bench out front)
 export const MEJA_Z = 0.95, MEJA_Y = 0.74, BANGKU_Z = 1.62, BANGKU_X = [-1.05, 0.05, 1.1];
-const Warung: React.FC = () => {
+const Warung: React.FC<{atap: boolean}> = ({atap}) => {
   const KAYU = '#8a5a32', GELAP = '#5e3d22';
   return (
     <group position={WARUNG} rotation={[0, RY_WARUNG, 0]}>
@@ -434,8 +434,8 @@ const Warung: React.FC = () => {
       {[-2.15, 2.15].map((x) => <Box key={x} p={[x, 1.0, -0.6]} s={[0.05, 1.8, 1.8]} c={GELAP} r={0.9} />)}
       {[[-2.12, -1.45], [2.12, -1.45]].map(([x, z], i) => <Box key={i} p={[x, 1.25, z]} s={[0.1, 2.5, 0.1]} c={GELAP} />)}
       {/* zinc roof, sloping to the front */}
-      <Box p={[0, 2.55, 0.4]} s={[4.7, 0.04, 4.3]} rot={[0.12, 0, 0]} c="#9aa1a6" m={0.6} r={0.45} />
-      <Box p={[0, 2.36, 2.5]} s={[4.7, 0.18, 0.04]} c="#2f6fb5" />
+      {atap && <><Box p={[0, 2.55, 0.4]} s={[4.7, 0.04, 4.3]} rot={[0.12, 0, 0]} c="#9aa1a6" m={0.6} r={0.45} />
+      <Box p={[0, 2.36, 2.5]} s={[4.7, 0.18, 0.04]} c="#2f6fb5" /></>}
       {/* shelves with sachets and bottles on the back wall */}
       {[1.25, 1.75].map((y) => <Box key={y} p={[0, y, -1.32]} s={[3.6, 0.04, 0.3]} c={GELAP} />)}
       {Array.from({length: 16}, (_, i) => <Box key={`b${i}`} p={[-1.6 + i * 0.21, 1.37 + (i % 2) * 0.5, -1.3]} s={[0.07, 0.2, 0.07]} c={['#e4572e', '#f2b51d', '#2a9d8f', '#ffffff', '#3b5bd6'][i % 5]} r={0.4} />)}
@@ -457,10 +457,10 @@ const Warung: React.FC = () => {
     </group>
   );
 };
-// the stage with the gate (turun 0 up .. 1 down) and anything a shot adds, in stage coordinates
-export const Panggung: React.FC<{tl: number; turun?: number; children?: React.ReactNode}> = ({tl, turun = 0, children}) => (
+// the stage with the gate (turun 0 up .. 1 down), the warung's roof (atap false: a lens inside it would see a grey slab) and anything a shot adds, in stage coordinates
+export const Panggung: React.FC<{tl: number; turun?: number; atap?: boolean; children?: React.ReactNode}> = ({tl, turun = 0, atap = true, children}) => (
   <group position={W([0, 0, 0])}>
-    <Statis />
+    <Statis atap={atap} />
     <Palang turun={turun} kedip={turun > 0.01 && Math.floor(tl * 2.5) % 2 === 0} />
     {children}
   </group>

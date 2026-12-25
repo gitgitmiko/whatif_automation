@@ -5,6 +5,7 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Box, clamp} from '../kit3d/core';
 import {Hero3D} from '../kit3d/person';
+import {Bicara, mulutPada} from '../kit3d/tokoh/bicara';
 import {Warga} from '../kit3d/tokoh/warga';
 import {Sky, viewsOf} from '../mekanisme/dunia';
 import {DuniaKereta, path1, path2, tinggiTrotoar} from '../mekanisme/duniaKereta';
@@ -22,7 +23,8 @@ import {TAMBAHAN} from './tambahan';
 // yellow word, rain and a darker sky on the rainy lines, phone screens, and a built set's stage for the mechanism.
 // Props come from cerita.py (the take's timings) or cerita.sample (even timings for stills).
 export type Baris = {text: string; at: number; words: {w: string; s: number}[]; shot: Opsi & {jenis: string};
-  cuaca: 'cerah' | 'gerimis' | 'deras'; sfx?: string; kuning?: string[]};
+  cuaca: 'cerah' | 'gerimis' | 'deras'; sfx?: string; kuning?: string[];
+  suara?: string; keras?: number[]};  // suara: the character who says the line, keras: that voice's loudness (0-1) at 30 a second
 // waktu: the story's time of day, a light wash over the picture (each story another one, so days do not look alike)
 export type Cerita = {voice: string; length: number; mekanisme: string; tokoh: Record<string, Hero3D>; lines: Baris[]; kereta?: string;  // kereta: a key of KERETA_ID (kit3d/kereta)
   waktu?: 'pagi' | 'siang' | 'sore' | 'malam'};
@@ -67,8 +69,9 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
   const f = s.at, S = s.stage ? 12 : 60;
   const jenis = jenisDari(c.kereta), LEN = panjang(jenis);
   const kereta = (s.kereta ?? []).map((k) => ({jalur: k.jalur, len: LEN, front: () => k.front}));
+  const pembicara = l.suara ? c.tokoh[l.suara] : undefined;
   return (
-    <JenisCerita.Provider value={jenis}>
+    <Bicara.Provider value={pembicara ? {hero: pembicara, mulut: mulutPada(l.text, l.keras, t - l.at, endOf(c, s.i) - l.at)} : null}><JenisCerita.Provider value={jenis}>
       <Sky />
       <fog attach="fog" args={[L.fog, L.near, L.far]} />
       <hemisphereLight args={['#dbe8ff', '#b3a990', L.hemi]} />
@@ -94,14 +97,15 @@ const Scene: React.FC<{c: Cerita; frame: number; t: number}> = ({c, frame, t}) =
         </DuniaKereta>
       )}
       {l.cuaca !== 'cerah' && s.stage !== 'kabin' && <Rain at={s.cam} frame={frame} heavy={l.cuaca === 'deras'} />}
-    </JenisCerita.Provider>
+    </JenisCerita.Provider></Bicara.Provider>
   );
 };
 
-// ------------------------------------------------------------------ captions: 2-3 words, one of them yellow
+// ------------------------------------------------------------------ captions: 2-3 words, one of them yellow; lower
+// (rendah) on a line a character speaks, so the moving mouth is not covered
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9-]/g, '');
 const sizes = (n: number): number[] => (n <= 3 ? [n] : n === 4 ? [2, 2] : [3, ...sizes(n - 3)]);
-const Captions: React.FC<{words: {w: string; s: number}[]; kuning?: string[]; frames: number}> = ({words, kuning = [], frames}) => {
+const Captions: React.FC<{words: {w: string; s: number}[]; kuning?: string[]; frames: number; rendah?: boolean}> = ({words, kuning = [], frames, rendah}) => {
   const frame = useCurrentFrame();
   const groups: {w: string; s: number}[][] = [];
   let k = 0;
@@ -113,7 +117,7 @@ const Captions: React.FC<{words: {w: string; s: number}[]; kuning?: string[]; fr
   const yellow = hit >= 0 ? hit : g.reduce((b, w, i) => (norm(w.w).length > norm(g[b].w).length ? i : b), 0);
   const pop = interpolate(frame - g[0].s, [0, 4], [0.86, 1], clamp);
   return (
-    <div style={{position: 'absolute', top: 820, width: '100%', textAlign: 'center', padding: '0 70px', boxSizing: 'border-box'}}>
+    <div style={{position: 'absolute', top: rendah ? 1200 : 820, width: '100%', textAlign: 'center', padding: '0 70px', boxSizing: 'border-box'}}>
       <span style={{display: 'inline-block', transform: `scale(${pop})`, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 82,
         lineHeight: 1.15, WebkitTextStroke: '12px #111', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.45)'}}>
         {g.map((w, i) => <span key={i} style={{color: i === yellow ? '#ffd21f' : '#ffffff'}}>{(i ? ' ' : '') + w.w.replace(/[,;:]$/, '')}</span>)}
@@ -153,7 +157,7 @@ export const CeritaKereta: React.FC<Cerita> = (c) => {
             {x.sfx === 'guntur' && <AbsoluteFill style={{background: 'white', opacity: interpolate(frame - a, [0, 2, 5, 7, 12], [0, 0.85, 0.1, 0.6, 0], clamp)}} />}
             {x.shot.jenis === 'banding' && <Banding judul={x.shot.judul} item={x.shot.item} />}
             {x.shot.jenis === 'hp' && <Hp mode={x.shot.mode} judul={x.shot.judul} angka={x.shot.angka} pesan={x.shot.pesan} sorot={x.shot.sorot} />}
-            <Captions words={x.words.map((w) => ({w: w.w, s: F(w.s) - a}))} kuning={x.kuning} frames={n} />
+            <Captions words={x.words.map((w) => ({w: w.w, s: F(w.s) - a}))} kuning={x.kuning} frames={n} rendah={!!x.suara} />
             {x.sfx && x.sfx !== 'hujan' ? <Audio src={staticFile(`sfx/${x.sfx}.wav`)} volume={0.4} />
               : k > 0 && <Audio src={staticFile('sfx/whoosh.wav')} volume={0.15} />}
           </Sequence>

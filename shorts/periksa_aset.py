@@ -31,7 +31,7 @@ Each line below says what its picture must show. Its image is {n} frames side by
 Check the frames AND the code:
 - the picture shows what the line and its description say: the action, the right people and objects
 - motion is physically right: wheels stand upright, axle across the direction of travel, and roll the way the thing moves (compare the rotation's sign in the code with how the position changes); nothing floats, sinks into the ground or passes through something; people hold what they push, pull or carry; things face the way they go
-- models read as the real object at phone size, faces are not hidden, nothing important sits under the caption band (43% of the height)
+- models read as the real object at phone size, faces are not hidden, nothing important sits under the caption band (43% of the height; 65% on a line a character speaks)
 - the camera keeps moving and the frames differ
 Report only what a viewer would notice. "serius" = a viewer finds it wrong or confusing; "kecil" = polish.
 End your answer with ONLY this JSON as the last thing you write:

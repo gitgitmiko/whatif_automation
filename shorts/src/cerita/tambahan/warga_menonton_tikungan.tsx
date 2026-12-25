@@ -55,7 +55,7 @@ export const warga_menonton_tikungan = (s: ShotIn): ShotOut => {
   return {
     cam: W(diWarung([mix(-0.1, 0.1, u), MEJA_Y + 0.16, MEJA_Z - 1.12])), at: W(diWarung([0.0, 1.2, 1.8])), fov: 64,
     benda: (
-      <Panggung tl={tl} turun={1}>
+      <Panggung tl={tl} turun={1} atap={false}>
         <Bangku3 s={s} tl={tl} berdiri={Math.min(Math.max((u - 0.15) / 0.5, 0), 1)} expr="kaget" lihat={mix(0, 1, u)} />
       </Panggung>
     ),

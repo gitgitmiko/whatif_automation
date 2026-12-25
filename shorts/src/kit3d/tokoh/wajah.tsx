@@ -201,8 +201,9 @@ const Kerut: React.FC<{m: Bahan}> = ({m}) => {
   return <>{g.map((x, i) => <mesh key={i} geometry={x} material={m.kerut} />)}</>;
 };
 
-export const Kepala: React.FC<{expr: string; frame: number; topi: boolean; rupa: Rupa; m: Bahan}> = ({expr, frame, topi, rupa, m}) => {
-  const r = RAUT[expr] ?? RAUT.biasa, kedip = (frame + rupa.nama.length * 13) % 97 < 4, pakai = rupa.topi === 'hijab' ? 'hijab' : rupa.helm ? undefined : topi ? rupa.topi : undefined;
+// ucap: the mouth while speaking (half width, opening), in steps so that its shapes are few
+export const Kepala: React.FC<{expr: string; frame: number; topi: boolean; rupa: Rupa; m: Bahan; ucap?: [number, number]}> = ({expr, frame, topi, rupa, m, ucap}) => {
+  const r0 = RAUT[expr] ?? RAUT.biasa, r: Raut = ucap ? {...r0, mulut: [Math.round(ucap[0] / 0.003) * 0.003, r0.mulut[1] * 0.6, Math.max(Math.round(ucap[1] / 0.004) * 0.004, 0.002)]} : r0, kedip = (frame + rupa.nama.length * 13) % 97 < 4, pakai = rupa.topi === 'hijab' ? 'hijab' : rupa.helm ? undefined : topi ? rupa.topi : undefined;
   const g = sekali('kepala', () => ({kepala: lonjong(KEPALA, {nu: 48, nv: 48}), kumis: pita((s) => s * 0.043, (s) => -0.086 - 0.012 * s * s - 0.004, (s) => -0.086 - 0.012 * s * s + 0.0085 * Math.sqrt(1 - s ** 4 * 0.98), zMuka, 0.006)}));
   return (
     <group>

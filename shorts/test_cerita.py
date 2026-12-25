@@ -147,6 +147,19 @@ def test_periksa_hasil_and_one_fix_round():
         assert "melayang" in str(e)
 
 
+def test_keras_follows_the_voice():
+    import numpy as np
+    n = cerita.SR // cerita.FPS
+    bunyi = lambda k: np.tile([9000, -9000], k * n // 2).astype(np.int16)  # noqa: E731
+    diam = lambda k: np.zeros(k * n, np.int16)  # noqa: E731
+    a = np.concatenate([bunyi(3), diam(10), bunyi(20), diam(12), bunyi(3)])
+    k = cerita.keras(a, 0, len(a) / cerita.SR)
+    assert len(k) == 48 and all(k[:3]) and not any(k[3:13]) and all(k[13:33]) and not any(k[33:])  # the last blip is the next line's
+    assert cerita.keras(a, 1, 1) == []
+    L = cerita.sample({**PALANG, "lines": [{**PALANG["lines"][0], "suara": next(iter(PALANG["tokoh"]))}, PALANG["lines"][1]]})["lines"]
+    assert L[0]["suara"] and "suara" not in L[1]
+
+
 def test_pemeran_and_kereta():
     assert {"masinis", "ibu_pedagang", "pemuda", "ibu"} <= cerita.pemeran_terdaftar()
     assert {"argo", "krl_cli125", "whoosh"} <= cerita.kereta_terdaftar()

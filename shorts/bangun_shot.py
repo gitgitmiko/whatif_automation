@@ -54,7 +54,7 @@ Tomorrow's story uses them on these lines (text and options):
 Deliver exactly this, nothing else:
 Each shot is one scene of the story told over several lines: the line passes `beat` (s.opsi.beat, 1..n, see each shot's "beat" count and description). Every beat must look clearly DIFFERENT, as its description says: its own action and its own camera position (not the same move again), so the pictures follow the script.
 
-1. For each shot a NEW file src/cerita/tambahan/<nama>.tsx exporting `export const <nama> = (s: ShotIn): ShotOut => ...` (import types and helpers from '../shots'; extra objects go in `benda`, built from three.js primitives and kit3d pieces, never images). The camera keeps moving for the whole line (s.u 0-1, s.tl seconds, s.T length); people are recognisable, faces readable at phone size, nothing important hidden behind the caption band at 43% of the height.
+1. For each shot a NEW file src/cerita/tambahan/<nama>.tsx exporting `export const <nama> = (s: ShotIn): ShotOut => ...` (import types and helpers from '../shots'; extra objects go in `benda`, built from three.js primitives and kit3d pieces, never images). The camera keeps moving for the whole line (s.u 0-1, s.tl seconds, s.T length); people are recognisable, faces readable at phone size, nothing important hidden behind the caption band at 43% of the height. On a line with "diucapkan" that character speaks: the mouth moves by itself (a <Warga hero={{s.tokoh[name]}}>), so show the face large, from the front, with the mouth clear; there the caption band is at 65%.
 2. Register each in src/cerita/tambahan/index.ts: an import and a line `  <nama>: <nama>,` inside TAMBAHAN (two-space indent).
 3. Check: `npx tsc --noEmit`, then stills of each line that uses a new shot:
    npx remotion still CeritaKereta out/shot/l<i>.png --props=../data/shot-contoh.json --frame=<f> --gl={gl} --scale=0.3 --timeout=150000 --log=error
@@ -146,7 +146,7 @@ def main(day):
         contoh = cerita.sample({**idea["script"], "lines": [{**x, "shot": x.get("shot_baru") or x["shot"]} for x in idea["script"]["lines"]]})
         (wt / "data").mkdir(exist_ok=True)
         save(wt / "data" / "shot-contoh.json", contoh)
-        uses = [{"baris": i, "text": x["text"], "shot_baru": x["shot_baru"]} for i, x in enumerate(idea["script"]["lines"]) if x.get("shot_baru")]
+        uses = [{"baris": i, "text": x["text"], "shot_baru": x["shot_baru"], **({"diucapkan": x["suara"]} if x.get("suara") else {})} for i, x in enumerate(idea["script"]["lines"]) if x.get("shot_baru")]
         frames = ", ".join(f"l{u['baris']}: {round(u['baris'] * 72 + 40)}" for u in uses)
         now = dt.datetime.now()
         stop = now.replace(hour=int(DEADLINE[:2]), minute=int(DEADLINE[3:]), second=0)

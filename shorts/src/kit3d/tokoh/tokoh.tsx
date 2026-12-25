@@ -196,8 +196,9 @@ const Rok: React.FC<{hip: [number, number]; knee: [number, number]; pinggang: [n
 const BEBAS = ['berdiri', 'berjalan', 'menoleh', 'menunjuk', 'menelepon', 'melambai', 'menghitung'];
 export type TokohProps = {pose?: string; expr?: string; frame: number; u?: number; position?: V3; rotationY?: number; scale?: number;
   topi?: boolean; bawa?: boolean;  // hat on, thing in the hand: both on unless a scene says otherwise
-  sendi?: Partial<Pose>};  // joint angles that replace the pose's own (a rider on a motorcycle)
-export const Tokoh: React.FC<TokohProps & {rupa: Rupa}> = ({rupa, pose = 'berdiri', expr = 'biasa', frame, u = 0, position = [0, 0, 0], rotationY = 0, scale = 1, topi = true, bawa = true, sendi}) => {
+  sendi?: Partial<Pose>;  // joint angles that replace the pose's own (a rider on a motorcycle)
+  ucap?: [number, number]};  // the mouth while speaking (bicara.ts)
+export const Tokoh: React.FC<TokohProps & {rupa: Rupa}> = ({rupa, pose = 'berdiri', expr = 'biasa', frame, u = 0, position = [0, 0, 0], rotationY = 0, scale = 1, topi = true, bawa = true, sendi, ucap}) => {
   const m = sekali(`bahan-${rupa.nama}`, () => buatBahan(rupa)), p = {...poseAt(pose, frame, u), ...sendi}, bk = p.lie ? 0 : rupa.bungkuk ?? 0, badanX = 0.18 * (rupa.bahu ?? 1);
   if (pose === 'menelepon') { p.sh = [[-1.6, 0.34], p.sh[1]]; p.el = [-2.2, p.el[1]]; }  // these arms are longer than person.tsx's: this brings the phone to the ear
   const pegang = bawa && !!rupa.Bawa && BEBAS.includes(pose), lebar = Math.max(rupa.gemuk ?? 0, 0) * 1.6;
@@ -255,7 +256,7 @@ export const Tokoh: React.FC<TokohProps & {rupa: Rupa}> = ({rupa, pose = 'berdir
             {pegang && rupa.Bawa && <group quaternion={tangan.q}><rupa.Bawa m={m} lantai={tangan.lantai} /></group>}
           </Lengan>
           <mesh geometry={g.leher} material={m.kulit} castShadow />
-          <group position={[0, 1.36, 0]} rotation={[(p.pitch ?? 0) - bk * 0.8, p.yaw ?? 0, 0]} scale={rupa.kepala ?? 1}><group position={[0, 0.165, 0.004]}><Kepala expr={expr} frame={frame} topi={topi} rupa={rupa} m={m} /></group></group>
+          <group position={[0, 1.36, 0]} rotation={[(p.pitch ?? 0) - bk * 0.8, p.yaw ?? 0, 0]} scale={rupa.kepala ?? 1}><group position={[0, 0.165, 0.004]}><Kepala expr={expr} frame={frame} topi={topi} rupa={rupa} m={m} ucap={ucap} /></group></group>
         </group></group>
       </group>
     </group>

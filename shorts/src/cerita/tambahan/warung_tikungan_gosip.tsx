@@ -48,11 +48,11 @@ export const warung_tikungan_gosip = (s: ShotIn): ShotOut => {
     // where the palm really got to (warung frame): the glass is put under it so she holds it
     const hl = tanganP(p, -1), hx = BANGKU_X[0] + hl[0] * Math.cos(a) + hl[2] * Math.sin(a), hz = BANGKU_Z + 0.08 - hl[0] * Math.sin(a) + hl[2] * Math.cos(a);
     G0[0] += hx - tip[0]; G0[2] += hz - tip[2];
-    const cam = diWarung([mix(-0.35, -0.45, u), MEJA_Y + 0.16, MEJA_Z - 0.42 + 0.06 * u]);
+    const cam = diWarung([mix(-0.3, -0.42, u), MEJA_Y + 0.42, MEJA_Z - 0.95 + 0.06 * u]);
     return {
-      cam: W(cam), at: W(diWarung([G0[0] - 0.04, MEJA_Y + 0.09, G0[2] + 0.02])), fov: 34,
+      cam: W(cam), at: W(diWarung([G0[0] - 0.02, MEJA_Y + 0.26, G0[2] + 0.02])), fov: 46,
       benda: (
-        <Panggung tl={tl}>
+        <Panggung tl={tl} atap={false}>
           <Sosok hero={ijah(s)} p={p} expr="senang" at={me} ry={ryL - 0.15} tl={tl} />
           <group position={diWarung([G0[0] - 0.036, MEJA_Y, G0[2]])} rotation={[0, RY_WARUNG, 0]}>
             <group rotation={[0, 0, tilt]}><group position={[0.036, 0, 0]}><Gelas isi={0} /></group></group>
@@ -66,7 +66,7 @@ export const warung_tikungan_gosip = (s: ShotIn): ShotOut => {
   return {
     cam: W(diWarung([mix(-0.2, -0.45, u), 1.5, -1.3])), at: W(diWarung([-0.9, 0.85, 5])), fov: 54,
     benda: (
-      <Panggung tl={tl}>
+      <Panggung tl={tl} atap={false}>
         <Bangku3 s={s} tl={tl} tunjuk={tunjuk} />
       </Panggung>
     ),

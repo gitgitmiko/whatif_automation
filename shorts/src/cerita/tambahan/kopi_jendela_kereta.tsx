@@ -124,7 +124,7 @@ export const kopi_jendela_kereta = (s: ShotIn): ShotOut => {
   }
   // beat 1: outside the window on the inside of the bend, riding along, looking in at him
   return {
-    cam: ke([mix(-0.85, -1.05, u), 2.6, -HW - 1.2]), at: ke([-1.0, 2.25, -0.6]), fov: 38,
+    cam: ke([mix(-0.85, -1.05, u), 2.6, -HW - 1.2]), at: ke([-1.0, 2.38, -0.6]), fov: 31,
     benda: <group>{dunia}{kereta}</group>,
   };
 };

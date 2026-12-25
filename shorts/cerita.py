@@ -161,7 +161,7 @@ def check(s):
 
 def _line(x, at, words):
     return {"text": x["text"], "at": at, "words": words, "shot": x["shot"], "cuaca": x["cuaca"],
-            "sfx": x.get("sfx", ""), **({"kuning": x["kuning"]} if x.get("kuning") else {})}
+            "sfx": x.get("sfx", ""), **({"suara": x["suara"]} if x.get("suara") else {}), **({"kuning": x["kuning"]} if x.get("kuning") else {})}
 
 
 def lines_from_take(s, p):
@@ -228,6 +228,33 @@ def sunyi(a, t, cari=1.0, win=0.03):
     q = rms < 0.1 * loud
     hit = next((j for j in range(k - 1) if q[j] and q[j + 1]), None)
     return t if hit is None else t + hit * win
+
+
+def keras(a, mulai, akhir):
+    """How loud the voice (samples a) is between two times, 0-1 at FPS values a second: what the speaker's mouth follows."""
+    import numpy as np
+    n = SR // FPS
+    x = a[round(mulai * SR):round(akhir * SR)].astype(float)
+    k = len(x) // n
+    if not k:
+        return []
+    rms = np.sqrt((x[:k * n].reshape(k, n) ** 2).mean(1))
+    puncak = np.percentile(rms, 92) or 1
+    hasil = [round(float(min(max(v / puncak - 0.1, 0) / 0.7, 1)), 2) for v in rms]
+    j = k
+    while j and hasil[j - 1] > 0:
+        j -= 1
+    if k - j < 6 and j >= 6 and not any(hasil[j - 6:j]):  # a blip after the pause at the end: the next line starting
+        hasil[j:] = [0.0] * (k - j)
+    return hasil
+
+
+def isi_keras(lines, a, length):
+    """The loudness of every line a character speaks, in place."""
+    for x, akhir in zip(lines, [y["at"] for y in lines[1:]] + [length]):
+        if x.get("suara"):
+            x["keras"] = keras(a, x["at"], akhir)
+    return lines
 
 
 def rapikan(s, pn, a):
@@ -314,7 +341,7 @@ def main(rid, script, produksi=False):
         sambung(pub / "voice.mp3", clips, cuts, d / "voice-all.mp3")
         shutil.move(d / "voice-all.mp3", pub / "voice.mp3")
     naskah = {"voice": "voice.mp3", "length": p["frames"] / p["fps"], "mekanisme": s["mekanisme"], "tokoh": rapikan_tokoh(s["tokoh"]), **({"kereta": s["kereta"]} if s.get("kereta") else {}),
-              "lines": lines_from_take(s, p), **({"waktu": s["waktu"]} if s.get("waktu") else {})}
+              "lines": isi_keras(lines_from_take(s, p), pcm(pub / "voice.mp3"), p["frames"] / p["fps"]), **({"waktu": s["waktu"]} if s.get("waktu") else {})}
     save(d / "naskah.json", naskah)
     for f in ("Anton-Regular.ttf", "Montserrat.ttf"):
         shutil.copy(HERE / "public" / f, pub)
