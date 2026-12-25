@@ -67,6 +67,7 @@ import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 import {SudutTokoh, TokohSheet} from './kit3d/tokoh/sheet';
 import {KendaraanSheet, KendaraanSheetProps} from './kit3d/kendaraan/sheet';
 import {WarungSheet, WarungSheetProps} from './kit3d/warung/sheet';
+import {BangunanSheet, BangunanSheetProps} from './kit3d/bangunan/sheet';
 import {KeretaRangkaianSheet, KeretaUnitSheet, UnitProps} from './kit3d/kereta/sheet';
 
 export const Root: React.FC = () => (
@@ -87,6 +88,7 @@ export const Root: React.FC = () => (
     <Still id="PropSheet" component={PropSheet} width={1080} height={1920} />
     <Still id="EffectSheet" component={EffectSheet} width={1080} height={1920} />
     <Composition id="Tokoh" component={TokohSheet} durationInFrames={120} fps={30} width={1600} height={1000} defaultProps={{lembar: 'semua'} as SudutTokoh} />
+    <Composition id="Bangunan" component={BangunanSheet} durationInFrames={30} fps={30} width={1000} height={1000} defaultProps={{jenis: 'joglo'} as BangunanSheetProps} />
     <Composition id="Warung" component={WarungSheet} durationInFrames={120} fps={30} width={1000} height={1000} defaultProps={{jenis: 'warkop'} as WarungSheetProps} />
     <Composition id="Kendaraan" component={KendaraanSheet} durationInFrames={120} fps={30} width={1280} height={800} defaultProps={{jenis: 'mpv'} as KendaraanSheetProps} />
     <Still id="KeretaUnit" component={KeretaUnitSheet} width={1280} height={720} defaultProps={{nama: 'cc206', sudut: 'depan'} as UnitProps} />

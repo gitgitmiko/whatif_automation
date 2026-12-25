@@ -7,6 +7,7 @@ import {Baju} from '../kit3d/personReal';
 import {Hero3D} from '../kit3d/person';
 import {Warga as Orang3D, helmDari} from '../kit3d/tokoh/warga';
 import {JenisKendaraan, KENDARAAN, Kendaraan} from '../kit3d/kendaraan';
+import {BANGUNAN, BanyakBangunan, JENIS_BANGUNAN, JenisBangunan, JenisGedung, JenisRumah} from '../kit3d/bangunan';
 import {JenisWarung, WARUNG, Warung} from '../kit3d/warung';
 import {NamaPemeran} from '../kit3d/tokoh/pemeran';
 import {Bentuk, LEBAR, TINGGI, Trotoar} from './trotoar';
@@ -34,16 +35,6 @@ const tex = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, 
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
 };
-// office facade: glass bands and mullions, some windows lit
-const facade = (glass: string, frame: string, seed: number) => tex(128, 128, (g) => {
-  g.fillStyle = frame; g.fillRect(0, 0, 128, 128);
-  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) {
-    const v = rand(seed + x * 7 + y * 13);
-    g.fillStyle = v > 0.82 ? '#f4e9c4' : glass;
-    g.fillRect(x * 32 + 3, y * 32 + 5, 26, 22);
-    g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(x * 32 + 3, y * 32 + 5, 26, 5);
-  }
-});
 const signTex = (text: string, bg: string, fg: string) => tex(1024, 192, (g) => {
   g.fillStyle = bg; g.fillRect(0, 0, 1024, 192);
   g.fillStyle = fg; g.font = 'bold 120px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -424,27 +415,6 @@ const ManyM: React.FC<{m: THREE.Matrix4[]; children: React.ReactNode; shadow?: b
 };
 const M4 = (p: V3, ry = 0, s: V3 | number = 1, rx = 0, rz = 0) => new THREE.Matrix4().compose(new THREE.Vector3(...p),
   new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), typeof s === 'number' ? new THREE.Vector3(s, s, s) : new THREE.Vector3(...s));
-// kampung houses (the same house as dunia.Rumah): plinth, walls by colour, hip roof, door, two windows
-const Rumahs: React.FC<{houses: {p: V3; ry: number; c: string}[]}> = ({houses}) => {
-  const parts = useMemo(() => {
-    const at = (h: {p: V3; ry: number}, l: V3, s: V3 | number = 1, extra = 0) => {
-      const c = Math.cos(h.ry), sn = Math.sin(h.ry);
-      return M4([h.p[0] + l[0] * c + l[2] * sn, l[1], h.p[2] - l[0] * sn + l[2] * c], h.ry + extra, s);
-    };
-    const walls = [...new Set(houses.map((h) => h.c))].map((c) => ({c, m: houses.filter((h) => h.c === c).map((h) => at(h, [0, 1.6, 0], [4.4, 2.6, 4]))}));
-    return {walls, plinth: houses.map((h) => at(h, [0, 0.15, 0], [5, 0.3, 4.6])), roof: houses.map((h) => at(h, [0, 3.55, 0], 1, Math.PI / 4)),
-      door: houses.map((h) => at(h, [0, 1.2, 2.01], [0.9, 1.8, 0.04])), win: houses.flatMap((h) => [-1.35, 1.35].map((x) => at(h, [x, 1.85, 2.01], [0.8, 0.7, 0.04])))};
-  }, [houses]);
-  return (
-    <>
-      <ManyM m={parts.plinth}><boxGeometry /><meshStandardMaterial color="#9a9286" roughness={1} /></ManyM>
-      {parts.walls.map((w) => <ManyM key={w.c} m={w.m} shadow><boxGeometry /><meshStandardMaterial color={w.c} roughness={0.95} /></ManyM>)}
-      <ManyM m={parts.roof} shadow><coneGeometry args={[3.7, 1.7, 4]} /><meshStandardMaterial color="#a04a2c" roughness={0.85} flatShading /></ManyM>
-      <ManyM m={parts.door}><boxGeometry /><meshStandardMaterial color="#5b3a24" roughness={0.8} /></ManyM>
-      <ManyM m={parts.win}><boxGeometry /><meshStandardMaterial color="#2c3c4a" roughness={0.2} metalness={0.3} /></ManyM>
-    </>
-  );
-};
 // coconut palms (the same palm as dunia.Palma): a trunk and six fronds each
 const Palmas: React.FC<{palms: {p: V3; s: number; ry: number}[]}> = ({palms}) => {
   const parts = useMemo(() => {
@@ -490,16 +460,6 @@ const Masjid: React.FC = () => (
     <mesh position={[8, 8, 6]} castShadow><cylinderGeometry args={[0.8, 1, 16, 12]} /><meshStandardMaterial color="#f3efe6" roughness={0.8} /></mesh>
     <mesh position={[8, 17, 6]} castShadow><coneGeometry args={[1.1, 2.6, 12]} /><meshStandardMaterial color="#1f8a5b" roughness={0.4} /></mesh>
     {[-3.5, 0, 3.5].map((x) => <Box key={x} p={[x, 2.4, 6.01]} s={[1.8, 3, 0.05]} c="#5a3b22" shadow={false} />)}
-  </group>
-);
-// a shophouse row unit: two floors, a shop front with an awning, a sign
-const Ruko: React.FC<{c: string; awn: string}> = ({c, awn}) => (
-  <group>
-    <Box p={[0, 4, 0]} s={[6, 8, 10]} c={c} r={0.9} />
-    <Box p={[3.01, 1.5, 0]} s={[0.05, 2.6, 7]} c="#2c3a46" m={0.3} r={0.2} />
-    <Box p={[3.6, 3.2, 0]} s={[1.3, 0.12, 9]} c={awn} rot={[0, 0, -0.25]} />
-    {[-2.5, 2.5].map((z) => <Box key={z} p={[3.01, 5.8, z]} s={[0.05, 1.6, 2.6]} c="#2c3a46" m={0.3} r={0.2} />)}
-    <Box p={[3.05, 7.4, 0]} s={[0.1, 0.9, 7]} c="#f5f5f0" />
   </group>
 );
 const Stasiun: React.FC<{sign: THREE.Texture}> = ({sign}) => {
@@ -581,28 +541,35 @@ const warungBebas = (views: View[] = []) => {
   return clearOf(WARUNG_DUNIA, pendek).filter((w) => views.every(({cam: c}) => c[1] > w.s[1] + 0.5 || Math.abs(c[0] - w.p[0]) > w.s[0] + 0.6 || Math.abs(c[2] - w.p[2]) > w.s[2] + 0.6));
 };
 
+export type BangunanDunia = {jenis: JenisBangunan; p: V3; ry: number; c: string; s: V3; r: number};  // s: half its width and depth, its height; r: how much ground it needs
 const MASJID: [number, number][] = [[-58, 205], [48, -95]];
 // ------------------------------------------------------------------ the layout (fixed: tours and sets can aim at it)
 const layout = () => {
   const r = (i: number) => rand(i * 17 + 4242);
-  const offices: {p: V3; s: V3; v: number}[] = [];
-  for (let i = 0; i < 26; i++) {
-    const x = 95 + r(i) * 190, z = (i % 3 ? 1 : -1) * (24 + r(i + 50) * 240), h = 28 + r(i + 100) * 100 * (1 - (x - 95) / 400);
-    if (offices.some((o) => Math.abs(o.p[0] - x) < 24 && Math.abs(o.p[2] - z) < 24)) continue;
-    offices.push({p: [x, h / 2, z], s: [16 + r(i + 150) * 10, h, 16 + r(i + 200) * 10], v: i % 4});
+  // buildings (kit3d/bangunan): each keeps clear of its neighbours by the size of its own plan
+  const bangunan = (jenis: JenisBangunan, p: V3, ry: number, i: number): BangunanDunia => {
+    const {L, D, H, warna} = BANGUNAN[jenis];
+    return {jenis, p, ry, c: warna[i % warna.length], s: [Math.max(L, D) / 2, H, Math.max(L, D) / 2], r: Math.hypot(L, D) * 0.42};
+  };
+  const lega = (semua: BangunanDunia[], b: BangunanDunia, sela: number) => semua.every((o) => Math.hypot(o.p[0] - b.p[0], o.p[2] - b.p[2]) > o.r + b.r + sela);
+  // the city: towers between the streets (z 60, 140, 220 and their mirror), the lower ones nearer the line
+  const offices: BangunanDunia[] = [], TINGGI_KOTA: JenisGedung[] = ['pena', 'apartemen', 'lengkung', 'rusun', 'mahkota', 'beton', 'kembar', 'apartemen', 'gelap', 'rusun'];
+  for (let i = 0; i < 160 && offices.length < 26; i++) {
+    const x = 98 + r(i) * 185, sisi = i % 3 ? 1 : -1, z = sisi * (26 + r(i + 200) * 238), jenis = x < 125 && offices.length % 2 ? 'rusun' : TINGGI_KOTA[offices.length % TINGGI_KOTA.length];
+    const b = bangunan(jenis, [x, 0, z], Math.floor(r(i + 400) * 4) * Math.PI / 2, i);
+    if ([60, 140, 220].every((j) => Math.abs(Math.abs(z) - j) > 8.5 + b.s[2]) && Math.abs(z) > 8.5 + b.s[2] && lega(offices, b, 3)) offices.push(b);
   }
-  const ruko = [1, -1].flatMap((side) => Array.from({length: 6}, (_, i) => ({p: [17 + i * 10.2, 0, side * 11] as V3, s: [10, 8, 6] as V3, side, i})));
-  const houses: {p: V3; ry: number; c: string}[] = [];
-  const WALL = ['#e9dcc3', '#d9e4d0', '#f0e0c8', '#cfdbe6', '#ead7d7', '#f3e3a8'];
-  const kampung = (x1: number, x2: number, z1: number, z2: number, seed: number, n: number) => {
-    for (let i = 0; i < n; i++) {
-      const x = x1 + r(seed + i) * (x2 - x1), z = z1 + r(seed + i + 300) * (z2 - z1);
-      if (houses.some((h) => Math.abs(h.p[0] - x) < 7 && Math.abs(h.p[2] - z) < 7) || Math.abs(z) < 9 || MASJID.some(([mx, mz]) => Math.hypot(mx - x, mz - z) < 14)) continue;
-      houses.push({p: [x, 0, z], ry: Math.round(r(seed + i + 600) * 4) * Math.PI / 2 + (r(seed + i + 900) - 0.5) * 0.3, c: WALL[i % WALL.length]});
+  const ruko = [1, -1].flatMap((side) => Array.from({length: 6}, (_, i) => ({...bangunan('ruko', [17 + i * 10.2, 0, side * 11], side > 0 ? Math.PI : 0, i + (side > 0 ? 0 : 2)), s: [10, 11, 6] as V3})));
+  const houses: BangunanDunia[] = [];
+  const kampung = (x1: number, x2: number, z1: number, z2: number, seed: number, coba: number, isi: JenisRumah[]) => {
+    for (let i = 0; i < coba; i++) {
+      const x = x1 + r(seed + i) * (x2 - x1), z = z1 + r(seed + i + 300) * (z2 - z1), b = bangunan(isi[houses.length % isi.length], [x, 0, z], Math.round(r(seed + i + 600) * 4) * Math.PI / 2 + (r(seed + i + 900) - 0.5) * 0.16, houses.length);
+      if (Math.abs(z) < 8 + b.r || MASJID.some(([mx, mz]) => Math.hypot(mx - x, mz - z) < 10 + b.r) || !lega(houses, b, 0.6)) continue;
+      houses.push(b);
     }
   };
-  kampung(-95, -24, 12, 320, 1000, 70);
-  kampung(22, 85, -20, -170, 2000, 50);
+  kampung(-95, -24, 12, 320, 1000, 280, ['tembokan', 'kampung', 'tembokan', 'tingkat', 'betawi', 'kontrakan', 'tembokan', 'joglo', 'kampung', 'tingkat']);
+  kampung(24, 85, -22, -170, 2000, 200, ['perumahan', 'perumahan', 'tingkat', 'perumahan', 'tembokan']);
   const sawah: {p: V3; s: V3}[] = [];
   for (const side of [1, -1]) for (let zi = 0; zi < 18; zi++) for (let xi = 0; xi < 5; xi++) {
     const w = 18 + r(zi * 9 + xi + side * 70) * (side > 0 ? 10 : 6);
@@ -618,7 +585,7 @@ const layout = () => {
   const free = (x: number, z: number) => !(diWarung(x, z, 3) ||
     Math.abs(x - JALUR2 / 2) < 14 || Math.abs(z) < 9 || (x < -112) || (x > 8 && x < 45 && z > 120 && z < 320) ||
     (z < -175 && x > -112 && x < 165) || (z < -25 && x < -10) || (x > 60 && x < 300 && Math.abs(z) < 290) || (x > 12 && x < 72 && Math.abs(z) < 16) ||
-    houses.some((h) => Math.abs(h.p[0] - x) < 5 && Math.abs(h.p[2] - z) < 5));
+    houses.some((h) => Math.hypot(h.p[0] - x, h.p[2] - z) < h.r + 1.5));
   const trees: {p: V3; s: V3}[] = [];
   for (let i = 0; trees.length < 260 && i < 4000; i++) {
     const x = -112 + r(i + 2000) * 420, z = -700 + r(i + 2500) * 1400, h = 5 + r(i + 3000) * 8;
@@ -627,7 +594,7 @@ const layout = () => {
   const boats = Array.from({length: 9}, (_, i) => ({p: [LAUT_X - 20 - r(i + 3100) * 70, 0, -250 + r(i + 3200) * 230] as V3, ry: r(i + 3300) * 6, i}));
   const lamps = Array.from({length: 40}, (_, i) => ({p: [-80 + i * 12, 0, i % 2 ? 4.8 : -4.8] as V3, s: [0.4, 8, 0.4] as V3})).filter((l) => Math.abs(l.p[0] - JALUR2 / 2) > 12);
   const bunds = sawah.map((f) => ({p: [f.p[0], 0.1, f.p[2]] as V3, s: [f.s[0] + 1, 0.25, f.s[2] + 1] as V3}));
-  return {offices, ruko, houses: houses.filter((h) => !diWarung(h.p[0], h.p[2], 3.6)), sawah, bunds, huts, palms, trees, boats, lamps};
+  return {offices, ruko, houses: houses.filter((h) => !diWarung(h.p[0], h.p[2], h.r - 0.5)), sawah, bunds, huts, palms, trees, boats, lamps};
 };
 
 // a mountain: a cone roughened with seeded bumps, green slopes into bare grey rock near the top
@@ -659,23 +626,17 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
     const shut = (u: number) => palangAt(u) > 0.02 || bahaya(kereta, u);
     const palang = Math.max(palangAt(t), lengan(kereta, t));
     const T = useMemo(() => ({...makeTextures(), sawah: sawahTex(), water: waterTex(), sand: sandTex(), asphalt: asphaltTex(),
-      sign: signTex('STASIUN ANDAI', '#1f3f6b', '#ffffff'),
-      fac: [facade('#3b6c8f', '#c9ced3', 1), facade('#2f4f5f', '#8a939b', 2), facade('#5c8fb0', '#e8e6e0', 3), facade('#24384a', '#3b4651', 4)]}), []);
+      sign: signTex('STASIUN ANDAI', '#1f3f6b', '#ffffff')}), []);
     const geo = useMemo(() => ({
       beds: [path1, path2].flatMap((p) => [bedShape(p, -700, 700, G / 2 + 1.0), bedShape(p, -700, 700, G / 2 + 2.0)]),
       mountains: MOUNTAINS.map((m, i) => gunung(m.r, m.h, i * 1.7)),
     }), []);
     const L = useMemo(() => {
-      const l = layout();
-      return {...l, trees: clearOf(l.trees, views), houses: clearOf(l.houses, views), offices: clearOf(l.offices, views), lamps: clearOf(l.lamps, views), ruko: clearOf(l.ruko, views), warung: warungBebas(views)};
+      const l = layout(), berdiri = [...clearOf(l.houses, views), ...clearOf(l.offices, views), ...clearOf(l.ruko, views)];
+      return {...l, trees: clearOf(l.trees, views), lamps: clearOf(l.lamps, views), warung: warungBebas(views), bangunan: JENIS_BANGUNAN.map((jenis) => ({jenis, di: berdiri.filter((b) => b.jenis === jenis)}))};
     }, [views]);
     const orang = useMemo(orangLayout, []);
     const see = useSight();
-    const officeTex = useMemo(() => L.offices.map((o) => {
-      const m = T.fac[o.v].clone();
-      m.repeat.set(Math.round(o.s[0] / 6), Math.round(o.s[1] / 4.2)); m.needsUpdate = true;
-      return m;
-    }), [L, T]);
     const sleepers = useMemo(() => [0, JALUR2].flatMap((x) => Array.from({length: 2154}, (_, i) => ({p: [x, TOP - 0.08, -700 + i * 0.65] as V3, s: [2.6, 1, 1] as V3}))), []);
     const cars = useMemo(() => traffic(t, shut), [t, palangAt, kereta]);
     const blink = Math.floor(frame / 12) % 2 === 0 && palang > 0.01;
@@ -724,21 +685,7 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[195, -0.01, 0]} receiveShadow><planeGeometry args={[220, 580]} /><meshStandardMaterial color="#9a9ca0" roughness={0.95} /></mesh>
         {[60, 140, 220].map((z) => [z, -z]).flat().map((z) => <mesh key={z} rotation={[-Math.PI / 2, 0, 0]} position={[195, 0.02, z]}><planeGeometry args={[220, 9]} /><meshStandardMaterial map={T.asphalt} roughness={0.95} /></mesh>)}
         <Stasiun sign={T.sign} />
-        {L.ruko.map((u) => (
-          <group key={`${u.side}${u.i}`} position={u.p} rotation={[0, u.side > 0 ? Math.PI / 2 : -Math.PI / 2, 0]}>
-            <Ruko c={['#f2e6d0', '#d8e6ef', '#f4d9c6', '#e3ecd5'][u.i % 4]} awn={['#c2272d', '#1f6fb5', '#2fa36b', '#f2c214'][(u.i + (u.side > 0 ? 0 : 2)) % 4]} />
-          </group>
-        ))}
-        {L.offices.map((o, i) => {
-          const m = officeTex[i];
-          return (
-            <group key={i}>
-              <mesh position={o.p} castShadow receiveShadow><boxGeometry args={o.s} /><meshStandardMaterial map={m} metalness={0.35} roughness={0.35} /></mesh>
-              <Box p={[o.p[0], o.s[1] + 0.6, o.p[2]]} s={[o.s[0] * 0.5, 1.2, o.s[2] * 0.5]} c="#9aa1a8" />
-            </group>
-          );
-        })}
-        <Rumahs houses={L.houses} />
+        {L.bangunan.map((b) => <BanyakBangunan key={b.jenis} {...b} />)}
         {MASJID.map(([x, z], i) => <group key={i} position={[x, 0, z]} rotation={[0, i ? 0 : Math.PI / 2, 0]}><Masjid /></group>)}
 
         {/* rice fields with their bunds, huts and palms; woods everywhere else */}
@@ -755,7 +702,7 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
           <Box p={[1.21, 1.6, 0]} s={[0.04, 0.9, 1.4]} c="#2c3a46" m={0.3} r={0.2} />
         </group>
       </>
-    ), [T, geo, L, officeTex, sleepers]);
+    ), [T, geo, L, sleepers]);
     return (
       <>
         {statis}
