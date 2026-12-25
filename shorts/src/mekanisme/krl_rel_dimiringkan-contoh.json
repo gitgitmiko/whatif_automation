@@ -1,0 +1,269 @@
+{
+ "voice": "",
+ "length": 24.0,
+ "rintangan": "kemiringan nyata terlalu kecil untuk terlihat: pakai close-up penggaris di ujung rel dan label 'kemiringan dilebih-lebihkan' untuk shot lebar",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "BEAT 1 0-5 dtk HOOK frame pertama langsung menampilkan KRL 12 kereta di panggung penjelas gelap di atas satu jalur",
+   "at": 0.0,
+   "kunci": 3.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 0.37
+    },
+    {
+     "w": "0-5",
+     "s": 0.74
+    },
+    {
+     "w": "dtk",
+     "s": 1.11
+    },
+    {
+     "w": "HOOK",
+     "s": 1.48
+    },
+    {
+     "w": "frame",
+     "s": 1.85
+    },
+    {
+     "w": "pertama",
+     "s": 2.22
+    },
+    {
+     "w": "langsung",
+     "s": 2.59
+    },
+    {
+     "w": "menampilkan",
+     "s": 2.96
+    },
+    {
+     "w": "KRL",
+     "s": 3.33
+    },
+    {
+     "w": "12",
+     "s": 3.7
+    },
+    {
+     "w": "kereta",
+     "s": 4.07
+    },
+    {
+     "w": "di",
+     "s": 4.44
+    },
+    {
+     "w": "panggung",
+     "s": 4.81
+    },
+    {
+     "w": "penjelas",
+     "s": 5.18
+    },
+    {
+     "w": "gelap",
+     "s": 5.55
+    },
+    {
+     "w": "di",
+     "s": 5.92
+    },
+    {
+     "w": "atas",
+     "s": 6.29
+    },
+    {
+     "w": "satu",
+     "s": 6.66
+    },
+    {
+     "w": "jalur",
+     "s": 7.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 2 5-14 dtk KETEGANGAN kartu tebakan melayang lalu dicoret satu per satu SECURAM TANJAKAN JALAN SETINGGI RUMAH Narator Kamu",
+   "at": 8.0,
+   "kunci": 11.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 8.0
+    },
+    {
+     "w": "2",
+     "s": 8.37
+    },
+    {
+     "w": "5-14",
+     "s": 8.74
+    },
+    {
+     "w": "dtk",
+     "s": 9.11
+    },
+    {
+     "w": "KETEGANGAN",
+     "s": 9.48
+    },
+    {
+     "w": "kartu",
+     "s": 9.85
+    },
+    {
+     "w": "tebakan",
+     "s": 10.22
+    },
+    {
+     "w": "melayang",
+     "s": 10.59
+    },
+    {
+     "w": "lalu",
+     "s": 10.96
+    },
+    {
+     "w": "dicoret",
+     "s": 11.33
+    },
+    {
+     "w": "satu",
+     "s": 11.7
+    },
+    {
+     "w": "per",
+     "s": 12.07
+    },
+    {
+     "w": "satu",
+     "s": 12.44
+    },
+    {
+     "w": "SECURAM",
+     "s": 12.81
+    },
+    {
+     "w": "TANJAKAN",
+     "s": 13.18
+    },
+    {
+     "w": "JALAN",
+     "s": 13.55
+    },
+    {
+     "w": "SETINGGI",
+     "s": 13.92
+    },
+    {
+     "w": "RUMAH",
+     "s": 14.29
+    },
+    {
+     "w": "Narator",
+     "s": 14.66
+    },
+    {
+     "w": "Kamu",
+     "s": 15.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 3 14-24 dtk JAWABAN penghitung melewati 2 5 roda mulai berputar dan KRL merayap sendiri ke arah ujung yang",
+   "at": 16.0,
+   "kunci": 19.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 16.0
+    },
+    {
+     "w": "3",
+     "s": 16.37
+    },
+    {
+     "w": "14-24",
+     "s": 16.74
+    },
+    {
+     "w": "dtk",
+     "s": 17.11
+    },
+    {
+     "w": "JAWABAN",
+     "s": 17.48
+    },
+    {
+     "w": "penghitung",
+     "s": 17.85
+    },
+    {
+     "w": "melewati",
+     "s": 18.22
+    },
+    {
+     "w": "2",
+     "s": 18.59
+    },
+    {
+     "w": "5",
+     "s": 18.96
+    },
+    {
+     "w": "roda",
+     "s": 19.33
+    },
+    {
+     "w": "mulai",
+     "s": 19.7
+    },
+    {
+     "w": "berputar",
+     "s": 20.07
+    },
+    {
+     "w": "dan",
+     "s": 20.44
+    },
+    {
+     "w": "KRL",
+     "s": 20.81
+    },
+    {
+     "w": "merayap",
+     "s": 21.18
+    },
+    {
+     "w": "sendiri",
+     "s": 21.55
+    },
+    {
+     "w": "ke",
+     "s": 21.92
+    },
+    {
+     "w": "arah",
+     "s": 22.29
+    },
+    {
+     "w": "ujung",
+     "s": 22.66
+    },
+    {
+     "w": "yang",
+     "s": 23.03
+    }
+   ]
+  }
+ ]
+}

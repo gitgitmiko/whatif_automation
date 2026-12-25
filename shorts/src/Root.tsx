@@ -62,6 +62,8 @@ import {GerbongKrlDiisiAir} from './mekanisme/GerbongKrlDiisiAir';
 import gerbongKrlDiisiAirContoh from './mekanisme/gerbong_krl_diisi_air-contoh.json';
 import {AndaiGerbongBalon} from './mekanisme/AndaiGerbongBalon';
 import andaiGerbongBalonContoh from './mekanisme/gerbong_krl_diangkat_balon-contoh.json';
+import {AndaiKrlRelMiring} from './mekanisme/AndaiKrlRelMiring';
+import andaiKrlRelMiringContoh from './mekanisme/krl_rel_dimiringkan-contoh.json';
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 import {SudutTokoh, TokohSheet} from './kit3d/tokoh/sheet';
@@ -160,6 +162,8 @@ export const Root: React.FC = () => (
     <Composition id="GerbongKrlDiisiAir" component={GerbongKrlDiisiAir} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={gerbongKrlDiisiAirContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="AndaiGerbongBalon" component={AndaiGerbongBalon} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={andaiGerbongBalonContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="AndaiKrlRelMiring" component={AndaiKrlRelMiring} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={andaiKrlRelMiringContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
     <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}

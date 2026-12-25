@@ -742,5 +742,35 @@
   "angka": "3 JUTA BALON",
   "pertanyaan": "BUTUH BERAPA BALON?",
   "format": "andai"
+ },
+ "krl_rel_dimiringkan": {
+  "komposisi": "AndaiKrlRelMiring",
+  "topik": "Hambatan awal (starting resistance) roda baja berbantalan rol di rel baja hanya sekitar 2,5 kg gaya per ton (AREMA: sekitar 5 lb per short ton, di atas titik beku). Gaya akibat kemiringan sama dengan berat × landai. Artinya, landai sekitar 0,25% (2,5 mm per meter) sudah melampaui hambatan itu, dan KRL 12 kereta (sekitar 350 ton) mulai bergerak sendiri. Setelah bergerak, hambatannya turun lagi ke sekitar 1 kg/ton, jadi kereta terus melaju pelan. Inilah alasan emplasemen stasiun dibuat hampir datar dan gerbong parkir wajib diganjal atau direm tangan.",
+  "rintangan": [
+   "kemiringan nyata terlalu kecil untuk terlihat: pakai close-up penggaris di ujung rel dan label 'kemiringan dilebih-lebihkan' untuk shot lebar",
+   "hindari kesan kereta lepas kendali: panggung kosong tanpa penumpang di dalam kereta, kereta merayap pelan lalu berhenti lembut di gundukan pasir penahan (tanpa benturan)",
+   "jangan bacakan rumus; angka baru muncul di beat 3"
+  ],
+  "beats": [
+   "BEAT 1 (0-5 dtk) HOOK: frame pertama langsung menampilkan KRL 12 kereta di panggung penjelas gelap, di atas satu jalur panjang. Dongkrak ulir raksasa di bawah ujung belakang rel mulai berputar dan rel terangkat. Teks besar 'SEMIRING APA BARU MELUNCUR?' tampil sejak frame 0. Narator (semangat): 'Rem KRL 350 ton ini dilepas. Semiring apa relnya sampai dia meluncur sendiri?' Kata kunci: rem dilepas, 350 ton, meluncur sendiri.",
+   "BEAT 2 (5-14 dtk) KETEGANGAN: kartu tebakan melayang lalu dicoret satu per satu: 'SECURAM TANJAKAN JALAN? ✗', 'SETINGGI RUMAH? ✗'. Narator: 'Kamu pasti nebak harus curam. Salah. Coba lihat ujungnya.' Kamera close-up ke penggaris 1 meter yang menempel di rel, dengan penghitung 'MM PER METER' yang naik pelan: 0,5... 1... 1,5... 2. Roda bergetar sedikit di setiap kenaikan, kerikil kecil di samping rel bergeser. Narator: 'Belum... masih belum... rodanya mulai gelisah.' Kata kunci: tebakan salah, makin dekat. Jawaban TIDAK disebut.",
+   "BEAT 3 (14-24 dtk) JAWABAN: penghitung melewati 2,5, roda mulai berputar, dan KRL merayap sendiri ke arah ujung yang rendah, makin lama makin lancar. Teks besar muncul: '2,5 MM PER METER'. Kamera pindah ke ujung atas kereta, tempat tokoh penumpang berdiri di samping tiang ukur: kenaikan total di ujung 240 m hanya sekitar 60 cm, sebatas lututnya. Narator: 'Cuma dua setengah milimeter tiap meter. Makanya rel di stasiun dibuat hampir datar.' KRL berhenti lembut di gundukan pasir, dongkrak turun, rel kembali datar, dan kamera kembali ke posisi shot pembuka (loop). Kata kunci: meluncur sendiri, 2,5 mm, setinggi lutut, stasiun datar."
+  ],
+  "fakta": [
+   "AREMA (Manual for Railway Engineering, Bab 2) menyebut hambatan awal gerbong berbantalan rol sekitar 5 lb per short ton di atas titik beku. Angka ini setara sekitar 2,5 kg gaya per ton (metrik).",
+   "Hambatan akibat landai adalah 20 lb per short ton untuk setiap 1% kemiringan, setara 10 kg gaya per ton per 1%. Jadi hambatan awal 2,5 kg/ton seimbang dengan landai sekitar 0,25% atau 2,5 mm per meter.",
+   "Rumus kereta Tiongkok memakai hambatan awal 3,5 N/kN untuk gerbong berbantalan rol, sama dengan landai sekitar 0,35%. Orde besarnya sama: kurang dari setengah persen.",
+   "KRL 12 kereta panjangnya sekitar 240 m (12 × 20 m), jadi landai 0,25% berarti ujung satu dengan ujung lainnya hanya berbeda tinggi sekitar 60 cm.",
+   "Setelah bergerak, hambatan gulir roda baja di rel turun ke sekitar 1-1,5 kg per ton, jadi kereta terus melaju pelan di landai yang sama.",
+   "Karena itu emplasemen stasiun dirancang hampir datar, dan gerbong yang diparkir diamankan dengan rem tangan atau ganjal roda, karena tekanan rem udara bisa bocor pelan-pelan."
+  ],
+  "sumber": [
+   "https://www.scribd.com/doc/221478679/Pg-Chapter-2",
+   "https://advanced-steam.org/ufaqs/rolling-resistance",
+   "https://railroads.fra.dot.gov/sites/fra.dot.gov/files/fra_net/15925/1977_RESISTANCE%20OF%20A%20FREIGHT%20TRAIN%20TO%20FORWARD%20MOTION.PDF"
+  ],
+  "angka": "2,5 MM PER METER",
+  "pertanyaan": "SEMIRING APA BARU MELUNCUR?",
+  "format": "andai"
  }
 }
