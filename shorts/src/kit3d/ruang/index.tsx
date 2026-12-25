@@ -4,17 +4,19 @@ import {V3} from '../core';
 import {Letak, Rakitan} from '../bangunan';
 import {Rakit} from '../bangunan/rakit';
 import {NamaPemeran, Pemeran} from '../tokoh/pemeran';
-import {Halaman, Jalan, Peron} from './luar';
+import {JenisKereta} from '../kereta/armada';
+import {Halaman, Jalan, Perlintasan, Peron} from './luar';
 import {BARIS_EKO, BARIS_EKS, KRL, ekonomi, eksekutif, krl} from './kereta';
 import {dapur, kamar, ruang_tamu} from './rumah';
 import {KURSI_TUNGGU, MEJA_KELAS, kantor, kelas, tunggu} from './umum';
+import {angkot, pos_jaga, puskesmas} from './tambahan';
 
 // Rooms to set a story in. Everything is in the room's own frame: y = 0 its floor, its middle at the origin. tempat:
 // where people stand or sit (feet, turn, pose); kamera: views that work in an upright picture. Walls, floor and
 // ceiling show only from inside, so a camera may stand outside and look in.
 export type Tempat = {p: V3; ry: number; pose: string};
 export type Kamera = {cam: V3; at: V3; fov: number};
-type Data = {label: string; w: number; d: number; h: number; buat: (r: Rakit) => void; luar: 'jalan' | 'halaman' | 'peron'; tempat: Record<string, Tempat>; kamera: Record<string, Kamera>; lampu: [V3, number][]};
+type Data = {label: string; w: number; d: number; h: number; buat: (r: Rakit) => void; luar: 'jalan' | 'jalan_raya' | 'halaman' | 'peron' | 'perlintasan'; tempat: Record<string, Tempat>; kamera: Record<string, Kamera>; lampu: [V3, number][]};
 const T = (x: number, y: number, z: number, ry: number, pose = 'berdiri'): Tempat => ({p: [x, y, z], ry, pose});
 const K = (cam: V3, at: V3, fov: number): Kamera => ({cam, at, fov});
 const U = Math.PI, B = Math.PI / 2;
@@ -49,6 +51,15 @@ export const RUANG = {
   kantor: {label: 'Kantor kelurahan', w: 7, d: 5.4, h: 3, buat: kantor, luar: 'halaman', lampu: [[[-1.8, 2.7, -0.3], 9], [[1.4, 2.7, -0.3], 9]],
     tempat: {petugas1: T(-2.3, 0.02, -1.1, 0, 'duduk'), petugas2: T(-0.7, 0.02, -1.1, 0, 'duduk'), petugas3: T(0.9, 0.02, -1.1, 0, 'duduk'), warga1: T(-2.3, 0, 0.95, U), warga2: T(-0.7, 0, 0.95, U), warga3: T(0.9, 0, 0.95, U), tunggu1: T(-2.75, 0, 2.06, U, 'duduk'), tunggu2: T(-2.13, 0, 2.06, U, 'duduk'), tunggu3: T(-1.51, 0, 2.06, U, 'duduk'), tunggu4: T(-0.89, 0, 2.06, U, 'duduk'), pintu: T(2.2, 0, 2.0, U)},
     kamera: {lebar: K([3.2, 1.9, 2.5], [-1.0, 1.1, -1.3], 64), pelayanan: K([0.5, 1.6, 2.5], [-0.8, 1.2, -1.2], 54), petugas: K([-0.2, 1.45, 1.2], [-0.75, 1.1, -1.2], 48), tunggu: K([-1.5, 1.6, 0.6], [-1.85, 0.85, 2.15], 66)}},
+  angkot: {label: 'Dalam angkot', w: 3.65, d: 1.72, h: 1.66, buat: angkot, luar: 'jalan_raya', lampu: [[[-0.8, 1.45, 0], 1.2]],
+    tempat: {...Object.fromEntries([-1.62, -1.16, -0.7, -0.24, 0.22].map((x, i) => [`kanan${i + 1}`, T(x, 0.005, 0.62, U, 'duduk')])), ...Object.fromEntries([-1.62, -1.2, -0.8].map((x, i) => [`kiri${i + 1}`, T(x, 0.005, -0.62, 0, 'duduk')])), bangku_kecil: T(0.5, -0.02, -0.36, -B, 'duduk'), supir: T(0.93, -0.01, 0.42, B, 'duduk'), depan: T(0.93, -0.01, -0.42, B, 'duduk')},
+    kamera: {lebar: K([-2.3, 1.4, 0], [1.0, 0.72, 0], 64), penumpang: K([-0.06, 1.32, -1.0], [-0.42, 0.95, 0.75], 64), wajah: K([-0.15, 1.2, -0.35], [-0.72, 1.08, 0.6], 56), supir: K([2.35, 1.3, -0.1], [0.6, 1.0, 0.25], 52), pintu: K([-1.35, 1.5, 0.22], [0.2, 0.8, -0.75], 62)}},
+  pos_palang: {label: 'Pos penjaga palang', w: 3.4, d: 2.9, h: 2.7, buat: pos_jaga, luar: 'perlintasan', lampu: [[[0, 2.4, 0], 6]],
+    tempat: {petugas: T(-0.35, 0, 0.32, 0, 'duduk'), meja: T(0.62, 0, 0.35, B, 'duduk'), berdiri: T(-1.2, 0, 0.7, 0), tengah: T(0.15, 0, -0.6, 0), pintu: T(-0.92, 0, -1.0, 0)},
+    kamera: {lebar: K([-0.1, 1.85, -1.36], [0.22, 1.12, 1.2], 72), jendela: K([-0.35, 1.68, -0.95], [1.75, 1.25, 4], 60), petugas: K([-0.8, 1.6, 2.0], [-0.3, 1.08, 0.1], 54), meja: K([-0.7, 1.55, -0.5], [1.3, 0.95, 0.4], 56), dinding: K([0.7, 1.6, 1.7], [0.72, 1.5, -1.4], 64)}},
+  puskesmas: {label: 'Puskesmas', w: 7.4, d: 5.6, h: 3, buat: puskesmas, luar: 'halaman', lampu: [[[-1.8, 2.6, 0.1], 5.5], [[1.8, 2.6, 0.1], 5.5]],
+    tempat: {petugas: T(-2.45, 0, -1.75, 0), daftar: T(-2.3, 0, -0.45, U), ...Object.fromEntries([0, 1, 2, 3].map((i) => [`tunggu${i + 1}`, T(-3.25, 0.01, -0.05 + i * 0.62, B, 'duduk')])), dokter: T(0.75, 0.02, -1.95, 0, 'duduk'), pasien: T(0.75, 0.02, -0.55, U, 'duduk'), pengantar: T(1.72, 0, -1.15, -B), kasur: T(2.75, 0.77, -1.5, 0, 'berbaring'), timbangan: T(1.45, 0.09, 0.75, -0.4), pintu: T(-1.6, 0, 2.2, U)},
+    kamera: {lebar: K([1.5, 1.95, 2.7], [-1.25, 1.25, -1.6], 68), periksa: K([2.0, 1.55, 1.1], [0.95, 0.95, -1.7], 58), dokter: K([0.2, 1.35, 0.1], [0.75, 1.1, -1.95], 48), daftar: K([-0.7, 1.6, 1.4], [-2.5, 1.2, -1.6], 58), tunggu: K([-0.9, 1.5, 1.0], [-3.5, 0.95, 0.9], 60), kasur: K([1.35, 1.5, 0.2], [2.8, 0.85, -1.7], 58)}},
 } satisfies Record<string, Data>;
 export type JenisRuang = keyof typeof RUANG;
 export const JENIS_RUANG = Object.keys(RUANG) as JenisRuang[];
@@ -76,17 +87,18 @@ const Pegangan: React.FC<{ayun: number}> = ({ayun}) => {
 export type RuangProps = {jenis: JenisRuang; frame?: number; position?: V3; rotationY?: number;
   jalan?: number;                          // coaches: metres travelled (v * seconds); the land passes, the straps swing
   pintu?: number; sisiPintu?: 1 | -1;      // krl: how far the doors on one side stand open (0-1); 1 = the +z side
+  palang?: number; kereta?: number; jenisKereta?: JenisKereta;  // pos_palang: the gates (0 up, 1 down); x of the passing train's nose, going to +x (about -40 to 200)
   isi?: Record<string, NamaPemeran>;       // extras on named places: {kanan1: 'ibu', berdiri2: 'ojol'}
   luar?: boolean; lampu?: number};         // luar false: nothing outside (the room stands in the railway world); lampu: how bright the lamps are, 0-1
-export const Ruang: React.FC<RuangProps> = ({jenis, frame = 0, position = PANGGUNG, rotationY = 0, jalan = 0, pintu = 0, sisiPintu = 1, isi = {}, luar = true, lampu = 1}) => {
+export const Ruang: React.FC<RuangProps> = ({jenis, frame = 0, position = PANGGUNG, rotationY = 0, jalan = 0, pintu = 0, sisiPintu = 1, palang = 0, kereta, jenisKereta = 'krl_205', isi = {}, luar = true, lampu = 1}) => {
   const r: Data = RUANG[jenis];
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
       <Rakitan key={jenis} id={`ruang-${jenis}`} buat={r.buat} />
       {jenis === 'krl' && <><Pintu buka={pintu} sisi={sisiPintu} /><Pegangan ayun={jalan} /></>}
-      {luar && (r.luar === 'jalan' ? <Jalan jalan={jalan} /> : <><Halaman depan={r.luar === 'peron'} />{r.luar === 'peron' && <Peron />}</>)}
+      {luar && (r.luar === 'jalan' ? <Jalan jalan={jalan} /> : r.luar === 'jalan_raya' ? <Jalan jalan={jalan} turun={0.36} aspal /> : <><Halaman depan={r.luar === 'peron'} rel={r.luar === 'perlintasan'} />{r.luar === 'peron' && <Peron />}{r.luar === 'perlintasan' && <Perlintasan palang={palang} kereta={kereta} jenis={jenisKereta} frame={frame} />}</>)}
       {r.lampu.map(([p, i], k) => <pointLight key={k} position={p} intensity={i * lampu} distance={9} decay={1.7} color="#fff3dc" />)}
-      {Object.entries(isi).map(([n, siapa], i) => { const t = r.tempat[n]; if (!t) throw new Error(`${jenis} has no place ${n}`); return <Pemeran key={n} siapa={siapa} pose={t.pose} bawa={false} topi={siapa !== 'anak_sd' || r.luar === 'jalan'} frame={frame + i * 19} position={t.p} rotationY={t.ry} />; })}
+      {Object.entries(isi).map(([n, siapa], i) => { const t = r.tempat[n]; if (!t) throw new Error(`${jenis} has no place ${n}`); return <Pemeran key={n} siapa={siapa} pose={t.pose} bawa={false} topi={siapa !== 'anak_sd' || r.luar.startsWith('jalan')} frame={frame + i * 19} position={t.p} rotationY={t.ry} />; })}
     </group>
   );
 };

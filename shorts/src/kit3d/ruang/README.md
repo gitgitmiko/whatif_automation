@@ -17,6 +17,7 @@ export const obrolan_di_krl = (s: ShotIn): ShotOut => {
 - `kameraRuang(jenis, nama)` -> cam, at, fov yang cocok untuk gambar tegak; gerakkan sedikit dari sana. Kamera boleh di luar ruangan: dinding, lantai dan plafon hanya terlihat dari dalam (kusen, gorden dan rak tetap menghalangi).
 - `tempatRuang(jenis, nama)` -> p (kaki), ry, pose. `isi` = figuran pada tempat bernama. Jangan mengisi tempat yang dilewati kamera.
 - Kereta: `jalan` = meter yang sudah ditempuh (pemandangan lewat, pegangan berayun); berhenti = nilai tetap. KRL: `pintu` 0-1, `sisiPintu` 1 (+z) atau -1.
+- `angkot`: `jalan` juga menjalankan jalan raya di luar. `pos_palang`: `palang` 0 (naik) - 1 (turun, lampu berkedip), `kereta` = x hidung kereta yang lewat ke arah +x (lewat depan jendela dari sekitar -10; kosong = tanpa kereta), `jenisKereta` dari KERETA_ID (default krl_205); jalan raya di x 4,9, rel di z 9,5 (kendaraan bisa ditaruh dengan `diRuang`; muka jalan y -0,25).
 - `luar={false}` + `position`/`rotationY`: ruangan di dunia kereta, mis. KRL di peron (lantai 1,12 m di atas kepala rel). `lampu` 0-1.
 - Pratinjau: komposisi `Ruang`, props `{"jenis":"krl","kamera":"lorong","isi":{"kanan1":"ibu"},"pintu":0.8}`.
 
@@ -31,7 +32,10 @@ export const obrolan_di_krl = (s: ShotIn): ShotOut => {
 | ruang_kelas | guru, papan, meja_guru, maju, pintu, murid1-18 (1-6 paling depan) | belakang, murid, guru, dinding |
 | ruang_tunggu | kursi1-16, loket1-2, antre1, petugas1-2, gerbang, mesin, masuk | lebar, loket, kursi, gerbang |
 | kantor | petugas1-3, warga1-3, tunggu1-4, pintu | lebar, pelayanan, petugas, tunggu |
+| angkot | kanan1-5 (z+), kiri1-3 (z-), bangku_kecil, supir, depan | lebar (kosongkan kiri1, kanan1), penumpang (kanan2-4; kosongkan bangku_kecil bila perlu), wajah (kanan3), supir, pintu |
+| pos_palang | petugas (di meja palang), meja (telepon, buku dinas), berdiri, tengah, pintu | lebar, jendela, petugas (dari luar jendela), meja, dinding |
+| puskesmas | petugas, daftar, tunggu1-4, dokter, pasien, pengantar, kasur (berbaring), timbangan, pintu | lebar, periksa, dokter, daftar, tunggu, kasur |
 
-Acuan foto (Wikimedia Commons): krl: JRE EC205 inside.jpg, JRE-Series205-1000 Inside.jpg (tipe KRL seri 205); ekonomi: Serelo Ekonomi Class Interior.jpg; eksekutif: Interior Kereta Api Turangga (Retrofit).jpg, Interior Kereta Api Bangunkarta (Dipo Kereta SDT).jpg; ruang tunggu: Ruang tunggu dalam Stasiun Kebumen (2017).jpg, Ruang tunggu di stasiun Jember.jpg; ruang tamu: Ruang tamu di Raz Museum & Gallery Medan.jpg, Interior rumah tradisional Osing.jpg; dapur: Dapur.jpg; kamar: Kamar tidur Bung Hatta.jpg. Ruang kelas dan kantor kelurahan tanpa foto acuan yang pas.
+Acuan foto (Wikimedia Commons): krl: JRE EC205 inside.jpg, JRE-Series205-1000 Inside.jpg (tipe KRL seri 205); ekonomi: Serelo Ekonomi Class Interior.jpg; eksekutif: Interior Kereta Api Turangga (Retrofit).jpg, Interior Kereta Api Bangunkarta (Dipo Kereta SDT).jpg; ruang tunggu: Ruang tunggu dalam Stasiun Kebumen (2017).jpg, Ruang tunggu di stasiun Jember.jpg; ruang tamu: Ruang tamu di Raz Museum & Gallery Medan.jpg, Interior rumah tradisional Osing.jpg; dapur: Dapur.jpg; kamar: Kamar tidur Bung Hatta.jpg. Ruang kelas dan kantor kelurahan tanpa foto acuan yang pas. Pos palang: Mesin Pada Pos Pintu Perlintasan Kereta Api.jpg, Pos jaga.jpg, Perlintasan Kereta api. Sebidang Berpintu.Di Kebumen.Jawa Tengah.jpg; angkot: Angkot.jpg, Angkot Padang.jpg (susunan bangku 7-5); puskesmas: Bp gigi dr ian.jpg, Pelayanan kesehatan pada masyarakat.jpg, isi ruangan menurut Permenkes 75/2014.
 
-`alat.ts` dinding, pola, benda dinding; `kereta.ts`, `rumah.ts`, `umum.ts` ruangannya; `luar.tsx` pemandangan di luar jendela; `index.tsx` katalog. Ruangan baru = satu fungsi Rakit dan satu entri di `RUANG`.
+`alat.ts` dinding, pola, benda dinding; `kereta.ts`, `rumah.ts`, `umum.ts`, `tambahan.ts` ruangannya; `luar.tsx` pemandangan di luar jendela; `index.tsx` katalog. Ruangan baru = satu fungsi Rakit dan satu entri di `RUANG`.

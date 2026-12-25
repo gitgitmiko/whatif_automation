@@ -1,6 +1,6 @@
 import {Box, Many, V3, rand} from '../core';
 import {BANGUNAN, BanyakBangunan, JenisBangunan, Letak} from '../bangunan';
-import {UnitKereta} from '../kereta/armada';
+import {JenisKereta, KeretaIndonesia, UnitKereta} from '../kereta/armada';
 import {Sky} from '../../mekanisme/dunia';
 
 // What is seen through a room's windows. jalan: a coach under way, its x axis the line, the land passing at the metres
@@ -13,12 +13,15 @@ const BATANG = TAJUK.map((q) => ({p: [q.p[0], q.p[1] / 2, q.p[2]] as V3, s: [1, 
 const TIANG = Array.from({length: 18}, (_, i) => ({p: [-360 + i * 40, 3.5, i % 2 ? 4.6 : -8.4] as V3}));
 const SAWAH = Array.from({length: 27}, (_, i) => ({p: [-360 + (i % 9) * 80, 0.02, (i < 9 ? 1 : -1) * (i < 18 ? 88 : 150)] as V3, s: [72, 1, 50] as V3}));
 const BUKIT = Array.from({length: 12}, (_, i) => ({p: [-700 + (i % 6) * 280 + rand(i) * 90, -12, (i < 6 ? 1 : -1) * (430 + rand(i + 5) * 120)] as V3, s: [190 + rand(i + 2) * 90, 48 + rand(i + 8) * 46, 60] as V3}));
-export const Jalan: React.FC<{jalan: number; turun?: number}> = ({jalan, turun = 1.3}) => (
+const GARIS = Array.from({length: 144}, (_, i) => ({p: [-360 + i * 5, 0.022, 1.3] as V3}));
+export const Jalan: React.FC<{jalan: number; turun?: number; aspal?: boolean}> = ({jalan, turun = 1.3, aspal = false}) => (
   <group position={[0, -turun, 0]}>
     <Sky />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow><planeGeometry args={[1900, 1900]} /><meshStandardMaterial color="#6f9a45" roughness={1} /></mesh>
     {BUKIT.map((b, i) => <mesh key={i} position={b.p} scale={b.s}><sphereGeometry args={[1, 20, 10]} /><meshStandardMaterial color={i % 2 ? '#7fa58a' : '#8fb39a'} roughness={1} /></mesh>)}
+    {aspal && <><Box p={[0, 0, 1.3]} s={[900, 0.03, 6]} c="#5b5e62" r={0.95} shadow={false} />{[-1.6, 4.2].map((z) => <Box key={z} p={[0, 0.02, z]} s={[900, 0.01, 0.1]} c="#e8e6de" shadow={false} />)}</>}
     <group position={[-(jalan % P), 0, 0]}>
+      {aspal && <Many at={GARIS}><boxGeometry args={[2.4, 0.01, 0.12]} /><meshStandardMaterial color="#f1efe6" roughness={0.9} /></Many>}
       <Many at={SAWAH}><boxGeometry args={[1, 0.03, 1]} /><meshStandardMaterial color="#8fb84f" roughness={0.9} /></Many>
       <Many at={TIANG}><cylinderGeometry args={[0.1, 0.13, 7, 8]} /><meshStandardMaterial color="#8f979c" roughness={0.6} /></Many>
       <Many at={BATANG}><cylinderGeometry args={[0.13, 0.2, 1, 6]} /><meshStandardMaterial color="#5f4630" roughness={1} /></Many>
@@ -34,14 +37,16 @@ const POHON = [[-4.5, 9], [6.5, 9.5], [-8.5, 5], [9, -6], [-7, -9], [3, -10], [1
 const BATANG_POHON = POHON.map((q) => ({p: [q.p[0], 1.2, q.p[2]] as V3}));
 // the same yard in front of a station: nothing behind it, the platform is there
 const DEPAN = <T extends {p: V3}>(q: T[]) => q.filter((x) => x.p[2] > 0), POHON_D = DEPAN(POHON), BATANG_D = DEPAN(BATANG_POHON), TETANGGA_D = TETANGGA.map((d) => ({...d, di: DEPAN(d.di)}));
-export const Halaman: React.FC<{turun?: number; depan?: boolean}> = ({turun = 0.3, depan = false}) => (
+// the same yard at a level crossing: the track and the road lie where the front neighbours were
+const REL_BEBAS = <T extends {p: V3}>(q: T[]) => q.map((x) => ({...x, p: (x.p[2] > 4 ? [x.p[0] + (x.p[0] < 5 ? -7 : 7), x.p[1], x.p[2] + 9] : x.p) as V3})), POHON_R = REL_BEBAS(POHON), BATANG_R = REL_BEBAS(BATANG_POHON), TETANGGA_R = TETANGGA.map((d) => ({...d, di: REL_BEBAS(d.di)}));
+export const Halaman: React.FC<{turun?: number; depan?: boolean; rel?: boolean}> = ({turun = 0.3, depan = false, rel = false}) => (
   <group position={[0, -turun, 0]}>
     <Sky />
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[1900, 1900]} /><meshStandardMaterial color="#7a9a50" roughness={1} /></mesh>
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 10.5]} receiveShadow><planeGeometry args={[120, 3.4]} /><meshStandardMaterial color="#8d8a84" roughness={1} /></mesh>
-    <Many at={depan ? POHON_D : POHON} shadow><icosahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#4a7a35" roughness={1} flatShading /></Many>
-    <Many at={depan ? BATANG_D : BATANG_POHON}><cylinderGeometry args={[0.13, 0.2, 2.4, 6]} /><meshStandardMaterial color="#5f4630" roughness={1} /></Many>
-    {(depan ? TETANGGA_D : TETANGGA).map((d) => <BanyakBangunan key={d.jenis} {...d} />)}
+    {!rel && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 10.5]} receiveShadow><planeGeometry args={[120, 3.4]} /><meshStandardMaterial color="#8d8a84" roughness={1} /></mesh>}
+    <Many at={rel ? POHON_R : depan ? POHON_D : POHON} shadow><icosahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#4a7a35" roughness={1} flatShading /></Many>
+    <Many at={rel ? BATANG_R : depan ? BATANG_D : BATANG_POHON}><cylinderGeometry args={[0.13, 0.2, 2.4, 6]} /><meshStandardMaterial color="#5f4630" roughness={1} /></Many>
+    {(rel ? TETANGGA_R : depan ? TETANGGA_D : TETANGGA).map((d) => <BanyakBangunan key={d.jenis} {...d} />)}
   </group>
 );
 // behind the ticket gates (z below -3.5): platform 1 with its roof, the track, a train standing at it
@@ -56,3 +61,31 @@ export const Peron: React.FC = () => (
     {[-6, 6].map((x) => <Box key={x} p={[x, 0.45, -6.4]} s={[2, 0.08, 0.4]} c="#8a5a32" />)}
   </group>
 );
+
+// before the keeper's window (z > 0): a road along z at x = JALUR, the track across it at z = REL, a gate on each side.
+// palang: 0 up, 1 down; kereta: x of the train's nose (it runs towards +x), none when undefined
+const JALUR = 4.9, REL = 9.5;
+const jalurKereta = (s: number) => ({x: s, z: REL, yaw: Math.PI / 2});
+const BANTAL_REL = Array.from({length: 200}, (_, i) => ({p: [-65 + i * 0.65, -0.08, REL] as V3}));
+const PATOK = [-1, 1].flatMap((s) => Array.from({length: 22}, (_, i) => ({p: [JALUR + s * (3.6 + i * 2.6), 0.4, REL - 3.3] as V3})));
+const Gerbang: React.FC<{z: number; sisi: 1 | -1; turun: number; nyala: number}> = ({z, sisi, turun, nyala}) => (
+  <group position={[JALUR - sisi * 3.1, 0, z]} rotation={[0, sisi > 0 ? 0 : Math.PI, 0]}>
+    <Box p={[0, 0.5, 0]} s={[0.36, 1, 0.36]} c="#f2c21f" /><Box p={[0, 1.6, 0.3]} s={[0.1, 3.2, 0.1]} c="#e8e8e2" />
+    {[-1, 1].map((k) => <Box key={k} p={[0, 2.95, 0.28 - 0.07 * sisi]} s={[1.0, 0.16, 0.03]} c="#f2c21f" rot={[0, 0, k * 0.6]} />)}
+    {[-1, 1].map((k) => <mesh key={k} position={[k * 0.22, 2.35, 0.28 - 0.09 * sisi]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.12, 0.12, 0.06, 18]} /><meshStandardMaterial color={nyala === k ? '#ff3a2a' : '#4a1512'} emissive="#ff2a1a" emissiveIntensity={nyala === k ? 1.6 : 0} /></mesh>)}
+    <group position={[0, 0.98, 0]} rotation={[0, 0, (1 - turun) * 1.42]}>{Array.from({length: 11}, (_, i) => <Box key={i} p={[0.25 + i * 0.5, 0, 0]} s={[0.5, 0.11, 0.06]} c={i % 2 ? '#f6f4ee' : '#d8262c'} />)}<Box p={[-0.45, 0, 0]} s={[0.5, 0.26, 0.2]} c="#4a5056" /></group>
+  </group>
+);
+export const Perlintasan: React.FC<{palang: number; kereta?: number; jenis: JenisKereta; frame: number}> = ({palang, kereta, jenis, frame}) => {
+  const nyala = palang > 0.02 ? (Math.floor(frame / 12) % 2 ? 1 : -1) : 0;
+  return (
+    <group position={[0, -0.3, 0]}>
+      <Box p={[JALUR, 0, 170]} s={[5.4, 0.1, 400]} c="#5b5e62" r={0.95} shadow={false} />{[-2.5, 2.5].map((x) => <Box key={x} p={[JALUR + x, 0.055, 170]} s={[0.1, 0.01, 400]} c="#e8e6de" shadow={false} />)}
+      <Box p={[0, -0.08, REL]} s={[130, 0.24, 3.4]} c="#8a857c" r={1} /><Many at={BANTAL_REL}><boxGeometry args={[0.26, 0.3, 2.3]} /><meshStandardMaterial color="#a8a49a" roughness={0.9} /></Many>{[-0.53, 0.53].map((z) => <Box key={z} p={[0, 0.1, REL + z]} s={[130, 0.13, 0.07]} c="#8b8f94" m={0.7} r={0.35} />)}
+      <Box p={[JALUR, 0.08, REL]} s={[5.4, 0.12, 0.9]} c="#6b6e72" /><Box p={[JALUR, 0.08, REL - 1.2]} s={[5.4, 0.12, 1.1]} c="#6b6e72" /><Box p={[JALUR, 0.08, REL + 1.2]} s={[5.4, 0.12, 1.1]} c="#6b6e72" />
+      <Many at={PATOK} shadow><boxGeometry args={[0.13, 0.8, 0.13]} /><meshStandardMaterial color="#f2c21f" roughness={0.7} /></Many>
+      <Gerbang z={REL - 3.6} sisi={1} turun={palang} nyala={nyala} /><Gerbang z={REL + 3.6} sisi={-1} turun={palang} nyala={nyala} />
+      {kereta !== undefined && <group position={[0, -0.341, 0]}><KeretaIndonesia jenis={jenis} path={jalurKereta} front={kereta} frame={frame} /></group>}
+    </group>
+  );
+};
