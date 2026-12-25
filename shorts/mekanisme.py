@@ -217,7 +217,7 @@ def main(rid, idea=None):
     t0 = time.time()
     raw = d / "render.mp4"
     cmd = ["npx", "remotion", "render", m["komposisi"], str(raw), f"--props={d / 'naskah.json'}", f"--public-dir={pub}",
-           "--concurrency=3", "--timeout=180000", "--crf=20", "--log=error"]
+           "--concurrency=2", "--timeout=180000", "--crf=20", "--log=error"]
     try:
         subprocess.run(cmd + [f"--gl={GL}"], cwd=HERE, check=True, timeout=7 * 3600)  # on the CPU a 1-2 minute set renders for hours
     except subprocess.CalledProcessError:

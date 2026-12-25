@@ -349,7 +349,7 @@ def main(rid, script, produksi=False):
     print("STAGE render", flush=True)
     t0, raw = time.time(), d / "render.mp4"
     cmd = ["npx", "remotion", "render", "CeritaKereta", str(raw), f"--props={d / 'naskah.json'}", f"--public-dir={pub}",
-           "--concurrency=3", "--timeout=180000", "--crf=20", "--log=error"]
+           "--concurrency=2", "--timeout=180000", "--crf=20", "--log=error"]
     try:
         subprocess.run(cmd + [f"--gl={GL}"], cwd=HERE, check=True, timeout=7 * 3600)
     except subprocess.CalledProcessError:

@@ -92,14 +92,14 @@ export type Livery = {samping: Cat; depan?: Cat; belakang?: Cat};
 
 const kanvas = (x0: number, x1: number, cat: Cat, balik: boolean) => {
   const w = x1 - x0, W = w > 6 ? 2048 : 1024, H = 512;
-  const buat = (f: (g: CanvasRenderingContext2D) => void) => {
-    const c = document.createElement('canvas'); c.width = W; c.height = H;
-    const g = c.getContext('2d')!; g.setTransform(W / w, 0, 0, -H / YH, -x0 * W / w, (Y0 + YH) * H / YH); f(g);
+  const buat = (f: (g: CanvasRenderingContext2D) => void, bagi = 1) => {
+    const c = document.createElement('canvas'), W1 = W / bagi, H1 = H / bagi; c.width = W1; c.height = H1;
+    const g = c.getContext('2d')!; g.setTransform(W1 / w, 0, 0, -H1 / YH, -x0 * W1 / w, (Y0 + YH) * H1 / YH); f(g);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   };
   let k!: Kuas;
   const map = buat((g) => { k = new Kuas(g, x0, x1, balik); cat(k); });
-  const nyala = buat((g) => { g.fillStyle = '#000'; g.fillRect(x0, Y0, w, YH); g.fillStyle = '#ffd890'; k.kaca_.forEach((r) => { g.beginPath(); g.roundRect(...r); g.fill(); }); });
+  const nyala = buat((g) => { g.fillStyle = '#000'; g.fillRect(x0, Y0, w, YH); g.fillStyle = '#ffd890'; k.kaca_.forEach((r) => { g.beginPath(); g.roundRect(...r); g.fill(); }); }, 4);  // the glow is soft: a quarter of the size
   return {map, nyala};
 };
 

@@ -73,7 +73,7 @@ def strips(sw, komp, props, contoh, idx, out, gl):
     out.mkdir(parents=True, exist_ok=True)
     mp4 = out / "contoh.mp4"
     subprocess.run(["npx", "remotion", "render", komp, str(mp4), f"--props={props}", "--scale=0.3", f"--gl={gl}", "--muted",
-                    "--concurrency=3", "--timeout=150000", "--log=error"], cwd=sw, check=True, capture_output=True, timeout=3600)
+                    "--concurrency=2", "--timeout=150000", "--log=error"], cwd=sw, check=True, capture_output=True, timeout=3600)
     lines = contoh["lines"]
     ends = [x["at"] for x in lines[1:]] + [contoh["length"]]
     res = {}

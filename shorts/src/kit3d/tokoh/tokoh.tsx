@@ -39,7 +39,7 @@ export class Kain {
   lipatan(c: string) { for (const s of [-1, 1]) { this.garis([[s * 0.15, 0.88], [s * 0.1, 0.93]], c, 0.006); this.garis([[s * 0.16, 0.95], [s * 0.115, 0.97]], c, 0.005); this.garis([[s * 0.165, 1.14], [s * 0.13, 1.12]], c, 0.005); } }
 }
 // w x h metres with its lower left corner at (x0, y0)
-const kanvas = (w: number, h: number, x0: number, y0: number, cat: (k: Kain) => void, px = 1024) => {
+const kanvas = (w: number, h: number, x0: number, y0: number, cat: (k: Kain) => void, px = 768) => {
   const c = document.createElement('canvas'); c.width = px; c.height = px;
   const g = c.getContext('2d')!; g.setTransform(px / w, 0, 0, -px / h, (-x0 * px) / w, ((y0 + h) * px) / h); cat(new Kain(g));
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = THREE.RepeatWrapping; return t;

@@ -59,9 +59,9 @@ const buat = (rows: Potong[], cat: Cat, r: number, muka: number, per: number) =>
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   const kain = (a: number, b: number, f: (k: Kuas) => void, balik: boolean) => {
     const w = b - a, px = w > 3 ? 1024 : 512, py = 512;
-    const satu = (g0: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = px; c.height = py; const g = c.getContext('2d')!; g.setTransform(px / w, 0, 0, -py / (Y1 - Y0), (-a * px) / w, (Y1 * py) / (Y1 - Y0)); g0(g); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+    const satu = (g0: (g: CanvasRenderingContext2D) => void, bagi = 1) => { const c = document.createElement('canvas'), qx = px / bagi, qy = py / bagi; c.width = qx; c.height = qy; const g = c.getContext('2d')!; g.setTransform(qx / w, 0, 0, -qy / (Y1 - Y0), (-a * qx) / w, (Y1 * qy) / (Y1 - Y0)); g0(g); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
     let k!: Kuas; const map = satu((g) => { k = new Kuas(g, a, b, balik); f(k); });
-    const nyala = satu((g) => { g.fillStyle = '#000'; g.fillRect(a - 1, 0, w + 2, 9); g.fillStyle = '#fff2cc'; k.kaca_.filter((q) => q[4] < 0).forEach(([x, y, l, t]) => { g.beginPath(); g.roundRect(x, y, l, t, Math.min(l, t) * 0.3); g.fill(); }); });
+    const nyala = satu((g) => { g.fillStyle = '#000'; g.fillRect(a - 1, 0, w + 2, 9); g.fillStyle = '#fff2cc'; k.kaca_.filter((q) => q[4] < 0).forEach(([x, y, l, t]) => { g.beginPath(); g.roundRect(x, y, l, t, Math.min(l, t) * 0.3); g.fill(); }); }, 4);  // the glow is soft: a quarter of the size, a sixteenth of the memory
     return {map, nyala};
   };
   return {geo: toCreasedNormals(geo, 0.5), tex: [kain(x0, x1, (k) => cat.sisi(k, false), false), kain(x0, x1, (k) => cat.sisi(k, true), true), kain(-W, W, cat.depan, false), kain(-W, W, cat.belakang, false)]};
