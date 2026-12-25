@@ -4,8 +4,9 @@ import {V3} from '../core';
 import {RAKIT_GEDUNG} from './gedung';
 import {Bahan, Rakit, bahan} from './rakit';
 import {RAKIT_RUMAH} from './rumah';
+import {RAKIT_UMUM} from './umum';
 
-// Houses and tall buildings. L across the front, D front to back, H the top; warna: wall colours a copy may have.
+// Houses, tall buildings and public ones (mosques, a school, a market, a minimarket, Monas). L across the front, D front to back, H the top; warna: wall colours a copy may have.
 type Data = {label: string; L: number; D: number; H: number; warna: string[]};
 const TEMBOK = ['#f1e6cc', '#cfe3d6', '#f4ddc0', '#cfdeea', '#f0d4cf', '#f3e59a', '#e8e6de', '#bfe0dc'];
 export const RUMAH = {
@@ -18,14 +19,19 @@ export const GEDUNG = {
   beton: {label: 'Gedung perkantoran lama', L: 24, D: 21, H: 97, warna: ['#ffffff']}, pena: {label: 'Menara pena', L: 24, D: 22, H: 140, warna: ['#ffffff']}, lengkung: {label: 'Menara kaca lengkung', L: 24, D: 22, H: 122, warna: ['#ffffff']},
   mahkota: {label: 'Menara bermahkota', L: 25, D: 25, H: 133, warna: ['#ffffff']}, gelap: {label: 'Menara gelap', L: 22, D: 22, H: 110, warna: ['#ffffff']}, kembar: {label: 'Menara kembar', L: 27, D: 21, H: 125, warna: ['#ffffff']},
 } satisfies Record<string, Data>;
-export const BANGUNAN = {...RUMAH, ...GEDUNG};
+export const UMUM = {
+  masjid_tumpang: {label: 'Masjid atap tumpang', L: 19, D: 19, H: 12.5, warna: ['#f6f2e6']}, masjid_kubah: {label: 'Masjid berkubah', L: 21, D: 19, H: 23, warna: ['#f4f1e6', '#dcebd8', '#f3e6c8']}, sekolah: {label: 'Sekolah dasar', L: 27, D: 22, H: 7.5, warna: ['#f4ead0', '#cfe6d8', '#f7dfae']},
+  pasar: {label: 'Pasar tradisional', L: 27, D: 19, H: 7, warna: ['#dfe7e2']}, minimarket: {label: 'Minimarket', L: 11, D: 11.5, H: 5, warna: ['#f4f4f0']}, monas: {label: 'Monas', L: 40, D: 40, H: 67, warna: ['#ffffff']},
+} satisfies Record<string, Data>;
+export const BANGUNAN = {...RUMAH, ...GEDUNG, ...UMUM};
 export type JenisRumah = keyof typeof RUMAH;
 export type JenisGedung = keyof typeof GEDUNG;
+export type JenisUmum = keyof typeof UMUM;
 export type JenisBangunan = keyof typeof BANGUNAN;
 export const JENIS_BANGUNAN = Object.keys(BANGUNAN) as JenisBangunan[];
 
 const JADI = new Map<JenisBangunan, {bahan: Bahan; geo: THREE.BufferGeometry}[]>();
-const bentuk = (j: JenisBangunan) => { let b = JADI.get(j); if (!b) { const r = new Rakit(); ({...RAKIT_RUMAH, ...RAKIT_GEDUNG})[j](r); JADI.set(j, b = r.hasil()); } return b; };
+const bentuk = (j: JenisBangunan) => { let b = JADI.get(j); if (!b) { const r = new Rakit(); ({...RAKIT_RUMAH, ...RAKIT_GEDUNG, ...RAKIT_UMUM})[j](r); JADI.set(j, b = r.hasil()); } return b; };
 export type Letak = {p: V3; ry?: number; c?: string};  // c: the wall colour of this copy
 
 const Bagian: React.FC<{b: {bahan: Bahan; geo: THREE.BufferGeometry}; di: Letak[]; warna: string}> = ({b, di, warna}) => {

@@ -9,7 +9,7 @@ import {BANGUNAN, Bangunan, JenisBangunan} from './index';
 // Preview of one house or tower: from the right corner, the front, or behind.
 export type BangunanSheetProps = {jenis: JenisBangunan; sudut?: 'miring' | 'depan' | 'belakang'; c?: string};
 const Panggung: React.FC<BangunanSheetProps> = ({jenis, sudut = 'miring', c}) => {
-  const cam = useThree().camera as THREE.PerspectiveCamera, {L, D, H} = BANGUNAN[jenis], k = Math.max(L * 1.05, H * 1.12), t = H > 30;
+  const cam = useThree().camera as THREE.PerspectiveCamera, {L, D, H} = BANGUNAN[jenis], k = Math.max(L * (L > 18 && H < 14 ? 0.72 : 1.05), H * 1.12), t = H > 30;
   const v: {p: V3; at: V3} = {miring: {p: [k * 0.95, t ? H * 0.42 : 2.6 + H * 0.3, D / 2 + k * 1.35] as V3, at: [0, H * 0.46, 0] as V3}, depan: {p: [0, t ? H * 0.4 : 2.2, D / 2 + k * 1.65] as V3, at: [0, H * 0.46, 0] as V3}, belakang: {p: [-k * 0.95, t ? H * 0.6 : 3 + H * 0.4, -D / 2 - k * 1.3] as V3, at: [0, H * 0.45, 0] as V3}}[sudut];
   cam.position.set(...v.p); cam.lookAt(...v.at); cam.fov = 38; cam.near = 0.1; cam.far = 4000; cam.updateProjectionMatrix();
   return (

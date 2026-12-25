@@ -7,7 +7,7 @@ import {Baju} from '../kit3d/personReal';
 import {Hero3D} from '../kit3d/person';
 import {Warga as Orang3D, helmDari} from '../kit3d/tokoh/warga';
 import {JenisKendaraan, KENDARAAN, Kendaraan} from '../kit3d/kendaraan';
-import {BANGUNAN, BanyakBangunan, JENIS_BANGUNAN, JenisBangunan, JenisGedung, JenisRumah} from '../kit3d/bangunan';
+import {BANGUNAN, BanyakBangunan, JENIS_BANGUNAN, JenisBangunan, JenisGedung, JenisRumah, JenisUmum} from '../kit3d/bangunan';
 import {JenisWarung, WARUNG, Warung} from '../kit3d/warung';
 import {NamaPemeran} from '../kit3d/tokoh/pemeran';
 import {Bentuk, LEBAR, TINGGI, Trotoar} from './trotoar';
@@ -15,7 +15,7 @@ import {Burung, G, Gubuk, Path, Rail, TOP, TRAIN, Trees, View, bedShape, clearOf
 
 // One whole railway world for the mechanism sets: a double track running north-south (z) through a station, a level
 // crossing on a busy road (trucks, SUVs, taxis, angkot, buses, motorbikes that queue when the gates come down), rice
-// fields, a kampung with its mosque, an office district, a beach and the sea to the west, a volcano to the south.
+// fields, a kampung with its mosque and school, a market, minimarkets, an office district round Monas, a beach and the sea to the west, a volcano to the south.
 // Deterministic (frame -> picture) so parallel renders agree. Track 1 (x = 0) runs towards -z, track 2 (x = -4.6) towards +z.
 
 export const JALUR2 = -4.6;
@@ -346,7 +346,7 @@ const orangLayout = () => {
     const x = -90 + r(i + 800) * 62, z = 40 + r(i + 810) * 260;
     add({p: [x, 0, z], ke: [x + (r(i + 820) - 0.5) * 30, 0, z + (r(i + 830) - 0.5) * 30], ry: 0, pose: 'berjalan', v: 1 + r(i + 840) * 0.3});
   }
-  for (let i = 0; i < 4; i++) add({p: [-50 + i * 1.1, 0, 205 + (i % 2) * 1.2], ry: Math.PI / 2, pose: i === 2 ? 'menoleh' : 'berdiri', baju: warga(900 + i, {topi: 'peci', hijab: undefined, baju: '#f4f1ea'})});
+  for (let i = 0; i < 4; i++) add({p: [-47.2 + i * 1.1, 0, 205 + (i % 2) * 1.2], ry: Math.PI / 2, pose: i === 2 ? 'menoleh' : 'berdiri', baju: warga(900 + i, {topi: 'peci', hijab: undefined, baju: '#f4f1ea'})});
   for (let i = 0; i < 5; i++) add({p: [40 + r(i + 950) * 30, 0, -70 - r(i + 960) * 60], ke: [40 + r(i + 970) * 30, 0, -80 - r(i + 980) * 60], ry: 0, pose: 'berjalan', v: 1.1});
   // the city: office workers on the pavements
   for (let i = 0; i < 14; i++) {
@@ -451,17 +451,6 @@ const useSight = () => {
 };
 
 // ------------------------------------------------------------------ buildings
-const Masjid: React.FC = () => (
-  <group>
-    <Box p={[0, 3, 0]} s={[12, 6, 12]} c="#f3efe6" />
-    <Box p={[0, 6.4, 0]} s={[9, 0.8, 9]} c="#e2dccf" />
-    <mesh position={[0, 7.0, 0]} castShadow><sphereGeometry args={[4.2, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#1f8a5b" metalness={0.3} roughness={0.35} /></mesh>
-    <mesh position={[0, 11.6, 0]}><coneGeometry args={[0.3, 1.4, 8]} /><meshStandardMaterial color="#d4af37" metalness={0.8} roughness={0.3} /></mesh>
-    <mesh position={[8, 8, 6]} castShadow><cylinderGeometry args={[0.8, 1, 16, 12]} /><meshStandardMaterial color="#f3efe6" roughness={0.8} /></mesh>
-    <mesh position={[8, 17, 6]} castShadow><coneGeometry args={[1.1, 2.6, 12]} /><meshStandardMaterial color="#1f8a5b" roughness={0.4} /></mesh>
-    {[-3.5, 0, 3.5].map((x) => <Box key={x} p={[x, 2.4, 6.01]} s={[1.8, 3, 0.05]} c="#5a3b22" shadow={false} />)}
-  </group>
-);
 const Stasiun: React.FC<{sign: THREE.Texture}> = ({sign}) => {
   const {z1, z2} = STASIUN, L = z2 - z1, zc = (z1 + z2) / 2;
   const plat = (x1: number, x2: number) => {
@@ -535,14 +524,19 @@ export const WARUNG_DUNIA: WarungDunia[] = [
   diStasiun('pecel_lele', 188, ['pekerja_kantoran', 'gadis']), diStasiun('warkop', 195, ['ojol', 'bapak'], 'WARKOP STASIUN'), diStasiun('warung_padang', 204, ['pekerja_kantoran', 'ibu', 'pemuda']), diStasiun('angkringan', 212, ['pemuda', 'ojol']), diStasiun('warung_madura', 219, ['gadis'], 'MADURA BERKAH'), diStasiun('kios', 225, ['bapak'], 'KIOS PERON'),
 ];
 const diWarung = (x: number, z: number, pinggir: number) => WARUNG_DUNIA.some((w) => Math.abs(w.p[0] - x) < w.s[0] + pinggir && Math.abs(w.p[2] - z) < w.s[2] + pinggir);
-// those that do not stand between a shot's camera and its subject (one that is the subject itself stays) or round the camera
-const warungBebas = (views: View[] = []) => {
+// the warung and public buildings that do not stand between a shot's camera and its subject (one that is the subject
+// itself stays) or round the camera
+const bebas = <T extends {p: V3; s: V3}>(semua: T[], views: View[] = []) => {
   const pendek = views.map(({cam: c, at: a}) => { const k = Math.max(1 - 8 / (Math.hypot(a[0] - c[0], a[2] - c[2]) || 1), 0); return {cam: c, at: [c[0] + (a[0] - c[0]) * k, c[1] + (a[1] - c[1]) * k, c[2] + (a[2] - c[2]) * k] as V3}; });
-  return clearOf(WARUNG_DUNIA, pendek).filter((w) => views.every(({cam: c}) => c[1] > w.s[1] + 0.5 || Math.abs(c[0] - w.p[0]) > w.s[0] + 0.6 || Math.abs(c[2] - w.p[2]) > w.s[2] + 0.6));
+  return clearOf(semua, pendek).filter((w) => views.every(({cam: c}) => c[1] > w.s[1] + 0.5 || Math.abs(c[0] - w.p[0]) > w.s[0] + 0.6 || Math.abs(c[2] - w.p[2]) > w.s[2] + 0.6));
 };
 
 export type BangunanDunia = {jenis: JenisBangunan; p: V3; ry: number; c: string; s: V3; r: number};  // s: half its width and depth, its height; r: how much ground it needs
-const MASJID: [number, number][] = [[-58, 205], [48, -95]];
+// the public buildings, each on its own plot: the houses, towers and trees keep off it
+const UMUM_DUNIA: {jenis: JenisUmum; x: number; z: number; ry: number}[] = [
+  {jenis: 'masjid_kubah', x: -58, z: 205, ry: Math.PI / 2}, {jenis: 'masjid_tumpang', x: 50, z: -95, ry: 0}, {jenis: 'sekolah', x: -62, z: 72, ry: Math.PI / 2}, {jenis: 'pasar', x: 63, z: 250, ry: -Math.PI / 2},
+  {jenis: 'minimarket', x: -66, z: DEPAN + 5.6, ry: Math.PI}, {jenis: 'minimarket', x: 50, z: 172, ry: -Math.PI / 2}, {jenis: 'monas', x: 152, z: 33, ry: 0},
+];
 // ------------------------------------------------------------------ the layout (fixed: tours and sets can aim at it)
 const layout = () => {
   const r = (i: number) => rand(i * 17 + 4242);
@@ -552,19 +546,20 @@ const layout = () => {
     return {jenis, p, ry, c: warna[i % warna.length], s: [Math.max(L, D) / 2, H, Math.max(L, D) / 2], r: Math.hypot(L, D) * 0.42};
   };
   const lega = (semua: BangunanDunia[], b: BangunanDunia, sela: number) => semua.every((o) => Math.hypot(o.p[0] - b.p[0], o.p[2] - b.p[2]) > o.r + b.r + sela);
+  const umum = UMUM_DUNIA.map((u, i) => bangunan(u.jenis, [u.x, 0, u.z], u.ry, i));
   // the city: towers between the streets (z 60, 140, 220 and their mirror), the lower ones nearer the line
   const offices: BangunanDunia[] = [], TINGGI_KOTA: JenisGedung[] = ['pena', 'apartemen', 'lengkung', 'rusun', 'mahkota', 'beton', 'kembar', 'apartemen', 'gelap', 'rusun'];
   for (let i = 0; i < 160 && offices.length < 26; i++) {
     const x = 98 + r(i) * 185, sisi = i % 3 ? 1 : -1, z = sisi * (26 + r(i + 200) * 238), jenis = x < 125 && offices.length % 2 ? 'rusun' : TINGGI_KOTA[offices.length % TINGGI_KOTA.length];
     const b = bangunan(jenis, [x, 0, z], Math.floor(r(i + 400) * 4) * Math.PI / 2, i);
-    if ([60, 140, 220].every((j) => Math.abs(Math.abs(z) - j) > 8.5 + b.s[2]) && Math.abs(z) > 8.5 + b.s[2] && lega(offices, b, 3)) offices.push(b);
+    if ([60, 140, 220].every((j) => Math.abs(Math.abs(z) - j) > 8.5 + b.s[2]) && Math.abs(z) > 8.5 + b.s[2] && lega([...umum, ...offices], b, 3)) offices.push(b);
   }
   const ruko = [1, -1].flatMap((side) => Array.from({length: 6}, (_, i) => ({...bangunan('ruko', [17 + i * 10.2, 0, side * 11], side > 0 ? Math.PI : 0, i + (side > 0 ? 0 : 2)), s: [10, 11, 6] as V3})));
   const houses: BangunanDunia[] = [];
   const kampung = (x1: number, x2: number, z1: number, z2: number, seed: number, coba: number, isi: JenisRumah[]) => {
     for (let i = 0; i < coba; i++) {
       const x = x1 + r(seed + i) * (x2 - x1), z = z1 + r(seed + i + 300) * (z2 - z1), b = bangunan(isi[houses.length % isi.length], [x, 0, z], Math.round(r(seed + i + 600) * 4) * Math.PI / 2 + (r(seed + i + 900) - 0.5) * 0.16, houses.length);
-      if (Math.abs(z) < 8 + b.r || MASJID.some(([mx, mz]) => Math.hypot(mx - x, mz - z) < 10 + b.r) || !lega(houses, b, 0.6)) continue;
+      if (Math.abs(z) < 8 + b.r || !lega([...umum, ...houses], b, 0.6)) continue;
       houses.push(b);
     }
   };
@@ -585,7 +580,7 @@ const layout = () => {
   const free = (x: number, z: number) => !(diWarung(x, z, 3) ||
     Math.abs(x - JALUR2 / 2) < 14 || Math.abs(z) < 9 || (x < -112) || (x > 8 && x < 45 && z > 120 && z < 320) ||
     (z < -175 && x > -112 && x < 165) || (z < -25 && x < -10) || (x > 60 && x < 300 && Math.abs(z) < 290) || (x > 12 && x < 72 && Math.abs(z) < 16) ||
-    houses.some((h) => Math.hypot(h.p[0] - x, h.p[2] - z) < h.r + 1.5));
+    [...umum, ...houses].some((h) => Math.hypot(h.p[0] - x, h.p[2] - z) < h.r + 1.5));
   const trees: {p: V3; s: V3}[] = [];
   for (let i = 0; trees.length < 260 && i < 4000; i++) {
     const x = -112 + r(i + 2000) * 420, z = -700 + r(i + 2500) * 1400, h = 5 + r(i + 3000) * 8;
@@ -594,7 +589,7 @@ const layout = () => {
   const boats = Array.from({length: 9}, (_, i) => ({p: [LAUT_X - 20 - r(i + 3100) * 70, 0, -250 + r(i + 3200) * 230] as V3, ry: r(i + 3300) * 6, i}));
   const lamps = Array.from({length: 40}, (_, i) => ({p: [-80 + i * 12, 0, i % 2 ? 4.8 : -4.8] as V3, s: [0.4, 8, 0.4] as V3})).filter((l) => Math.abs(l.p[0] - JALUR2 / 2) > 12);
   const bunds = sawah.map((f) => ({p: [f.p[0], 0.1, f.p[2]] as V3, s: [f.s[0] + 1, 0.25, f.s[2] + 1] as V3}));
-  return {offices, ruko, houses: houses.filter((h) => !diWarung(h.p[0], h.p[2], h.r - 0.5)), sawah, bunds, huts, palms, trees, boats, lamps};
+  return {umum, offices, ruko, houses: houses.filter((h) => !diWarung(h.p[0], h.p[2], h.r - 0.5)), sawah, bunds, huts, palms, trees, boats, lamps};
 };
 
 // a mountain: a cone roughened with seeded bumps, green slopes into bare grey rock near the top
@@ -632,8 +627,8 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
       mountains: MOUNTAINS.map((m, i) => gunung(m.r, m.h, i * 1.7)),
     }), []);
     const L = useMemo(() => {
-      const l = layout(), berdiri = [...clearOf(l.houses, views), ...clearOf(l.offices, views), ...clearOf(l.ruko, views)];
-      return {...l, trees: clearOf(l.trees, views), lamps: clearOf(l.lamps, views), warung: warungBebas(views), bangunan: JENIS_BANGUNAN.map((jenis) => ({jenis, di: berdiri.filter((b) => b.jenis === jenis)}))};
+      const l = layout(), berdiri = [...bebas(l.umum, views), ...clearOf(l.houses, views), ...clearOf(l.offices, views), ...clearOf(l.ruko, views)];
+      return {...l, trees: clearOf(l.trees, views), lamps: clearOf(l.lamps, views), warung: bebas(WARUNG_DUNIA, views), bangunan: JENIS_BANGUNAN.map((jenis) => ({jenis, di: berdiri.filter((b) => b.jenis === jenis)}))};
     }, [views]);
     const orang = useMemo(orangLayout, []);
     const see = useSight();
@@ -686,7 +681,6 @@ export const DuniaKereta: React.FC<{frame: number; t: number; palangAt?: (t: num
         {[60, 140, 220].map((z) => [z, -z]).flat().map((z) => <mesh key={z} rotation={[-Math.PI / 2, 0, 0]} position={[195, 0.02, z]}><planeGeometry args={[220, 9]} /><meshStandardMaterial map={T.asphalt} roughness={0.95} /></mesh>)}
         <Stasiun sign={T.sign} />
         {L.bangunan.map((b) => <BanyakBangunan key={b.jenis} {...b} />)}
-        {MASJID.map(([x, z], i) => <group key={i} position={[x, 0, z]} rotation={[0, i ? 0 : Math.PI / 2, 0]}><Masjid /></group>)}
 
         {/* rice fields with their bunds, huts and palms; woods everywhere else */}
         <Many at={L.sawah}><boxGeometry args={[1, 0.02, 1]} /><meshStandardMaterial map={T.sawah} color="#b6d29a" roughness={0.6} metalness={0.05} /></Many>

@@ -5,8 +5,9 @@ import {V3, rand} from '../core';
 // How the houses and towers are put together: every piece goes into one merged geometry per material, its colour in the
 // vertices, so a whole house is a handful of meshes and a kampung of a hundred is no more (instanced, index.tsx).
 // Metres, y = 0 the ground, the front looks towards +z.
-export type Bahan = 'dinding' | 'cat' | 'genteng' | 'seng' | 'papan' | 'kaca' | 'f_kaca' | 'f_beton' | 'f_strip' | 'f_apartemen' | 'f_gelap';
-// dinding: what each copy may paint its own colour; cat: any plain colour; f_*: facades, painted a few floors at a time
+export type Bahan = 'dinding' | 'cat' | 'genteng' | 'seng' | 'papan' | 'kaca' | 'f_kaca' | 'f_beton' | 'f_strip' | 'f_apartemen' | 'f_gelap' | `t_${string}`;
+// dinding: what each copy may paint its own colour; cat: any plain colour; f_*: facades, painted a few floors at a time;
+// t_*: one painted sign (tulisan)
 type G2 = CanvasRenderingContext2D;
 
 export class Rakit {
@@ -48,7 +49,7 @@ export class Rakit {
     let s = 0;
     denah.forEach((p, i) => { const q = denah[(i + 1) % denah.length]; this.bidang([[p[0], y0, p[1]], [q[0], y0, q[1]], [q[0], Y(q), q[1]], [p[0], Y(p), p[1]]], c, [cx, (y0 + Y(p)) / 2, cz], b, ubin, [s, y0]); s += Math.hypot(q[0] - p[0], q[1] - p[1]); });
     const ty = denah.reduce((a, q) => a + Y(q), 0) / denah.length;
-    denah.forEach((p, i) => { const q = denah[(i + 1) % denah.length]; this.bidang([[cx, ty, cz], [p[0], Y(p), p[1]], [q[0], Y(q), q[1]]], tutup, [cx, y0 - 1000, cz]); });
+    denah.forEach((p, i) => { const q = denah[(i + 1) % denah.length]; this.bidang([[cx, ty, cz], [p[0], Y(p), p[1]], [q[0], Y(q), q[1]]], tutup, [cx, y0 - 1000, cz]); if (y0 > 7) this.bidang([[cx, y0, cz], [p[0], y0, p[1]], [q[0], y0, q[1]]], tutup, [cx, y0 + 1000, cz]); });  // high up its underside shows
     return this;
   }
   // a roof slope all round between two rectangles: a hip (top d = 0), a step of a joglo, a pyramid
@@ -66,6 +67,11 @@ export class Rakit {
     const L = Math.hypot(w / 2, h), a = Math.atan2(h, w / 2);
     for (const zz of [z1, z0]) for (const s of [-1, 1]) { const m = q((s * w) / 4, y + h / 2 - 0.05, zz); this.kotak(m, o.muka === 'x' ? [0.04, 0.16, L] : [L, 0.16, 0.04], o.lis ?? '#6b4a2c', {rot: o.muka === 'x' ? [-s * a, 0, 0] : [0, 0, -s * a]}); }
     return this.kotak(q(0, y + h + 0.02, z), o.muka === 'x' ? [d + 0.04, 0.12, 0.2] : [0.2, 0.12, d + 0.04], o.bubung ?? '#8a3d26');
+  }
+  // a painted board looking towards +z before `rot`; id names it, the same id is the same painting
+  tulisan(id: string, p: V3, w: number, h: number, lukis: (g: G2, W: number, H: number) => void, rot: V3 = [0, 0, 0]) {
+    TULISAN.set(id, () => { const W = Math.round(Math.min(1024, w * 220)), H = Math.round((W * h) / w); return tekstur(W, H, (g) => lukis(g, W, H)); });
+    return this.tambah(`t_${id}`, new THREE.PlaneGeometry(w, h), '#ffffff', new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)), new THREE.Vector3(1, 1, 1)));
   }
   hasil() { return [...this.g].map(([bahan, g]) => ({bahan, geo: mergeGeometries(g)!})); }
 }
@@ -98,8 +104,11 @@ const LUKIS: Partial<Record<Bahan, () => THREE.Texture>> = {
   })),
   f_gelap: () => tekstur(512, 512, petak((g, x, y, k) => { for (let i = 0; i < 2; i++) { kacaPane(g, x, y + i * 64, 128, 50, '#6d7f8c', '#29343d', k + i * 9); g.fillStyle = '#aab3b8'; g.fillRect(x, y + i * 64 + 50, 128, 6); g.fillStyle = '#1a2026'; g.fillRect(x, y + i * 64 + 56, 128, 8); } g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(x + 126, y, 2, 128); })),
 };
+const TULISAN = new Map<string, () => THREE.Texture>();
+export const teks = (g: G2, s: string, x: number, y: number, tinggi: number, c: string, maks?: number) => { g.font = `bold ${tinggi}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = c; g.fillText(s, x, y, maks); };
 const BAHAN: Partial<Record<Bahan, THREE.Material>> = {};
 export const bahan = (b: Bahan): THREE.Material => (BAHAN[b] ??= (() => {
+  if (b.startsWith('t_')) return new THREE.MeshStandardMaterial({map: TULISAN.get(b.slice(2))!(), roughness: 0.6, side: THREE.DoubleSide});
   const map = LUKIS[b]?.();
   if (b === 'kaca') return new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.15, metalness: 0.35});
   if (b[0] === 'f') return new THREE.MeshStandardMaterial({vertexColors: true, map, roughness: b === 'f_beton' || b === 'f_apartemen' ? 0.7 : 0.3, metalness: b === 'f_kaca' || b === 'f_gelap' ? 0.25 : 0.05});
