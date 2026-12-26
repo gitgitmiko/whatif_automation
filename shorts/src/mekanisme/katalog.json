@@ -772,5 +772,34 @@
   "angka": "2,5 MM PER METER",
   "pertanyaan": "SEMIRING APA BARU MELUNCUR?",
   "format": "andai"
+ },
+ "krl_ditiup_layar_angin": {
+  "komposisi": "AndaiKrlLayarAngin",
+  "topik": "KRL 12 kereta (sekitar 350 ton, rem dilepas) di rel datar dan lurus tepi pantai. Satu tiang layar di atap kereta depan menerima angin dari belakang 30 km/jam. Layar diperbesar bertahap sampai gaya angin melewati hambatan awal sekitar 875 kg gaya dan kereta mulai bergerak sendiri.",
+  "rintangan": [
+   "hambatan awal roda: sekitar 2,5 kg gaya per ton × 350 ton = sekitar 875 kg gaya",
+   "angin harus dari belakang (searah rel), angin dari depan malah mendorong mundur",
+   "kabel listrik atas di shot layar disembunyikan atau dianggap jalur pantai tanpa kabel (ilustrasi)"
+  ],
+  "beats": [
+   "BEAT 1 (0-5 dtk), kata kunci: LAYAR, ANGIN, DIAM. Frame pertama: layar kecil (ukuran seprai, 2×2 m) mengembang keras di atap KRL, pohon kelapa dan bendera di pantai melambai, roda diam. Teks besar 'LAYARNYA HARUS SEBESAR APA?' tampil sejak frame 1. Narator: 'Angin pantai meniup layar ini. Butuh layar sebesar apa supaya KRL 350 ton jalan?'",
+   "BEAT 2 (5-14 dtk), kata kunci: BESARKAN, MASIH DIAM, NYARIS. Layar membesar bertahap: 4 m² ('seprai'), lalu 20 m² ('layar perahu nelayan'), lalu 60 m² ('baliho'). Di panel ada jarum/batang 'GAYA ANGIN' yang naik menuju garis merah 'HAMBATAN RODA' tapi belum lewat, roda hanya bergetar sedikit. Narator: 'Masih diam... besarkan lagi... hampir!' Lalu tebakan salah: siluet lapangan bola raksasa muncul sebentar di belakang kereta dengan tanda tanya, narator: 'Harus seluas lapangan bola?' Lapangan itu langsung mengecil dan menghilang (tebakannya terlalu besar). Jangan sebut jawaban, jangan bacakan rumus.",
+   "BEAT 3 (14-24 dtk), kata kunci: BERGERAK, LAPANGAN VOLI. Layar mengembang ke sekitar 12,5×12,5 m, jarum melewati garis merah, roda berputar, dan KRL mulai meluncur pelan lalu makin cepat ditiup angin. Saat itu juga bayangan lapangan voli (garis putih dan net) muncul tepat seukuran layar, dengan teks besar 'SELUAS LAPANGAN VOLI'. Narator: 'Cuma seluas lapangan voli! Roda baja di rel baja nyaris tanpa gesekan.' Penutup: kereta melaju keluar frame, kamera kembali ke layar kecil yang mengembang di atap kereta berikutnya yang diam (loop)."
+  ],
+  "fakta": [
+   "Hambatan awal (starting resistance) kereta berbantalan rol di rel baja sekitar 5 lb per short ton, atau sekitar 2,5 kg gaya per ton (tabel AREMA, di atas titik beku). Sumber lain menyebut sampai 3,5 kg/ton, jadi angka ini perkiraan. Untuk KRL 350 ton: sekitar 875 kg gaya (sekitar 8.600 N).",
+   "Gaya angin pada pelat datar yang menghadap angin = 0,5 × ρ × v² × Cd × A, dengan Cd pelat datar sekitar 1,28 (NASA Glenn).",
+   "Angin 30 km/jam (8,3 m/s), ρ = 1,2 kg/m³: tekanan sekitar 54 N per m² layar. Jadi 8.600 N ÷ 54 ≈ 160 m², hampir sama dengan lapangan voli 18 × 9 m = 162 m².",
+   "Setelah bergerak, hambatan gulir turun ke sekitar 1 kg/ton, jadi kereta terus melaju pelan (selalu lebih lambat dari angin).",
+   "Kereta layar sungguhan pernah diuji: kereta layar karya Evan Thomas (Meteor/Aeolus) di rel Baltimore & Ohio tahun 1830, dan hanya bisa jalan kalau angin dari belakang."
+  ],
+  "sumber": [
+   "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/",
+   "https://en.wikipedia.org/wiki/Aeolus_Railroad_Car",
+   "https://www.scribd.com/doc/221478679/Pg-Chapter-2"
+  ],
+  "angka": "SELUAS LAPANGAN VOLI",
+  "pertanyaan": "LAYARNYA HARUS SEBESAR APA?",
+  "format": "andai"
  }
 }

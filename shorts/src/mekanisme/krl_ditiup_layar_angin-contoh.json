@@ -1,0 +1,269 @@
+{
+ "voice": "",
+ "length": 24.0,
+ "rintangan": "hambatan awal roda: sekitar 2,5 kg gaya per ton × 350 ton = sekitar 875 kg gaya",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "BEAT 1 0-5 dtk kata kunci LAYAR ANGIN DIAM Frame pertama layar kecil ukuran seprai 2 2 m mengembang keras",
+   "at": 0.0,
+   "kunci": 3.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 0.37
+    },
+    {
+     "w": "0-5",
+     "s": 0.74
+    },
+    {
+     "w": "dtk",
+     "s": 1.11
+    },
+    {
+     "w": "kata",
+     "s": 1.48
+    },
+    {
+     "w": "kunci",
+     "s": 1.85
+    },
+    {
+     "w": "LAYAR",
+     "s": 2.22
+    },
+    {
+     "w": "ANGIN",
+     "s": 2.59
+    },
+    {
+     "w": "DIAM",
+     "s": 2.96
+    },
+    {
+     "w": "Frame",
+     "s": 3.33
+    },
+    {
+     "w": "pertama",
+     "s": 3.7
+    },
+    {
+     "w": "layar",
+     "s": 4.07
+    },
+    {
+     "w": "kecil",
+     "s": 4.44
+    },
+    {
+     "w": "ukuran",
+     "s": 4.81
+    },
+    {
+     "w": "seprai",
+     "s": 5.18
+    },
+    {
+     "w": "2",
+     "s": 5.55
+    },
+    {
+     "w": "2",
+     "s": 5.92
+    },
+    {
+     "w": "m",
+     "s": 6.29
+    },
+    {
+     "w": "mengembang",
+     "s": 6.66
+    },
+    {
+     "w": "keras",
+     "s": 7.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 2 5-14 dtk kata kunci BESARKAN MASIH DIAM NYARIS Layar membesar bertahap 4 m² seprai lalu 20 m² layar",
+   "at": 8.0,
+   "kunci": 11.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 8.0
+    },
+    {
+     "w": "2",
+     "s": 8.37
+    },
+    {
+     "w": "5-14",
+     "s": 8.74
+    },
+    {
+     "w": "dtk",
+     "s": 9.11
+    },
+    {
+     "w": "kata",
+     "s": 9.48
+    },
+    {
+     "w": "kunci",
+     "s": 9.85
+    },
+    {
+     "w": "BESARKAN",
+     "s": 10.22
+    },
+    {
+     "w": "MASIH",
+     "s": 10.59
+    },
+    {
+     "w": "DIAM",
+     "s": 10.96
+    },
+    {
+     "w": "NYARIS",
+     "s": 11.33
+    },
+    {
+     "w": "Layar",
+     "s": 11.7
+    },
+    {
+     "w": "membesar",
+     "s": 12.07
+    },
+    {
+     "w": "bertahap",
+     "s": 12.44
+    },
+    {
+     "w": "4",
+     "s": 12.81
+    },
+    {
+     "w": "m²",
+     "s": 13.18
+    },
+    {
+     "w": "seprai",
+     "s": 13.55
+    },
+    {
+     "w": "lalu",
+     "s": 13.92
+    },
+    {
+     "w": "20",
+     "s": 14.29
+    },
+    {
+     "w": "m²",
+     "s": 14.66
+    },
+    {
+     "w": "layar",
+     "s": 15.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 3 14-24 dtk kata kunci BERGERAK LAPANGAN VOLI Layar mengembang ke sekitar 12 5 12 5 m jarum melewati",
+   "at": 16.0,
+   "kunci": 19.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 16.0
+    },
+    {
+     "w": "3",
+     "s": 16.37
+    },
+    {
+     "w": "14-24",
+     "s": 16.74
+    },
+    {
+     "w": "dtk",
+     "s": 17.11
+    },
+    {
+     "w": "kata",
+     "s": 17.48
+    },
+    {
+     "w": "kunci",
+     "s": 17.85
+    },
+    {
+     "w": "BERGERAK",
+     "s": 18.22
+    },
+    {
+     "w": "LAPANGAN",
+     "s": 18.59
+    },
+    {
+     "w": "VOLI",
+     "s": 18.96
+    },
+    {
+     "w": "Layar",
+     "s": 19.33
+    },
+    {
+     "w": "mengembang",
+     "s": 19.7
+    },
+    {
+     "w": "ke",
+     "s": 20.07
+    },
+    {
+     "w": "sekitar",
+     "s": 20.44
+    },
+    {
+     "w": "12",
+     "s": 20.81
+    },
+    {
+     "w": "5",
+     "s": 21.18
+    },
+    {
+     "w": "12",
+     "s": 21.55
+    },
+    {
+     "w": "5",
+     "s": 21.92
+    },
+    {
+     "w": "m",
+     "s": 22.29
+    },
+    {
+     "w": "jarum",
+     "s": 22.66
+    },
+    {
+     "w": "melewati",
+     "s": 23.03
+    }
+   ]
+  }
+ ]
+}
