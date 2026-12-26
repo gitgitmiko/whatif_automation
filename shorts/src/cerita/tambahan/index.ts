@@ -59,6 +59,16 @@ import {kopi_jendela_kereta} from './kopi_jendela_kereta';
 import {angkot_belok_tajam} from './angkot_belok_tajam';
 import {rel_luar_tinggi} from './rel_luar_tinggi';
 import {harjo_batal_lapor} from './harjo_batal_lapor';
+import {nenek_tongkat_ujung_peron} from './nenek_tongkat_ujung_peron';
+import {raka_nyeletuk_peron} from './raka_nyeletuk_peron';
+import {lengkungan_peron_senja} from './lengkungan_peron_senja';
+import {celah_menganga_pintu} from './celah_menganga_pintu';
+import {sepatu_jatuh_celah} from './sepatu_jatuh_celah';
+import {nenek_naik_pintu_lurus} from './nenek_naik_pintu_lurus';
+import {penggaris_piring} from './penggaris_piring';
+import {tepi_peron_mind_the_gap} from './tepi_peron_mind_the_gap';
+import {sepatu_dijepit_petugas} from './sepatu_dijepit_petugas';
+import {dua_langkah_ujung_peron} from './dua_langkah_ujung_peron';
 
 // Shots added night by night for tomorrow's story (shorts/bangun_shot.py): one file per shot in this folder, each
 // registered here under its name. Existing entries and files are never edited. cerita.py reads these names.
@@ -123,4 +133,14 @@ export const TAMBAHAN: Record<string, (s: ShotIn) => ShotOut> = {
   angkot_belok_tajam: angkot_belok_tajam,
   rel_luar_tinggi: rel_luar_tinggi,
   harjo_batal_lapor: harjo_batal_lapor,
+  nenek_tongkat_ujung_peron: nenek_tongkat_ujung_peron,
+  raka_nyeletuk_peron: raka_nyeletuk_peron,
+  lengkungan_peron_senja: lengkungan_peron_senja,
+  celah_menganga_pintu: celah_menganga_pintu,
+  sepatu_jatuh_celah: sepatu_jatuh_celah,
+  nenek_naik_pintu_lurus: nenek_naik_pintu_lurus,
+  penggaris_piring: penggaris_piring,
+  tepi_peron_mind_the_gap: tepi_peron_mind_the_gap,
+  sepatu_dijepit_petugas: sepatu_dijepit_petugas,
+  dua_langkah_ujung_peron: dua_langkah_ujung_peron,
 };
