@@ -1,0 +1,269 @@
+{
+ "voice": "",
+ "length": 24.0,
+ "rintangan": "Jumlah orang yang terus bertambah harus terbaca di HP: gunakan penghitung besar dan kamera yang mundur/naik, jangan hanya detail kecil",
+ "seed": 1,
+ "lines": [
+  {
+   "text": "BEAT 1 0-5 dtk HOOK Frame pertama close-up kaki dan tangan sepuluh penarik tambang tegang bendera merah kecil di tengah",
+   "at": 0.0,
+   "kunci": 3.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 0.37
+    },
+    {
+     "w": "0-5",
+     "s": 0.74
+    },
+    {
+     "w": "dtk",
+     "s": 1.11
+    },
+    {
+     "w": "HOOK",
+     "s": 1.48
+    },
+    {
+     "w": "Frame",
+     "s": 1.85
+    },
+    {
+     "w": "pertama",
+     "s": 2.22
+    },
+    {
+     "w": "close-up",
+     "s": 2.59
+    },
+    {
+     "w": "kaki",
+     "s": 2.96
+    },
+    {
+     "w": "dan",
+     "s": 3.33
+    },
+    {
+     "w": "tangan",
+     "s": 3.7
+    },
+    {
+     "w": "sepuluh",
+     "s": 4.07
+    },
+    {
+     "w": "penarik",
+     "s": 4.44
+    },
+    {
+     "w": "tambang",
+     "s": 4.81
+    },
+    {
+     "w": "tegang",
+     "s": 5.18
+    },
+    {
+     "w": "bendera",
+     "s": 5.55
+    },
+    {
+     "w": "merah",
+     "s": 5.92
+    },
+    {
+     "w": "kecil",
+     "s": 6.29
+    },
+    {
+     "w": "di",
+     "s": 6.66
+    },
+    {
+     "w": "tengah",
+     "s": 7.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 2 5-14 dtk KETEGANGAN Penghitung orang di layar melompat 10 30 60 100 150 200 Barisan penarik memanjang ke",
+   "at": 8.0,
+   "kunci": 11.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 8.0
+    },
+    {
+     "w": "2",
+     "s": 8.37
+    },
+    {
+     "w": "5-14",
+     "s": 8.74
+    },
+    {
+     "w": "dtk",
+     "s": 9.11
+    },
+    {
+     "w": "KETEGANGAN",
+     "s": 9.48
+    },
+    {
+     "w": "Penghitung",
+     "s": 9.85
+    },
+    {
+     "w": "orang",
+     "s": 10.22
+    },
+    {
+     "w": "di",
+     "s": 10.59
+    },
+    {
+     "w": "layar",
+     "s": 10.96
+    },
+    {
+     "w": "melompat",
+     "s": 11.33
+    },
+    {
+     "w": "10",
+     "s": 11.7
+    },
+    {
+     "w": "30",
+     "s": 12.07
+    },
+    {
+     "w": "60",
+     "s": 12.44
+    },
+    {
+     "w": "100",
+     "s": 12.81
+    },
+    {
+     "w": "150",
+     "s": 13.18
+    },
+    {
+     "w": "200",
+     "s": 13.55
+    },
+    {
+     "w": "Barisan",
+     "s": 13.92
+    },
+    {
+     "w": "penarik",
+     "s": 14.29
+    },
+    {
+     "w": "memanjang",
+     "s": 14.66
+    },
+    {
+     "w": "ke",
+     "s": 15.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 3 14-24 dtk JAWABAN TERJADI Gelombang penarik terakhir masuk penghitung berhenti Jarum melewati garis merah Close-up roda lokomotif berputar",
+   "at": 16.0,
+   "kunci": 19.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 16.0
+    },
+    {
+     "w": "3",
+     "s": 16.37
+    },
+    {
+     "w": "14-24",
+     "s": 16.74
+    },
+    {
+     "w": "dtk",
+     "s": 17.11
+    },
+    {
+     "w": "JAWABAN",
+     "s": 17.48
+    },
+    {
+     "w": "TERJADI",
+     "s": 17.85
+    },
+    {
+     "w": "Gelombang",
+     "s": 18.22
+    },
+    {
+     "w": "penarik",
+     "s": 18.59
+    },
+    {
+     "w": "terakhir",
+     "s": 18.96
+    },
+    {
+     "w": "masuk",
+     "s": 19.33
+    },
+    {
+     "w": "penghitung",
+     "s": 19.7
+    },
+    {
+     "w": "berhenti",
+     "s": 20.07
+    },
+    {
+     "w": "Jarum",
+     "s": 20.44
+    },
+    {
+     "w": "melewati",
+     "s": 20.81
+    },
+    {
+     "w": "garis",
+     "s": 21.18
+    },
+    {
+     "w": "merah",
+     "s": 21.55
+    },
+    {
+     "w": "Close-up",
+     "s": 21.92
+    },
+    {
+     "w": "roda",
+     "s": 22.29
+    },
+    {
+     "w": "lokomotif",
+     "s": 22.66
+    },
+    {
+     "w": "berputar",
+     "s": 23.03
+    }
+   ]
+  }
+ ]
+}

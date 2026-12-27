@@ -801,5 +801,36 @@
   "angka": "SELUAS LAPANGAN VOLI",
   "pertanyaan": "LAYARNYA HARUS SEBESAR APA?",
   "format": "andai"
+ },
+ "tarik_tambang_lokomotif": {
+  "komposisi": "TarikTambangLokomotif",
+  "topik": "Lomba tarik tambang manusia melawan lokomotif diesel CC206 di jalur lurus dekat sawah. Lokomotif menarik dengan gaya tarik awal maksimum sekitar 248 kN (sekitar 25.300 kg gaya). Gaya ini dibatasi cengkeraman roda baja di rel (sekitar 0,29 × berat 88 ton). Atlet tarik tambang menarik rata-rata sekitar 100 kg gaya per orang (sekitar 1,5 kali berat badan). Manusia baru menang kalau tarikan total melewati batas itu, yaitu sekitar 250 orang. Saat itu roda lokomotif selip berputar di tempat dan bendera tambang menyeberang ke sisi manusia.",
+  "rintangan": [
+   "Jumlah orang yang terus bertambah harus terbaca di HP: gunakan penghitung besar dan kamera yang mundur/naik, jangan hanya detail kecil",
+   "Tidak boleh ada orang di atas rel, terjatuh, terlindas, atau terluka. Semua penarik berdiri di tanah datar di samping rel (tali ditambatkan ke alat perangkai lokomotif lalu dibelokkan lewat katrol tiang ke lapangan samping), tampil ceria dengan ikat kepala merah-putih",
+   "Jangan membacakan rumus. Angka 250 tidak boleh muncul sebelum beat 3",
+   "Lokomotif tanpa logo atau merek, cukup warna khas dan bentuk kap panjang",
+   "Ilustrasi pengandaian. Tampilkan teks kecil \"ilustrasi, jangan ditiru\" di pojok sepanjang video"
+  ],
+  "beats": [
+   "BEAT 1 (0-5 dtk) HOOK: Frame pertama close-up kaki dan tangan sepuluh penarik, tambang tegang, bendera merah kecil di tengah tambang, debu terangkat dari tumit. Kamera dolly pelan sepanjang tambang ke arah lokomotif yang menderu pelan dan menyeret mereka beberapa langkah. Teks besar 'BUTUH BERAPA ORANG?' tampil sejak frame 0. Narator (semangat, setengah tak percaya): \"Sepuluh orang kalah telak. Butuh berapa orang biar lokomotif ini kalah?\" Kata kunci: sepuluh, kalah, berapa orang.",
+   "BEAT 2 (5-14 dtk) KETEGANGAN: Penghitung orang di layar melompat 10, 30, 60, 100, 150, 200. Barisan penarik memanjang ke belakang dengan muncul 'pop' bergelombang. Dinamometer jarum besar di pangkal tambang (close-up tiap kali naik) bergerak ke zona merah tapi belum lewat. Bendera tetap bergeser ke arah lokomotif, makin lambat. Narator: \"Seratus orang? Masih terseret. Lokomotif ini 88 ton, dan bobot itulah yang menekan rodanya ke rel. Dua ratus... jarumnya hampir merah, rodanya mulai bergetar.\" Sekilas close-up roda lokomotif yang bergetar dan berkedip kecil (tanda hampir selip). Kata kunci: seratus, masih terseret, 88 ton, hampir.",
+   "BEAT 3 (14-24 dtk) JAWABAN TERJADI: Gelombang penarik terakhir masuk, penghitung berhenti. Jarum melewati garis merah. Close-up roda lokomotif berputar selip di tempat dengan percikan bunga api oranye kecil dan asap tipis, lalu cut ke bendera yang perlahan menyeberang garis tengah ke sisi manusia. Kamera naik ke drone shot yang memperlihatkan barisan panjang orang di samping rel. Baru saat ini angka '250 ORANG' muncul besar. Narator: \"Dua ratus lima puluh orang! Mesinnya masih kuat, tapi roda bajanya kehabisan cengkeraman di rel.\" Lalu kamera turun kembali ke close-up tambang dan bendera di tengah, pas dengan frame pertama untuk loop. Narator menutup: \"...padahal tadi sepuluh orang kalah telak.\" Kata kunci: dua ratus lima puluh, selip, cengkeraman."
+  ],
+  "fakta": [
+   "Lokomotif diesel-elektrik CC206 (GE CM20EMP) punya gaya tarik awal sekitar 248 kN (sekitar 25.300 kg gaya) dan gaya tarik kontinu sekitar 207 kN",
+   "CC206 berbobot sekitar 88 ton dengan daya mesin sekitar 2.250 hp (1.678 kW)",
+   "Gaya tarik lokomotif dibatasi cengkeraman roda baja di rel: 248 kN dibagi berat 88 ton (sekitar 863 kN) hasilnya sekitar 0,29, khas koefisien adhesi rel kering. Kalau lawan menarik lebih kuat, roda selip",
+   "Atlet tarik tambang menarik rata-rata sekitar 102,5 kg gaya per orang, kira-kira 1,5 kali berat badannya",
+   "25.300 kg gaya dibagi sekitar 100 kg gaya per orang hasilnya sekitar 250 orang (pembulatan, hitungan ilustratif)"
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/GE_CM20EMP",
+   "https://what-if.xkcd.com/127/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8751099"
+  ],
+  "angka": "250 ORANG",
+  "pertanyaan": "BUTUH BERAPA ORANG?",
+  "format": "andai"
  }
 }
