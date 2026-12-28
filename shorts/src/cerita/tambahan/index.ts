@@ -79,6 +79,16 @@ import {hitung_gerbong_lengkap} from './hitung_gerbong_lengkap';
 import {ganti_lampu_baterai} from './ganti_lampu_baterai';
 import {kereta_berangkat_utuh} from './kereta_berangkat_utuh';
 import {jendela_lampu_merah} from './jendela_lampu_merah';
+import {udin_jendela_ekonomi} from './udin_jendela_ekonomi';
+import {setir_angkot_kenangan} from './setir_angkot_kenangan';
+import {jendela_percabangan_depan} from './jendela_percabangan_depan';
+import {udin_berdiri_panik} from './udin_berdiri_panik';
+import {kaki_injak_rem_lantai} from './kaki_injak_rem_lantai';
+import {kereta_belok_cabang} from './kereta_belok_cabang';
+import {udin_melongo} from './udin_melongo';
+import {kabin_tanpa_setir} from './kabin_tanpa_setir';
+import {wesel_digeser} from './wesel_digeser';
+import {narti_ketawa_kursi} from './narti_ketawa_kursi';
 
 // Shots added night by night for tomorrow's story (shorts/bangun_shot.py): one file per shot in this folder, each
 // registered here under its name. Existing entries and files are never edited. cerita.py reads these names.
@@ -163,4 +173,14 @@ export const TAMBAHAN: Record<string, (s: ShotIn) => ShotOut> = {
   ganti_lampu_baterai: ganti_lampu_baterai,
   kereta_berangkat_utuh: kereta_berangkat_utuh,
   jendela_lampu_merah: jendela_lampu_merah,
+  udin_jendela_ekonomi: udin_jendela_ekonomi,
+  setir_angkot_kenangan: setir_angkot_kenangan,
+  jendela_percabangan_depan: jendela_percabangan_depan,
+  udin_berdiri_panik: udin_berdiri_panik,
+  kaki_injak_rem_lantai: kaki_injak_rem_lantai,
+  kereta_belok_cabang: kereta_belok_cabang,
+  udin_melongo: udin_melongo,
+  kabin_tanpa_setir: kabin_tanpa_setir,
+  wesel_digeser: wesel_digeser,
+  narti_ketawa_kursi: narti_ketawa_kursi,
 };
