@@ -832,5 +832,31 @@
   "angka": "250 ORANG",
   "pertanyaan": "BUTUH BERAPA ORANG?",
   "format": "andai"
+ },
+ "krl_loop_setinggi_monas": {
+  "komposisi": "KrlLoopSetinggiMonas",
+  "topik": "Satu kereta KRL kosong (20 m) meluncur tanpa motor ke loop lingkaran vertikal setinggi Monas (132 m, jari-jari 66 m). Supaya roda tetap menekan rel di puncak, laju di puncak minimal akar(g x R) = sekitar 92 km/jam, sehingga laju masuk di bawah minimal akar(5 x g x R) = sekitar 205 km/jam. Laju 100 km/jam hanya cukup naik sekitar 39 m. Laju 183 km/jam punya energi setara tinggi 132 m, tetapi roda sudah lepas dari rel di ketinggian sekitar 110 m. Gesekan dan hambatan udara diabaikan.",
+  "rintangan": [],
+  "beats": [
+   "Beat 1 (0-5 dtk). DIPERAGAKAN: KRL sudah menanjak di sisi loop sejak frame pertama, melambat, berhenti di sekitar sepertiga tinggi, lalu merosot mundur dengan aman. Monas berdiri di sampingnya sebagai pembanding. DIKATAKAN: \"Andai KRL masuk loop setinggi Monas, harus sekencang apa biar lolos? Seratus kilometer per jam... yah, merosot lagi!\" Kata kunci: LOOP, MONAS, 100 KM/JAM.",
+   "Beat 2 (5-14 dtk). DIPERAGAKAN: spidometer naik ke 183, KRL menanjak jauh lebih tinggi dan melewati sisi loop. Menjelang puncak, gerak membeku dan close-up memperlihatkan celah menyala antara roda dan rel. Adegan lalu diputar mundur ke bawah. DIKATAKAN: \"Tambah jadi seratus delapan puluh tiga. Tenaganya pas buat setinggi puncak. Harusnya lolos, kan? Eh, belum sampai atas, rodanya sudah lepas dari rel! Ternyata sampai puncak saja nggak cukup. Di atas sana, dia harus tetap ngebut.\" Jangan sebut 205 dan jangan bacakan rumus. Kata kunci: HAMPIR, RODANYA LEPAS, TETAP NGEBUT.",
+   "Beat 3 (14-24 dtk). DIPERAGAKAN: spidometer naik melewati 183, KRL melesat, terbalik di puncak dengan roda tetap menempel, lalu turun dan keluar dari loop. Angka besar muncul tepat setelah puncak terlewati. DIKATAKAN: \"Sekali lagi, lebih kencang... naik... terbalik... lolos! Dua ratus lima kilometer per jam, dua kali lipat kecepatan maksimal KRL. Kalau kurang dari itu...\" Kalimat terakhir menggantung dan menyambung ke KRL yang merosot di awal. Kata kunci: LOLOS, 205 KM/JAM, 2x KRL."
+  ],
+  "fakta": [
+   "Tinggi Monas sekitar 132 meter, jadi loop lingkaran setinggi itu berjari-jari 66 meter.",
+   "Kecepatan maksimum KRL seri 205 sekitar 100 km/jam. Panjang badan satu keretanya sekitar 20 meter.",
+   "Tanpa gesekan, laju 100 km/jam hanya cukup untuk naik sekitar 39 meter (v² / 2g), kurang dari sepertiga tinggi Monas.",
+   "Laju 183 km/jam punya energi setara ketinggian 132 meter, tetapi di loop lingkaran roda sudah kehilangan tekanan ke rel di ketinggian sekitar 110 meter.",
+   "Supaya roda tetap menekan rel di puncak loop berjari-jari 66 meter, laju di puncak minimal akar(9,81 x 66) = 25,4 m/dtk atau sekitar 92 km/jam. Laju masuk di bawah minimal akar(5 x 9,81 x 66) = 56,9 m/dtk atau sekitar 205 km/jam.",
+   "Laju minimum ini tidak bergantung pada berat kereta. Kereta kosong maupun penuh butuh laju yang sama kalau gesekan dan hambatan udara diabaikan."
+  ],
+  "sumber": [
+   "https://www.dummies.com/education/science/physics/vertical-loop-velocity-in-physics-problems/",
+   "https://en.wikipedia.org/wiki/205_series",
+   "https://en.wikipedia.org/wiki/Monas"
+  ],
+  "angka": "205 KM/JAM",
+  "pertanyaan": "SEKENCANG APA BIAR LOLOS?",
+  "format": "andai"
  }
 }

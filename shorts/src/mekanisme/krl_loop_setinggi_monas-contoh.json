@@ -1,0 +1,269 @@
+{
+ "voice": "",
+ "length": 24.0,
+ "rintangan": null,
+ "seed": 1,
+ "lines": [
+  {
+   "text": "Beat 1 0-5 dtk DIPERAGAKAN KRL sudah menanjak di sisi loop sejak frame pertama melambat berhenti di sekitar sepertiga tinggi",
+   "at": 0.0,
+   "kunci": 3.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 0.37
+    },
+    {
+     "w": "0-5",
+     "s": 0.74
+    },
+    {
+     "w": "dtk",
+     "s": 1.11
+    },
+    {
+     "w": "DIPERAGAKAN",
+     "s": 1.48
+    },
+    {
+     "w": "KRL",
+     "s": 1.85
+    },
+    {
+     "w": "sudah",
+     "s": 2.22
+    },
+    {
+     "w": "menanjak",
+     "s": 2.59
+    },
+    {
+     "w": "di",
+     "s": 2.96
+    },
+    {
+     "w": "sisi",
+     "s": 3.33
+    },
+    {
+     "w": "loop",
+     "s": 3.7
+    },
+    {
+     "w": "sejak",
+     "s": 4.07
+    },
+    {
+     "w": "frame",
+     "s": 4.44
+    },
+    {
+     "w": "pertama",
+     "s": 4.81
+    },
+    {
+     "w": "melambat",
+     "s": 5.18
+    },
+    {
+     "w": "berhenti",
+     "s": 5.55
+    },
+    {
+     "w": "di",
+     "s": 5.92
+    },
+    {
+     "w": "sekitar",
+     "s": 6.29
+    },
+    {
+     "w": "sepertiga",
+     "s": 6.66
+    },
+    {
+     "w": "tinggi",
+     "s": 7.03
+    }
+   ]
+  },
+  {
+   "text": "Beat 2 5-14 dtk DIPERAGAKAN spidometer naik ke 183 KRL menanjak jauh lebih tinggi dan melewati sisi loop Menjelang puncak",
+   "at": 8.0,
+   "kunci": 11.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 8.0
+    },
+    {
+     "w": "2",
+     "s": 8.37
+    },
+    {
+     "w": "5-14",
+     "s": 8.74
+    },
+    {
+     "w": "dtk",
+     "s": 9.11
+    },
+    {
+     "w": "DIPERAGAKAN",
+     "s": 9.48
+    },
+    {
+     "w": "spidometer",
+     "s": 9.85
+    },
+    {
+     "w": "naik",
+     "s": 10.22
+    },
+    {
+     "w": "ke",
+     "s": 10.59
+    },
+    {
+     "w": "183",
+     "s": 10.96
+    },
+    {
+     "w": "KRL",
+     "s": 11.33
+    },
+    {
+     "w": "menanjak",
+     "s": 11.7
+    },
+    {
+     "w": "jauh",
+     "s": 12.07
+    },
+    {
+     "w": "lebih",
+     "s": 12.44
+    },
+    {
+     "w": "tinggi",
+     "s": 12.81
+    },
+    {
+     "w": "dan",
+     "s": 13.18
+    },
+    {
+     "w": "melewati",
+     "s": 13.55
+    },
+    {
+     "w": "sisi",
+     "s": 13.92
+    },
+    {
+     "w": "loop",
+     "s": 14.29
+    },
+    {
+     "w": "Menjelang",
+     "s": 14.66
+    },
+    {
+     "w": "puncak",
+     "s": 15.03
+    }
+   ]
+  },
+  {
+   "text": "Beat 3 14-24 dtk DIPERAGAKAN spidometer naik melewati 183 KRL melesat terbalik di puncak dengan roda tetap menempel lalu turun",
+   "at": 16.0,
+   "kunci": 19.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 16.0
+    },
+    {
+     "w": "3",
+     "s": 16.37
+    },
+    {
+     "w": "14-24",
+     "s": 16.74
+    },
+    {
+     "w": "dtk",
+     "s": 17.11
+    },
+    {
+     "w": "DIPERAGAKAN",
+     "s": 17.48
+    },
+    {
+     "w": "spidometer",
+     "s": 17.85
+    },
+    {
+     "w": "naik",
+     "s": 18.22
+    },
+    {
+     "w": "melewati",
+     "s": 18.59
+    },
+    {
+     "w": "183",
+     "s": 18.96
+    },
+    {
+     "w": "KRL",
+     "s": 19.33
+    },
+    {
+     "w": "melesat",
+     "s": 19.7
+    },
+    {
+     "w": "terbalik",
+     "s": 20.07
+    },
+    {
+     "w": "di",
+     "s": 20.44
+    },
+    {
+     "w": "puncak",
+     "s": 20.81
+    },
+    {
+     "w": "dengan",
+     "s": 21.18
+    },
+    {
+     "w": "roda",
+     "s": 21.55
+    },
+    {
+     "w": "tetap",
+     "s": 21.92
+    },
+    {
+     "w": "menempel",
+     "s": 22.29
+    },
+    {
+     "w": "lalu",
+     "s": 22.66
+    },
+    {
+     "w": "turun",
+     "s": 23.03
+    }
+   ]
+  }
+ ]
+}

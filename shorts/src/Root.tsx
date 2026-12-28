@@ -68,6 +68,8 @@ import {AndaiKrlLayarAngin} from './mekanisme/AndaiKrlLayarAngin';
 import andaiKrlLayarAnginContoh from './mekanisme/krl_ditiup_layar_angin-contoh.json';
 import {TarikTambangLokomotif} from './mekanisme/TarikTambangLokomotif';
 import tarikTambangLokomotifContoh from './mekanisme/tarik_tambang_lokomotif-contoh.json';
+import {KrlLoopSetinggiMonas} from './mekanisme/KrlLoopSetinggiMonas';
+import krlLoopSetinggiMonasContoh from './mekanisme/krl_loop_setinggi_monas-contoh.json';
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 import {SudutTokoh, TokohSheet} from './kit3d/tokoh/sheet';
@@ -174,6 +176,8 @@ export const Root: React.FC = () => (
     <Composition id="AndaiKrlLayarAngin" component={AndaiKrlLayarAngin} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={andaiKrlLayarAnginContoh as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="TarikTambangLokomotif" component={TarikTambangLokomotif} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={tarikTambangLokomotifContoh as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="KrlLoopSetinggiMonas" component={KrlLoopSetinggiMonas} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={krlLoopSetinggiMonasContoh as unknown as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
     <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}
