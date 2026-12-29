@@ -89,6 +89,15 @@ import {udin_melongo} from './udin_melongo';
 import {kabin_tanpa_setir} from './kabin_tanpa_setir';
 import {wesel_digeser} from './wesel_digeser';
 import {narti_ketawa_kursi} from './narti_ketawa_kursi';
+import {motor_telur_diklakson} from './motor_telur_diklakson';
+import {perlintasan_serong_atas} from './perlintasan_serong_atas';
+import {antrean_ratu_belok} from './antrean_ratu_belok';
+import {gerimis_menyalip_serong} from './gerimis_menyalip_serong';
+import {ban_masuk_celah} from './ban_masuk_celah';
+import {angkat_ban_bersama} from './angkat_ban_bersama';
+import {bel_lalu_kereta_pagi} from './bel_lalu_kereta_pagi';
+import {celah_rel_penjelas} from './celah_rel_penjelas';
+import {dua_motor_belok} from './dua_motor_belok';
 
 // Shots added night by night for tomorrow's story (shorts/bangun_shot.py): one file per shot in this folder, each
 // registered here under its name. Existing entries and files are never edited. cerita.py reads these names.
@@ -183,4 +192,13 @@ export const TAMBAHAN: Record<string, (s: ShotIn) => ShotOut> = {
   kabin_tanpa_setir: kabin_tanpa_setir,
   wesel_digeser: wesel_digeser,
   narti_ketawa_kursi: narti_ketawa_kursi,
+  motor_telur_diklakson: motor_telur_diklakson,
+  perlintasan_serong_atas: perlintasan_serong_atas,
+  antrean_ratu_belok: antrean_ratu_belok,
+  gerimis_menyalip_serong: gerimis_menyalip_serong,
+  ban_masuk_celah: ban_masuk_celah,
+  angkat_ban_bersama: angkat_ban_bersama,
+  bel_lalu_kereta_pagi: bel_lalu_kereta_pagi,
+  celah_rel_penjelas: celah_rel_penjelas,
+  dua_motor_belok: dua_motor_belok,
 };
