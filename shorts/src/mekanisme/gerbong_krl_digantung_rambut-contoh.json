@@ -1,0 +1,269 @@
+{
+ "voice": "",
+ "length": 24.0,
+ "rintangan": null,
+ "seed": 1,
+ "lines": [
+  {
+   "text": "Beat 1 0-5 dtk aksi pertanyaan Narasi Gerbong KRL ini mau diangkat pakai kepangan rambut satu orang TAS Putus Butuh",
+   "at": 0.0,
+   "kunci": 3.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 0.37
+    },
+    {
+     "w": "0-5",
+     "s": 0.74
+    },
+    {
+     "w": "dtk",
+     "s": 1.11
+    },
+    {
+     "w": "aksi",
+     "s": 1.48
+    },
+    {
+     "w": "pertanyaan",
+     "s": 1.85
+    },
+    {
+     "w": "Narasi",
+     "s": 2.22
+    },
+    {
+     "w": "Gerbong",
+     "s": 2.59
+    },
+    {
+     "w": "KRL",
+     "s": 2.96
+    },
+    {
+     "w": "ini",
+     "s": 3.33
+    },
+    {
+     "w": "mau",
+     "s": 3.7
+    },
+    {
+     "w": "diangkat",
+     "s": 4.07
+    },
+    {
+     "w": "pakai",
+     "s": 4.44
+    },
+    {
+     "w": "kepangan",
+     "s": 4.81
+    },
+    {
+     "w": "rambut",
+     "s": 5.18
+    },
+    {
+     "w": "satu",
+     "s": 5.55
+    },
+    {
+     "w": "orang",
+     "s": 5.92
+    },
+    {
+     "w": "TAS",
+     "s": 6.29
+    },
+    {
+     "w": "Putus",
+     "s": 6.66
+    },
+    {
+     "w": "Butuh",
+     "s": 7.03
+    }
+   ]
+  },
+  {
+   "text": "Beat 2 5-14 dtk petunjuk percobaan yang hampir berhasil Narasi Padahal sehelai rambut kuat menahan seratus gram seberat jeruk kecil",
+   "at": 8.0,
+   "kunci": 11.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 8.0
+    },
+    {
+     "w": "2",
+     "s": 8.37
+    },
+    {
+     "w": "5-14",
+     "s": 8.74
+    },
+    {
+     "w": "dtk",
+     "s": 9.11
+    },
+    {
+     "w": "petunjuk",
+     "s": 9.48
+    },
+    {
+     "w": "percobaan",
+     "s": 9.85
+    },
+    {
+     "w": "yang",
+     "s": 10.22
+    },
+    {
+     "w": "hampir",
+     "s": 10.59
+    },
+    {
+     "w": "berhasil",
+     "s": 10.96
+    },
+    {
+     "w": "Narasi",
+     "s": 11.33
+    },
+    {
+     "w": "Padahal",
+     "s": 11.7
+    },
+    {
+     "w": "sehelai",
+     "s": 12.07
+    },
+    {
+     "w": "rambut",
+     "s": 12.44
+    },
+    {
+     "w": "kuat",
+     "s": 12.81
+    },
+    {
+     "w": "menahan",
+     "s": 13.18
+    },
+    {
+     "w": "seratus",
+     "s": 13.55
+    },
+    {
+     "w": "gram",
+     "s": 13.92
+    },
+    {
+     "w": "seberat",
+     "s": 14.29
+    },
+    {
+     "w": "jeruk",
+     "s": 14.66
+    },
+    {
+     "w": "kecil",
+     "s": 15.03
+    }
+   ]
+  },
+  {
+   "text": "Beat 3 14-24 dtk jawaban terjadi Narasi Tambah satu kepangan lagi Tegang tahan rodanya lepas dari rel Gerbong dua puluh",
+   "at": 16.0,
+   "kunci": 19.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 16.0
+    },
+    {
+     "w": "3",
+     "s": 16.37
+    },
+    {
+     "w": "14-24",
+     "s": 16.74
+    },
+    {
+     "w": "dtk",
+     "s": 17.11
+    },
+    {
+     "w": "jawaban",
+     "s": 17.48
+    },
+    {
+     "w": "terjadi",
+     "s": 17.85
+    },
+    {
+     "w": "Narasi",
+     "s": 18.22
+    },
+    {
+     "w": "Tambah",
+     "s": 18.59
+    },
+    {
+     "w": "satu",
+     "s": 18.96
+    },
+    {
+     "w": "kepangan",
+     "s": 19.33
+    },
+    {
+     "w": "lagi",
+     "s": 19.7
+    },
+    {
+     "w": "Tegang",
+     "s": 20.07
+    },
+    {
+     "w": "tahan",
+     "s": 20.44
+    },
+    {
+     "w": "rodanya",
+     "s": 20.81
+    },
+    {
+     "w": "lepas",
+     "s": 21.18
+    },
+    {
+     "w": "dari",
+     "s": 21.55
+    },
+    {
+     "w": "rel",
+     "s": 21.92
+    },
+    {
+     "w": "Gerbong",
+     "s": 22.29
+    },
+    {
+     "w": "dua",
+     "s": 22.66
+    },
+    {
+     "w": "puluh",
+     "s": 23.03
+    }
+   ]
+  }
+ ]
+}

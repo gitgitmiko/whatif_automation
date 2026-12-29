@@ -858,5 +858,31 @@
   "angka": "205 KM/JAM",
   "pertanyaan": "SEKENCANG APA BIAR LOLOS?",
   "format": "andai"
+ },
+ "gerbong_krl_digantung_rambut": {
+  "komposisi": "AndaiGerbongDigantungRambut",
+  "topik": "Andai satu gerbong KRL kosong tanpa motor (sekitar 24 ton) diangkat derek memakai kepangan rambut manusia. Sehelai rambut menahan sekitar 100 gram dan satu kepala punya sekitar 100 ribu helai, jadi rambut satu orang secara teori menahan sekitar 10 ton. Satu kepangan (10 ton) putus, dua kepangan (20 ton) putus, tiga kepangan (30 ton) mengangkat gerbong 24 ton.",
+  "rintangan": [],
+  "beats": [
+   "Beat 1 (0-5 dtk), aksi + pertanyaan. Narasi: \"Gerbong KRL ini mau diangkat pakai kepangan rambut satu orang. TAS! Putus! Butuh rambut berapa orang biar terangkat?\" Peragaan: kepangan sudah tegang sejak frame pertama, seratnya putus satu per satu, lalu kepangan putus sekitar detik 2,5 dan gerbong tetap diam di rel. Kata kunci: PUTUS!",
+   "Beat 2 (5-14 dtk), petunjuk + percobaan yang hampir berhasil. Narasi: \"Padahal sehelai rambut kuat menahan seratus gram, seberat jeruk kecil. Dan satu kepala punya sekitar seratus ribu helai! Sekarang dua kepangan. Jarumnya naik, naik, hampir... TAS! Putus lagi!\" Peragaan: close-up sehelai rambut menggantung jeruk kecil, lalu kembali ke derek dengan dua kepangan. Jarum timbangan merayap mendekati garis merah berlabel BERAT GERBONG, lalu kedua kepangan putus. Jangan menyebut jawaban atau membacakan perkalian. Kata kunci: 1 HELAI = 100 GRAM, lalu HAMPIR!",
+   "Beat 3 (14-24 dtk), jawaban terjadi. Narasi: \"Tambah satu kepangan lagi. Tegang... tahan... rodanya lepas dari rel! Gerbong dua puluh empat ton terangkat, cukup pakai rambut tiga orang. Kalau rambutnya cuma dari satu orang?\" Peragaan: tiga kepangan menegang, jarum melewati garis merah, roda terangkat, dan baru saat itu angka 3 ORANG muncul besar. Setelah gerbong turun lagi, dua kepangan dilepas sehingga tersisa satu yang tegang seperti frame pertama. Kata kunci: TERANGKAT!, lalu 3 ORANG"
+  ],
+  "fakta": [
+   "Sehelai rambut manusia yang sehat umumnya disebut mampu menahan beban sekitar 100 gram; nilai aslinya bervariasi menurut tebal dan kondisi rambut.",
+   "Satu kepala manusia rata-rata punya sekitar 100 ribu helai rambut (sebagian sumber menyebut 100-150 ribu).",
+   "100 ribu helai x 100 gram = sekitar 10.000 kg, jadi rambut satu kepala secara teori menahan sekitar 10 ton bila semua helai menanggung beban merata.",
+   "Gerbong KRL seri 205 tanpa motor (tipe SaHa 205) berat kosongnya 23,6 ton, dibulatkan 24 ton. Gerbong bermotornya lebih berat, sampai sekitar 34 ton, jadi di layar tulis kecil 'gerbong kosong tanpa motor'.",
+   "Dua kepala menahan sekitar 20 ton (kurang dari 24), tiga kepala sekitar 30 ton (lebih dari 24), jadi jawabannya 3 orang.",
+   "Penelitian bahan mengukur tegangan putus rambut manusia sekitar 175-275 MPa. Hitungan ini ideal: kepangan dan simpul nyata akan lebih lemah, jadi tampilkan catatan kecil 'hitungan ideal, beban merata'."
+  ],
+  "sumber": [
+   "https://hairfinder.com/hair5/strength-human-hair.htm",
+   "https://www.sciencebuddies.org/stem-activities/hair-strength",
+   "https://ja.wikipedia.org/wiki/国鉄205系電車"
+  ],
+  "angka": "3 ORANG",
+  "pertanyaan": "BUTUH RAMBUT BERAPA ORANG?",
+  "format": "andai"
  }
 }
