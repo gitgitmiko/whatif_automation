@@ -98,6 +98,16 @@ import {angkat_ban_bersama} from './angkat_ban_bersama';
 import {bel_lalu_kereta_pagi} from './bel_lalu_kereta_pagi';
 import {celah_rel_penjelas} from './celah_rel_penjelas';
 import {dua_motor_belok} from './dua_motor_belok';
+import {kardus_keripik_gembung} from './kardus_keripik_gembung';
+import {ruang_tunggu_pemesan_curiga} from './ruang_tunggu_pemesan_curiga';
+import {periksa_bungkus_keripik} from './periksa_bungkus_keripik';
+import {kardus_didorong_balik} from './kardus_didorong_balik';
+import {buka_bungkus_kres} from './buka_bungkus_kres';
+import {papan_nama_angka_tinggi} from './papan_nama_angka_tinggi';
+import {kereta_laut_ke_gunung} from './kereta_laut_ke_gunung';
+import {udara_menekan_bungkus} from './udara_menekan_bungkus';
+import {botol_kosong_di_kereta} from './botol_kosong_di_kereta';
+import {botol_penyok_sendiri} from './botol_penyok_sendiri';
 
 // Shots added night by night for tomorrow's story (shorts/bangun_shot.py): one file per shot in this folder, each
 // registered here under its name. Existing entries and files are never edited. cerita.py reads these names.
@@ -201,4 +211,14 @@ export const TAMBAHAN: Record<string, (s: ShotIn) => ShotOut> = {
   bel_lalu_kereta_pagi: bel_lalu_kereta_pagi,
   celah_rel_penjelas: celah_rel_penjelas,
   dua_motor_belok: dua_motor_belok,
+  kardus_keripik_gembung: kardus_keripik_gembung,
+  ruang_tunggu_pemesan_curiga: ruang_tunggu_pemesan_curiga,
+  periksa_bungkus_keripik: periksa_bungkus_keripik,
+  kardus_didorong_balik: kardus_didorong_balik,
+  buka_bungkus_kres: buka_bungkus_kres,
+  papan_nama_angka_tinggi: papan_nama_angka_tinggi,
+  kereta_laut_ke_gunung: kereta_laut_ke_gunung,
+  udara_menekan_bungkus: udara_menekan_bungkus,
+  botol_kosong_di_kereta: botol_kosong_di_kereta,
+  botol_penyok_sendiri: botol_penyok_sendiri,
 };
