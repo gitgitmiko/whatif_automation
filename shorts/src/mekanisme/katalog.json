@@ -884,5 +884,31 @@
   "angka": "3 ORANG",
   "pertanyaan": "BUTUH RAMBUT BERAPA ORANG?",
   "format": "andai"
+ },
+ "kereta_satu_rel_giroskop": {
+  "komposisi": "AndaiKeretaSatuRel",
+  "topik": "Andai rel kereta cuma satu. Kereta dengan roda berbaris di satu rel tidak stabil dan akan roboh ke samping. Melaju kencang tidak menolong karena roda kereta tidak bisa disetir seperti sepeda. Solusi nyata: dua giroskop (roda gila) yang berputar berlawanan arah di dalam badan kereta. Kereta Louis Brennan (1909, sekitar 22 ton, panjang sekitar 12 m) memakai dua roda gila berdiameter sekitar 1 m pada 3.000 putaran per menit, dan sanggup membawa puluhan penumpang di satu rel.",
+  "rintangan": [],
+  "beats": [
+   "Beat 1 (0-5 dtk). Narasi: \"Andai rel kereta cuma satu. Penyangganya dilepas... eh, miring! Bisa berdiri nggak?\" Peragaan: kereta bertumpu di SATU rel, dua tiang penyangga di sampingnya menjauh, dan badan kereta langsung miring sampai sekitar 15 derajat lalu tertahan tali pengaman. Teks SATU REL, BISA BERDIRI? tampil sejak frame pertama. Kata kunci: SATU REL, MIRING.",
+   "Beat 2 (5-14 dtk). Narasi: \"Dikebut kayak sepeda? Tetap miring! Sepeda selamat karena setangnya bisa belok. Kereta nggak punya setir. Sekarang, putar dua roda besi di perutnya. Makin kencang... makin kencang...\" Peragaan: kereta melaju tetapi tetap miring dan tali menegang. Dinding samping lalu menjadi tembus pandang, dua roda gila mulai berputar berlawanan arah, dan jarum pengukur TANPA angka naik ke garis batas. Badan kereta masih miring dan bergetar. Jangan sebut jawaban atau angka putaran. Kata kunci: TETAP MIRING, NGGAK PUNYA SETIR, MAKIN KENCANG.",
+   "Beat 3 (14-24 dtk). Narasi: \"Talinya dilepas... tegak sendiri! Tiga ribu putaran per menit. Penumpang pindah ke satu sisi pun, tetap berdiri. Dan ini pernah dibuat sungguhan, tahun 1909. Jadi, andai...\" Peragaan: jarum melewati garis batas, tali lepas, dan kereta bangkit perlahan sampai tegak. Setelah itu baru angka 3.000 PUTARAN/MENIT muncul besar. Penumpang bergeser ke satu sisi, kereta condong sedikit lalu tegak lagi. Penyangga kembali merapat dan posisinya sama dengan frame pertama. Kata kunci: TEGAK SENDIRI, 3.000 PUTARAN, 1909."
+  ],
+  "fakta": [
+   "Louis Brennan mematenkan kereta satu rel berpenyeimbang giroskop pada 1903 dan memperagakan versi ukuran penuh di Gillingham, Inggris, pada 10 November 1909.",
+   "Prototipe itu beratnya sekitar 22 ton saat kosong dan panjangnya sekitar 12 meter (40 kaki).",
+   "Koran tahun 1909 melaporkan dua giroskop berdiameter sekitar 1 meter (3 sampai 3,5 kaki) yang berputar 3.000 kali per menit. Satu wawancara menyebut berat tiap roda sekitar tiga perempat ton.",
+   "Dua giroskop itu berputar berlawanan arah, dan rangkanya juga berputar (presesi) ke arah berlawanan. Dengan begitu kereta tetap stabil di tikungan dan otomatis condong ke dalam seperti pesawat.",
+   "Koran 1909 melaporkan penumpang berpindah dari sisi ke sisi saat kereta berjalan. Pada pameran 1910 di London, kereta ini membawa sekitar 50 penumpang sekali jalan dengan laju sekitar 32 km/jam.",
+   "Kereta ini tidak laku, antara lain karena orang khawatir giroskopnya gagal dan karena setiap gerbong yang ditarik juga butuh giroskop sendiri. Angka 3.000 adalah putaran mesin Brennan, bukan batas minimum untuk semua kereta."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Gyro_monorail",
+   "https://en.wikipedia.org/wiki/Louis_Brennan",
+   "https://paperspast.natlib.govt.nz/newspapers/NZH19091222.2.66"
+  ],
+  "angka": "3.000 PUTARAN/MENIT",
+  "pertanyaan": "SATU REL, BISA BERDIRI?",
+  "format": "andai"
  }
 }

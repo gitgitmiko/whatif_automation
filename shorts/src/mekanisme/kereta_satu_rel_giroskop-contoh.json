@@ -1,0 +1,269 @@
+{
+ "voice": "",
+ "length": 24.0,
+ "rintangan": null,
+ "seed": 1,
+ "lines": [
+  {
+   "text": "Beat 1 0-5 dtk Narasi Andai rel kereta cuma satu Penyangganya dilepas eh miring Bisa berdiri nggak Peragaan kereta bertumpu",
+   "at": 0.0,
+   "kunci": 3.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 0.37
+    },
+    {
+     "w": "0-5",
+     "s": 0.74
+    },
+    {
+     "w": "dtk",
+     "s": 1.11
+    },
+    {
+     "w": "Narasi",
+     "s": 1.48
+    },
+    {
+     "w": "Andai",
+     "s": 1.85
+    },
+    {
+     "w": "rel",
+     "s": 2.22
+    },
+    {
+     "w": "kereta",
+     "s": 2.59
+    },
+    {
+     "w": "cuma",
+     "s": 2.96
+    },
+    {
+     "w": "satu",
+     "s": 3.33
+    },
+    {
+     "w": "Penyangganya",
+     "s": 3.7
+    },
+    {
+     "w": "dilepas",
+     "s": 4.07
+    },
+    {
+     "w": "eh",
+     "s": 4.44
+    },
+    {
+     "w": "miring",
+     "s": 4.81
+    },
+    {
+     "w": "Bisa",
+     "s": 5.18
+    },
+    {
+     "w": "berdiri",
+     "s": 5.55
+    },
+    {
+     "w": "nggak",
+     "s": 5.92
+    },
+    {
+     "w": "Peragaan",
+     "s": 6.29
+    },
+    {
+     "w": "kereta",
+     "s": 6.66
+    },
+    {
+     "w": "bertumpu",
+     "s": 7.03
+    }
+   ]
+  },
+  {
+   "text": "Beat 2 5-14 dtk Narasi Dikebut kayak sepeda Tetap miring Sepeda selamat karena setangnya bisa belok Kereta nggak punya setir",
+   "at": 8.0,
+   "kunci": 11.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 8.0
+    },
+    {
+     "w": "2",
+     "s": 8.37
+    },
+    {
+     "w": "5-14",
+     "s": 8.74
+    },
+    {
+     "w": "dtk",
+     "s": 9.11
+    },
+    {
+     "w": "Narasi",
+     "s": 9.48
+    },
+    {
+     "w": "Dikebut",
+     "s": 9.85
+    },
+    {
+     "w": "kayak",
+     "s": 10.22
+    },
+    {
+     "w": "sepeda",
+     "s": 10.59
+    },
+    {
+     "w": "Tetap",
+     "s": 10.96
+    },
+    {
+     "w": "miring",
+     "s": 11.33
+    },
+    {
+     "w": "Sepeda",
+     "s": 11.7
+    },
+    {
+     "w": "selamat",
+     "s": 12.07
+    },
+    {
+     "w": "karena",
+     "s": 12.44
+    },
+    {
+     "w": "setangnya",
+     "s": 12.81
+    },
+    {
+     "w": "bisa",
+     "s": 13.18
+    },
+    {
+     "w": "belok",
+     "s": 13.55
+    },
+    {
+     "w": "Kereta",
+     "s": 13.92
+    },
+    {
+     "w": "nggak",
+     "s": 14.29
+    },
+    {
+     "w": "punya",
+     "s": 14.66
+    },
+    {
+     "w": "setir",
+     "s": 15.03
+    }
+   ]
+  },
+  {
+   "text": "Beat 3 14-24 dtk Narasi Talinya dilepas tegak sendiri Tiga ribu putaran per menit Penumpang pindah ke satu sisi pun",
+   "at": 16.0,
+   "kunci": 19.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 16.0
+    },
+    {
+     "w": "3",
+     "s": 16.37
+    },
+    {
+     "w": "14-24",
+     "s": 16.74
+    },
+    {
+     "w": "dtk",
+     "s": 17.11
+    },
+    {
+     "w": "Narasi",
+     "s": 17.48
+    },
+    {
+     "w": "Talinya",
+     "s": 17.85
+    },
+    {
+     "w": "dilepas",
+     "s": 18.22
+    },
+    {
+     "w": "tegak",
+     "s": 18.59
+    },
+    {
+     "w": "sendiri",
+     "s": 18.96
+    },
+    {
+     "w": "Tiga",
+     "s": 19.33
+    },
+    {
+     "w": "ribu",
+     "s": 19.7
+    },
+    {
+     "w": "putaran",
+     "s": 20.07
+    },
+    {
+     "w": "per",
+     "s": 20.44
+    },
+    {
+     "w": "menit",
+     "s": 20.81
+    },
+    {
+     "w": "Penumpang",
+     "s": 21.18
+    },
+    {
+     "w": "pindah",
+     "s": 21.55
+    },
+    {
+     "w": "ke",
+     "s": 21.92
+    },
+    {
+     "w": "satu",
+     "s": 22.29
+    },
+    {
+     "w": "sisi",
+     "s": 22.66
+    },
+    {
+     "w": "pun",
+     "s": 23.03
+    }
+   ]
+  }
+ ]
+}
