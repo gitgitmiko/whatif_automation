@@ -1,0 +1,269 @@
+{
+ "voice": "",
+ "length": 24.0,
+ "rintangan": null,
+ "seed": 1,
+ "lines": [
+  {
+   "text": "BEAT 1 0-5 dtk kata kunci PUTAR BALIK Narasi Motor putar balik gampang Kalau KRL butuh tempat selebar apa Peragaan",
+   "at": 0.0,
+   "kunci": 3.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 0.37
+    },
+    {
+     "w": "0-5",
+     "s": 0.74
+    },
+    {
+     "w": "dtk",
+     "s": 1.11
+    },
+    {
+     "w": "kata",
+     "s": 1.48
+    },
+    {
+     "w": "kunci",
+     "s": 1.85
+    },
+    {
+     "w": "PUTAR",
+     "s": 2.22
+    },
+    {
+     "w": "BALIK",
+     "s": 2.59
+    },
+    {
+     "w": "Narasi",
+     "s": 2.96
+    },
+    {
+     "w": "Motor",
+     "s": 3.33
+    },
+    {
+     "w": "putar",
+     "s": 3.7
+    },
+    {
+     "w": "balik",
+     "s": 4.07
+    },
+    {
+     "w": "gampang",
+     "s": 4.44
+    },
+    {
+     "w": "Kalau",
+     "s": 4.81
+    },
+    {
+     "w": "KRL",
+     "s": 5.18
+    },
+    {
+     "w": "butuh",
+     "s": 5.55
+    },
+    {
+     "w": "tempat",
+     "s": 5.92
+    },
+    {
+     "w": "selebar",
+     "s": 6.29
+    },
+    {
+     "w": "apa",
+     "s": 6.66
+    },
+    {
+     "w": "Peragaan",
+     "s": 7.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 2 5-14 dtk kata kunci SUDUT GERBONG Narasi Coba di lapangan bola pakai lebarnya Mentok sudut gerbongnya beradu Pakai",
+   "at": 8.0,
+   "kunci": 11.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 8.0
+    },
+    {
+     "w": "2",
+     "s": 8.37
+    },
+    {
+     "w": "5-14",
+     "s": 8.74
+    },
+    {
+     "w": "dtk",
+     "s": 9.11
+    },
+    {
+     "w": "kata",
+     "s": 9.48
+    },
+    {
+     "w": "kunci",
+     "s": 9.85
+    },
+    {
+     "w": "SUDUT",
+     "s": 10.22
+    },
+    {
+     "w": "GERBONG",
+     "s": 10.59
+    },
+    {
+     "w": "Narasi",
+     "s": 10.96
+    },
+    {
+     "w": "Coba",
+     "s": 11.33
+    },
+    {
+     "w": "di",
+     "s": 11.7
+    },
+    {
+     "w": "lapangan",
+     "s": 12.07
+    },
+    {
+     "w": "bola",
+     "s": 12.44
+    },
+    {
+     "w": "pakai",
+     "s": 12.81
+    },
+    {
+     "w": "lebarnya",
+     "s": 13.18
+    },
+    {
+     "w": "Mentok",
+     "s": 13.55
+    },
+    {
+     "w": "sudut",
+     "s": 13.92
+    },
+    {
+     "w": "gerbongnya",
+     "s": 14.29
+    },
+    {
+     "w": "beradu",
+     "s": 14.66
+    },
+    {
+     "w": "Pakai",
+     "s": 15.03
+    }
+   ]
+  },
+  {
+   "text": "BEAT 3 14-24 dtk kata kunci 200 METER Narasi Lebarkan lagi dan lolos Sekitar dua ratus meter hampir dua lapangan",
+   "at": 16.0,
+   "kunci": 19.7,
+   "words": [
+    {
+     "w": "BEAT",
+     "s": 16.0
+    },
+    {
+     "w": "3",
+     "s": 16.37
+    },
+    {
+     "w": "14-24",
+     "s": 16.74
+    },
+    {
+     "w": "dtk",
+     "s": 17.11
+    },
+    {
+     "w": "kata",
+     "s": 17.48
+    },
+    {
+     "w": "kunci",
+     "s": 17.85
+    },
+    {
+     "w": "200",
+     "s": 18.22
+    },
+    {
+     "w": "METER",
+     "s": 18.59
+    },
+    {
+     "w": "Narasi",
+     "s": 18.96
+    },
+    {
+     "w": "Lebarkan",
+     "s": 19.33
+    },
+    {
+     "w": "lagi",
+     "s": 19.7
+    },
+    {
+     "w": "dan",
+     "s": 20.07
+    },
+    {
+     "w": "lolos",
+     "s": 20.44
+    },
+    {
+     "w": "Sekitar",
+     "s": 20.81
+    },
+    {
+     "w": "dua",
+     "s": 21.18
+    },
+    {
+     "w": "ratus",
+     "s": 21.55
+    },
+    {
+     "w": "meter",
+     "s": 21.92
+    },
+    {
+     "w": "hampir",
+     "s": 22.29
+    },
+    {
+     "w": "dua",
+     "s": 22.66
+    },
+    {
+     "w": "lapangan",
+     "s": 23.03
+    }
+   ]
+  }
+ ]
+}

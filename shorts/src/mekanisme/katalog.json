@@ -910,5 +910,31 @@
   "angka": "3.000 PUTARAN/MENIT",
   "pertanyaan": "SATU REL, BISA BERDIRI?",
   "format": "andai"
+ },
+ "krl_putar_balik": {
+  "komposisi": "AndaiKrlPutarBalik",
+  "topik": "Andai KRL 12 kereta (sekitar 240 m) harus putar balik dalam satu lengkungan rel berbentuk U. Batasnya adalah sudut antar gerbong: makin sempit lengkungan, makin dekat sudut dua gerbong bertetangga sampai beradu. Dengan jari-jari sekitar 100 m, lebar putarannya sekitar 200 m dan rangkaian bisa lewat pelan.",
+  "rintangan": [],
+  "beats": [
+   "BEAT 1 (0-5 dtk), kata kunci: PUTAR BALIK. Narasi: \"Motor putar balik, gampang. Kalau KRL, butuh tempat selebar apa?\" Peragaan: motor berputar balik mulus di jalan. Di sebelahnya KRL masuk ke rel U yang sangat sempit, gerbong depan baru mulai membelok lalu berhenti mentok. Teks besar BUTUH SELEBAR APA? tampil sejak frame pertama.",
+   "BEAT 2 (5-14 dtk), kata kunci: SUDUT GERBONG. Narasi: \"Coba di lapangan bola, pakai lebarnya. Mentok, sudut gerbongnya beradu! Pakai panjangnya? Masih beradu juga! Padahal tiap gerbong cuma boleh menekuk sedikit.\" Peragaan: rel U melebar ke lebar lapangan (68 m), lalu ke panjang lapangan (105 m). Tiap percobaan diselingi close-up celah antar gerbong yang menyempit sampai indikatornya merah. Jangan sebut atau tampilkan angka meter di beat ini.",
+   "BEAT 3 (14-24 dtk), kata kunci: 200 METER. Narasi: \"Lebarkan lagi... dan, lolos! Sekitar dua ratus meter, hampir dua lapangan bola! Makanya KRL punya kabin masinis di dua ujungnya, tinggal pindah kabin. Kalau motor sih...\" Peragaan: rel U melebar melewati lapangan kedua, indikator celah jadi hijau, lalu 12 gerbong melengkung mulus. Angka baru muncul saat gerbong pertama keluar dari lengkungan menghadap arah sebaliknya. Kalimat terakhir menyambung ke kalimat pembuka."
+  ],
+  "fakta": [
+   "Standar teknis Jepang untuk kereta biasa, termasuk sepur 1.067 mm seperti di Indonesia, menetapkan jari-jari lengkung jalur utama minimal 160 m. Lengkung yang menyatu dengan wesel boleh sampai 100 m. Banyak KRL Jabodetabek adalah kereta bekas Jepang.",
+   "Lengkung U berjari-jari 100 m punya lebar 2 x 100 = 200 m, diukur dari sumbu rel ke sumbu rel. Panjang lapangan bola standar internasional 105 m dan lebarnya 68 m, jadi 200 m setara sekitar 1,9 panjang lapangan.",
+   "Satu kereta KRL panjangnya sekitar 20 m, jadi 12 kereta sekitar 240 m. Setengah lingkaran berjari-jari 100 m panjangnya sekitar 314 m, sehingga seluruh rangkaian muat di dalam lengkungan.",
+   "Sudut antar gerbong kira-kira panjang gerbong dibagi jari-jari: sekitar 11 derajat pada jari-jari 100 m, 22 derajat pada 52,5 m (memakai panjang lapangan), dan 34 derajat pada 34 m (memakai lebar lapangan).",
+   "Hitungan ilustrasi dengan lebar badan sekitar 3 m dan celah antar gerbong sekitar 0,5 m: sudut gerbong saling mendekat sekitar 0,3 m pada jari-jari 100 m (lolos), 0,6 m pada 52,5 m (beradu), dan 0,9 m pada 34 m (beradu).",
+   "Angka 200 m adalah patokan standar yang dibulatkan, bukan batas mutlak semua kereta. Ada jalur sepur 1.067 mm di dunia dengan lengkung 80-95 m, dan trem bisa jauh lebih tajam. Narator wajib memakai kata 'sekitar'."
+  ],
+  "sumber": [
+   "https://www.mlit.go.jp/common/001968198.pdf",
+   "https://en.wikipedia.org/wiki/Minimum_railway_curve_radius",
+   "https://www.inka.co.id/produk/kereta-rel-listrik-krl?locale=en"
+  ],
+  "angka": "± 200 METER",
+  "pertanyaan": "BUTUH SELEBAR APA?",
+  "format": "andai"
  }
 }
