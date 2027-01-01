@@ -180,7 +180,7 @@ export const Ketapang: React.FC<{tl: number}> = ({tl}) => (
 );
 
 // a parked bike of the stand (front towards +x of its group)
-export const Motor: React.FC<{c?: string}> = ({c}) => <Kendaraan jenis={c === '#1d1d1d' ? 'motor_bebek' : 'motor_matic'} c={c} />;
+export const Motor: React.FC<{c?: string; standar?: boolean}> = ({c, standar}) => <Kendaraan jenis={c === '#1d1d1d' ? 'motor_bebek' : 'motor_matic'} c={c} standar={standar} />;
 export const MOTOR_C = ['#c0392b', '#1d1d1d', '#2e6fd6'];
 
 // ------------------------------------------------------------------ trains
@@ -205,7 +205,7 @@ export const Cepat: React.FC<{front: number; frame: number; lit?: boolean}> = ({
 
 // ------------------------------------------------------------------ the stage
 type Sig = 0 | 1 | 2;
-export type StasiunOpts = {tl: number; senja?: boolean; sinyalUtama?: Sig; sinyalSamping?: Sig; jam?: number; lampu?: number; motor?: boolean};
+export type StasiunOpts = {tl: number; senja?: boolean; sinyalUtama?: Sig; sinyalSamping?: Sig; jam?: number; lampu?: number; motor?: boolean; dinaiki?: number};  // dinaiki: which bike of the stand has a rider in the saddle
 export const SIG_UTAMA: V3 = [XU - 2.6, 0, 150];    // the main line's entry signal for southbound trains (faces north)
 export const SIG_SAMPING: V3 = [2.05, 0, 74];  // the siding's exit signal, east of it past the fence's end (faces south)
 export const JAM_P: V3 = [5.6, 3.75, 2];
@@ -365,7 +365,7 @@ const Statis: React.FC<{senja?: boolean}> = ({senja}) => {
 };
 
 // the whole place for a frame: the static set plus what changes (signals, clock, the stand's bikes)
-export const Stasiun: React.FC<StasiunOpts> = ({tl, senja, sinyalUtama = 0, sinyalSamping = 0, jam = 0, motor = true}) => (
+export const Stasiun: React.FC<StasiunOpts> = ({tl, senja, sinyalUtama = 0, sinyalSamping = 0, jam = 0, motor = true, dinaiki}) => (
   <group>
     <Langit senja={senja} />
     <Statis senja={senja} />
@@ -374,7 +374,7 @@ export const Stasiun: React.FC<StasiunOpts> = ({tl, senja, sinyalUtama = 0, siny
       <Sinyal x={SIG_UTAMA[0]} z={SIG_UTAMA[2]} face={1} a={sinyalUtama} />
       <Sinyal x={SIG_SAMPING[0]} z={SIG_SAMPING[2]} face={-1} a={sinyalSamping} />
       <group position={KETAPANG}><Ketapang tl={tl} /></group>
-      {motor && MOTOR_X.map((x, i) => <group key={x} position={[x, 0.02, MOTOR_Z]} rotation={[0, -Math.PI / 2, 0]}><Motor c={MOTOR_C[i]} /></group>)}
+      {motor && MOTOR_X.map((x, i) => <group key={x} position={[x, 0.02, MOTOR_Z]} rotation={[0, -Math.PI / 2, 0]}><Motor c={MOTOR_C[i]} standar={i !== dinaiki} /></group>)}
       {senja && [-30, -18, 18, 30].map((z) => <pointLight key={z} position={[6.5, PY + 3.8, z]} intensity={18} distance={14} color="#ffd9a0" />)}
     </group>
   </group>

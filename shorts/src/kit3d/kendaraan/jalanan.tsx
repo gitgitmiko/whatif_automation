@@ -32,7 +32,7 @@ const Stang: React.FC<{x: number; y: number; lebar?: number; kaca?: boolean}> = 
 );
 
 // ------------------------------------------------------------------ motorcycles
-export const MotorMatic: React.FC<K> = ({c = '#cf2027', jarak, lit}) => {
+export const MotorMatic: React.FC<K> = ({c = '#cf2027', jarak, lit, standar}) => {
   const gelap = '#24272b', jok = '#17181a';
   return (
     <group>
@@ -54,11 +54,11 @@ export const MotorMatic: React.FC<K> = ({c = '#cf2027', jarak, lit}) => {
       <mesh position={[0.31, 1.035, 0]} rotation={[0, 0, 0.55]}><boxGeometry args={[0.07, 0.008, 0.13]} /><Mat c="#0c0e10" r={0.1} /></mesh><Bola p={[-0.86, 0.815, 0]} s={[0.03, 0.035, 0.08]} c="#d3232b" /><PelatMotor x={0.605} y={0.68} nomor="AB 4521 OJ" depan /><Panel p={[[-0.78, 0.78], [-0.84, 0.76], [-0.98, 0.5], [-0.95, 0.49], [-0.8, 0.68]]} w={0.11} c={gelap} /><PelatMotor x={-0.945} y={0.63} nomor="AB 4521 OJ" />
       {/* engine and belt case on the left, exhaust on the right */}
       <Panel p={[[-0.12, 0.38], [-0.3, 0.42], [-0.62, 0.36], [-0.68, 0.26], [-0.58, 0.19], [-0.25, 0.2], [-0.12, 0.27]]} w={0.07} z={-0.115} c="#55595f" m={0.4} /><Silinder p={[-0.28, 0.33, 0.02]} r={0.1} l={0.18} sumbu="z" c="#6f747a" m={0.4} /><Pipa a={[-0.18, 0.24, 0.12]} b={[-0.42, 0.25, 0.14]} r={0.017} c="#8b9197" /><Pipa a={[-0.4, 0.26, 0.145]} b={[-0.82, 0.36, 0.155]} r={0.052} c="#2b2e33" /><Pipa a={[-0.45, 0.29, 0.195]} b={[-0.72, 0.355, 0.202]} r={0.018} c="#9ba0a6" /><Pipa a={[-0.6, 0.3, 0.09]} b={[-0.55, 0.66, 0.1]} r={0.022} c="#3a3e44" />
-      <Pipa a={[-0.1, 0.25, -0.1]} b={[-0.18, 0.02, -0.22]} r={0.011} c="#3a3e44" />{lit && <pointLight position={[1.6, 0.8, 0]} intensity={40} distance={16} color="#fff2c8" />}
+      <Pipa a={[-0.1, 0.25, -0.1]} b={standar ? [-0.18, 0.02, -0.22] : [-0.37, 0.19, -0.165]} r={0.011} c="#3a3e44" />{lit && <pointLight position={[1.6, 0.8, 0]} intensity={40} distance={16} color="#fff2c8" />}
     </group>
   );
 };
-export const MotorBebek: React.FC<K> = ({c = '#1d1f23', jarak, lit}) => {
+export const MotorBebek: React.FC<K> = ({c = '#1d1f23', jarak, lit, standar}) => {
   const aksen = c === '#1d1f23' ? '#c9262e' : '#eceeed', gelap = '#202327';
   return (
     <group>
@@ -69,7 +69,7 @@ export const MotorBebek: React.FC<K> = ({c = '#1d1f23', jarak, lit}) => {
       <Panel p={[[0.37, 0.76], [0.12, 0.58], [-0.2, 0.62], [-0.2, 0.5], [0.12, 0.45], [0.36, 0.58]]} w={0.13} c={gelap} /><Panel p={[[0.1, 0.66], [0.08, 0.72], [-0.2, 0.755], [-0.5, 0.8], [-0.76, 0.84], [-0.77, 0.79], [-0.4, 0.71], [-0.1, 0.65]]} w={0.24} c="#17181a" kasar={0.85} tumpul={0.034} /><Selang p={[[-0.55, 0.78, 0.115], [-0.84, 0.86, 0.1], [-0.89, 0.865, 0], [-0.84, 0.86, -0.1], [-0.55, 0.78, -0.115]]} r={0.012} c="#b9bec3" m={0.6} />
       {/* the lying engine, chain case, chromed exhaust */}
       <Silinder p={[-0.02, 0.34, 0]} r={0.115} l={0.24} sumbu="z" c="#9ba0a6" m={0.5} /><Silinder p={[0.17, 0.37, 0]} r={0.068} l={0.2} sumbu="x" c="#7f848a" m={0.5} />{[0.1, 0.13, 0.16, 0.19, 0.22].map((x) => <Silinder key={x} p={[x, 0.37, 0]} r={0.082} l={0.009} sumbu="x" c="#a9afb4" m={0.5} />)}<Panel p={[[-0.1, 0.39], [-0.55, 0.36], [-0.68, 0.32], [-0.68, 0.26], [-0.55, 0.24], [-0.1, 0.29]]} w={0.04} z={-0.105} c={gelap} />
-      <Selang p={[[0.25, 0.34, 0.03], [0.24, 0.24, 0.09], [0.0, 0.2, 0.13], [-0.3, 0.24, 0.14]]} r={0.018} c="#c4c9cd" m={0.7} /><Pipa a={[-0.28, 0.24, 0.142]} b={[-0.92, 0.34, 0.155]} r={0.042} c="#c9ced2" m={0.7} /><Pipa a={[0.1, 0.24, -0.2]} b={[0.1, 0.24, 0.2]} r={0.017} c={HITAM} /><Pipa a={[-0.15, 0.24, -0.09]} b={[-0.24, 0.02, -0.21]} r={0.011} c="#3a3e44" />
+      <Selang p={[[0.25, 0.34, 0.03], [0.24, 0.24, 0.09], [0.0, 0.2, 0.13], [-0.3, 0.24, 0.14]]} r={0.018} c="#c4c9cd" m={0.7} /><Pipa a={[-0.28, 0.24, 0.142]} b={[-0.92, 0.34, 0.155]} r={0.042} c="#c9ced2" m={0.7} /><Pipa a={[0.1, 0.24, -0.2]} b={[0.1, 0.24, 0.2]} r={0.017} c={HITAM} /><Pipa a={[-0.15, 0.24, -0.09]} b={standar ? [-0.24, 0.02, -0.21] : [-0.42, 0.23, -0.13]} r={0.011} c="#3a3e44" />
       <Stang x={0.34} y={1.0} /><Panel p={[[0.29, 0.96], [0.34, 1.05], [0.44, 1.04], [0.53, 0.98], [0.52, 0.9], [0.4, 0.9]]} w={0.2} c={c} m={0.2} kasar={0.25} tumpul={0.05} /><mesh position={[0.52, 0.945, 0]} scale={[0.035, 0.05, 0.08]}><sphereGeometry args={[1, 18, 14]} /><Mat c="#f4f7f8" e="#fff2cc" ei={lit ? 3 : 0.3} r={0.15} /></mesh><Bola p={[-0.86, 0.77, 0]} s={[0.03, 0.035, 0.07]} c="#d3232b" />
       <PelatMotor x={0.585} y={0.74} nomor="H 6723 GK" depan /><PelatMotor x={-0.965} y={0.56} nomor="H 6723 GK" />{lit && <pointLight position={[1.6, 0.8, 0]} intensity={40} distance={16} color="#fff2c8" />}
     </group>
