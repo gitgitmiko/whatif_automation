@@ -936,5 +936,31 @@
   "angka": "± 200 METER",
   "pertanyaan": "BUTUH SELEBAR APA?",
   "format": "andai"
+ },
+ "krl_roda_kotak": {
+  "komposisi": "KrlRodaKotak",
+  "topik": "Andai roda KRL berbentuk persegi bersisi 86 cm (selebar diameter roda KRL baru, 860 mm). Di rel datar, as roda naik-turun sekitar 18 cm, empat kali tiap putaran. Di rel bergelombang berbentuk katenari terbalik (lengkung rantai menggantung yang dibalik) dengan ukuran yang pas, as roda tetap di ketinggian yang sama, jadi naik-turunnya 0 cm. Prinsip ini nyata dan sudah dibuat sebagai sepeda roda tiga beroda kotak.",
+  "rintangan": [],
+  "beats": [
+   "Beat 1 (0-5 dtk): Close-up rendah roda kotak KRL berguling di rel datar, tiap sudut jatuh berdebam, gerbong terlonjak. Pertanyaan tampil sejak frame pertama. Saran narasi: \"Dug! Dug! Andai roda kereta kotak begini, bisa nggak jalannya mulus?\" Kata kunci: kotak, mulus.",
+   "Beat 2 (5-14 dtk): Alat ukur di as roda menunjukkan naik-turun 18 cm. Percobaan pertama, kereta dipercepat: hentakannya cuma makin rapat. Percobaan kedua, rodanya dibiarkan dan relnya yang diberi gundukan rendah: guncangan berkurang separuh, tetapi gelas teh di lantai gerbong masih berguncang. Saran narasi: \"Tiap sudut lewat, gerbong terangkat belasan senti. Dipercepat? Malah makin rapat guncangannya! Sekarang rodanya dibiarkan, relnya yang dibikin bergelombang. Berkurang... tapi tehnya masih tumpah!\" Jangan sebut jawaban atau rumus. Kata kunci: dipercepat, relnya, masih.",
+   "Beat 3 (14-24 dtk): Gundukan rel meninggi sampai bentuknya pas. Tiap sisi kotak rebah mengikuti satu gundukan dan tiap sudut masuk ke lembah. Garis as roda mendadak lurus, teh tenang, angka 0 CM muncul. Saran narasi: \"Gundukannya ditinggikan sedikit lagi, dan... mulus! Rodanya tetap kotak, tapi naik-turunnya nol senti. Sepeda roda kotak seperti ini sungguhan ada. Asal relnya jangan datar lagi...\" Lalu rel kembali datar, dug, nyambung ke awal. Kata kunci: mulus, nol, datar."
+  ],
+  "fakta": [
+   "Roda kotak bisa menggelinding mulus, dengan as tetap di ketinggian yang sama, di atas deretan katenari terbalik yang ukurannya pas.",
+   "Matematikawan Stan Wagon dari Macalester College, Amerika Serikat, membuat sepeda roda tiga beroda kotak pada 1997. Versi barunya dibuat tahun 2004 dan bisa dinaiki di lintasan bergelombang khusus.",
+   "Diameter roda KRL baru seri EA202 adalah 860 mm. Kotak bersisi 86 cm memiliki jarak pusat ke sisi 43 cm dan pusat ke sudut 60,8 cm, sehingga di rel datar as roda naik-turun sekitar 17,8 cm (dibulatkan 18 cm).",
+   "Hitungan untuk kotak 86 cm: tiap gundukan setinggi sekitar 17,8 cm dan selebar sekitar 75,8 cm. Panjang lengkung satu gundukan tepat 86 cm, sama dengan satu sisi kotak.",
+   "Satu putaran roda kotak melewati empat gundukan, yaitu sekitar 3,03 m.",
+   "Kelemahannya nyata: gundukan hanya cocok untuk satu ukuran roda, dan roda kotak sulit berbelok karena mudah tidak selaras dengan gundukannya."
+  ],
+  "sumber": [
+   "https://en.wikipedia.org/wiki/Square_wheel",
+   "https://www.sciencenews.org/article/riding-square-wheels",
+   "https://wikiwand.com/en/EA202_series"
+  ],
+  "angka": "0 CM",
+  "pertanyaan": "RODA KOTAK, BISA MULUS?",
+  "format": "andai"
  }
 }

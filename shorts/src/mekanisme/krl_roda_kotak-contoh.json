@@ -1,0 +1,269 @@
+{
+ "voice": "",
+ "length": 24.0,
+ "rintangan": null,
+ "seed": 1,
+ "lines": [
+  {
+   "text": "Beat 1 0-5 dtk Close-up rendah roda kotak KRL berguling di rel datar tiap sudut jatuh berdebam gerbong terlonjak Pertanyaan",
+   "at": 0.0,
+   "kunci": 3.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 0.0
+    },
+    {
+     "w": "1",
+     "s": 0.37
+    },
+    {
+     "w": "0-5",
+     "s": 0.74
+    },
+    {
+     "w": "dtk",
+     "s": 1.11
+    },
+    {
+     "w": "Close-up",
+     "s": 1.48
+    },
+    {
+     "w": "rendah",
+     "s": 1.85
+    },
+    {
+     "w": "roda",
+     "s": 2.22
+    },
+    {
+     "w": "kotak",
+     "s": 2.59
+    },
+    {
+     "w": "KRL",
+     "s": 2.96
+    },
+    {
+     "w": "berguling",
+     "s": 3.33
+    },
+    {
+     "w": "di",
+     "s": 3.7
+    },
+    {
+     "w": "rel",
+     "s": 4.07
+    },
+    {
+     "w": "datar",
+     "s": 4.44
+    },
+    {
+     "w": "tiap",
+     "s": 4.81
+    },
+    {
+     "w": "sudut",
+     "s": 5.18
+    },
+    {
+     "w": "jatuh",
+     "s": 5.55
+    },
+    {
+     "w": "berdebam",
+     "s": 5.92
+    },
+    {
+     "w": "gerbong",
+     "s": 6.29
+    },
+    {
+     "w": "terlonjak",
+     "s": 6.66
+    },
+    {
+     "w": "Pertanyaan",
+     "s": 7.03
+    }
+   ]
+  },
+  {
+   "text": "Beat 2 5-14 dtk Alat ukur di as roda menunjukkan naik-turun 18 cm Percobaan pertama kereta dipercepat hentakannya cuma makin",
+   "at": 8.0,
+   "kunci": 11.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 8.0
+    },
+    {
+     "w": "2",
+     "s": 8.37
+    },
+    {
+     "w": "5-14",
+     "s": 8.74
+    },
+    {
+     "w": "dtk",
+     "s": 9.11
+    },
+    {
+     "w": "Alat",
+     "s": 9.48
+    },
+    {
+     "w": "ukur",
+     "s": 9.85
+    },
+    {
+     "w": "di",
+     "s": 10.22
+    },
+    {
+     "w": "as",
+     "s": 10.59
+    },
+    {
+     "w": "roda",
+     "s": 10.96
+    },
+    {
+     "w": "menunjukkan",
+     "s": 11.33
+    },
+    {
+     "w": "naik-turun",
+     "s": 11.7
+    },
+    {
+     "w": "18",
+     "s": 12.07
+    },
+    {
+     "w": "cm",
+     "s": 12.44
+    },
+    {
+     "w": "Percobaan",
+     "s": 12.81
+    },
+    {
+     "w": "pertama",
+     "s": 13.18
+    },
+    {
+     "w": "kereta",
+     "s": 13.55
+    },
+    {
+     "w": "dipercepat",
+     "s": 13.92
+    },
+    {
+     "w": "hentakannya",
+     "s": 14.29
+    },
+    {
+     "w": "cuma",
+     "s": 14.66
+    },
+    {
+     "w": "makin",
+     "s": 15.03
+    }
+   ]
+  },
+  {
+   "text": "Beat 3 14-24 dtk Gundukan rel meninggi sampai bentuknya pas Tiap sisi kotak rebah mengikuti satu gundukan dan tiap sudut",
+   "at": 16.0,
+   "kunci": 19.7,
+   "words": [
+    {
+     "w": "Beat",
+     "s": 16.0
+    },
+    {
+     "w": "3",
+     "s": 16.37
+    },
+    {
+     "w": "14-24",
+     "s": 16.74
+    },
+    {
+     "w": "dtk",
+     "s": 17.11
+    },
+    {
+     "w": "Gundukan",
+     "s": 17.48
+    },
+    {
+     "w": "rel",
+     "s": 17.85
+    },
+    {
+     "w": "meninggi",
+     "s": 18.22
+    },
+    {
+     "w": "sampai",
+     "s": 18.59
+    },
+    {
+     "w": "bentuknya",
+     "s": 18.96
+    },
+    {
+     "w": "pas",
+     "s": 19.33
+    },
+    {
+     "w": "Tiap",
+     "s": 19.7
+    },
+    {
+     "w": "sisi",
+     "s": 20.07
+    },
+    {
+     "w": "kotak",
+     "s": 20.44
+    },
+    {
+     "w": "rebah",
+     "s": 20.81
+    },
+    {
+     "w": "mengikuti",
+     "s": 21.18
+    },
+    {
+     "w": "satu",
+     "s": 21.55
+    },
+    {
+     "w": "gundukan",
+     "s": 21.92
+    },
+    {
+     "w": "dan",
+     "s": 22.29
+    },
+    {
+     "w": "tiap",
+     "s": 22.66
+    },
+    {
+     "w": "sudut",
+     "s": 23.03
+    }
+   ]
+  }
+ ]
+}

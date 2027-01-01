@@ -76,6 +76,8 @@ import {AndaiKeretaSatuRel} from './mekanisme/AndaiKeretaSatuRel';
 import keretaSatuRelGiroskopContoh from './mekanisme/kereta_satu_rel_giroskop-contoh.json';
 import {AndaiKrlPutarBalik} from './mekanisme/AndaiKrlPutarBalik';
 import krlPutarBalikContoh from './mekanisme/krl_putar_balik-contoh.json';
+import {KrlRodaKotak} from './mekanisme/KrlRodaKotak';
+import krlRodaKotakContoh from './mekanisme/krl_roda_kotak-contoh.json';
 import type {Naskah} from './mekanisme/dunia';
 import {EffectSheet, PersonSheet, PropSheet} from './kit3d/sheets';
 import {SudutTokoh, TokohSheet} from './kit3d/tokoh/sheet';
@@ -190,6 +192,8 @@ export const Root: React.FC = () => (
     <Composition id="AndaiKeretaSatuRel" component={AndaiKeretaSatuRel} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={keretaSatuRelGiroskopContoh as unknown as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     <Composition id="AndaiKrlPutarBalik" component={AndaiKrlPutarBalik} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={krlPutarBalikContoh as unknown as Naskah}
+      calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
+    <Composition id="KrlRodaKotak" component={KrlRodaKotak} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={krlRodaKotakContoh as unknown as Naskah}
       calculateMetadata={({props}) => ({durationInFrames: Math.round(props.length * 30)})} />
     {/* one clean 3D shot of a world, any size (--width/--height): channel art backgrounds, thumbnails */}
     <Composition id="Pemandangan" component={Pemandangan} durationInFrames={240} fps={30} width={1080} height={1920}
