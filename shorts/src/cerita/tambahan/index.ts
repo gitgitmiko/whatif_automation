@@ -118,6 +118,16 @@ import {selang_dan_jepitan} from './selang_dan_jepitan';
 import {rem_menjepit_roda} from './rem_menjepit_roda';
 import {jemuran_berantakan} from './jemuran_berantakan';
 import {warung_cerita_tarno} from './warung_cerita_tarno';
+import {ember_padamkan_sampah} from './ember_padamkan_sampah';
+import {gito_protes_pagar} from './gito_protes_pagar';
+import {sekolah_ditinggal_sore} from './sekolah_ditinggal_sore';
+import {api_merembet_ilalang} from './api_merembet_ilalang';
+import {wiryo_pulang_telepon} from './wiryo_pulang_telepon';
+import {kereta_menuju_asap} from './kereta_menuju_asap';
+import {kereta_tangki_berhenti} from './kereta_tangki_berhenti';
+import {asap_tirai_pandangan} from './asap_tirai_pandangan';
+import {kabel_di_bawah_tanah} from './kabel_di_bawah_tanah';
+import {gito_pinjam_ember} from './gito_pinjam_ember';
 
 // Shots added night by night for tomorrow's story (shorts/bangun_shot.py): one file per shot in this folder, each
 // registered here under its name. Existing entries and files are never edited. cerita.py reads these names.
@@ -241,4 +251,14 @@ export const TAMBAHAN: Record<string, (s: ShotIn) => ShotOut> = {
   rem_menjepit_roda: rem_menjepit_roda,
   jemuran_berantakan: jemuran_berantakan,
   warung_cerita_tarno: warung_cerita_tarno,
+  ember_padamkan_sampah: ember_padamkan_sampah,
+  gito_protes_pagar: gito_protes_pagar,
+  sekolah_ditinggal_sore: sekolah_ditinggal_sore,
+  api_merembet_ilalang: api_merembet_ilalang,
+  wiryo_pulang_telepon: wiryo_pulang_telepon,
+  kereta_menuju_asap: kereta_menuju_asap,
+  kereta_tangki_berhenti: kereta_tangki_berhenti,
+  asap_tirai_pandangan: asap_tirai_pandangan,
+  kabel_di_bawah_tanah: kabel_di_bawah_tanah,
+  gito_pinjam_ember: gito_pinjam_ember,
 };
