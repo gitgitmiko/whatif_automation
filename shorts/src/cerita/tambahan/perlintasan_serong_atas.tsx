@@ -111,18 +111,18 @@ export const RAK_X = -0.68, RAK_Y = 0.885;  // where the trays stand on the bike
 export const N_BEBEK = KENDARAAN.motor_bebek.naik!;
 export const RODA_D = 0.66;  // the front wheel, ahead of the bike's middle
 export type MotorProps = {at: Titik; y?: number; jarak: number; hero?: Hero3D; expr?: string; c?: string; jenis?: 'motor_bebek' | 'motor_matic'; telur?: number; goyang?: number; frame: number;
-  sendi?: Partial<Pose>; pose?: string; diri?: boolean; roll?: number; angkat?: number; bel?: boolean; lepas?: boolean; children?: React.ReactNode};
+  sendi?: Partial<Pose>; pose?: string; diri?: boolean; roll?: number; angkat?: number; bel?: boolean; lepas?: boolean; standar?: boolean; children?: React.ReactNode};
 // the horn: yellow strokes bursting out round the headlight
 const Bel: React.FC<{frame: number}> = ({frame}) => {
   const k = (frame % 9) / 9;
   return <group position={[0.62, 0.98, 0]}>{[-2.5, -2.05, -1.6, 1.6, 2.05, 2.5].map((a) => { const d = 0.36 + 0.13 * k, t = a > 0 ? a - 1.57 : a + 1.57, sg = Math.sign(a); return <mesh key={a} position={[0, Math.sin(t) * d * -1 * sg + 0.1, sg * Math.cos(t) * d]} rotation={[sg * Math.sin(t) * 0.9 * sg, 0, 0]}><boxGeometry args={[0.02, 0.032, 0.17 * (1 - k * 0.5)]} /><meshBasicMaterial color="#ffd21f" toneMapped={false} /></mesh>; })}</group>;
 };
-export const Motoris: React.FC<MotorProps> = ({at, y = 0, jarak, hero, expr = 'biasa', c = '#1d1f23', jenis = 'motor_bebek', telur = 0, goyang = 0, frame, sendi, pose = 'menyetir', diri, roll = 0, angkat = 0, bel, lepas, children}) => {
+export const Motoris: React.FC<MotorProps> = ({at, y = 0, jarak, hero, expr = 'biasa', c = '#1d1f23', jenis = 'motor_bebek', telur = 0, goyang = 0, frame, sendi, pose = 'menyetir', diri, roll = 0, angkat = 0, bel, lepas, standar, children}) => {
   const n = KENDARAAN[jenis].naik!, X = 0.59;
   return (
     <group position={[at.x, y, at.z]} rotation={[roll, at.yaw, 0, 'YXZ']}>
       <group position={[-X, 0, 0]} rotation={[0, 0, Math.asin(Math.max(Math.min(angkat / (X + RODA_D), 0.9), -0.9))]}><group position={[X, 0, 0]}>
-        <Kendaraan jenis={jenis} c={c} jarak={jarak} />
+        <Kendaraan jenis={jenis} c={c} jarak={jarak} standar={standar} />
         {telur > 0 && <group position={[RAK_X, RAK_Y, 0]}><RakTelur n={telur} goyang={goyang} /></group>}
         {bel && <Bel frame={frame} />}
         {children}

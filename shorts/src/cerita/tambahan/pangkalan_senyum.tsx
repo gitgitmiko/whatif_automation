@@ -57,7 +57,7 @@ export const pangkalan_senyum = (s: ShotIn): ShotOut => {
       cam, at, fov: 40,
       benda: (
         <group>
-          <Stasiun tl={tl} />
+          <Stasiun tl={tl} dinaiki={0} />
           <group position={W([0, 0, 0])}>
             <Orang hero={yoga(s)} pose="menyetir" sendi={KENDARAAN.motor_matic.naik.sendi} expr={kananEx} p={yP} ry={0} tl={tl} />
             <Darto s={{...s, opsi: {...o, tokoh: darto}}} pose="menunjuk" expr={kiriEx} p={dP} ry={-Math.PI / 2 - 0.35} tl={tl} tilt={pat}><Saku /></Darto>

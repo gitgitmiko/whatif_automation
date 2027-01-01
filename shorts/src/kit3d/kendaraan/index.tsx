@@ -22,13 +22,13 @@ export type JenisKendaraan = keyof typeof KENDARAAN;
 export const JENIS_KENDARAAN = Object.keys(KENDARAAN) as JenisKendaraan[];
 
 export type KendaraanProps = {jenis: JenisKendaraan; jarak?: number; c?: string; lit?: boolean; position?: V3; rotationY?: number;
-  siapa?: NamaPemeran; expr?: string; frame?: number};  // siapa: the one riding it (motorcycles, bicycle, becak)
+  siapa?: NamaPemeran; expr?: string; frame?: number; standar?: boolean};  // siapa: the one riding it (motorcycles, bicycle, becak); standar: side stand down, only for a parked motorcycle nobody holds
 // jarak: metres driven so far, which turns the wheels (and walks the horse). The front looks towards +x, y = 0 is the road.
-export const Kendaraan: React.FC<KendaraanProps> = ({jenis, jarak = 0, c, lit = false, position, rotationY = 0, siapa, expr, frame = 0}) => {
+export const Kendaraan: React.FC<KendaraanProps> = ({jenis, jarak = 0, c, lit = false, position, rotationY = 0, siapa, expr, frame = 0, standar}) => {
   const {Gambar, naik}: Data = KENDARAAN[jenis], kayuhan = jenis === 'onthel' || jenis === 'becak';
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
-      <Gambar key={jenis} c={c} jarak={jarak} lit={lit} />
+      <Gambar key={jenis} c={c} jarak={jarak} lit={lit} standar={standar} />
       {siapa && naik && <Pemeran siapa={siapa} expr={expr} frame={frame} bawa={false} position={[naik.x, naik.y, 0]} rotationY={Math.PI / 2} sendi={kayuhan ? kayuh(jarak) : naik.sendi} />}
     </group>
   );

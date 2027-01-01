@@ -8,6 +8,7 @@ import {Kendaraan} from '../kit3d/kendaraan';
 <Kendaraan jenis="motor_matic" siapa="ojol" expr="senang" frame={frame} jarak={v * t} />  // motor_*, onthel, becak bisa ditumpangi pemeran (kit3d/tokoh)
 ```
 `c` = warna cat (mpv, mobil_kota, pikap, truk_*, motor_*, angkot, bajaj, becak, andong). `lit` = lampu menyala. Panjang tiap jenis: `KENDARAAN[jenis].L`.
+`standar` (motor_*) = standar samping turun: HANYA untuk motor parkir tanpa orang yang memegangnya, `<Kendaraan jenis="motor_matic" standar />`. Tanpa prop ini standar terlipat (dikendarai, berhenti, dituntun, ditarik, diangkat, nyangkut, rebah).
 Jalan selalu bertrotoar di kedua sisi. Di `DuniaKereta` sudah ada (tinggi pijakannya: `tinggiTrotoar(x, z)` dari `duniaKereta.tsx`); panggung buatan sendiri memakai `<Trotoar jalan={{titik: [[x, z], ...], tepi: setengah lebar jalan}} />` dari `src/mekanisme/trotoar.tsx` (konstanta modul).
 Pratinjau: komposisi `Kendaraan`, props `{"jenis":"angkot","sudut":"depan|samping|belakang"}` atau `{"jenis":"jalan"}`.
 

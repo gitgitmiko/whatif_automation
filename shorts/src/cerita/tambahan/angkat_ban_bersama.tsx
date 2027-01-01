@@ -21,7 +21,7 @@ const DiMotor: React.FC<{at: Titik; hero: Hero3D; p: V3; ry: number; kiri: V3; k
 
 export const angkat_ban_bersama = (s: ShotIn): ShotOut => {
   const {tl, u} = s, beat = s.opsi.beat ?? 1, frame = Math.round(tl * 30), P = {frame, basah: 1, mendung: true}, expr = s.opsi.expr ?? 'fokus';
-  const Parkir = <Motoris at={{x: -10.2, z: -2.45, yaw: 0.08}} jarak={0} c={MOTOR_YATI} telur={12} frame={frame} />;
+  const Parkir = <Motoris at={{x: -10.2, z: -2.45, yaw: 0.08}} jarak={0} c={MOTOR_YATI} telur={12} frame={frame} standar />;
   if (beat === 2) {
     const g = Math.sin(tl * 6) * 0.05, at = MACET;
     return {cam: W(lok(at, [2.55 - 0.2 * u, 1.58, 0.14 - 0.2 * u])), at: W(lok(at, [0, 1.16, 0])), fov: 40, benda: (

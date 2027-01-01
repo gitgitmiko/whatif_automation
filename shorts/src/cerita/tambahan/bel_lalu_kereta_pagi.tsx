@@ -47,7 +47,7 @@ export const bel_lalu_kereta_pagi = (s: ShotIn): ShotOut => {
   const k = sm((tl - 0.5) / 0.3), nyala = tl > 0.35;
   return {cam: W([-1.9 - 0.35 * u, 1.72, -3.4 + 0.1 * u]), at: W([-7.2, 0.68, -3.45]), fov: 48, benda: (
     <Panggung {...P} turun={0} nyala={nyala}>
-      <Motoris at={{x: -9.3, z: -2.1, yaw: 0.1}} jarak={0} c={MOTOR_FAJAR} frame={frame} />
+      <Motoris at={{x: -9.3, z: -2.1, yaw: 0.1}} jarak={0} c={MOTOR_FAJAR} frame={frame} standar />
       <Warga hero={F} helm={helmDari(F)} pose="berdiri" expr={k > 0.5 ? expr : 'lega'} frame={frame} bawa={false} position={[-7.5, 0, -2.35]} rotationY={Math.PI / 2 + 0.55} sendi={{yaw: 0.85 - 1.35 * k, sh: [[-0.1, 0.14], [-0.5 * k, 0.2]], el: [-0.2, -0.3 - 1.1 * k]}} />
       <Warga hero={Y} helm={helmDari(Y)} pose="berdiri" expr={k > 0.5 ? 'kaget' : 'senang'} frame={frame + 9} bawa={false} position={[-6.95, 0, -3.05]} rotationY={Math.PI / 2 - 0.2} sendi={{yaw: -0.8 + 1.0 * k, sh: [[-0.7, 0.05], [-0.7, 0.05]], el: [-1.5, -1.5]}} />
       <Warga hero={L} pose="berdiri" expr={k > 0.5 ? 'fokus' : 'biasa'} frame={frame + 21} bawa={false} position={[-7.7, Y_TROTOAR, -4.0]} rotationY={Math.PI / 2 - 0.55} sendi={{yaw: -0.5 + 0.95 * k}} />

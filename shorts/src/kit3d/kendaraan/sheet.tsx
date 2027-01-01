@@ -26,7 +26,7 @@ const Panggung: React.FC<KendaraanSheetProps> = ({jenis, sudut = 'depan', c, sia
       <directionalLight position={[k * 0.8, k * 1.7, k * (sudut === 'belakang' ? -1.4 : 1.4)]} intensity={3} color="#fff1dc" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-d} shadow-camera-right={d} shadow-camera-top={d} shadow-camera-bottom={-d} shadow-camera-far={90} shadow-bias={-0.0004} shadow-normalBias={0.015} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[400, 400]} /><meshStandardMaterial color={jalan ? '#5b5e62' : '#a9aaa6'} roughness={1} /></mesh>
       {jalan && <>{Array.from({length: 14}, (_, i) => <Box key={i} p={[-32 + i * 5, 0.004, 0]} s={[2.4, 0.008, 0.13]} c="#f0f0ec" shadow={false} />)}<Trotoar jalan={JALAN_CONTOH} /></>}
-      {jalan ? JALAN.map(({x, z, ...p}, i) => <Kendaraan key={i} {...p} position={[-x, z > 5 ? TINGGI + 0.045 : 0, z > 5 ? 6.4 : z]} rotationY={z < 0 ? 0 : Math.PI} jarak={f * 0.1 + i} frame={f + 60} />) : <Kendaraan jenis={jenis} c={c} siapa={siapa} lit={lit} jarak={f * 0.1 + 0.3} frame={f + 60} />}
+      {jalan ? JALAN.map(({x, z, ...p}, i) => <Kendaraan key={i} {...p} position={[-x, z > 5 ? TINGGI + 0.045 : 0, z > 5 ? 6.4 : z]} rotationY={z < 0 ? 0 : Math.PI} jarak={f * 0.1 + i} frame={f + 60} />) : <Kendaraan jenis={jenis} c={c} siapa={siapa} standar={!siapa} lit={lit} jarak={f * 0.1 + 0.3} frame={f + 60} />}
     </>
   );
 };

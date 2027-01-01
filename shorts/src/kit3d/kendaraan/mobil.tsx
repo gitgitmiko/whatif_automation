@@ -3,7 +3,7 @@ import {Badan, Kuas, Sec} from '../kereta/badan';
 import {Bodi, Bola, Cat, Lengkung, Panel, Pipa, Potong, Roda, Silinder, Spion, Velg, lampu, pelat} from './bodi';
 
 // Cars, buses and trucks of the Indonesian road, modelled from photographs (README.md). No maker's badges.
-export type K = {c?: string; jarak: number; lit: boolean};
+export type K = {c?: string; jarak: number; lit: boolean; standar?: boolean};  // standar: a motorcycle's side stand is down
 
 const KACA = '#1a232c', HITAM = '#1b1d20';
 type Titik = [number, number][];
