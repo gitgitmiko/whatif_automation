@@ -128,6 +128,16 @@ import {kereta_tangki_berhenti} from './kereta_tangki_berhenti';
 import {asap_tirai_pandangan} from './asap_tirai_pandangan';
 import {kabel_di_bawah_tanah} from './kabel_di_bawah_tanah';
 import {gito_pinjam_ember} from './gito_pinjam_ember';
+import {jembatan_kabel_zigzag} from './jembatan_kabel_zigzag';
+import {krl_datang_lengan_atap} from './krl_datang_lengan_atap';
+import {titik_sentuh_ke_pinggir} from './titik_sentuh_ke_pinggir';
+import {cengkeram_pagar_jembatan} from './cengkeram_pagar_jembatan';
+import {kabel_balik_kanan_kiri} from './kabel_balik_kanan_kiri';
+import {tanya_teknisi_kaki_jembatan} from './tanya_teknisi_kaki_jembatan';
+import {batu_asah_cekung} from './batu_asah_cekung';
+import {karbon_tergerus_parit} from './karbon_tergerus_parit';
+import {karbon_rata_zigzag} from './karbon_rata_zigzag';
+import {asah_zigzag_pelanggan} from './asah_zigzag_pelanggan';
 
 // Shots added night by night for tomorrow's story (shorts/bangun_shot.py): one file per shot in this folder, each
 // registered here under its name. Existing entries and files are never edited. cerita.py reads these names.
@@ -261,4 +271,14 @@ export const TAMBAHAN: Record<string, (s: ShotIn) => ShotOut> = {
   asap_tirai_pandangan: asap_tirai_pandangan,
   kabel_di_bawah_tanah: kabel_di_bawah_tanah,
   gito_pinjam_ember: gito_pinjam_ember,
+  jembatan_kabel_zigzag: jembatan_kabel_zigzag,
+  krl_datang_lengan_atap: krl_datang_lengan_atap,
+  titik_sentuh_ke_pinggir: titik_sentuh_ke_pinggir,
+  cengkeram_pagar_jembatan: cengkeram_pagar_jembatan,
+  kabel_balik_kanan_kiri: kabel_balik_kanan_kiri,
+  tanya_teknisi_kaki_jembatan: tanya_teknisi_kaki_jembatan,
+  batu_asah_cekung: batu_asah_cekung,
+  karbon_tergerus_parit: karbon_tergerus_parit,
+  karbon_rata_zigzag: karbon_rata_zigzag,
+  asah_zigzag_pelanggan: asah_zigzag_pelanggan,
 };
